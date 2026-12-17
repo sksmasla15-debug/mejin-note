@@ -953,6 +953,8 @@
         <span class="preview-num" id="previewNet">0만 메소</span>
       </div>
 
+      <div id="mesoLimitBlockWarn" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:12px; background:var(--red-bg); border:1px solid rgba(255,122,107,0.35); color:var(--red); font-size:12px; line-height:1.45; font-weight:700;"></div>
+
       <div style="display:flex; gap:8px; align-items:stretch;">
         <button class="btn-primary" id="saveBtn" type="button" style="flex:1;">🔥 오늘도 달렸다! 메소 야무지게 창고로!</button>
         <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;">🧹 싹 비우기</button>
@@ -1926,7 +1928,18 @@
       setHuntingHours(2);
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
+      document.getElementById("mesoLimitBlockWarn").style.display = "none";
       updatePreview();
+    });
+
+    function getDayMesoSavedMan(dateStr) {
+      return loadEntries()
+        .filter(e => e.date === dateStr)
+        .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
+    }
+
+    document.getElementById("inMeso").addEventListener("input", () => {
+      document.getElementById("mesoLimitBlockWarn").style.display = "none";
     });
 
     document.getElementById("saveBtn").addEventListener("click", () => {
@@ -1935,6 +1948,35 @@
       const place = selectedPlace || "기어드락";
       const meso = Number(document.getElementById("inMeso").value) || 0;
       const frag = Number(document.getElementById("inFrag").value) || 0;
+
+      const limitMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(date);
+      const remainMan = Math.max(0, limitMan - alreadyMan);
+      const warnEl = document.getElementById("mesoLimitBlockWarn");
+
+      if (meso > 0 && alreadyMan >= limitMan) {
+        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">순메소 0으로 비우기</button>`;
+        warnEl.style.display = "block";
+        document.getElementById("capFixBtn").addEventListener("click", () => {
+          document.getElementById("inMeso").value = "";
+          warnEl.style.display = "none";
+          updatePreview();
+        });
+        return;
+      }
+
+      if (meso > 0 && meso > remainMan) {
+        warnEl.innerHTML = `<div>⚠️ 오늘 남은 메소 상한은 <b>${fmtMeso(remainMan)}</b>이에요! (일일 상한 ${fmtMeso(limitMan)} 중 ${fmtMeso(alreadyMan)} 기록됨)</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">남은 상한(${fmtMeso(remainMan)})으로 맞추기</button>`;
+        warnEl.style.display = "block";
+        document.getElementById("capFixBtn").addEventListener("click", () => {
+          document.getElementById("inMeso").value = remainMan;
+          warnEl.style.display = "none";
+          updatePreview();
+        });
+        return;
+      }
+
+      warnEl.style.display = "none";
 
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       const entry = { id, date, hours, place, meso, frag, fragPrice: getFragPrice(), extra: 0, memo: "", createdAt: Date.now() };
