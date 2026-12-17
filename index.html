@@ -84,11 +84,22 @@
 
     @media (min-width: 720px) {
       .wrap {
-        padding: 24px 20px 32px;
-        grid-template-columns: 1fr 1fr;
+        max-width: 960px;
+        padding: 24px 24px 32px;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 18px;
         align-items: start;
       }
       .span-2 { grid-column: 1 / -1; }
+    }
+
+    @media (min-width: 1140px) {
+      .wrap {
+        max-width: 1120px;
+        padding: 28px 28px 40px;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 22px;
+      }
     }
 
     /* Header */
