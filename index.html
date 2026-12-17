@@ -1594,7 +1594,9 @@
     }
 
     const savedRate = localStorage.getItem(CFG_MESO_RATE);
-    document.getElementById("inMesoRate").value = savedRate !== null ? savedRate : "100";
+    const initRate = savedRate !== null ? String(Math.round(Number(savedRate) || 0)) : "100";
+    document.getElementById("inMesoRate").value = initRate;
+    if (savedRate !== null && initRate !== savedRate) localStorage.setItem(CFG_MESO_RATE, initRate);
     const savedKills = localStorage.getItem(CFG_KILLS);
     if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
 
