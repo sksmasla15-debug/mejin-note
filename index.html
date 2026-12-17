@@ -402,15 +402,11 @@
 
     .chips {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
       flex: 1;
       min-width: 0;
-      scroll-behavior: smooth;
     }
-    .chips::-webkit-scrollbar { display: none; }
 
     .chip-nav-btn {
       display: none;
@@ -1307,63 +1303,9 @@
       }[c]));
     }
 
-    // Auto-add ◀ ▶ buttons ONLY to .chips strips that overflow horizontally
-    const chipScrollers = [];
-    function initChipScrollers() {
-      document.querySelectorAll(".chips").forEach(chips => {
-        if (chips.parentElement && chips.parentElement.classList.contains("chips-wrap")) return;
-        const wrap = document.createElement("div");
-        wrap.className = "chips-wrap";
-        if (chips.style.marginBottom) {
-          wrap.style.marginBottom = chips.style.marginBottom;
-          chips.style.marginBottom = "0";
-        }
-        if (chips.style.paddingBottom) {
-          wrap.style.paddingBottom = chips.style.paddingBottom;
-          chips.style.paddingBottom = "0";
-        }
-        chips.parentNode.insertBefore(wrap, chips);
-
-        const prevBtn = document.createElement("button");
-        prevBtn.type = "button";
-        prevBtn.className = "chip-nav-btn";
-        prevBtn.textContent = "◀";
-        prevBtn.setAttribute("aria-label", "이전 항목");
-
-        const nextBtn = document.createElement("button");
-        nextBtn.type = "button";
-        nextBtn.className = "chip-nav-btn";
-        nextBtn.textContent = "▶";
-        nextBtn.setAttribute("aria-label", "다음 항목");
-
-        wrap.appendChild(prevBtn);
-        wrap.appendChild(chips);
-        wrap.appendChild(nextBtn);
-
-        const updateOne = () => {
-          const overflow = chips.scrollWidth > chips.clientWidth + 3;
-          prevBtn.classList.toggle("show", overflow);
-          nextBtn.classList.toggle("show", overflow);
-          if (overflow) {
-            prevBtn.disabled = chips.scrollLeft <= 2;
-            nextBtn.disabled = chips.scrollLeft + chips.clientWidth >= chips.scrollWidth - 2;
-          }
-        };
-
-        prevBtn.addEventListener("click", () => {
-          chips.scrollBy({ left: -160, behavior: "smooth" });
-        });
-        nextBtn.addEventListener("click", () => {
-          chips.scrollBy({ left: 160, behavior: "smooth" });
-        });
-        chips.addEventListener("scroll", updateOne, { passive: true });
-        chipScrollers.push(updateOne);
-      });
-    }
-
-    function updateAllChipScrollers() {
-      chipScrollers.forEach(fn => fn());
-    }
+    // Chips wrap into neat multi-line grids (no horizontal scroll arrows)
+    function initChipScrollers() {}
+    function updateAllChipScrollers() {}
 
     initChipScrollers();
     requestAnimationFrame(updateAllChipScrollers);
