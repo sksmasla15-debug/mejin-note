@@ -222,6 +222,20 @@
       gap: 10px;
     }
 
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -2px;
+    }
+    .ico-btn {
+      stroke: currentColor;
+    }
     .card-title {
       font-family: Jua, Pretendard, sans-serif;
       font-size: 18px;
@@ -779,7 +793,10 @@
     <!-- Add Entry Form -->
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">🍁 오늘도 야무지게 재획 한 판!</h2>
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <svg class="ico" style="width:18px; height:18px;" viewBox="0 0 24 24"><path d="M12 2L14.4 7.2L19.8 6.4L17.2 11.4L21.5 14.5L16.5 16.5L17 20.5L12 18.2L7 20.5L7.5 16.5L2.5 14.5L6.8 11.4L4.2 6.4L9.6 7.2Z"/></svg>
+          <span>오늘도 야무지게 재획 한 판!</span>
+        </h2>
       </div>
 
       <div class="field">
@@ -793,7 +810,7 @@
         <input type="hidden" id="inHours" value="2" />
         <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
           <span style="display:flex; align-items:center; gap:7px;">
-            <span>⏱️</span>
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             <span id="hoursTriggerText" style="color:var(--gold);">2시간 (1재획)</span>
           </span>
           <span class="arrow">▾</span>
@@ -822,7 +839,10 @@
       <!-- Region Monster & Meso Drop Calculator (Collapsible) -->
       <div class="sub-card" id="mobCalcCard">
         <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false">
-          <span id="mobCalcTitle">🧮 여기서 메소 얼마나 벌릴까?</span>
+          <span style="display:flex; align-items:center; gap:7px;">
+            <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
+            <span id="mobCalcTitle">여기서 메소 얼마나 벌릴까?</span>
+          </span>
           <span class="sub-toggle-right">
             <span id="mobCalcSummary">예상 0만</span>
             <span class="arrow">▾</span>
@@ -852,7 +872,10 @@
             </div>
           </div>
           <div class="sub-sec">
-            <div class="sub-label">🎒 사냥 전 준비물 챙기기 (눌러서 켜기/끄기)</div>
+            <div class="sub-label" style="display:flex; align-items:center; gap:6px;">
+              <svg class="ico" style="width:14px; height:14px;" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9z"/><path d="M9 5a3 3 0 0 1 6 0"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
+              <span>사냥 전 준비물 챙기기 (눌러서 켜기/끄기)</span>
+            </div>
             <div class="chips" id="mesoBuffChips">
               <select id="selArtifactRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
                 <option value="0">아티팩트 미적용 (0%)</option>
@@ -953,7 +976,10 @@
       <!-- Daily Meso Limit Calculator & Quick Add (Collapsible) -->
       <div class="sub-card" id="limitCalcCard">
         <button type="button" class="sub-toggle" id="limitCalcToggle" aria-expanded="false">
-          <span>💰 하루 메소 상한, 꽉 채우면 얼마?</span>
+          <span style="display:flex; align-items:center; gap:7px;">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l3 4 3-4v6"/></svg>
+            <span>하루 메소 상한, 꽉 채우면 얼마?</span>
+          </span>
           <span class="sub-toggle-right">
             <span id="limitSummary">Lv.295 · 최대 4억 4,000만</span>
             <span class="arrow">▾</span>
@@ -1026,8 +1052,14 @@
       <div id="mesoLimitBlockWarn" style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:12px; background:var(--red-bg); border:1px solid rgba(255,122,107,0.35); color:var(--red); font-size:12px; line-height:1.45; font-weight:700;"></div>
 
       <div style="display:flex; gap:8px; align-items:stretch;">
-        <button class="btn-primary" id="saveBtn" type="button" style="flex:1;">🔥 오늘도 달렸다! 메소 야무지게 창고로!</button>
-        <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;">🧹 싹 비우기</button>
+        <button class="btn-primary" id="saveBtn" type="button" style="flex:1; display:flex; align-items:center; justify-content:center; gap:7px;">
+          <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-2 1-3.5 2-4.8.3 1.4 1.2 2.3 2.2 2.3 0-2.4.4-4.5.8-6.5z"/></svg>
+          <span>오늘도 달렸다! 메소 야무지게 창고로!</span>
+        </button>
+        <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; display:flex; align-items:center; gap:5px;">
+          <svg class="ico ico-btn" style="width:14px; height:14px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <span>싹 비우기</span>
+        </button>
       </div>
     </div>
 
@@ -1035,7 +1067,10 @@
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">사냥 기록</h2>
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>사냥 기록</span>
+        </h2>
         <div class="view-tabs">
           <button type="button" class="view-tab active" id="tabCal">캘린더</button>
           <button type="button" class="view-tab" id="tabList">전체 목록</button>
@@ -1073,8 +1108,9 @@
     <!-- Monthly Goal Card -->
     <div class="card" id="monthGoalWrap" style="padding:16px 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:'Jua', 'Pretendard', sans-serif; font-size:16px; cursor:pointer; padding:0; display:flex; align-items:center; gap:6px;">
-          <span>🎯 이번 달 목표 <span id="goalTargetLabel" style="color:var(--gold);">50억</span></span>
+        <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:'Jua', 'Pretendard', sans-serif; font-size:16px; cursor:pointer; padding:0; display:flex; align-items:center; gap:7px;">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="var(--gold)"/></svg>
+          <span>이번 달 목표 <span id="goalTargetLabel" style="color:var(--gold);">50억</span></span>
           <span style="font-size:12px; color:var(--muted); font-family:'Pretendard', sans-serif;">✎</span>
         </button>
         <span id="goalPctText" style="font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700; color:var(--gold);">0%</span>
@@ -1536,7 +1572,7 @@
 
     function renderMobChips(region) {
       const list = REGION_MOBS[region] || REGION_MOBS["기어드락"];
-      document.getElementById("mobCalcTitle").textContent = `🧮 ${region}에서 얼마나 벌릴까?`;
+      document.getElementById("mobCalcTitle").textContent = `${region}에서 얼마나 벌릴까?`;
       const container = document.getElementById("mobChips");
       container.innerHTML = list.map((m, idx) =>
         `<button type="button" class="chip ${idx === 0 ? "active" : ""}" data-lv="${m.lv}" data-mob="${escapeHtml(m.mob)}">${escapeHtml(m.mob)} (${m.lv})</button>`
