@@ -825,7 +825,11 @@
               <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
               <button type="button" class="chip" id="bufJaehoek" data-key="jaehoek">재물획득비약 (×1.2)</button>
               <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
-              <button type="button" class="chip" id="bufAbility" data-key="ability">어빌리티 (+20%)</button>
+              <select id="selAbilityRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
+                <option value="0">어빌 미적용 (0%)</option>
+                <option value="15">어빌 유니크 (+15%)</option>
+                <option value="20">어빌 레전 (+20%)</option>
+              </select>
               <select id="selPhantomRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
                 <option value="0">팬텀 미적용 (0%)</option>
                 <option value="4">팬텀 유니온 SS (+4%)</option>
@@ -1612,7 +1616,10 @@
       document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
       document.getElementById("bufJaehoek").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_JAE) === "1");
       document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
-      document.getElementById("bufAbility").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_ABIL_MESO) === "1");
+      const abilVal = localStorage.getItem(CFG_ABIL_MESO) || "0";
+      const selAbil = document.getElementById("selAbilityRank");
+      selAbil.value = isManualMesoMode ? "0" : (abilVal === "1" ? "20" : abilVal);
+      selAbil.classList.toggle("active", !isManualMesoMode && Number(selAbil.value) > 0);
       const phanVal = localStorage.getItem(CFG_PHANTOM_MESO) || "0";
       const selPhan = document.getElementById("selPhantomRank");
       selPhan.value = isManualMesoMode ? "0" : (phanVal === "1" ? "5" : phanVal);
@@ -1660,7 +1667,8 @@
         if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
         if (localStorage.getItem(CFG_BUFF_JAE) !== "1") missing.push("재물획득비약(×1.2)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
-        if (localStorage.getItem(CFG_ABIL_MESO) !== "1") missing.push("어빌리티(+20%)");
+        const abil = Number(document.getElementById("selAbilityRank").value) || 0;
+        if (abil < 20) missing.push(`어빌리티(+${abil}/20%)`);
         const phan = Number(document.getElementById("selPhantomRank").value) || 0;
         if (phan < 5) missing.push(`팬텀(+${phan}/5%)`);
         const tal = Number(document.getElementById("selSymTal").value) || 0;
@@ -1681,6 +1689,7 @@
       localStorage.setItem(CFG_SYM_TAL, "0");
       localStorage.setItem(CFG_SYM_GEA, "0");
       localStorage.setItem(CFG_ABIL_MESO, "0");
+      document.getElementById("selAbilityRank").value = "0";
       localStorage.setItem(CFG_PHANTOM_MESO, "0");
       document.getElementById("selPhantomRank").value = "0";
       localStorage.setItem(CFG_BUFF_GREED, "0");
@@ -1695,7 +1704,7 @@
       const equip = Math.max(0, getEquipMeso());
       const art = localStorage.getItem(CFG_BUFF_ART) === "1" ? 12 : 0;
       const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
-      const abil = localStorage.getItem(CFG_ABIL_MESO) === "1" ? 20 : 0;
+      const abil = Number(document.getElementById("selAbilityRank").value) || 0;
       const phan = Number(document.getElementById("selPhantomRank").value) || 0;
       const greed = localStorage.getItem(CFG_BUFF_GREED) === "1" ? 20 : 0;
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
@@ -1736,9 +1745,15 @@
       artifact: CFG_BUFF_ART,
       jaehoek: CFG_BUFF_JAE,
       yubu: CFG_BUFF_YUBU,
-      ability: CFG_ABIL_MESO,
       greed: CFG_BUFF_GREED
     };
+
+    document.getElementById("selAbilityRank").addEventListener("change", e => {
+      localStorage.setItem(CFG_ABIL_MESO, e.target.value);
+      isManualMesoMode = false;
+      syncBuffChipsUI();
+      recalcMesoRateFromCategories();
+    });
 
     document.getElementById("selPhantomRank").addEventListener("change", e => {
       localStorage.setItem(CFG_PHANTOM_MESO, e.target.value);
