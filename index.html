@@ -996,7 +996,6 @@
     const CFG_CHAR_LV = "ml_cfg_char_lv";
     const CFG_EQUIP_MESO = "ml_cfg_equip_meso";
     const CFG_BUFF_ART = "ml_cfg_buf_art";
-    const CFG_BUFF_JAE = "ml_cfg_buf_jae";
     const CFG_BUFF_YUBU = "ml_cfg_buf_yubu";
     const CFG_BUFF_HS = "ml_cfg_buf_hs";
     const CFG_SYM_TAL = "ml_cfg_sym_tal";
@@ -1523,7 +1522,6 @@
         b.classList.toggle("active", !isManualMesoMode && Number(b.dataset.em) === em);
       });
       document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
-      document.getElementById("bufJaehoek").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_JAE) === "1");
       document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
       const hsOn = !isManualMesoMode && localStorage.getItem(CFG_BUFF_HS) === "1";
       document.getElementById("bufHs").classList.toggle("active", hsOn);
