@@ -781,8 +781,12 @@
         <div class="sub-body">
           <div class="sub-sec" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
             <span class="sub-label" style="margin-bottom:0;">등장 몬스터</span>
-            <span id="mobBaseText" style="font-size:11.5px; color:var(--muted);">마리당 2,212.5 메소</span>
+            <span style="display:flex; align-items:center; gap:5px;">
+              <span id="mobBaseText" style="font-size:11.5px; color:var(--muted);">마리당 2,212.5 메소</span>
+              <button type="button" id="mobMesoHelpBtn" aria-expanded="false" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
+            </span>
           </div>
+          <div id="mobMesoHelpBox" style="display:none; font-size:11.5px; line-height:1.45; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:10px;"></div>
           <div class="sub-sec">
             <div class="chips" id="mobChips"></div>
           </div>
@@ -1504,7 +1508,10 @@
       const basePerMob = selectedMobLv * 7.5;
       const actualPerMob = Math.round(basePerMob * (1 + rate / 100));
       const expectedMan = calcExpectedMesoMan();
+      const minPerMob = Math.round(selectedMobLv * 6);
+      const maxPerMob = Math.round(selectedMobLv * 9);
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
+      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
@@ -1862,6 +1869,14 @@
         trigger.setAttribute("aria-expanded", "false");
       });
     })();
+
+    document.getElementById("mobMesoHelpBtn").addEventListener("click", () => {
+      const box = document.getElementById("mobMesoHelpBox");
+      const btn = document.getElementById("mobMesoHelpBtn");
+      const isOpen = box.style.display === "none";
+      box.style.display = isOpen ? "block" : "none";
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
 
     document.getElementById("applyExpectedMesoBtn").addEventListener("click", () => {
       const expectedMan = calcExpectedMesoMan();
