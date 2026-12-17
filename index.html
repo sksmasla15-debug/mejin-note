@@ -171,12 +171,27 @@
     }
 
     .stat {
+      position: relative;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
       border-radius: 16px;
       padding: 13px 12px;
       box-shadow: var(--shadow);
       min-width: 0;
+    }
+    .stat::before,
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, rgba(164, 190, 255, 0.58), rgba(246, 200, 102, 0.48), rgba(148, 174, 255, 0.36));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     .stat-label {
@@ -204,10 +219,12 @@
 
     /* Card */
     .card {
+      position: relative;
       background: var(--surface);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
+      border: 1.5px solid transparent;
+      background-clip: padding-box;
       border-radius: 20px;
       padding: 20px 18px;
       box-shadow: var(--shadow);
