@@ -798,10 +798,12 @@
             </div>
           </div>
           <div class="sub-sec">
-            <div class="sub-label">버프 · 아티팩트 (눌러서 켜기/끄기)</div>
+            <div class="sub-label">버프 · 내실 (눌러서 켜기/끄기)</div>
             <div class="chips" id="mesoBuffChips">
               <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
               <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
+              <button type="button" class="chip" id="bufAbility" data-key="ability">어빌리티 (+20%)</button>
+              <button type="button" class="chip" id="bufPhantom" data-key="phantom">팬텀 (+5%)</button>
               <button type="button" class="chip" id="bufHs" data-key="hs">쓸심 (드랍용)</button>
             </div>
             <div id="hsHintText" style="display:none; font-size:11px; color:var(--muted); margin-top:6px;">
@@ -841,26 +843,6 @@
                 <option value="13">Lv.9 (+13%)</option>
                 <option value="14">Lv.10 (+14%)</option>
                 <option value="15">Lv.11 (+15%)</option>
-              </select>
-            </div>
-          </div>
-          <div class="sub-sec row-2">
-            <div>
-              <label for="selAbilityMeso" class="sub-label" style="display:block;">어빌리티 메획</label>
-              <select id="selAbilityMeso" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
-                <option value="0">미적용 (0%)</option>
-                <option value="10">+10%</option>
-                <option value="15">유니크 (+15%)</option>
-                <option value="20">레전 (+20%)</option>
-              </select>
-            </div>
-            <div>
-              <label for="selPhantomMeso" class="sub-label" style="display:block;">팬텀 유니온</label>
-              <select id="selPhantomMeso" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
-                <option value="0">미적용 (0%)</option>
-                <option value="3">S (+3%)</option>
-                <option value="4">SS (+4%)</option>
-                <option value="5">SSS (+5%)</option>
               </select>
             </div>
           </div>
@@ -1545,6 +1527,8 @@
       });
       document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
       document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
+      document.getElementById("bufAbility").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_ABIL_MESO) === "1");
+      document.getElementById("bufPhantom").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_PHANTOM_MESO) === "1");
       const hsOn = !isManualMesoMode && localStorage.getItem(CFG_BUFF_HS) === "1";
       document.getElementById("bufHs").classList.toggle("active", hsOn);
       document.getElementById("hsHintText").style.display = hsOn ? "block" : "none";
@@ -1586,10 +1570,8 @@
         if (em < 100) missing.push(`장비 메획(${em}/100%)`);
         if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
-        const abil = Number(document.getElementById("selAbilityMeso").value) || 0;
-        const phan = Number(document.getElementById("selPhantomMeso").value) || 0;
-        if (abil < 20) missing.push(`어빌리티(+${abil}/20%)`);
-        if (phan < 5) missing.push(`팬텀(+${phan}/5%)`);
+        if (localStorage.getItem(CFG_ABIL_MESO) !== "1") missing.push("어빌리티(+20%)");
+        if (localStorage.getItem(CFG_PHANTOM_MESO) !== "1") missing.push("팬텀(+5%)");
         const tal = Number(document.getElementById("selSymTal").value) || 0;
         const gea = Number(document.getElementById("selSymGea").value) || 0;
         if (tal < 15) missing.push(`탈라하트 심볼(+${tal}/15%)`);
@@ -1611,8 +1593,6 @@
       localStorage.setItem(CFG_PHANTOM_MESO, "0");
       document.getElementById("selSymTal").value = "0";
       document.getElementById("selSymGea").value = "0";
-      document.getElementById("selAbilityMeso").value = "0";
-      document.getElementById("selPhantomMeso").value = "0";
       syncBuffChipsUI();
     }
 
@@ -1622,8 +1602,8 @@
       const equip = Math.max(0, getEquipMeso());
       const art = localStorage.getItem(CFG_BUFF_ART) === "1" ? 12 : 0;
       const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
-      const abil = Number(document.getElementById("selAbilityMeso").value) || 0;
-      const phan = Number(document.getElementById("selPhantomMeso").value) || 0;
+      const abil = localStorage.getItem(CFG_ABIL_MESO) === "1" ? 20 : 0;
+      const phan = localStorage.getItem(CFG_PHANTOM_MESO) === "1" ? 5 : 0;
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
       const symGea = Number(document.getElementById("selSymGea").value) || 0;
       const total = Math.min(300, equip + art + yubu + abil + phan + symTal + symGea);
@@ -1638,10 +1618,6 @@
     if (savedTal !== null) document.getElementById("selSymTal").value = savedTal;
     const savedGea = localStorage.getItem(CFG_SYM_GEA);
     if (savedGea !== null) document.getElementById("selSymGea").value = savedGea;
-    const savedAbil = localStorage.getItem(CFG_ABIL_MESO);
-    if (savedAbil !== null) document.getElementById("selAbilityMeso").value = savedAbil;
-    const savedPhan = localStorage.getItem(CFG_PHANTOM_MESO);
-    if (savedPhan !== null) document.getElementById("selPhantomMeso").value = savedPhan;
 
     document.getElementById("selSymTal").addEventListener("change", e => {
       localStorage.setItem(CFG_SYM_TAL, e.target.value);
@@ -1649,14 +1625,6 @@
     });
     document.getElementById("selSymGea").addEventListener("change", e => {
       localStorage.setItem(CFG_SYM_GEA, e.target.value);
-      recalcMesoRateFromCategories();
-    });
-    document.getElementById("selAbilityMeso").addEventListener("change", e => {
-      localStorage.setItem(CFG_ABIL_MESO, e.target.value);
-      recalcMesoRateFromCategories();
-    });
-    document.getElementById("selPhantomMeso").addEventListener("change", e => {
-      localStorage.setItem(CFG_PHANTOM_MESO, e.target.value);
       recalcMesoRateFromCategories();
     });
 
@@ -1672,6 +1640,8 @@
     const buffMap = {
       artifact: CFG_BUFF_ART,
       yubu: CFG_BUFF_YUBU,
+      ability: CFG_ABIL_MESO,
+      phantom: CFG_PHANTOM_MESO,
       hs: CFG_BUFF_HS
     };
 
