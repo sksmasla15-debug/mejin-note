@@ -1565,8 +1565,20 @@
       const sumEl = document.getElementById("mobCalcSummary");
       if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
       if (isAutoMeso) {
-        document.getElementById("inMeso").value = expectedMan;
-        document.getElementById("mesoLimitBlockWarn").style.display = "none";
+        const limitMan = getActualMesoLimitMan();
+        const alreadyMan = getDayMesoSavedMan(todayStr());
+        const remainMan = Math.max(0, limitMan - alreadyMan);
+        const cappedMan = Math.min(expectedMan, remainMan);
+        document.getElementById("inMeso").value = cappedMan > 0 ? cappedMan : "";
+        const warnEl = document.getElementById("mesoLimitBlockWarn");
+        if (expectedMan > remainMan) {
+          warnEl.innerHTML = remainMan > 0
+            ? `<div style="color:var(--gold);">💡 예상 순메소(${fmtMeso(expectedMan)})가 오늘 남은 상한을 넘어, 남은 한도(<b>${fmtMeso(remainMan)}</b>)까지만 자동 기입했어요!</div>`
+            : `<div style="color:var(--gold);">💡 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채워서 순메소는 비워뒀어요! (솔 에르다 조각만 기록 가능)</div>`;
+          warnEl.style.display = "block";
+        } else {
+          warnEl.style.display = "none";
+        }
         updatePreview();
       }
     }
