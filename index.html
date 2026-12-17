@@ -187,10 +187,10 @@
 
     .stat-val {
       font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 15.5px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 800;
       color: var(--ink);
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
       word-break: keep-all;
     }
 
@@ -670,8 +670,43 @@
       color: var(--ink);
       line-height: 1;
     }
+    .cal-cell.today {
+      border-color: rgba(246, 200, 102, 0.55);
+      box-shadow: 0 0 12px rgba(246, 200, 102, 0.2);
+    }
     .cal-cell.today .cal-day {
       color: var(--gold);
+    }
+    @keyframes goalShimmer {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+      100% { filter: brightness(1); }
+    }
+    .goal-complete {
+      animation: goalShimmer 2s ease-in-out infinite;
+    }
+    .save-toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 26, 50, 0.94);
+      border: 1px solid rgba(246, 200, 102, 0.5);
+      color: #f6c866;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .save-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
     .cal-amt {
       font-family: "JetBrains Mono", Pretendard, monospace;
@@ -1057,6 +1092,8 @@
 
   </div>
 
+  <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
+
   <script>
     const PREFIX = "ml_entry_";
     const CFG_FRAG = "ml_cfg_frag";
@@ -1242,7 +1279,9 @@
         ? `🎉 ${pct}% (${fmtMeso(monthSum)})`
         : `${pct}% (${fmtMeso(monthSum)} / ${goalEok}억)`;
       document.getElementById("goalPctText").style.color = pct >= 100 ? "var(--green)" : "var(--gold)";
-      document.getElementById("goalBarFill").style.width = `${fillPct}%`;
+      const fillEl = document.getElementById("goalBarFill");
+      fillEl.style.width = `${fillPct}%`;
+      fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
         splitEl.innerHTML = `<span>이번 달 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
@@ -2102,6 +2141,11 @@
       pendingDeleteId = null;
       updatePreview();
       render();
+      const toastEl = document.getElementById("saveToast");
+      if (toastEl) {
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 1800);
+      }
     });
 
     document.getElementById("tabCal").addEventListener("click", () => {
