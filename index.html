@@ -846,6 +846,26 @@
           </div>
           <div class="sub-sec row-2">
             <div>
+              <label for="selAbilityMeso" class="sub-label" style="display:block;">어빌리티 메획</label>
+              <select id="selAbilityMeso" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
+                <option value="0">미적용 (0%)</option>
+                <option value="10">+10%</option>
+                <option value="15">유니크 (+15%)</option>
+                <option value="20">레전 (+20%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="selPhantomMeso" class="sub-label" style="display:block;">팬텀 유니온</label>
+              <select id="selPhantomMeso" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
+                <option value="0">미적용 (0%)</option>
+                <option value="3">S (+3%)</option>
+                <option value="4">SS (+4%)</option>
+                <option value="5">SSS (+5%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="sub-sec row-2">
+            <div>
               <label for="inMesoRate" class="sub-label" style="display:block;">적용된 메획량 (%)</label>
               <input type="number" id="inMesoRate" step="0.1" inputmode="decimal" placeholder="예: 100" style="padding:9px 10px; font-size:13.5px; background:var(--surface);" />
             </div>
@@ -860,7 +880,7 @@
           </div>
           <div id="mesoCheckBox" class="sub-sec" style="font-size:11.5px; line-height:1.45; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">192%</span></span>
+              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">217%</span></span>
               <span id="mesoDiffBadge" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--muted);"></span>
             </div>
             <div id="mesoMissingText" style="color:var(--muted);"></div>
@@ -1000,6 +1020,8 @@
     const CFG_BUFF_HS = "ml_cfg_buf_hs";
     const CFG_SYM_TAL = "ml_cfg_sym_tal";
     const CFG_SYM_GEA = "ml_cfg_sym_gea";
+    const CFG_ABIL_MESO = "ml_cfg_abil_meso";
+    const CFG_PHANTOM_MESO = "ml_cfg_phantom_meso";
 
     let liveData = window.initialData && window.initialData.price ? window.initialData : { price: 470, change: "", source: "메이플증권 (본서버)" };
 
@@ -1506,7 +1528,7 @@
     const savedKills = localStorage.getItem(CFG_KILLS);
     if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
 
-    const FULL_MESO_RATE = 192; // 장비100 + 아티12 + 유부50 + 탈라15 + 기어15
+    const FULL_MESO_RATE = 217; // 장비100 + 아티12 + 유부50 + 어빌20 + 팬텀5 + 탈라15 + 기어15
     let isManualMesoMode = localStorage.getItem("ml_cfg_manual_meso") === "1";
 
     // Meso% category buttons logic
@@ -1537,14 +1559,14 @@
       if (Math.abs(diff) < 0.05) {
         badgeEl.textContent = "풀메획 일치!";
         badgeEl.style.color = "var(--green)";
-        textEl.textContent = "장비(100%) · 아티팩트(12%) · 유부(50%) · 탈라/기어 심볼(각 15%) 모두 적용됨";
+        textEl.textContent = "장비(100%) · 아티팩트(12%) · 유부(50%) · 어빌(20%) · 팬텀(5%) · 심볼(각 15%) 모두 적용됨";
         return;
       }
 
       if (diff > 0) {
         badgeEl.textContent = `+${diff}%p 초과`;
         badgeEl.style.color = "var(--green)";
-        textEl.textContent = "풀메획(192%) 이상이에요! (어빌리티·팬텀·PC방 등 추가 메획 포함)";
+        textEl.textContent = "풀메획(217%) 이상이에요! (PC방·이벤트 등 추가 메획 포함)";
         return;
       }
 
@@ -1555,14 +1577,19 @@
       if (isManualMesoMode) {
         const hints = [];
         if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%)");
-        if (shortBy >= 10) hints.push("탈라·기어 심볼(각 15%) / 아티팩트(12%)");
-        textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·장비 메획"}</b> 확인해 보세요!`;
+        if (shortBy >= 15) hints.push("어빌(20%) / 탈라·기어 심볼(각 15%)");
+        if (shortBy >= 3) hints.push("아티팩트(12%) / 팬텀(5%)");
+        textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·어빌·장비 메획"}</b> 확인해 보세요!`;
       } else {
         const missing = [];
         const em = Math.max(0, getEquipMeso());
         if (em < 100) missing.push(`장비 메획(${em}/100%)`);
         if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
+        const abil = Number(document.getElementById("selAbilityMeso").value) || 0;
+        const phan = Number(document.getElementById("selPhantomMeso").value) || 0;
+        if (abil < 20) missing.push(`어빌리티(+${abil}/20%)`);
+        if (phan < 5) missing.push(`팬텀(+${phan}/5%)`);
         const tal = Number(document.getElementById("selSymTal").value) || 0;
         const gea = Number(document.getElementById("selSymGea").value) || 0;
         if (tal < 15) missing.push(`탈라하트 심볼(+${tal}/15%)`);
@@ -1580,8 +1607,12 @@
       localStorage.setItem(CFG_BUFF_HS, "0");
       localStorage.setItem(CFG_SYM_TAL, "0");
       localStorage.setItem(CFG_SYM_GEA, "0");
+      localStorage.setItem(CFG_ABIL_MESO, "0");
+      localStorage.setItem(CFG_PHANTOM_MESO, "0");
       document.getElementById("selSymTal").value = "0";
       document.getElementById("selSymGea").value = "0";
+      document.getElementById("selAbilityMeso").value = "0";
+      document.getElementById("selPhantomMeso").value = "0";
       syncBuffChipsUI();
     }
 
@@ -1591,9 +1622,11 @@
       const equip = Math.max(0, getEquipMeso());
       const art = localStorage.getItem(CFG_BUFF_ART) === "1" ? 12 : 0;
       const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
+      const abil = Number(document.getElementById("selAbilityMeso").value) || 0;
+      const phan = Number(document.getElementById("selPhantomMeso").value) || 0;
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
       const symGea = Number(document.getElementById("selSymGea").value) || 0;
-      const total = Math.min(300, equip + art + yubu + symTal + symGea);
+      const total = Math.min(300, equip + art + yubu + abil + phan + symTal + symGea);
       document.getElementById("inMesoRate").value = total;
       localStorage.setItem(CFG_MESO_RATE, String(total));
       updateMobCalcUI();
@@ -1605,6 +1638,10 @@
     if (savedTal !== null) document.getElementById("selSymTal").value = savedTal;
     const savedGea = localStorage.getItem(CFG_SYM_GEA);
     if (savedGea !== null) document.getElementById("selSymGea").value = savedGea;
+    const savedAbil = localStorage.getItem(CFG_ABIL_MESO);
+    if (savedAbil !== null) document.getElementById("selAbilityMeso").value = savedAbil;
+    const savedPhan = localStorage.getItem(CFG_PHANTOM_MESO);
+    if (savedPhan !== null) document.getElementById("selPhantomMeso").value = savedPhan;
 
     document.getElementById("selSymTal").addEventListener("change", e => {
       localStorage.setItem(CFG_SYM_TAL, e.target.value);
@@ -1612,6 +1649,14 @@
     });
     document.getElementById("selSymGea").addEventListener("change", e => {
       localStorage.setItem(CFG_SYM_GEA, e.target.value);
+      recalcMesoRateFromCategories();
+    });
+    document.getElementById("selAbilityMeso").addEventListener("change", e => {
+      localStorage.setItem(CFG_ABIL_MESO, e.target.value);
+      recalcMesoRateFromCategories();
+    });
+    document.getElementById("selPhantomMeso").addEventListener("change", e => {
+      localStorage.setItem(CFG_PHANTOM_MESO, e.target.value);
       recalcMesoRateFromCategories();
     });
 
