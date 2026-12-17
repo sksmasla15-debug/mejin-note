@@ -751,7 +751,13 @@
       </div>
 
       <div class="field">
-        <label>사냥 시간 (30분 단위)</label>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+          <label style="margin-bottom:0;">사냥 시간 (30분 단위)</label>
+          <button type="button" id="hoursAutoHelpBtn" aria-expanded="false" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
+        </div>
+        <div id="hoursAutoHelpBox" style="display:none; font-size:11.5px; line-height:1.45; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px;">
+          사냥 시간을 고르면 아래 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 순메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요.
+        </div>
         <input type="hidden" id="inHours" value="2" />
         <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
           <span style="display:flex; align-items:center; gap:7px;">
@@ -1935,6 +1941,14 @@
         trigger.setAttribute("aria-expanded", "false");
       });
     })();
+
+    document.getElementById("hoursAutoHelpBtn").addEventListener("click", () => {
+      const box = document.getElementById("hoursAutoHelpBox");
+      const btn = document.getElementById("hoursAutoHelpBtn");
+      const isOpen = box.style.display === "none";
+      box.style.display = isOpen ? "block" : "none";
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
 
     document.getElementById("mobMesoHelpBtn").addEventListener("click", () => {
       const box = document.getElementById("mobMesoHelpBox");
