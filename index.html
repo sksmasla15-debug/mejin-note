@@ -1748,7 +1748,7 @@
 
     // Daily Meso Limit calculator
     function getBaseMesoLimitMan(lv) {
-      const n = Math.max(1, Math.min(300, Math.floor(Number(lv) || 295)));
+      const n = Math.max(1, Math.min(350, Math.floor(Number(lv) || 295)));
       if (n <= 99) return 2000;
       if (n <= 199) return 4000;
       if (n <= 259) return 8000 + Math.floor((n - 200) / 5) * 500;
