@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>메진남의 재획장부</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-2: #f1ece0;
+      --ink: #1f1b16;
+      --muted: #766d60;
+      --line: #e4dccd;
+      --gold: #d98218;
+      --gold-bg: #fff3dc;
+      --gold-ink: #8a4c00;
+      --green: #1e874b;
+      --green-bg: #e7f6ed;
+      --red: #c93b2b;
+      --red-bg: #fdece9;
+      --shadow: 0 2px 10px rgba(31, 27, 22, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --surface: #1f1d19;
+        --surface-2: #292620;
+        --ink: #f3efe6;
+        --muted: #a39a8c;
+        --line: #343029;
+        --gold: #f0a83a;
+        --gold-bg: #332713;
+        --gold-ink: #ffd280;
+        --green: #44c078;
+        --green-bg: #152b1e;
+        --red: #f06a5b;
+        --red-bg: #321b18;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .wrap {
+        padding: 24px 20px 32px;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+      .span-2 { grid-column: 1 / -1; }
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .coin-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--gold-bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 21px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .cfg-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .stat-val {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+    }
+
+    .stat-val.gold { color: var(--gold); }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    /* Price Config Drawer */
+    .cfg-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+    .cfg-panel.open { display: block; }
+
+    /* Form */
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* Collapsible Helper Panels */
+    .sub-card {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .sub-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .sub-toggle-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gold-ink);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sub-toggle .arrow {
+      color: var(--muted);
+      transition: transform 0.15s ease;
+      font-size: 11px;
+    }
+    .sub-card.open .sub-toggle .arrow {
+      transform: rotate(180deg);
+    }
+    .sub-body {
+      display: none;
+      padding: 14px 14px 16px;
+      border-top: 1px dashed var(--line);
+    }
+    .sub-card.open .sub-body {
+      display: block;
+    }
+    .sub-sec {
+      margin-bottom: 14px;
+    }
+    .sub-sec:last-child {
+      margin-bottom: 0;
+    }
+    .sub-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    /* Expandable Hours Picker */
+    .hours-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .hours-trigger:hover { border-color: var(--accent); }
+    .hours-trigger .arrow {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.15s ease;
+    }
+    .hours-trigger.open .arrow { transform: rotate(180deg); }
+
+    .hours-drawer {
+      display: none;
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 8px;
+      max-height: 184px;
+      overflow-y: auto;
+    }
+    .hours-drawer.open { display: block; }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .hours-opt {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+    }
+    .hours-opt.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-2);
+      font-weight: 800;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--gold);
+      background: var(--surface);
+    }
+
+    .chips-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+      scroll-behavior: smooth;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip-nav-btn {
+      display: none;
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .chip-nav-btn.show {
+      display: inline-flex;
+    }
+    .chip-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chip.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+    }
+
+    .preview-bar {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .preview-num {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      background: var(--gold);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:active { opacity: 0.9; transform: scale(0.99); }
+
+    /* History list */
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .entry {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .entry-place {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .entry-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .entry-net {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .entry-meso {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--gold);
+    }
+
+    .entry-hourly {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .entry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 2px 7px;
+    }
+
+    .entry-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .entry-memo {
+      font-size: 12px;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .del-btn.confirm {
+      background: var(--red-bg);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* Calendar View */
+    .view-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .cal-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .cal-month-title {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .cal-month-sum {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cal-cell {
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      border-radius: 10px;
+      min-height: 58px;
+      padding: 5px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .cal-cell.empty-cell {
+      background: transparent;
+      cursor: default;
+    }
+    .cal-cell.has-data {
+      background: var(--gold-bg);
+      border-color: rgba(217, 130, 24, 0.35);
+    }
+    .cal-cell.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1.5px var(--gold);
+    }
+    .cal-day {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .cal-cell.today .cal-day {
+      color: var(--gold);
+    }
+    .cal-amt {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--gold-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .cal-jae {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Footer ask link */
+    .ask-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero -->
+    <div class="hero span-2">
+      <div class="hero-left">
+        <div class="coin-badge" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#F5A623" stroke="#9C5700" stroke-width="1.5"/>
+            <circle cx="12" cy="12" r="7.2" fill="#FFD263"/>
+            <path d="M9 15.5V8.5L12 12L15 8.5V15.5" stroke="#9C5700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="hero-title">메진남의 재획장부</h1>
+          <div class="hero-sub">사냥 수익 · 메획 계산 · 월간 캘린더</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-grid span-2">
+      <div class="stat">
+        <div class="stat-label">누적 순수익</div>
+        <div class="stat-val gold" id="sumTotal">0만</div>
+        <div class="stat-sub" id="sumCount">0회 기록</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">총 사냥</div>
+        <div class="stat-val" id="sumHours">0시간</div>
+        <div class="stat-sub" id="sumJaehoek">0재획</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">평균 시급</div>
+        <div class="stat-val" id="sumHourly">0만</div>
+        <div class="stat-sub">시간당 순수익</div>
+      </div>
+    </div>
+
+    <!-- Add Entry Form -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">새 재획 기록</h2>
+      </div>
+
+      <div class="field">
+        <label>사냥 시간 (30분 단위)</label>
+        <input type="hidden" id="inHours" value="2" />
+        <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
+          <span id="hoursTriggerText">2시간 (1재획)</span>
+          <span class="arrow">▾</span>
+        </button>
+        <div class="hours-drawer" id="hoursDrawer">
+          <div class="hours-grid" id="hoursGrid"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>사냥터 (260+ 레벨순)</label>
+        <div class="chips" id="placeChips">
+          <button type="button" class="chip" data-p="세르니움">세르니움 (260)</button>
+          <button type="button" class="chip" data-p="호텔 아르크스">호텔 아르크스 (265)</button>
+          <button type="button" class="chip" data-p="오디움">오디움 (270)</button>
+          <button type="button" class="chip" data-p="도원경">도원경 (275)</button>
+          <button type="button" class="chip" data-p="아르테리아">아르테리아 (280)</button>
+          <button type="button" class="chip" data-p="카르시온">카르시온 (285)</button>
+          <button type="button" class="chip" data-p="탈라하트">탈라하트 (290)</button>
+          <button type="button" class="chip active" data-p="기어드락">기어드락 (295)</button>
+          <button type="button" class="chip" data-p="울티마 폴리스">울티마 폴리스 (300)</button>
+          <button type="button" class="chip" data-p="안타카">안타카 (305)</button>
+        </div>
+      </div>
+
+      <!-- Region Monster & Meso Drop Calculator (Collapsible) -->
+      <div class="sub-card" id="mobCalcCard">
+        <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false">
+          <span id="mobCalcTitle">⚙️ 메획 · 마릿수 계산기</span>
+          <span class="sub-toggle-right">
+            <span id="mobCalcSummary">예상 0만</span>
+            <span class="arrow">▾</span>
+          </span>
+        </button>
+        <div class="sub-body">
+          <div class="sub-sec" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+            <span class="sub-label" style="margin-bottom:0;">등장 몬스터</span>
+            <span id="mobBaseText" style="font-size:11.5px; color:var(--muted);">마리당 2,212.5 메소</span>
+          </div>
+          <div class="sub-sec">
+            <div class="chips" id="mobChips"></div>
+          </div>
+          <div class="sub-sec">
+            <div class="sub-label">장비 메획</div>
+            <div class="chips" id="equipMesoChips">
+              <button type="button" class="chip" data-em="0">0%</button>
+              <button type="button" class="chip" data-em="20">20%</button>
+              <button type="button" class="chip" data-em="40">40%</button>
+              <button type="button" class="chip" data-em="60">60%</button>
+              <button type="button" class="chip" data-em="80">80%</button>
+              <button type="button" class="chip active" data-em="100">100%</button>
+            </div>
+          </div>
+          <div class="sub-sec">
+            <div class="sub-label">버프 · 아티팩트 (눌러서 켜기/끄기)</div>
+            <div class="chips" id="mesoBuffChips">
+              <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
+              <button type="button" class="chip" id="bufJaehoek" data-key="jaehoek">재물획득비약 (×1.2)</button>
+              <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
+              <button type="button" class="chip" id="bufHs" data-key="hs">쓸심 (드랍용)</button>
+            </div>
+            <div id="hsHintText" style="display:none; font-size:11px; color:var(--muted); margin-top:6px;">
+              쓸심은 드랍률(메소주머니 100% 드랍)용이라 메획% 수치 자체엔 더해지지 않아요.
+            </div>
+          </div>
+          <div class="sub-sec row-2">
+            <div>
+              <label for="selSymTal" class="sub-label" style="display:block;">탈라하트 심볼</label>
+              <select id="selSymTal" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
+                <option value="0">미착용 (0%)</option>
+                <option value="5">Lv.1 (+5%)</option>
+                <option value="6">Lv.2 (+6%)</option>
+                <option value="7">Lv.3 (+7%)</option>
+                <option value="8">Lv.4 (+8%)</option>
+                <option value="9">Lv.5 (+9%)</option>
+                <option value="10">Lv.6 (+10%)</option>
+                <option value="11">Lv.7 (+11%)</option>
+                <option value="12">Lv.8 (+12%)</option>
+                <option value="13">Lv.9 (+13%)</option>
+                <option value="14">Lv.10 (+14%)</option>
+                <option value="15">Lv.11 (+15%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="selSymGea" class="sub-label" style="display:block;">기어드락 심볼</label>
+              <select id="selSymGea" style="width:100%; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:9px 10px; font-size:13px; font-family:inherit;">
+                <option value="0">미착용 (0%)</option>
+                <option value="5">Lv.1 (+5%)</option>
+                <option value="6">Lv.2 (+6%)</option>
+                <option value="7">Lv.3 (+7%)</option>
+                <option value="8">Lv.4 (+8%)</option>
+                <option value="9">Lv.5 (+9%)</option>
+                <option value="10">Lv.6 (+10%)</option>
+                <option value="11">Lv.7 (+11%)</option>
+                <option value="12">Lv.8 (+12%)</option>
+                <option value="13">Lv.9 (+13%)</option>
+                <option value="14">Lv.10 (+14%)</option>
+                <option value="15">Lv.11 (+15%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="sub-sec row-2">
+            <div>
+              <label for="inMesoRate" class="sub-label" style="display:block;">적용된 메획량 (%)</label>
+              <input type="number" id="inMesoRate" step="0.1" inputmode="decimal" placeholder="예: 100" style="padding:9px 10px; font-size:13.5px; background:var(--surface);" />
+            </div>
+            <div>
+              <label for="inKillsPerHour" class="sub-label" style="display:block;">시간당 마릿수</label>
+              <input type="number" id="inKillsPerHour" inputmode="numeric" value="19200" style="padding:9px 10px; font-size:13.5px; background:var(--surface);" />
+            </div>
+          </div>
+          <div class="sub-sec">
+            <div id="killsChipsLabel" class="sub-label">지역 마릿수 (최소 ~ 최대)</div>
+            <div class="chips" id="killsChips"></div>
+          </div>
+          <div id="mesoCheckBox" class="sub-sec" style="font-size:11.5px; line-height:1.45; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">250.4%</span></span>
+              <span id="mesoDiffBadge" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--muted);"></span>
+            </div>
+            <div id="mesoMissingText" style="color:var(--muted);"></div>
+          </div>
+          <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;">2시간(1재획) 예상 순메소</span>
+              <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
+            </div>
+            <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
+            <button type="button" class="cfg-btn" id="applyExpectedMesoBtn" style="width:100%; text-align:center; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;">저장고로 이동 !</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Meso Limit Calculator & Quick Add (Collapsible) -->
+      <div class="sub-card" id="limitCalcCard">
+        <button type="button" class="sub-toggle" id="limitCalcToggle" aria-expanded="false">
+          <span>📊 일일 메소 제한 (상한)</span>
+          <span class="sub-toggle-right">
+            <span id="limitSummary">Lv.295 · 최대 4억 4,000만</span>
+            <span class="arrow">▾</span>
+          </span>
+        </button>
+        <div class="sub-body">
+          <div class="sub-sec" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">
+            <span class="sub-label" style="margin-bottom:0;">레벨별 기본 한도</span>
+            <span id="limitBaseText" style="font-size:11.5px; color:var(--muted);">기본 한도 2억 2,000만</span>
+          </div>
+          <div class="sub-sec" style="display:grid; grid-template-columns: 92px 1fr; gap:10px; align-items:end;">
+            <div>
+              <label for="inCharLv" class="sub-label" style="display:block;">내 레벨</label>
+              <input type="number" id="inCharLv" min="1" max="300" inputmode="numeric" value="295" style="padding:9px 10px; font-size:13.5px; background:var(--surface);" />
+            </div>
+            <div class="chips" id="lvChips" style="padding-bottom:2px;">
+              <button type="button" class="chip" data-clv="260">260</button>
+              <button type="button" class="chip" data-clv="270">270</button>
+              <button type="button" class="chip" data-clv="280">280</button>
+              <button type="button" class="chip" data-clv="285">285</button>
+              <button type="button" class="chip" data-clv="290">290</button>
+              <button type="button" class="chip active" data-clv="295">295</button>
+              <button type="button" class="chip" data-clv="300">300</button>
+            </div>
+          </div>
+          <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;">메획 적용 최대치</span>
+              <strong id="limitActualText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">4억 4,000만</strong>
+            </div>
+            <button type="button" class="cfg-btn" id="fillLimitInputBtn" style="width:100%; text-align:center; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;">저장고로 이동 !</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="inMeso">순메소 (만 단위)</label>
+        <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (=1.2억)" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="inFrag">솔 에르다 조각 (개)</label>
+          <input type="number" id="inFrag" inputmode="numeric" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="inFragPrice">솔 에르다 조각 가격 (만 메소)</label>
+          <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
+        </div>
+      </div>
+
+      <div class="preview-bar">
+        <span>이번 기록 예상 순수익</span>
+        <span class="preview-num" id="previewNet">0만 메소</span>
+      </div>
+
+      <div style="display:flex; gap:8px; align-items:stretch;">
+        <button class="btn-primary" id="saveBtn" type="button" style="flex:1;">🔥 오늘도 달렸다! 메소 야무지게 창고로!</button>
+        <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap;">🧹 싹 비우기</button>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">사냥 기록</h2>
+        <div class="view-tabs">
+          <button type="button" class="view-tab active" id="tabCal">캘린더</button>
+          <button type="button" class="view-tab" id="tabList">전체 목록</button>
+        </div>
+      </div>
+
+      <div id="calSection">
+        <div class="cal-nav">
+          <button type="button" class="cfg-btn" id="calPrevBtn">◀</button>
+          <button type="button" id="calPickerToggle" style="border:none; background:transparent; color:var(--ink); text-align:center; cursor:pointer; padding:2px 8px; border-radius:8px;">
+            <div class="cal-month-title" id="calMonthTitle">2026년 12월 ▾</div>
+            <div class="cal-month-sum" id="calMonthSum">이번 달 0만</div>
+          </button>
+          <button type="button" class="cfg-btn" id="calNextBtn">▶</button>
+        </div>
+        <div id="calMonthPicker" style="display:none; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <button type="button" class="cfg-btn" id="calYearPrev">◀</button>
+            <strong id="calPickerYear" style="font-size:14px;">2026년</strong>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="cfg-btn" id="calTodayBtn">오늘</button>
+              <button type="button" class="cfg-btn" id="calYearNext">▶</button>
+            </div>
+          </div>
+          <div id="calMonthBtns" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;"></div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div id="calFutureWarn" style="display:none; font-size:12px; font-weight:700; color:var(--red); background:rgba(217,45,32,0.08); border:1px solid rgba(217,45,32,0.25); border-radius:10px; padding:7px 10px; margin-bottom:8px;">오늘 날짜가 아닙니다! 미래 날짜는 선택할 수 없어 오늘로 돌아왔어요.</div>
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px;" id="selectedDateLabel">선택한 날짜 기록</div>
+      </div>
+
+      <div class="list" id="entryList"></div>
+    </div>
+
+    <div class="span-2">
+      <a class="ask-link" href="prompt:메이플 재획 가계부 기록 보고 사냥터별 효율이랑 수익 분석해줘">
+        바싹에게 내 재획 수익 · 사냥터 효율 분석 부탁하기 →
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const PREFIX = "ml_entry_";
+    const CFG_FRAG = "ml_cfg_frag";
+    const CFG_MANUAL = "ml_cfg_manual";
+    const CFG_MESO_RATE = "ml_cfg_meso_rate";
+    const CFG_KILLS = "ml_cfg_kills";
+    const CFG_CHAR_LV = "ml_cfg_char_lv";
+    const CFG_EQUIP_MESO = "ml_cfg_equip_meso";
+    const CFG_BUFF_ART = "ml_cfg_buf_art";
+    const CFG_BUFF_JAE = "ml_cfg_buf_jae";
+    const CFG_BUFF_YUBU = "ml_cfg_buf_yubu";
+    const CFG_BUFF_HS = "ml_cfg_buf_hs";
+    const CFG_SYM_TAL = "ml_cfg_sym_tal";
+    const CFG_SYM_GEA = "ml_cfg_sym_gea";
+
+    let liveData = window.initialData && window.initialData.price ? window.initialData : { price: 470, change: "", source: "메이플증권 (본서버)" };
+
+    function todayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getFragPrice() {
+      const el = document.getElementById("inFragPrice");
+      if (el && el.value !== "") {
+        const v = Number(el.value);
+        if (Number.isFinite(v) && v >= 0) return v;
+      }
+      const saved = localStorage.getItem(CFG_FRAG);
+      if (saved !== null) {
+        const v = Number(saved);
+        if (Number.isFinite(v) && v >= 0) return v;
+      }
+      return 470;
+    }
+
+    function updatePriceUI() {
+      const p = getFragPrice();
+      const el = document.getElementById("inFragPrice");
+      if (el && el.value === "") el.value = p;
+    }
+
+    // Format "만 메소" into readable 억 / 만
+    function fmtMeso(man) {
+      const sign = man < 0 ? "-" : "";
+      const abs = Math.round(Math.abs(man));
+      if (abs >= 10000) {
+        const eok = Math.floor(abs / 10000);
+        const rem = abs % 10000;
+        if (rem === 0) return `${sign}${eok.toLocaleString()}억`;
+        return `${sign}${eok.toLocaleString()}억 ${rem.toLocaleString()}만`;
+      }
+      return `${sign}${abs.toLocaleString()}만`;
+    }
+
+    function loadEntries() {
+      const items = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(PREFIX)) continue;
+        try {
+          const obj = JSON.parse(localStorage.getItem(k));
+          if (obj && obj.id) items.push(obj);
+        } catch (_) {}
+      }
+      items.sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+      return items;
+    }
+
+    function calcNet(meso, frag, extra, fragPriceOverride) {
+      const fp = Number.isFinite(Number(fragPriceOverride)) ? Number(fragPriceOverride) : getFragPrice();
+      return (meso || 0) + (frag || 0) * fp + (extra || 0);
+    }
+
+    function updatePreview() {
+      const meso = Number(document.getElementById("inMeso").value) || 0;
+      const frag = Number(document.getElementById("inFrag").value) || 0;
+      const net = calcNet(meso, frag, 0);
+      document.getElementById("previewNet").textContent = `${fmtMeso(net)} 메소`;
+    }
+
+    function fmtShortMeso(man) {
+      const abs = Math.round(Math.abs(man));
+      if (abs >= 10000) {
+        const eok = (abs / 10000).toFixed(1).replace(/\.0$/, "");
+        return `${man < 0 ? "-" : ""}${eok}억`;
+      }
+      return `${man < 0 ? "-" : ""}${abs.toLocaleString()}만`;
+    }
+
+    let pendingDeleteId = null;
+    let viewMode = "cal"; // "cal" | "list"
+    const nowDate = new Date();
+    let calYear = nowDate.getFullYear();
+    let calMonth = nowDate.getMonth(); // 0-indexed
+    let selectedDate = todayStr();
+
+    function renderEntryCards(list) {
+      if (list.length === 0) {
+        return viewMode === "cal"
+          ? `<div class="empty" style="padding:16px 8px;">이 날엔 아직 기록이 없어요.</div>`
+          : `<div class="empty">아직 기록이 없어요.<br>오늘 첫 재획 돌린 뒤에 바로 남겨보세요!</div>`;
+      }
+      return list.map(e => {
+        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        const h = Number(e.hours) || 1;
+        const hourly = net / h;
+        const tags = [];
+        if (e.meso) tags.push(`순메소 ${fmtMeso(e.meso)}`);
+        if (e.frag) tags.push(`조각 ${e.frag}개${e.fragPrice ? ` (@${e.fragPrice}만)` : ""}`);
+        if (e.extra) tags.push(`기타 ${e.extra > 0 ? "+" : ""}${fmtMeso(e.extra)}`);
+
+        const isConfirm = pendingDeleteId === e.id;
+        return `
+          <div class="entry">
+            <div class="entry-top">
+              <div>
+                <div class="entry-place">${escapeHtml(e.place || "사냥터 미입력")}</div>
+                <div class="entry-date">${escapeHtml(e.date)} · ${h}시간 (${Number((h/2).toFixed(1))}재획)</div>
+              </div>
+              <div class="entry-net">
+                <div class="entry-meso">${fmtMeso(net)}</div>
+                <div class="entry-hourly">시급 ${fmtMeso(hourly)}</div>
+              </div>
+            </div>
+            ${tags.length ? `<div class="entry-tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
+            <div class="entry-foot">
+              <div class="entry-memo">${e.memo ? escapeHtml(e.memo) : ""}</div>
+              <button type="button" class="del-btn ${isConfirm ? "confirm" : ""}" data-del="${e.id}">
+                ${isConfirm ? "한 번 더 누르면 삭제" : "삭제"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar(entries) {
+      const ym = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+      document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월 ▾`;
+
+      const dailySum = {};
+      const dailyHours = {};
+      let monthSum = 0;
+      let monthHours = 0;
+      for (const e of entries) {
+        if (!e.date) continue;
+        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        const h = Number(e.hours) || 0;
+        dailySum[e.date] = (dailySum[e.date] || 0) + net;
+        dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
+        if (e.date.startsWith(ym)) {
+          monthSum += net;
+          monthHours += h;
+        }
+      }
+      const monthJae = Number((monthHours / 2).toFixed(1));
+      document.getElementById("calMonthSum").textContent = `월 합계 ${fmtMeso(monthSum)} · ${monthJae}재획`;
+
+      const firstDow = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const today = todayStr();
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < firstDow; i++) {
+        html += `<div class="cal-cell empty-cell"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const ds = `${ym}-${String(day).padStart(2, "0")}`;
+        const amt = dailySum[ds];
+        const hrs = dailyHours[ds] || 0;
+        const jae = Number((hrs / 2).toFixed(1));
+        const hasData = amt !== undefined;
+        const isSel = ds === selectedDate;
+        const isToday = ds === today;
+        html += `
+          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-calday="${ds}">
+            <span class="cal-day">${day}</span>
+            <span class="cal-jae">${hasData && jae > 0 ? `${jae}재획` : ""}</span>
+            <span class="cal-amt">${hasData ? fmtShortMeso(amt) : ""}</span>
+          </button>
+        `;
+      }
+      document.getElementById("calGrid").innerHTML = html;
+      document.getElementById("selectedDateLabel").textContent = `${selectedDate} 기록`;
+    }
+
+    function render() {
+      const entries = loadEntries();
+      let totalNet = 0;
+      let totalHours = 0;
+
+      for (const e of entries) {
+        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        totalNet += net;
+        totalHours += Number(e.hours) || 0;
+      }
+
+      document.getElementById("sumTotal").textContent = fmtMeso(totalNet);
+      document.getElementById("sumCount").textContent = `${entries.length}회 기록`;
+      document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
+      document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
+      const avgHourly = totalHours > 0 ? totalNet / totalHours : 0;
+      document.getElementById("sumHourly").textContent = fmtMeso(avgHourly);
+
+      document.getElementById("calSection").style.display = viewMode === "cal" ? "block" : "none";
+      document.getElementById("tabCal").classList.toggle("active", viewMode === "cal");
+      document.getElementById("tabList").classList.toggle("active", viewMode === "list");
+
+      const listEl = document.getElementById("entryList");
+      if (viewMode === "cal") {
+        renderCalendar(entries);
+        const dayEntries = entries.filter(e => e.date === selectedDate);
+        listEl.innerHTML = renderEntryCards(dayEntries);
+      } else {
+        listEl.innerHTML = renderEntryCards(entries);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // Auto-add ◀ ▶ buttons ONLY to .chips strips that overflow horizontally
+    const chipScrollers = [];
+    function initChipScrollers() {
+      document.querySelectorAll(".chips").forEach(chips => {
+        if (chips.parentElement && chips.parentElement.classList.contains("chips-wrap")) return;
+        const wrap = document.createElement("div");
+        wrap.className = "chips-wrap";
+        if (chips.style.marginBottom) {
+          wrap.style.marginBottom = chips.style.marginBottom;
+          chips.style.marginBottom = "0";
+        }
+        if (chips.style.paddingBottom) {
+          wrap.style.paddingBottom = chips.style.paddingBottom;
+          chips.style.paddingBottom = "0";
+        }
+        chips.parentNode.insertBefore(wrap, chips);
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "chip-nav-btn";
+        prevBtn.textContent = "◀";
+        prevBtn.setAttribute("aria-label", "이전 항목");
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "chip-nav-btn";
+        nextBtn.textContent = "▶";
+        nextBtn.setAttribute("aria-label", "다음 항목");
+
+        wrap.appendChild(prevBtn);
+        wrap.appendChild(chips);
+        wrap.appendChild(nextBtn);
+
+        const updateOne = () => {
+          const overflow = chips.scrollWidth > chips.clientWidth + 3;
+          prevBtn.classList.toggle("show", overflow);
+          nextBtn.classList.toggle("show", overflow);
+          if (overflow) {
+            prevBtn.disabled = chips.scrollLeft <= 2;
+            nextBtn.disabled = chips.scrollLeft + chips.clientWidth >= chips.scrollWidth - 2;
+          }
+        };
+
+        prevBtn.addEventListener("click", () => {
+          chips.scrollBy({ left: -160, behavior: "smooth" });
+        });
+        nextBtn.addEventListener("click", () => {
+          chips.scrollBy({ left: 160, behavior: "smooth" });
+        });
+        chips.addEventListener("scroll", updateOne, { passive: true });
+        chipScrollers.push(updateOne);
+      });
+    }
+
+    function updateAllChipScrollers() {
+      chipScrollers.forEach(fn => fn());
+    }
+
+    initChipScrollers();
+    requestAnimationFrame(updateAllChipScrollers);
+    window.addEventListener("resize", updateAllChipScrollers);
+
+    // Init
+    updatePriceUI();
+
+    document.getElementById("inFragPrice").addEventListener("input", e => {
+      const val = Math.max(0, Number(e.target.value) || 0);
+      localStorage.setItem(CFG_FRAG, String(val));
+      updatePreview();
+    });
+
+    const REGION_MOBS = {
+      "세르니움": [
+        { lv: 260, mob: "흑태양 보병" },
+        { lv: 260, mob: "괴물 갈매기" },
+        { lv: 261, mob: "화염 정령" },
+        { lv: 261, mob: "떠도는 학자 유령" },
+        { lv: 262, mob: "레프 보병" },
+        { lv: 263, mob: "레프 암살자" },
+        { lv: 263, mob: "레프 기갑병" },
+        { lv: 264, mob: "흑태양 폭탄병" },
+        { lv: 264, mob: "흑태양 법사" }
+      ],
+      "호텔 아르크스": [
+        { lv: 265, mob: "모래칼날 약탈꾼" },
+        { lv: 265, mob: "무쇠탄환 학살꾼" },
+        { lv: 266, mob: "탐색하는 폭실리언" },
+        { lv: 267, mob: "고물수집가 폭실리언" },
+        { lv: 268, mob: "엄격한 역무원" },
+        { lv: 269, mob: "주인잃은 왓치독" }
+      ],
+      "오디움": [
+        { lv: 270, mob: "강화형 파수꾼 산호" },
+        { lv: 270, mob: "강화형 파수꾼 금강" },
+        { lv: 271, mob: "앵글러 포격형 시험기" },
+        { lv: 271, mob: "앵글러 근접형 시험기" },
+        { lv: 272, mob: "경비병 강옥·마노" },
+        { lv: 273, mob: "무너지는 실험체" },
+        { lv: 274, mob: "실패한 피험체" }
+      ],
+      "도원경": [
+        { lv: 275, mob: "시든 봄의 연구자" },
+        { lv: 275, mob: "먹그늘 나비" },
+        { lv: 276, mob: "빛 없는 여름의 연구자" },
+        { lv: 276, mob: "묵그림자 두루미" },
+        { lv: 277, mob: "색 잃은 가을의 연구자" },
+        { lv: 277, mob: "먹자국 담비" },
+        { lv: 278, mob: "참혹한 겨울의 연구자" },
+        { lv: 279, mob: "묵날개 올빼미" }
+      ],
+      "아르테리아": [
+        { lv: 280, mob: "하이레프 보병" },
+        { lv: 281, mob: "하이레프 법사" },
+        { lv: 282, mob: "하이레프 기갑병" },
+        { lv: 283, mob: "하이레프 장검병" },
+        { lv: 284, mob: "얼어붙은 레프 보병" },
+        { lv: 284, mob: "얼어붙은 레프 법사" }
+      ],
+      "카르시온": [
+        { lv: 285, mob: "절망의 파수꾼" },
+        { lv: 286, mob: "어둠이 파고든 괴조" },
+        { lv: 286, mob: "심연의 파수꾼" },
+        { lv: 287, mob: "절망의 사냥꾼" },
+        { lv: 288, mob: "어둠이 스며든 흑표" },
+        { lv: 288, mob: "심연의 사냥꾼" },
+        { lv: 289, mob: "근원에 다다른 기사" },
+        { lv: 289, mob: "근원에 다가간 사제" }
+      ],
+      "탈라하트": [
+        { lv: 290, mob: "재를 먹는 사념" },
+        { lv: 291, mob: "침묵을 삼키는 사념" },
+        { lv: 291, mob: "영혼 도살자" },
+        { lv: 292, mob: "폭풍의 심판자" },
+        { lv: 293, mob: "영원의 집행자" },
+        { lv: 294, mob: "밤의 인도자" },
+        { lv: 294, mob: "환영의 인도자" }
+      ],
+      "기어드락": [
+        { lv: 295, mob: "순찰형 경비 로봇" },
+        { lv: 296, mob: "공격형 경비 로봇" },
+        { lv: 297, mob: "일반형 병기 로봇" },
+        { lv: 298, mob: "강화형 병기 로봇" },
+        { lv: 299, mob: "크로노스의 잔재·원념" }
+      ],
+      "울티마 폴리스": [
+        { lv: 300, mob: "하이레프 정예 기사" },
+        { lv: 300, mob: "하이레프 정예 마법사" },
+        { lv: 301, mob: "사막의 추격자" },
+        { lv: 302, mob: "완성형 스펙터" },
+        { lv: 303, mob: "저주의 원념" },
+        { lv: 303, mob: "특무대 지휘관" },
+        { lv: 304, mob: "환영의 파수꾼" },
+        { lv: 304, mob: "환영의 수호자" }
+      ],
+      "안타카": [
+        { lv: 305, mob: "안타카 305 구간" },
+        { lv: 306, mob: "안타카 306 구간" },
+        { lv: 307, mob: "안타카 307 구간" },
+        { lv: 308, mob: "안타카 308 구간" },
+        { lv: 309, mob: "안타카 309 구간" }
+      ]
+    };
+
+    const REGION_SPAWNS = {
+      "세르니움": [
+        { k: 15840, label: "15,840 (최소 33젠)" },
+        { k: 16320, label: "16,320 (34젠)" },
+        { k: 18240, label: "18,240 (38젠)" },
+        { k: 18720, label: "18,720 (최대 39젠)" }
+      ],
+      "호텔 아르크스": [
+        { k: 15840, label: "15,840 (최소 33젠)" },
+        { k: 16320, label: "16,320 (34젠)" },
+        { k: 18240, label: "18,240 (38젠)" },
+        { k: 18720, label: "18,720 (최대 39젠)" }
+      ],
+      "오디움": [
+        { k: 16320, label: "16,320 (최소 34젠)" },
+        { k: 17760, label: "17,760 (37젠)" },
+        { k: 18720, label: "18,720 (최대 39젠)" }
+      ],
+      "도원경": [
+        { k: 16320, label: "16,320 (최소 34젠)" },
+        { k: 18720, label: "18,720 (최대 39젠)" }
+      ],
+      "아르테리아": [
+        { k: 17280, label: "17,280 (최소 36젠)" },
+        { k: 19200, label: "19,200 (최대 40젠)" }
+      ],
+      "카르시온": [
+        { k: 17280, label: "17,280 (최소 36젠)" },
+        { k: 19200, label: "19,200 (최대 40젠)" }
+      ],
+      "탈라하트": [
+        { k: 19200, label: "19,200 (전구역 40젠)" }
+      ],
+      "기어드락": [
+        { k: 19200, label: "19,200 (전구역 40젠)" }
+      ],
+      "울티마 폴리스": [
+        { k: 19200, label: "19,200 (40젠)" }
+      ],
+      "안타카": [
+        { k: 19200, label: "19,200 (40젠)" }
+      ]
+    };
+
+    let selectedPlace = "기어드락";
+    let selectedMobLv = 295;
+    let selectedMobName = "순찰형 경비 로봇";
+
+    function renderKillsChips(region) {
+      const list = REGION_SPAWNS[region] || [{ k: 19200, label: "19,200 (40젠)" }];
+      document.getElementById("killsChipsLabel").textContent = `${region} 사냥터 마릿수 (최소 ~ 최대)`;
+      const currentVal = Number(document.getElementById("inKillsPerHour").value);
+      const matched = list.some(item => item.k === currentVal);
+      const activeK = matched ? currentVal : list[list.length - 1].k;
+      document.getElementById("inKillsPerHour").value = activeK;
+      localStorage.setItem(CFG_KILLS, String(activeK));
+
+      const container = document.getElementById("killsChips");
+      container.innerHTML = list.map(item =>
+        `<button type="button" class="chip ${item.k === activeK ? "active" : ""}" data-k="${item.k}">${item.label}</button>`
+      ).join("");
+      if (typeof updateAllChipScrollers === "function") {
+        requestAnimationFrame(updateAllChipScrollers);
+      }
+    }
+
+    function renderMobChips(region) {
+      const list = REGION_MOBS[region] || REGION_MOBS["기어드락"];
+      document.getElementById("mobCalcTitle").textContent = `${region} 몬스터 · 메획 드랍 계산기`;
+      const container = document.getElementById("mobChips");
+      container.innerHTML = list.map((m, idx) =>
+        `<button type="button" class="chip ${idx === 0 ? "active" : ""}" data-lv="${m.lv}" data-mob="${escapeHtml(m.mob)}">${escapeHtml(m.mob)} (${m.lv})</button>`
+      ).join("");
+      selectedMobLv = list[0].lv;
+      selectedMobName = list[0].mob;
+      renderKillsChips(region);
+      updateMobCalcUI();
+      if (typeof updateAllChipScrollers === "function") {
+        requestAnimationFrame(updateAllChipScrollers);
+      }
+    }
+
+    document.querySelectorAll("#placeChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#placeChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPlace = btn.dataset.p;
+        renderMobChips(selectedPlace);
+      });
+    });
+
+    ["inMeso", "inFrag"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+    });
+
+    // Region mob & meso rate calculator
+    function calcExpectedMesoMan() {
+      const hours = 2; // 1재획(2시간) 기준
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
+      const basePerMob = selectedMobLv * 7.5;
+      const mult = 1 + rate / 100;
+      const totalMeso = kills * hours * basePerMob * mult;
+      return Math.round(totalMeso / 10000);
+    }
+
+    function updateMobCalcUI() {
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
+      const twoHourKills = kills * 2;
+      const basePerMob = selectedMobLv * 7.5;
+      const actualPerMob = Math.round(basePerMob * (1 + rate / 100));
+      const expectedMan = calcExpectedMesoMan();
+      document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
+      document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
+      document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
+      const sumEl = document.getElementById("mobCalcSummary");
+      if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
+    }
+
+    const savedRate = localStorage.getItem(CFG_MESO_RATE);
+    document.getElementById("inMesoRate").value = savedRate !== null ? savedRate : "100";
+    const savedKills = localStorage.getItem(CFG_KILLS);
+    if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
+
+    const FULL_MESO_RATE = 250.4; // 장비100 + 아티12 + 유부50 + 탈라15 + 기어15 + 재획비(x1.2)
+    let isManualMesoMode = localStorage.getItem("ml_cfg_manual_meso") === "1";
+
+    // Meso% category buttons logic
+    function getEquipMeso() {
+      const v = localStorage.getItem(CFG_EQUIP_MESO);
+      if (v === "-1") return -1;
+      return v !== null ? Number(v) : 100;
+    }
+
+    function syncBuffChipsUI() {
+      const em = getEquipMeso();
+      document.querySelectorAll("#equipMesoChips .chip").forEach(b => {
+        b.classList.toggle("active", !isManualMesoMode && Number(b.dataset.em) === em);
+      });
+      document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
+      document.getElementById("bufJaehoek").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_JAE) === "1");
+      document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
+      const hsOn = !isManualMesoMode && localStorage.getItem(CFG_BUFF_HS) === "1";
+      document.getElementById("bufHs").classList.toggle("active", hsOn);
+      document.getElementById("hsHintText").style.display = hsOn ? "block" : "none";
+    }
+
+    function updateMesoDiffCheck() {
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const diff = Math.round((rate - FULL_MESO_RATE) * 10) / 10;
+      const badgeEl = document.getElementById("mesoDiffBadge");
+      const textEl = document.getElementById("mesoMissingText");
+
+      if (Math.abs(diff) < 0.05) {
+        badgeEl.textContent = "풀메획 일치!";
+        badgeEl.style.color = "var(--green)";
+        textEl.textContent = "장비(100%) · 아티팩트(12%) · 재획비(×1.2) · 유부(50%) · 탈라/기어 심볼(각 15%) 모두 적용됨";
+        return;
+      }
+
+      if (diff > 0) {
+        badgeEl.textContent = `+${diff}%p 초과`;
+        badgeEl.style.color = "var(--green)";
+        textEl.textContent = "풀메획(250.4%) 이상이에요! (어빌리티·팬텀·PC방 등 추가 메획 포함)";
+        return;
+      }
+
+      const shortBy = Math.abs(diff);
+      badgeEl.textContent = `-${shortBy}%p 부족`;
+      badgeEl.style.color = "var(--red)";
+
+      if (isManualMesoMode) {
+        const hints = [];
+        if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%)");
+        if (shortBy >= 35) hints.push("재물획득비약(×1.2)");
+        if (shortBy >= 10) hints.push("탈라·기어 심볼(각 15%) / 아티팩트(12%)");
+        textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·장비 메획"}</b> 확인해 보세요!`;
+      } else {
+        const missing = [];
+        const em = Math.max(0, getEquipMeso());
+        if (em < 100) missing.push(`장비 메획(${em}/100%)`);
+        if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
+        if (localStorage.getItem(CFG_BUFF_JAE) !== "1") missing.push("재물획득비약(×1.2)");
+        if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
+        const tal = Number(document.getElementById("selSymTal").value) || 0;
+        const gea = Number(document.getElementById("selSymGea").value) || 0;
+        if (tal < 15) missing.push(`탈라하트 심볼(+${tal}/15%)`);
+        if (gea < 15) missing.push(`기어드락 심볼(+${gea}/15%)`);
+        textEl.innerHTML = `미적용/부족 항목: <b>${missing.join(" · ")}</b>`;
+      }
+    }
+
+    function clearAllMesoCategoriesForManual() {
+      isManualMesoMode = true;
+      localStorage.setItem("ml_cfg_manual_meso", "1");
+      localStorage.setItem(CFG_EQUIP_MESO, "-1");
+      localStorage.setItem(CFG_BUFF_ART, "0");
+      localStorage.setItem(CFG_BUFF_JAE, "0");
+      localStorage.setItem(CFG_BUFF_YUBU, "0");
+      localStorage.setItem(CFG_BUFF_HS, "0");
+      localStorage.setItem(CFG_SYM_TAL, "0");
+      localStorage.setItem(CFG_SYM_GEA, "0");
+      document.getElementById("selSymTal").value = "0";
+      document.getElementById("selSymGea").value = "0";
+      syncBuffChipsUI();
+    }
+
+    function recalcMesoRateFromCategories() {
+      isManualMesoMode = false;
+      localStorage.setItem("ml_cfg_manual_meso", "0");
+      const equip = Math.max(0, getEquipMeso());
+      const art = localStorage.getItem(CFG_BUFF_ART) === "1" ? 12 : 0;
+      const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
+      const symTal = Number(document.getElementById("selSymTal").value) || 0;
+      const symGea = Number(document.getElementById("selSymGea").value) || 0;
+      const jae = localStorage.getItem(CFG_BUFF_JAE) === "1" ? 1.2 : 1;
+      const total = Math.min(300, Math.round(((100 + equip + art + yubu + symTal + symGea) * jae - 100) * 10) / 10);
+      document.getElementById("inMesoRate").value = total;
+      localStorage.setItem(CFG_MESO_RATE, String(total));
+      updateMobCalcUI();
+      updateLimitUI();
+      updateMesoDiffCheck();
+    }
+
+    const savedTal = localStorage.getItem(CFG_SYM_TAL);
+    if (savedTal !== null) document.getElementById("selSymTal").value = savedTal;
+    const savedGea = localStorage.getItem(CFG_SYM_GEA);
+    if (savedGea !== null) document.getElementById("selSymGea").value = savedGea;
+
+    document.getElementById("selSymTal").addEventListener("change", e => {
+      localStorage.setItem(CFG_SYM_TAL, e.target.value);
+      recalcMesoRateFromCategories();
+    });
+    document.getElementById("selSymGea").addEventListener("change", e => {
+      localStorage.setItem(CFG_SYM_GEA, e.target.value);
+      recalcMesoRateFromCategories();
+    });
+
+    document.querySelectorAll("#equipMesoChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        localStorage.setItem(CFG_EQUIP_MESO, btn.dataset.em);
+        isManualMesoMode = false;
+        syncBuffChipsUI();
+        recalcMesoRateFromCategories();
+      });
+    });
+
+    const buffMap = {
+      artifact: CFG_BUFF_ART,
+      jaehoek: CFG_BUFF_JAE,
+      yubu: CFG_BUFF_YUBU,
+      hs: CFG_BUFF_HS
+    };
+
+    document.querySelectorAll("#mesoBuffChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = buffMap[btn.dataset.key];
+        const next = localStorage.getItem(key) === "1" ? "0" : "1";
+        localStorage.setItem(key, next);
+        isManualMesoMode = false;
+        syncBuffChipsUI();
+        recalcMesoRateFromCategories();
+      });
+    });
+
+    syncBuffChipsUI();
+    updateMesoDiffCheck();
+
+    document.getElementById("mobChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll("#mobChips .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedMobLv = Number(btn.dataset.lv) || 295;
+      selectedMobName = btn.dataset.mob || "";
+      updateMobCalcUI();
+    });
+
+    document.getElementById("inMesoRate").addEventListener("input", e => {
+      clearAllMesoCategoriesForManual();
+      localStorage.setItem(CFG_MESO_RATE, e.target.value);
+      updateMobCalcUI();
+      updateLimitUI();
+      updateMesoDiffCheck();
+    });
+
+    // Daily Meso Limit calculator
+    function getBaseMesoLimitMan(lv) {
+      const n = Math.max(1, Math.min(300, Math.floor(Number(lv) || 295)));
+      if (n <= 99) return 2000;
+      if (n <= 199) return 4000;
+      if (n <= 259) return 8000 + Math.floor((n - 200) / 5) * 500;
+      return 15000 + Math.floor((n - 260) / 5) * 1000;
+    }
+
+    function getActualMesoLimitMan() {
+      const lv = Number(document.getElementById("inCharLv").value) || 295;
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const baseMan = getBaseMesoLimitMan(lv);
+      return Math.round(baseMan * (1 + rate / 100));
+    }
+
+    function updateLimitUI() {
+      const lv = Number(document.getElementById("inCharLv").value) || 295;
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const baseMan = getBaseMesoLimitMan(lv);
+      const actualMan = getActualMesoLimitMan();
+      document.getElementById("limitBaseText").textContent = `기본 한도 ${fmtMeso(baseMan)}`;
+      document.getElementById("limitActualText").textContent = `${fmtMeso(actualMan)} (메획 ${rate}%)`;
+      const sumEl = document.getElementById("limitSummary");
+      if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
+    }
+
+    (function initSubCards() {
+      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"]].forEach(([cardId, btnId]) => {
+        const card = document.getElementById(cardId);
+        const btn = document.getElementById(btnId);
+        if (!card || !btn) return;
+        btn.addEventListener("click", () => {
+          const isOpen = card.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          if (isOpen && typeof updateAllChipScrollers === "function") {
+            requestAnimationFrame(updateAllChipScrollers);
+          }
+        });
+      });
+    })();
+
+    const savedCharLv = localStorage.getItem(CFG_CHAR_LV);
+    if (savedCharLv !== null) {
+      document.getElementById("inCharLv").value = savedCharLv;
+      document.querySelectorAll("#lvChips .chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.clv === savedCharLv);
+      });
+    }
+
+    document.getElementById("inCharLv").addEventListener("input", e => {
+      localStorage.setItem(CFG_CHAR_LV, e.target.value);
+      document.querySelectorAll("#lvChips .chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.clv === e.target.value);
+      });
+      updateLimitUI();
+    });
+
+    document.querySelectorAll("#lvChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lvChips .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("inCharLv").value = btn.dataset.clv;
+        localStorage.setItem(CFG_CHAR_LV, btn.dataset.clv);
+        updateLimitUI();
+      });
+    });
+
+    document.getElementById("fillLimitInputBtn").addEventListener("click", () => {
+      document.getElementById("inMeso").value = getActualMesoLimitMan();
+      updatePreview();
+    });
+
+    updateLimitUI();
+
+    function syncKillsChips() {
+      const val = document.getElementById("inKillsPerHour").value;
+      document.querySelectorAll("#killsChips .chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.k === val);
+      });
+    }
+
+    document.getElementById("killsChips").addEventListener("click", e => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.getElementById("inKillsPerHour").value = btn.dataset.k;
+      localStorage.setItem(CFG_KILLS, btn.dataset.k);
+      syncKillsChips();
+      updateMobCalcUI();
+    });
+
+    document.getElementById("inKillsPerHour").addEventListener("input", e => {
+      localStorage.setItem(CFG_KILLS, e.target.value);
+      syncKillsChips();
+      updateMobCalcUI();
+    });
+
+    syncKillsChips();
+
+    const HOURS_OPTIONS = [
+      { h: 0.5, label: "30분" },
+      { h: 1,   label: "1시간" },
+      { h: 1.5, label: "1시간 30분" },
+      { h: 2,   label: "2시간 (1재획)" },
+      { h: 2.5, label: "2시간 30분" },
+      { h: 3,   label: "3시간" },
+      { h: 3.5, label: "3시간 30분" },
+      { h: 4,   label: "4시간 (2재획)" },
+      { h: 4.5, label: "4시간 30분" },
+      { h: 5,   label: "5시간" },
+      { h: 5.5, label: "5시간 30분" },
+      { h: 6,   label: "6시간 (3재획)" },
+      { h: 6.5, label: "6시간 30분" },
+      { h: 7,   label: "7시간" },
+      { h: 7.5, label: "7시간 30분" },
+      { h: 8,   label: "8시간 (4재획)" },
+      { h: 8.5, label: "8시간 30분" },
+      { h: 9,   label: "9시간" },
+      { h: 9.5, label: "9시간 30분" },
+      { h: 10,  label: "10시간 (5재획)" },
+      { h: 10.5, label: "10시간 30분" },
+      { h: 11,  label: "11시간" },
+      { h: 11.5, label: "11시간 30분" },
+      { h: 12,  label: "12시간 (6재획)" }
+    ];
+
+    function setHuntingHours(hVal) {
+      const val = Number(hVal) || 2;
+      document.getElementById("inHours").value = String(val);
+      const found = HOURS_OPTIONS.find(o => o.h === val);
+      document.getElementById("hoursTriggerText").textContent = found ? found.label : `${val}시간`;
+      document.querySelectorAll("#hoursGrid .hours-opt").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.h) === val);
+      });
+      updateMobCalcUI();
+    }
+
+    (function initHoursPicker() {
+      const grid = document.getElementById("hoursGrid");
+      const trigger = document.getElementById("hoursTrigger");
+      const drawer = document.getElementById("hoursDrawer");
+      grid.innerHTML = HOURS_OPTIONS.map(o =>
+        `<button type="button" class="hours-opt ${o.h === 2 ? "active" : ""}" data-h="${o.h}">${o.label}</button>`
+      ).join("");
+
+      trigger.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        trigger.classList.toggle("open", isOpen);
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      grid.addEventListener("click", e => {
+        const btn = e.target.closest(".hours-opt");
+        if (!btn) return;
+        setHuntingHours(btn.dataset.h);
+        drawer.classList.remove("open");
+        trigger.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+      });
+    })();
+
+    document.getElementById("applyExpectedMesoBtn").addEventListener("click", () => {
+      const expectedMan = calcExpectedMesoMan();
+      document.getElementById("inMeso").value = expectedMan;
+      updatePreview();
+    });
+
+    renderMobChips(selectedPlace);
+
+    document.getElementById("resetFormBtn").addEventListener("click", () => {
+      setHuntingHours(2);
+      document.getElementById("inMeso").value = "";
+      document.getElementById("inFrag").value = "";
+      updatePreview();
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const date = todayStr();
+      const hours = Number(document.getElementById("inHours").value) || 2;
+      const place = selectedPlace || "기어드락";
+      const meso = Number(document.getElementById("inMeso").value) || 0;
+      const frag = Number(document.getElementById("inFrag").value) || 0;
+
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const entry = { id, date, hours, place, meso, frag, fragPrice: getFragPrice(), extra: 0, memo: "", createdAt: Date.now() };
+      localStorage.setItem(PREFIX + id, JSON.stringify(entry));
+
+      document.getElementById("inMeso").value = "";
+      document.getElementById("inFrag").value = "";
+      viewMode = "cal";
+      selectedDate = date;
+      const parts = date.split("-");
+      if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
+      pendingDeleteId = null;
+      updatePreview();
+      render();
+    });
+
+    document.getElementById("tabCal").addEventListener("click", () => {
+      viewMode = "cal";
+      render();
+    });
+    document.getElementById("tabList").addEventListener("click", () => {
+      viewMode = "list";
+      render();
+    });
+    let warnTimer = null;
+    function showFutureDateWarning() {
+      const t = new Date();
+      calYear = t.getFullYear();
+      calMonth = t.getMonth();
+      selectedDate = todayStr();
+      const el = document.getElementById("calFutureWarn");
+      el.style.display = "block";
+      if (warnTimer) clearTimeout(warnTimer);
+      warnTimer = setTimeout(() => { el.style.display = "none"; }, 3000);
+    }
+
+    function isFutureMonth(y, m) {
+      const t = new Date();
+      return y > t.getFullYear() || (y === t.getFullYear() && m > t.getMonth());
+    }
+
+    document.getElementById("calPrevBtn").addEventListener("click", () => {
+      calMonth -= 1;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      render();
+    });
+    document.getElementById("calNextBtn").addEventListener("click", () => {
+      let nextM = calMonth + 1;
+      let nextY = calYear;
+      if (nextM > 11) { nextM = 0; nextY += 1; }
+      if (isFutureMonth(nextY, nextM)) {
+        showFutureDateWarning();
+      } else {
+        calYear = nextY;
+        calMonth = nextM;
+      }
+      render();
+    });
+    document.getElementById("calGrid").addEventListener("click", e => {
+      const btn = e.target.closest("[data-calday]");
+      if (!btn) return;
+      const picked = btn.dataset.calday;
+      if (picked > todayStr()) {
+        showFutureDateWarning();
+      } else {
+        selectedDate = picked;
+      }
+      pendingDeleteId = null;
+      render();
+    });
+
+    // Month/Year picker when tapping calendar title
+    let pickerOpen = false;
+    function renderMonthPicker() {
+      const el = document.getElementById("calMonthPicker");
+      el.style.display = pickerOpen ? "block" : "none";
+      if (!pickerOpen) return;
+      document.getElementById("calPickerYear").textContent = `${calYear}년`;
+      const btns = Array.from({ length: 12 }, (_, m) => {
+        const active = m === calMonth;
+        return `<button type="button" class="chip ${active ? "active" : ""}" data-pm="${m}" style="justify-content:center;">${m + 1}월</button>`;
+      }).join("");
+      document.getElementById("calMonthBtns").innerHTML = btns;
+    }
+
+    document.getElementById("calPickerToggle").addEventListener("click", () => {
+      pickerOpen = !pickerOpen;
+      renderMonthPicker();
+    });
+    document.getElementById("calYearPrev").addEventListener("click", () => {
+      calYear -= 1;
+      renderMonthPicker();
+      render();
+    });
+    document.getElementById("calYearNext").addEventListener("click", () => {
+      if (isFutureMonth(calYear + 1, calMonth)) {
+        showFutureDateWarning();
+        pickerOpen = false;
+      } else {
+        calYear += 1;
+      }
+      renderMonthPicker();
+      render();
+    });
+    document.getElementById("calTodayBtn").addEventListener("click", () => {
+      const t = new Date();
+      calYear = t.getFullYear();
+      calMonth = t.getMonth();
+      selectedDate = todayStr();
+      pickerOpen = false;
+      renderMonthPicker();
+      render();
+    });
+    document.getElementById("calMonthBtns").addEventListener("click", e => {
+      const btn = e.target.closest("[data-pm]");
+      if (!btn) return;
+      const m = Number(btn.dataset.pm);
+      if (isFutureMonth(calYear, m)) {
+        showFutureDateWarning();
+      } else {
+        calMonth = m;
+      }
+      pickerOpen = false;
+      renderMonthPicker();
+      render();
+    });
+
+    document.getElementById("entryList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-del]");
+      if (!btn) return;
+      const id = btn.dataset.del;
+      if (pendingDeleteId === id) {
+        localStorage.removeItem(PREFIX + id);
+        pendingDeleteId = null;
+      } else {
+        pendingDeleteId = id;
+      }
+      render();
+    });
+
+    updatePreview();
+    render();
+  </script>
+</body>
+</html>
