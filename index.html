@@ -887,7 +887,7 @@
           </div>
           <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
             <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; color:var(--muted); font-weight:600;">2시간(1재획) 예상 순메소</span>
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;"><span id="expectedHoursLabel">2시간 (1재획)</span> 예상 순메소</span>
               <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
             </div>
             <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
@@ -1527,13 +1527,18 @@
       });
     });
 
+    let isAutoMeso = false;
+
     ["inMeso", "inFrag"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "inMeso") isAutoMeso = false;
+        updatePreview();
+      });
     });
 
     // Region mob & meso rate calculator
     function calcExpectedMesoMan() {
-      const hours = 2; // 1재획(2시간) 기준
+      const hours = Number(document.getElementById("inHours").value) || 2;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
       const basePerMob = selectedMobLv * 7.5;
@@ -1543,20 +1548,27 @@
     }
 
     function updateMobCalcUI() {
+      const hours = Number(document.getElementById("inHours").value) || 2;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
-      const twoHourKills = kills * 2;
       const basePerMob = selectedMobLv * 7.5;
       const actualPerMob = Math.round(basePerMob * (1 + rate / 100));
       const expectedMan = calcExpectedMesoMan();
       const minPerMob = Math.round(selectedMobLv * 6);
       const maxPerMob = Math.round(selectedMobLv * 9);
+      const hLabel = document.getElementById("hoursTriggerText").textContent || `${hours}시간`;
+      document.getElementById("expectedHoursLabel").textContent = hLabel;
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
       document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
       if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
+      if (isAutoMeso) {
+        document.getElementById("inMeso").value = expectedMan;
+        document.getElementById("mesoLimitBlockWarn").style.display = "none";
+        updatePreview();
+      }
     }
 
     const savedRate = localStorage.getItem(CFG_MESO_RATE);
@@ -1904,6 +1916,7 @@
       grid.addEventListener("click", e => {
         const btn = e.target.closest(".hours-opt");
         if (!btn) return;
+        isAutoMeso = true;
         setHuntingHours(btn.dataset.h);
         drawer.classList.remove("open");
         trigger.classList.remove("open");
@@ -1928,6 +1941,7 @@
     renderMobChips(selectedPlace);
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
+      isAutoMeso = false;
       setHuntingHours(2);
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
