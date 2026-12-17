@@ -1953,6 +1953,14 @@
       const remainMan = Math.max(0, limitMan - alreadyMan);
       const warnEl = document.getElementById("mesoLimitBlockWarn");
 
+      if (meso <= 0 && frag <= 0) {
+        warnEl.innerHTML = alreadyMan >= limitMan
+          ? `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채웠고, 솔 에르다 조각도 입력되지 않아 기록할 수 없어요!</div>`
+          : `<div>⚠️ 순메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`;
+        warnEl.style.display = "block";
+        return;
+      }
+
       if (meso > 0 && alreadyMan >= limitMan) {
         warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">순메소 0으로 비우기</button>`;
         warnEl.style.display = "block";
