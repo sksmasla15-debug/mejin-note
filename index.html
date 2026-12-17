@@ -952,6 +952,7 @@
               <span style="font-size:12.5px; color:var(--muted); font-weight:600;">메획 적용 최대치</span>
               <strong id="limitActualText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">4억 4,000만</strong>
             </div>
+            <div id="limitTimeText" style="font-size:11.5px; color:var(--muted);">⏱️ 상한 채우는 데 약 5시간 11분</div>
             <button type="button" class="cfg-btn" id="fillLimitInputBtn" style="width:100%; text-align:center; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;">저장고로 이동 !</button>
           </div>
         </div>
@@ -1586,6 +1587,7 @@
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
       if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
+      if (typeof updateLimitUI === "function") updateLimitUI();
       if (isAutoMeso) {
         const limitMan = getActualMesoLimitMan();
         const alreadyMan = getDayMesoSavedMan(todayStr());
@@ -1843,6 +1845,13 @@
       const actualMan = getActualMesoLimitMan();
       document.getElementById("limitBaseText").textContent = `기본 한도 ${fmtMeso(baseMan)}`;
       document.getElementById("limitActualText").textContent = `${fmtMeso(actualMan)} (메획 ${rate}%)`;
+      const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
+      const basePerHour = kills * selectedMobLv * 7.5;
+      const totalMinutes = basePerHour > 0 ? Math.round((baseMan * 10000 / basePerHour) * 60) : 0;
+      const hrs = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      const jae = Number((totalMinutes / 120).toFixed(1));
+      document.getElementById("limitTimeText").textContent = `⏱️ ${selectedPlace}(Lv.${selectedMobLv}) · 시간당 ${kills.toLocaleString()}마리 기준 약 ${hrs}시간 ${mins}분 (약 ${jae}재획)`;
       const sumEl = document.getElementById("limitSummary");
       if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
     }
