@@ -811,6 +811,7 @@
             <div class="sub-label">🎒 사냥 전 준비물 챙기기 (눌러서 켜기/끄기)</div>
             <div class="chips" id="mesoBuffChips">
               <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
+              <button type="button" class="chip" id="bufJaehoek" data-key="jaehoek">재물획득비약 (×1.2)</button>
               <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
               <button type="button" class="chip" id="bufAbility" data-key="ability">어빌리티 (+20%)</button>
               <select id="selPhantomRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
@@ -819,10 +820,6 @@
                 <option value="5">팬텀 유니온 SSS (+5%)</option>
               </select>
               <button type="button" class="chip" id="bufGreed" data-key="greed">섀도어 전용 · 그리드 (+20%)</button>
-              <button type="button" class="chip" id="bufHs" data-key="hs">쓸심 (드랍용)</button>
-            </div>
-            <div id="hsHintText" style="display:none; font-size:11px; color:var(--muted); margin-top:6px;">
-              쓸심은 드랍률(메소주머니 100% 드랍)용이라 메획% 수치 자체엔 더해지지 않아요.
             </div>
           </div>
           <div class="sub-sec row-2">
@@ -877,7 +874,7 @@
           </div>
           <div id="mesoCheckBox" class="sub-sec" style="font-size:11.5px; line-height:1.45; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">217%</span> <span style="font-size:11px; color:var(--muted); font-weight:600;">(섀도어 237%)</span></span>
+              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">280.4%</span> <span style="font-size:11px; color:var(--muted); font-weight:600;">(섀도어 300%)</span></span>
               <span id="mesoDiffBadge" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--muted);"></span>
             </div>
             <div id="mesoMissingText" style="color:var(--muted);"></div>
@@ -1036,8 +1033,8 @@
     const CFG_CHAR_LV = "ml_cfg_char_lv";
     const CFG_EQUIP_MESO = "ml_cfg_equip_meso";
     const CFG_BUFF_ART = "ml_cfg_buf_art";
+    const CFG_BUFF_JAE = "ml_cfg_buf_jae";
     const CFG_BUFF_YUBU = "ml_cfg_buf_yubu";
-    const CFG_BUFF_HS = "ml_cfg_buf_hs";
     const CFG_SYM_TAL = "ml_cfg_sym_tal";
     const CFG_SYM_GEA = "ml_cfg_sym_gea";
     const CFG_ABIL_MESO = "ml_cfg_abil_meso";
@@ -1561,7 +1558,7 @@
     const savedKills = localStorage.getItem(CFG_KILLS);
     if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
 
-    const FULL_MESO_RATE = 217; // 장비100 + 아티12 + 유부50 + 어빌20 + 팬텀5 + 탈라15 + 기어15
+    const FULL_MESO_RATE = 280.4; // (100 + 장비100 + 아티12 + 유부50 + 어빌20 + 팬텀5 + 탈라15 + 기어15) * 1.2 - 100
     let isManualMesoMode = localStorage.getItem("ml_cfg_manual_meso") === "1";
 
     // Meso% category buttons logic
@@ -1577,6 +1574,7 @@
         b.classList.toggle("active", !isManualMesoMode && Number(b.dataset.em) === em);
       });
       document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
+      document.getElementById("bufJaehoek").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_JAE) === "1");
       document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
       document.getElementById("bufAbility").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_ABIL_MESO) === "1");
       const phanVal = localStorage.getItem(CFG_PHANTOM_MESO) || "0";
@@ -1584,14 +1582,11 @@
       selPhan.value = isManualMesoMode ? "0" : (phanVal === "1" ? "5" : phanVal);
       selPhan.classList.toggle("active", !isManualMesoMode && Number(selPhan.value) > 0);
       document.getElementById("bufGreed").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_GREED) === "1");
-      const hsOn = !isManualMesoMode && localStorage.getItem(CFG_BUFF_HS) === "1";
-      document.getElementById("bufHs").classList.toggle("active", hsOn);
-      document.getElementById("hsHintText").style.display = hsOn ? "block" : "none";
     }
 
     function updateMesoDiffCheck() {
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
-      const targetFull = (!isManualMesoMode && localStorage.getItem(CFG_BUFF_GREED) === "1") ? 237 : FULL_MESO_RATE;
+      const targetFull = (!isManualMesoMode && localStorage.getItem(CFG_BUFF_GREED) === "1") ? 300 : FULL_MESO_RATE;
       const diff = Math.round((rate - targetFull) * 10) / 10;
       const badgeEl = document.getElementById("mesoDiffBadge");
       const textEl = document.getElementById("mesoMissingText");
@@ -1599,9 +1594,9 @@
       if (Math.abs(diff) < 0.05) {
         badgeEl.textContent = "풀메획 일치!";
         badgeEl.style.color = "var(--green)";
-        textEl.textContent = targetFull === 237
-          ? "섀도어 그리드(+20%) 포함 전 항목 풀메획(237%) 적용됨"
-          : "장비(100%) · 아티팩트(12%) · 유부(50%) · 어빌(20%) · 팬텀(5%) · 심볼(각 15%) 모두 적용됨";
+        textEl.textContent = targetFull === 300
+          ? "섀도어 그리드(+20%) · 재획비(×1.2) 포함 풀메획 상한(300%) 달성!"
+          : "장비(100%) · 아티팩트(12%) · 재획비(×1.2) · 유부(50%) · 어빌(20%) · 팬텀(5%) · 심볼(각 15%) 모두 적용됨";
         return;
       }
 
@@ -1618,7 +1613,7 @@
 
       if (isManualMesoMode) {
         const hints = [];
-        if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%)");
+        if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%) / 재획비(×1.2)");
         if (shortBy >= 15) hints.push("어빌(20%) / 탈라·기어 심볼(각 15%)");
         if (shortBy >= 3) hints.push("아티팩트(12%) / 팬텀(5%)");
         textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·어빌·장비 메획"}</b> 확인해 보세요!`;
@@ -1627,6 +1622,7 @@
         const em = Math.max(0, getEquipMeso());
         if (em < 100) missing.push(`장비 메획(${em}/100%)`);
         if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
+        if (localStorage.getItem(CFG_BUFF_JAE) !== "1") missing.push("재물획득비약(×1.2)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
         if (localStorage.getItem(CFG_ABIL_MESO) !== "1") missing.push("어빌리티(+20%)");
         const phan = Number(document.getElementById("selPhantomRank").value) || 0;
@@ -1644,8 +1640,8 @@
       localStorage.setItem("ml_cfg_manual_meso", "1");
       localStorage.setItem(CFG_EQUIP_MESO, "-1");
       localStorage.setItem(CFG_BUFF_ART, "0");
+      localStorage.setItem(CFG_BUFF_JAE, "0");
       localStorage.setItem(CFG_BUFF_YUBU, "0");
-      localStorage.setItem(CFG_BUFF_HS, "0");
       localStorage.setItem(CFG_SYM_TAL, "0");
       localStorage.setItem(CFG_SYM_GEA, "0");
       localStorage.setItem(CFG_ABIL_MESO, "0");
@@ -1668,7 +1664,8 @@
       const greed = localStorage.getItem(CFG_BUFF_GREED) === "1" ? 20 : 0;
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
       const symGea = Number(document.getElementById("selSymGea").value) || 0;
-      const total = Math.min(300, equip + art + yubu + abil + phan + greed + symTal + symGea);
+      const jae = localStorage.getItem(CFG_BUFF_JAE) === "1" ? 1.2 : 1;
+      const total = Math.min(300, Math.round(((100 + equip + art + yubu + abil + phan + greed + symTal + symGea) * jae - 100) * 10) / 10);
       document.getElementById("inMesoRate").value = total;
       localStorage.setItem(CFG_MESO_RATE, String(total));
       updateMobCalcUI();
@@ -1701,10 +1698,10 @@
 
     const buffMap = {
       artifact: CFG_BUFF_ART,
+      jaehoek: CFG_BUFF_JAE,
       yubu: CFG_BUFF_YUBU,
       ability: CFG_ABIL_MESO,
-      greed: CFG_BUFF_GREED,
-      hs: CFG_BUFF_HS
+      greed: CFG_BUFF_GREED
     };
 
     document.getElementById("selPhantomRank").addEventListener("change", e => {
