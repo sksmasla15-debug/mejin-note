@@ -801,7 +801,6 @@
             <div class="sub-label">버프 · 아티팩트 (눌러서 켜기/끄기)</div>
             <div class="chips" id="mesoBuffChips">
               <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
-              <button type="button" class="chip" id="bufJaehoek" data-key="jaehoek">재물획득비약 (×1.2)</button>
               <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
               <button type="button" class="chip" id="bufHs" data-key="hs">쓸심 (드랍용)</button>
             </div>
@@ -861,7 +860,7 @@
           </div>
           <div id="mesoCheckBox" class="sub-sec" style="font-size:11.5px; line-height:1.45; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">250.4%</span></span>
+              <span style="font-weight:700; color:var(--ink);">카테고리 풀메획: <span style="color:var(--gold);">192%</span></span>
               <span id="mesoDiffBadge" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--muted);"></span>
             </div>
             <div id="mesoMissingText" style="color:var(--muted);"></div>
@@ -1508,7 +1507,7 @@
     const savedKills = localStorage.getItem(CFG_KILLS);
     if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
 
-    const FULL_MESO_RATE = 250.4; // 장비100 + 아티12 + 유부50 + 탈라15 + 기어15 + 재획비(x1.2)
+    const FULL_MESO_RATE = 192; // 장비100 + 아티12 + 유부50 + 탈라15 + 기어15
     let isManualMesoMode = localStorage.getItem("ml_cfg_manual_meso") === "1";
 
     // Meso% category buttons logic
@@ -1540,14 +1539,14 @@
       if (Math.abs(diff) < 0.05) {
         badgeEl.textContent = "풀메획 일치!";
         badgeEl.style.color = "var(--green)";
-        textEl.textContent = "장비(100%) · 아티팩트(12%) · 재획비(×1.2) · 유부(50%) · 탈라/기어 심볼(각 15%) 모두 적용됨";
+        textEl.textContent = "장비(100%) · 아티팩트(12%) · 유부(50%) · 탈라/기어 심볼(각 15%) 모두 적용됨";
         return;
       }
 
       if (diff > 0) {
         badgeEl.textContent = `+${diff}%p 초과`;
         badgeEl.style.color = "var(--green)";
-        textEl.textContent = "풀메획(250.4%) 이상이에요! (어빌리티·팬텀·PC방 등 추가 메획 포함)";
+        textEl.textContent = "풀메획(192%) 이상이에요! (어빌리티·팬텀·PC방 등 추가 메획 포함)";
         return;
       }
 
@@ -1558,7 +1557,6 @@
       if (isManualMesoMode) {
         const hints = [];
         if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%)");
-        if (shortBy >= 35) hints.push("재물획득비약(×1.2)");
         if (shortBy >= 10) hints.push("탈라·기어 심볼(각 15%) / 아티팩트(12%)");
         textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·장비 메획"}</b> 확인해 보세요!`;
       } else {
@@ -1566,7 +1564,6 @@
         const em = Math.max(0, getEquipMeso());
         if (em < 100) missing.push(`장비 메획(${em}/100%)`);
         if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
-        if (localStorage.getItem(CFG_BUFF_JAE) !== "1") missing.push("재물획득비약(×1.2)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
         const tal = Number(document.getElementById("selSymTal").value) || 0;
         const gea = Number(document.getElementById("selSymGea").value) || 0;
@@ -1581,7 +1578,6 @@
       localStorage.setItem("ml_cfg_manual_meso", "1");
       localStorage.setItem(CFG_EQUIP_MESO, "-1");
       localStorage.setItem(CFG_BUFF_ART, "0");
-      localStorage.setItem(CFG_BUFF_JAE, "0");
       localStorage.setItem(CFG_BUFF_YUBU, "0");
       localStorage.setItem(CFG_BUFF_HS, "0");
       localStorage.setItem(CFG_SYM_TAL, "0");
@@ -1599,8 +1595,7 @@
       const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
       const symGea = Number(document.getElementById("selSymGea").value) || 0;
-      const jae = localStorage.getItem(CFG_BUFF_JAE) === "1" ? 1.2 : 1;
-      const total = Math.min(300, Math.round(((100 + equip + art + yubu + symTal + symGea) * jae - 100) * 10) / 10);
+      const total = Math.min(300, equip + art + yubu + symTal + symGea);
       document.getElementById("inMesoRate").value = total;
       localStorage.setItem(CFG_MESO_RATE, String(total));
       updateMobCalcUI();
@@ -1633,7 +1628,6 @@
 
     const buffMap = {
       artifact: CFG_BUFF_ART,
-      jaehoek: CFG_BUFF_JAE,
       yubu: CFG_BUFF_YUBU,
       hs: CFG_BUFF_HS
     };
