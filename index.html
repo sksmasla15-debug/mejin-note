@@ -822,7 +822,19 @@
           <div class="sub-sec">
             <div class="sub-label">🎒 사냥 전 준비물 챙기기 (눌러서 켜기/끄기)</div>
             <div class="chips" id="mesoBuffChips">
-              <button type="button" class="chip" id="bufArtifact" data-key="artifact">아티팩트 (+12%)</button>
+              <select id="selArtifactRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
+                <option value="0">아티팩트 미적용 (0%)</option>
+                <option value="1">아티팩트 Lv.1 (+1%)</option>
+                <option value="2">아티팩트 Lv.2 (+2%)</option>
+                <option value="3">아티팩트 Lv.3 (+3%)</option>
+                <option value="4">아티팩트 Lv.4 (+4%)</option>
+                <option value="6">아티팩트 Lv.5 (+6%)</option>
+                <option value="7">아티팩트 Lv.6 (+7%)</option>
+                <option value="8">아티팩트 Lv.7 (+8%)</option>
+                <option value="9">아티팩트 Lv.8 (+9%)</option>
+                <option value="10">아티팩트 Lv.9 (+10%)</option>
+                <option value="12">아티팩트 Lv.10 (+12%)</option>
+              </select>
               <button type="button" class="chip" id="bufJaehoek" data-key="jaehoek">재물획득비약 (×1.2)</button>
               <button type="button" class="chip" id="bufYubu" data-key="yubu">유부 (+50%)</button>
               <select id="selAbilityRank" class="chip" style="appearance:auto; -webkit-appearance:menulist; padding-right:8px;">
@@ -1615,7 +1627,10 @@
       document.querySelectorAll("#equipMesoChips .chip").forEach(b => {
         b.classList.toggle("active", !isManualMesoMode && Number(b.dataset.em) === em);
       });
-      document.getElementById("bufArtifact").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_ART) === "1");
+      const artVal = localStorage.getItem(CFG_BUFF_ART) || "0";
+      const selArt = document.getElementById("selArtifactRank");
+      selArt.value = isManualMesoMode ? "0" : (artVal === "1" ? "12" : artVal);
+      selArt.classList.toggle("active", !isManualMesoMode && Number(selArt.value) > 0);
       document.getElementById("bufJaehoek").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_JAE) === "1");
       document.getElementById("bufYubu").classList.toggle("active", !isManualMesoMode && localStorage.getItem(CFG_BUFF_YUBU) === "1");
       const abilVal = localStorage.getItem(CFG_ABIL_MESO) || "0";
@@ -1666,7 +1681,8 @@
         const missing = [];
         const em = Math.max(0, getEquipMeso());
         if (em < 100) missing.push(`장비 메획(${em}/100%)`);
-        if (localStorage.getItem(CFG_BUFF_ART) !== "1") missing.push("아티팩트(+12%)");
+        const art = Number(document.getElementById("selArtifactRank").value) || 0;
+        if (art < 12) missing.push(`아티팩트(+${art}/12%)`);
         if (localStorage.getItem(CFG_BUFF_JAE) !== "1") missing.push("재물획득비약(×1.2)");
         if (localStorage.getItem(CFG_BUFF_YUBU) !== "1") missing.push("유부(+50%)");
         const abil = Number(document.getElementById("selAbilityRank").value) || 0;
@@ -1686,6 +1702,7 @@
       localStorage.setItem("ml_cfg_manual_meso", "1");
       localStorage.setItem(CFG_EQUIP_MESO, "-1");
       localStorage.setItem(CFG_BUFF_ART, "0");
+      document.getElementById("selArtifactRank").value = "0";
       localStorage.setItem(CFG_BUFF_JAE, "0");
       localStorage.setItem(CFG_BUFF_YUBU, "0");
       localStorage.setItem(CFG_SYM_TAL, "0");
@@ -1704,7 +1721,7 @@
       isManualMesoMode = false;
       localStorage.setItem("ml_cfg_manual_meso", "0");
       const equip = Math.max(0, getEquipMeso());
-      const art = localStorage.getItem(CFG_BUFF_ART) === "1" ? 12 : 0;
+      const art = Number(document.getElementById("selArtifactRank").value) || 0;
       const yubu = localStorage.getItem(CFG_BUFF_YUBU) === "1" ? 50 : 0;
       const abil = Number(document.getElementById("selAbilityRank").value) || 0;
       const phan = Number(document.getElementById("selPhantomRank").value) || 0;
@@ -1744,11 +1761,17 @@
     });
 
     const buffMap = {
-      artifact: CFG_BUFF_ART,
       jaehoek: CFG_BUFF_JAE,
       yubu: CFG_BUFF_YUBU,
       greed: CFG_BUFF_GREED
     };
+
+    document.getElementById("selArtifactRank").addEventListener("change", e => {
+      localStorage.setItem(CFG_BUFF_ART, e.target.value);
+      isManualMesoMode = false;
+      syncBuffChipsUI();
+      recalcMesoRateFromCategories();
+    });
 
     document.getElementById("selAbilityRank").addEventListener("change", e => {
       localStorage.setItem(CFG_ABIL_MESO, e.target.value);
