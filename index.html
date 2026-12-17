@@ -1594,13 +1594,13 @@
     }
 
     const savedRate = localStorage.getItem(CFG_MESO_RATE);
-    const initRate = savedRate !== null ? String(Math.round(Number(savedRate) || 0)) : "100";
+    const initRate = savedRate !== null ? String(Math.floor(Number(savedRate) || 0)) : "100";
     document.getElementById("inMesoRate").value = initRate;
     if (savedRate !== null && initRate !== savedRate) localStorage.setItem(CFG_MESO_RATE, initRate);
     const savedKills = localStorage.getItem(CFG_KILLS);
     if (savedKills !== null) document.getElementById("inKillsPerHour").value = savedKills;
 
-    const FULL_MESO_RATE = 280; // (100 + 장비100 + 아티12 + 유부50 + 어빌20 + 팬텀5 + 탈라15 + 기어15) * 1.2 - 100 반올림
+    const FULL_MESO_RATE = 280; // (100 + 장비100 + 아티12 + 유부50 + 어빌20 + 팬텀5 + 탈라15 + 기어15) * 1.2 - 100 소수점 버림
     let isManualMesoMode = localStorage.getItem("ml_cfg_manual_meso") === "1";
 
     // Meso% category buttons logic
@@ -1712,7 +1712,7 @@
       const symTal = Number(document.getElementById("selSymTal").value) || 0;
       const symGea = Number(document.getElementById("selSymGea").value) || 0;
       const jae = localStorage.getItem(CFG_BUFF_JAE) === "1" ? 1.2 : 1;
-      const total = Math.min(300, Math.round((100 + equip + art + yubu + abil + phan + greed + symTal + symGea) * jae - 100));
+      const total = Math.min(300, Math.floor((100 + equip + art + yubu + abil + phan + greed + symTal + symGea) * jae - 100));
       document.getElementById("inMesoRate").value = total;
       localStorage.setItem(CFG_MESO_RATE, String(total));
       updateMobCalcUI();
