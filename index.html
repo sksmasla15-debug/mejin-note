@@ -959,7 +959,8 @@
       </div>
     </div>
 
-    <!-- History -->
+    <!-- Right Column: History + Monthly Goal -->
+    <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <div class="card">
       <div class="card-head">
         <h2 class="card-title">사냥 기록</h2>
@@ -989,29 +990,32 @@
           </div>
           <div id="calMonthBtns" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;"></div>
         </div>
-        <div id="monthGoalWrap" style="margin-bottom:10px; padding:8px 10px; border-radius:11px; background:var(--surface-2); border:1px solid var(--line);">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11.5px; margin-bottom:5px;">
-            <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:inherit; font-size:11.5px; cursor:pointer; padding:0; display:flex; align-items:center; gap:4px;">
-              <span>🎯 목표 <span id="goalTargetLabel">50억</span></span>
-              <span style="font-size:10px; color:var(--muted);">✎</span>
-            </button>
-            <span id="goalPctText" style="font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--gold);">0%</span>
-          </div>
-          <div style="width:100%; height:6px; border-radius:999px; background:rgba(148,174,255,0.16); overflow:hidden;">
-            <div id="goalBarFill" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #ffbe4d, #4ee08a); transition:width 0.3s ease;"></div>
-          </div>
-          <div id="goalEditRow" style="display:none; margin-top:8px; gap:6px; align-items:center;">
-            <input type="number" id="inGoalEok" min="1" step="1" placeholder="목표 (억)" style="flex:1; min-width:0; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:8px; padding:5px 8px; font-size:12px; font-family:'JetBrains Mono', monospace;">
-            <span style="font-size:11.5px; color:var(--muted); font-weight:700;">억</span>
-            <button type="button" id="goalSaveBtn" class="cfg-btn" style="padding:5px 10px; font-size:11.5px;">적용</button>
-          </div>
-        </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calFutureWarn" style="display:none; font-size:12px; font-weight:700; color:var(--red); background:rgba(217,45,32,0.08); border:1px solid rgba(217,45,32,0.25); border-radius:10px; padding:7px 10px; margin-bottom:8px;">오늘 날짜가 아닙니다! 미래 날짜는 선택할 수 없어 오늘로 돌아왔어요.</div>
         <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px;" id="selectedDateLabel">선택한 날짜 기록</div>
       </div>
 
       <div class="list" id="entryList"></div>
+    </div>
+
+    <!-- Monthly Goal Card -->
+    <div class="card" id="monthGoalWrap" style="padding:16px 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:'Jua', 'Pretendard', sans-serif; font-size:16px; cursor:pointer; padding:0; display:flex; align-items:center; gap:6px;">
+          <span>🎯 이번 달 목표 <span id="goalTargetLabel" style="color:var(--gold);">50억</span></span>
+          <span style="font-size:12px; color:var(--muted); font-family:'Pretendard', sans-serif;">✎</span>
+        </button>
+        <span id="goalPctText" style="font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700; color:var(--gold);">0%</span>
+      </div>
+      <div style="width:100%; height:9px; border-radius:999px; background:rgba(148,174,255,0.16); overflow:hidden;">
+        <div id="goalBarFill" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #ffbe4d, #4ee08a); transition:width 0.3s ease;"></div>
+      </div>
+      <div id="goalEditRow" style="display:none; margin-top:10px; gap:8px; align-items:center;">
+        <input type="number" id="inGoalEok" min="1" step="1" placeholder="목표 (억)" style="flex:1; min-width:0; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:10px; padding:7px 10px; font-size:13px; font-family:'JetBrains Mono', monospace;">
+        <span style="font-size:12.5px; color:var(--muted); font-weight:700;">억</span>
+        <button type="button" id="goalSaveBtn" class="cfg-btn" style="padding:7px 14px; font-size:12.5px;">적용</button>
+      </div>
+    </div>
     </div>
 
     <div class="span-2">
