@@ -778,7 +778,7 @@
       <!-- Region Monster & Meso Drop Calculator (Collapsible) -->
       <div class="sub-card" id="mobCalcCard">
         <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false">
-          <span id="mobCalcTitle">⚙️ 메획 · 마릿수 계산기</span>
+          <span id="mobCalcTitle">🧮 여기서 메소 얼마나 벌릴까?</span>
           <span class="sub-toggle-right">
             <span id="mobCalcSummary">예상 0만</span>
             <span class="arrow">▾</span>
@@ -896,7 +896,7 @@
       <!-- Daily Meso Limit Calculator & Quick Add (Collapsible) -->
       <div class="sub-card" id="limitCalcCard">
         <button type="button" class="sub-toggle" id="limitCalcToggle" aria-expanded="false">
-          <span>📊 일일 메소 제한 (상한)</span>
+          <span>💰 하루 메소 상한, 꽉 채우면 얼마?</span>
           <span class="sub-toggle-right">
             <span id="limitSummary">Lv.295 · 최대 4억 4,000만</span>
             <span class="arrow">▾</span>
@@ -1467,7 +1467,7 @@
 
     function renderMobChips(region) {
       const list = REGION_MOBS[region] || REGION_MOBS["기어드락"];
-      document.getElementById("mobCalcTitle").textContent = `${region} 몬스터 · 메획 드랍 계산기`;
+      document.getElementById("mobCalcTitle").textContent = `🧮 ${region}에서 얼마나 벌릴까?`;
       const container = document.getElementById("mobChips");
       container.innerHTML = list.map((m, idx) =>
         `<button type="button" class="chip ${idx === 0 ? "active" : ""}" data-lv="${m.lv}" data-mob="${escapeHtml(m.mob)}">${escapeHtml(m.mob)} (${m.lv})</button>`
