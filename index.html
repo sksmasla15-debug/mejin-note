@@ -1791,6 +1791,19 @@
       return Math.round(baseMan * (1 + rate / 100));
     }
 
+    function getRegionByCharLv(lv) {
+      if (lv < 265) return { place: "세르니움", mobLv: 260, kills: 18720 };
+      if (lv < 270) return { place: "호텔 아르크스", mobLv: 265, kills: 18720 };
+      if (lv < 275) return { place: "오디움", mobLv: 270, kills: 18720 };
+      if (lv < 280) return { place: "도원경", mobLv: 275, kills: 18720 };
+      if (lv < 285) return { place: "아르테리아", mobLv: 280, kills: 19200 };
+      if (lv < 290) return { place: "카르시온", mobLv: 285, kills: 19200 };
+      if (lv < 295) return { place: "탈라하트", mobLv: 290, kills: 19200 };
+      if (lv < 300) return { place: "기어드락", mobLv: 295, kills: 19200 };
+      if (lv < 305) return { place: "울티마 폴리스", mobLv: 300, kills: 19200 };
+      return { place: "안타카", mobLv: 305, kills: 19200 };
+    }
+
     function updateLimitUI() {
       const lv = Number(document.getElementById("inCharLv").value) || 295;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
@@ -1798,13 +1811,16 @@
       const actualMan = getActualMesoLimitMan();
       document.getElementById("limitBaseText").textContent = `기본 한도 ${fmtMeso(baseMan)}`;
       document.getElementById("limitActualText").textContent = `${fmtMeso(actualMan)} (메획 ${rate}%)`;
-      const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
-      const basePerHour = kills * selectedMobLv * 7.5;
+      const reg = getRegionByCharLv(lv);
+      const useSelected = reg.place === selectedPlace;
+      const mobLv = useSelected ? selectedMobLv : reg.mobLv;
+      const kills = useSelected ? (Number(document.getElementById("inKillsPerHour").value) || reg.kills) : reg.kills;
+      const basePerHour = kills * mobLv * 7.5;
       const totalMinutes = basePerHour > 0 ? Math.round((baseMan * 10000 / basePerHour) * 60) : 0;
       const hrs = Math.floor(totalMinutes / 60);
       const mins = totalMinutes % 60;
       const jae = Number((totalMinutes / 120).toFixed(1));
-      document.getElementById("limitTimeText").textContent = `⏱️ ${selectedPlace}(Lv.${selectedMobLv}) · 시간당 ${kills.toLocaleString()}마리 기준 약 ${hrs}시간 ${mins}분 (약 ${jae}재획)`;
+      document.getElementById("limitTimeText").textContent = `⏱️ ${reg.place}(Lv.${mobLv}) · 시간당 ${kills.toLocaleString()}마리 기준 약 ${hrs}시간 ${mins}분 (약 ${jae}재획)`;
       const sumEl = document.getElementById("limitSummary");
       if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
     }
