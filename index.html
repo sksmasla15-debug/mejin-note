@@ -968,6 +968,7 @@
       <div class="field">
         <label for="inMeso">순메소 (만 단위)</label>
         <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (=1.2억)" />
+        <div id="todayRemainLine" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
       </div>
 
       <div class="row-2">
@@ -1259,7 +1260,12 @@
         `;
       }
       document.getElementById("calGrid").innerHTML = html;
-      document.getElementById("selectedDateLabel").textContent = `${selectedDate} 기록`;
+      const selEntries = entries.filter(e => e.date === selectedDate);
+      const selNet = selEntries.reduce((acc, e) => acc + calcNet(e.meso, e.frag, e.extra, e.fragPrice), 0);
+      const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
+      document.getElementById("selectedDateLabel").innerHTML = selEntries.length
+        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selJae > 0 ? ` (${selJae}재획)` : ""}`
+        : `${selectedDate} 기록`;
     }
 
     function render() {
@@ -1277,6 +1283,7 @@
       document.getElementById("sumCount").textContent = `${entries.length}회 기록`;
       document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
       document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
+      updateTodayRemainLine();
 
       document.getElementById("calSection").style.display = viewMode === "cal" ? "block" : "none";
       document.getElementById("tabCal").classList.toggle("active", viewMode === "cal");
@@ -1799,6 +1806,20 @@
       return { place: "안타카", mobLv: 305, kills: 19200 };
     }
 
+    function updateTodayRemainLine() {
+      const el = document.getElementById("todayRemainLine");
+      if (!el) return;
+      const d = todayStr();
+      const limitMan = getActualMesoLimitMan();
+      const savedMan = getDayMesoSavedMan(d);
+      const remainMan = Math.max(0, limitMan - savedMan);
+      if (remainMan <= 0) {
+        el.innerHTML = `<span style="color:var(--gold); font-weight:700;">✅ 오늘 메소 상한(${fmtMeso(limitMan)}) 완료! 솔 에르다 조각만 기록 가능해요</span>`;
+      } else {
+        el.innerHTML = `오늘 남은 한도: <b style="color:var(--ink);">${fmtMeso(remainMan)}</b> <span style="opacity:0.75;">(상한 ${fmtMeso(limitMan)})</span>`;
+      }
+    }
+
     function updateLimitUI() {
       const lv = Number(document.getElementById("inCharLv").value) || 295;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
@@ -1818,6 +1839,7 @@
       document.getElementById("limitTimeText").textContent = `⏱️ ${reg.place}(Lv.${mobLv}) · 시간당 ${kills.toLocaleString()}마리 기준 약 ${hrs}시간 ${mins}분 (약 ${jae}재획)`;
       const sumEl = document.getElementById("limitSummary");
       if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
+      updateTodayRemainLine();
     }
 
     (function initSubCards() {
