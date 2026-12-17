@@ -1985,7 +1985,28 @@
     });
 
     document.getElementById("fillLimitInputBtn").addEventListener("click", () => {
-      document.getElementById("inMeso").value = getActualMesoLimitMan();
+      const lv = Number(document.getElementById("inCharLv").value) || 295;
+      const baseMan = getBaseMesoLimitMan(lv);
+      const actualMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(todayStr());
+      const remainMan = Math.max(0, actualMan - alreadyMan);
+      const mesoToFill = remainMan > 0 ? remainMan : actualMan;
+      const ratio = actualMan > 0 ? (mesoToFill / actualMan) : 1;
+
+      const reg = getRegionByCharLv(lv);
+      const useSelected = reg.place === selectedPlace;
+      const mobLv = useSelected ? selectedMobLv : reg.mobLv;
+      const kills = useSelected ? (Number(document.getElementById("inKillsPerHour").value) || reg.kills) : reg.kills;
+      const basePerHour = kills * mobLv * 7.5;
+      const capHours = basePerHour > 0 ? Number(((baseMan * 10000 * ratio) / basePerHour).toFixed(2)) : 2;
+      const capJae = Number((capHours / 2).toFixed(1));
+
+      isAutoMeso = false;
+      document.getElementById("inHours").value = String(capHours);
+      document.getElementById("hoursTriggerText").textContent = `${Number(capHours.toFixed(1))}시간 (${capJae}재획 · 상한)`;
+      document.querySelectorAll("#hoursDrawer .hour-opt").forEach(b => b.classList.remove("active"));
+      document.getElementById("inMeso").value = mesoToFill;
+      document.getElementById("mesoLimitBlockWarn").style.display = "none";
       updatePreview();
     });
 
