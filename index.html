@@ -765,6 +765,8 @@
     }
     /* Keep the tiny in-game sprite readable on both the dark card and the gold active chip */
     .chip .sprite, .chip-select .sprite, .sub-label .sprite { filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)); }
+    /* Gold-on-gold: a light rim keeps the sprite legible while the chip is on */
+    .chip.active .sprite { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.95)) drop-shadow(0 1px 1px rgba(120, 80, 0, 0.35)); }
     .chip-select > select:focus { outline: none; }
     .chip-select > select > option { color: var(--ink); background: var(--surface); }
 
