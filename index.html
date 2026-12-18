@@ -881,6 +881,34 @@
     .char-msg.info { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid rgba(255, 190, 77, 0.35); }
 
     /* Boss Crystal Card */
+    #bossCard .card-head { margin-bottom: 12px; }
+    .boss-toggle {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .boss-toggle:hover { border-color: rgba(255, 190, 77, 0.55); }
+    #bossCard.open .boss-toggle { border-color: rgba(255, 190, 77, 0.55); }
+    #bossCard.open .boss-toggle .arrow { transform: rotate(180deg); }
+    .boss-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s linear 0.22s;
+    }
+    .boss-body-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding-top: 12px;
+    }
+    #bossCard.open .boss-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s;
+    }
     .boss-summary-bar {
       display: flex;
       justify-content: space-between;
@@ -1439,32 +1467,46 @@
         <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 선택 필요</span>
       </div>
 
-      <div id="bossNoCharWarn" class="boss-nochar">
-        캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
-      </div>
+      <button type="button" class="sub-toggle boss-toggle" id="bossToggle" aria-expanded="false" aria-controls="bossBody">
+        <span style="display:flex; align-items:center; gap:7px; min-width:0;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+          <span>이번 주 보스 뭐 깼지?</span>
+        </span>
+        <span class="sub-toggle-right">
+          <span id="bossToggleSummary">펼쳐서 보스 체크하기</span>
+          <span class="arrow">▾</span>
+        </span>
+      </button>
 
-      <div id="bossBody" style="display:none;">
-        <div class="boss-summary-bar">
-          <div>
-            <div class="boss-count-badge" id="bossCountBadge">주간 0 / 12</div>
-            <div class="boss-total-text" id="bossTotalText">체크 0마리 · 총 0만</div>
+      <div id="bossBody" class="boss-body">
+        <div class="boss-body-inner">
+          <div id="bossNoCharWarn" class="boss-nochar">
+            캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
           </div>
-          <button type="button" id="bossResetBtn" class="boss-reset-btn">체크 초기화</button>
-        </div>
+          <div id="bossContent">
+            <div class="boss-summary-bar">
+              <div>
+                <div class="boss-count-badge" id="bossCountBadge">주간 0 / 12</div>
+                <div class="boss-total-text" id="bossTotalText">체크 0마리 · 총 0만</div>
+              </div>
+              <button type="button" id="bossResetBtn" class="boss-reset-btn">체크 초기화</button>
+            </div>
 
-        <div class="boss-list" id="bossList"></div>
+            <div class="boss-list" id="bossList"></div>
 
-        <div class="boss-save-area">
-          <div class="field" style="margin-bottom:0;">
-            <label for="bossSellDate">판매 날짜</label>
-            <input type="date" id="bossSellDate" />
+            <div class="boss-save-area">
+              <div class="field" style="margin-bottom:0;">
+                <label for="bossSellDate">판매 날짜</label>
+                <input type="date" id="bossSellDate" />
+              </div>
+              <div id="bossWarn" class="boss-warn"></div>
+              <button type="button" class="btn-primary" id="bossSaveBtn" style="display:flex; align-items:center; justify-content:center; gap:7px;">
+                <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                <span>결정석 캘린더에 야무지게 기록!</span>
+              </button>
+              <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
+            </div>
           </div>
-          <div id="bossWarn" class="boss-warn"></div>
-          <button type="button" class="btn-primary" id="bossSaveBtn" style="display:flex; align-items:center; justify-content:center; gap:7px;">
-            <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-            <span>결정석 캘린더에 야무지게 기록!</span>
-          </button>
-          <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
         </div>
       </div>
     </div>
@@ -2385,7 +2427,7 @@
     }
 
     (function initSubCards() {
-      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"]].forEach(([cardId, btnId]) => {
+      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"], ["bossCard", "bossToggle"]].forEach(([cardId, btnId]) => {
         const card = document.getElementById(cardId);
         const btn = document.getElementById(btnId);
         if (!card || !btn) return;
@@ -3180,16 +3222,21 @@
     function renderBoss() {
       const ch = getActiveChar();
       const noCharEl = document.getElementById("bossNoCharWarn");
-      const bodyEl = document.getElementById("bossBody");
+      const contentEl = document.getElementById("bossContent");
       const labelEl = document.getElementById("bossCharLabel");
+      const toggleSummaryEl = document.getElementById("bossToggleSummary");
       if (!ch) {
         labelEl.textContent = "캐릭터 선택 필요";
         noCharEl.style.display = "block";
-        bodyEl.style.display = "none";
+        contentEl.style.display = "none";
+        if (toggleSummaryEl) {
+          toggleSummaryEl.textContent = "펼쳐서 보스 체크하기";
+          toggleSummaryEl.style.color = "";
+        }
         return;
       }
       noCharEl.style.display = "none";
-      bodyEl.style.display = "block";
+      contentEl.style.display = "block";
       const lvText = Number(ch.level) >= 1 ? ` · Lv.${escapeHtml(String(ch.level))}` : "";
       labelEl.innerHTML = `<span style="color:var(--gold);">${escapeHtml(ch.name)}</span>${lvText}`;
 
@@ -3197,6 +3244,11 @@
       const checked = getCheckedBosses(st);
       const weeklyCount = checked.filter(x => !x.boss.monthly).length;
       const total = checked.reduce((s, x) => s + x.share, 0);
+
+      if (toggleSummaryEl) {
+        toggleSummaryEl.textContent = `주간 ${weeklyCount}/12 · 총 ${fmtMeso(total)}`;
+        toggleSummaryEl.style.color = weeklyCount >= 12 ? "var(--red)" : "";
+      }
 
       const badgeEl = document.getElementById("bossCountBadge");
       badgeEl.textContent = `주간 ${weeklyCount} / 12`;
