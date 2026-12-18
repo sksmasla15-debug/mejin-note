@@ -38,8 +38,12 @@
 | `final_title_trophy.png` | 이벤트 트로피 — 메진남 칭호 1,000억+ | maplestory.io KMS 380 4000038 | 29×30 | 황금 트로피. 18px 표시 |
 | `final_title_bronzecoin_spin.png` | 동색 메소 드랍 4프레임 회전 — 메진남 칭호 0만 | maplestory.io KMS 380 `Item/Special/0900.img/09000000/iconRaw/0~3` | 4프레임 25×24 = 100×24 | 인게임 드랍 메소 스핀 원본. 프레임별 폭(23/25/23/5px)을 25×24 칸 가운데로 정렬한 가로 시트. 0번 프레임은 `final_title_bronzecoin.png`와 픽셀 동일. CSS `steps(4)` 회전 |
 | `final_title_goldcoin_spin.png` | 금색 메소 드랍 4프레임 회전 — 메진남 칭호 1억+ | maplestory.io KMS 380 `Item/Special/0900.img/09000001/iconRaw/0~3` | 4프레임 25×24 = 100×24 | 인게임 금화 드랍 스핀 원본. 09000000과 같은 크기·구도에 금빛 팔레트. 칭호 뱃지·기준표 전용 `.sp-title-goldcoin` (일반 라벨의 정적 `--sp-meso`는 유지) |
+| `final_slime_idle.png` | 슬라임 (Slime, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 210100 `stand` 0~2 | 3프레임 34×24 = 102×24 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-slime` |
+| `final_pinkbean_idle.png` | 핑크빈 (Pink Bean, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 8820001 `stand` 0~5 | 6프레임 34×26 = 204×26 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-pinkbean` |
+| `final_yeti_move.png` | 예티 (Yeti, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 6300000 `move` 0~3 | 4프레임 34×31 = 136×31 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-yeti` |
 
 ## 참고
+- 2026-12-18에 카드 모서리 미니 몬스터 3종(슬라임·핑크빈·예티)과 달력 도트 스탬프를 추가했습니다. 달력 스탬프는 새 그림을 만들지 않고 기존 인게임 아이콘 별칭(`--sp-potion`=`--sp-wealth-potion`, `--sp-crystal`=`--sp-crystal-w`, `--sp-mcrystal`=`--sp-crystal-m`, 물욕=`--sp-title-treasure`, 단풍잎 장식 `--sp-maple`=`--sp-leaf`)을 12~13px로 표시합니다. 슬라임 ID(100100)는 달팽이였으므로 KMS 389 이름을 확인해 `210100`(슬라임)을 사용했습니다. 예티는 `6300000`(예티), 핑크빈은 `8820001`(핑크빈)입니다.
 
 - maplestory.io에는 KMS 389까지만 데이터가 있어 그랜드 어센틱심볼(탈라하트·기어드락, 2024-09 추가)이 없습니다. 두 심볼 아이콘은 넥슨 공식 오픈 API 아이콘 주소(`https://open.api.nexon.com/static/maplestory/item/icon/{code}`)에서 직접 받았습니다.
 - 넥슨 오픈 API 정적 아이콘 코드는 `https://open.api.nexon.com/static/maplestory/item/icon/{code}` 주소로 받았습니다. 어센틱심볼 6종 코드는 maple-info.com 심볼 페이지의 매핑에서 확인했고, 프라임 어센틱심볼(울티마 폴리스) 코드 `KEIDOHOB`는 같은 `KEID?HO?` 계열 코드 조회로 찾아 나무위키 아이콘과 외형을 대조했습니다.
