@@ -2303,6 +2303,660 @@
       font-weight: 600;
       box-shadow: var(--shadow);
     }
+
+    /* ===== 💎 Boss Drop Distribution Ledger ===== */
+    #dropCard { padding: 16px 18px; }
+    #dropCard .card-head { margin-bottom: 11px; }
+    .drop-head-count {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .drop-section {
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .drop-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .drop-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .drop-sec-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.1px;
+    }
+    .drop-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .drop-mini-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .drop-add-row {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+    }
+    .drop-add-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    .drop-add-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      border: 1px solid var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .drop-add-btn:hover { filter: brightness(1.04); }
+    .drop-add-btn:active { transform: scale(0.97); }
+    .drop-add-btn:disabled { opacity: 0.58; cursor: default; }
+    .drop-add-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .drop-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 2px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    .drop-link-btn:hover { color: var(--gold); }
+    .drop-msg {
+      display: none;
+      margin-top: 7px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+    .drop-msg.warn { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255, 122, 107, 0.3); }
+    .drop-msg.ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(78, 224, 138, 0.3); }
+    .drop-msg.info { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid rgba(255, 190, 77, 0.35); }
+    .drop-party-list { display: grid; gap: 7px; margin-top: 9px; }
+    .drop-empty {
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+      font-weight: 600;
+      text-align: center;
+      padding: 12px 9px;
+    }
+    .drop-member {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 8px 9px;
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .drop-member.is-me {
+      border-color: rgba(255, 190, 77, 0.7);
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.14), var(--surface-2));
+    }
+    .drop-member-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dm-avatar-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.32);
+      flex: 0 0 auto;
+    }
+    .dm-avatar { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dm-avatar-fallback {
+      display: none;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-ink);
+    }
+    .dm-avatar-wrap.no-img .dm-avatar-fallback { display: block; }
+    .dm-info { flex: 1; min-width: 0; }
+    .dm-name {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dm-me-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .dm-me-btn:hover { border-color: var(--gold); }
+    .dm-me-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-ink); }
+    .dm-remove {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      line-height: 1;
+      border-radius: 7px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dm-remove:hover { background: rgba(255, 122, 107, 0.1); color: var(--red); }
+    .dm-remove.confirm { background: var(--red-bg); color: var(--red); width: auto; padding: 0 5px; }
+    .drop-member-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--line);
+    }
+    .dm-balance {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dm-balance b {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      margin-left: 3px;
+    }
+    .dm-settle-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dm-settle-btn:hover { border-color: var(--green); color: var(--green); }
+    .drop-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .drop-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .drop-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .drop-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .drop-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .drop-chip:hover { border-color: rgba(255, 190, 77, 0.7); }
+    .drop-chip:active { transform: scale(0.98); }
+    .drop-chip.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+      box-shadow: 0 0 0 1px rgba(255, 190, 77, 0.2);
+    }
+    .drop-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .drop-ico {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.38));
+    }
+    .drop-chip.active .drop-ico {
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 1px 1px rgba(120, 80, 0, 0.35));
+    }
+    .drop-custom-row { margin-top: 7px; }
+    .drop-custom-row input { padding: 8px 10px; font-size: 12px; border-radius: 10px; }
+    .drop-picked {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 7px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      min-width: 0;
+    }
+    .drop-picked .drop-ico { width: 20px; height: 20px; }
+    .drop-picked span { min-width: 0; line-height: 1.35; word-break: keep-all; }
+    .drop-picked b { color: var(--ink); font-weight: 800; }
+    .drop-price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .drop-money {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 0 9px;
+      min-width: 0;
+    }
+    .drop-money input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px 0;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      text-align: right;
+      outline: none;
+    }
+    .drop-money input:focus { background: transparent; border-color: transparent; }
+    .drop-money span {
+      flex: 0 0 auto;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .drop-fee-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .drop-seg {
+      display: inline-flex;
+      padding: 2px;
+      gap: 2px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 9px;
+    }
+    .drop-seg-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .drop-seg-btn.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+    }
+    .drop-receive {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .drop-receive strong {
+      color: var(--gold);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .drop-sub-block { margin-top: 10px; }
+    .drop-part-list { display: grid; gap: 5px; }
+    .drop-part-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      min-width: 0;
+    }
+    .drop-part-row.checked { border-color: rgba(255, 190, 77, 0.45); }
+    .drop-part-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+    }
+    .drop-part-name {
+      flex: 1;
+      min-width: 0;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .drop-me-tag {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      font-size: 9.5px;
+      font-weight: 900;
+      vertical-align: 1px;
+    }
+    .drop-part-bal {
+      flex: 0 0 auto;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .drop-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 190, 77, 0.5);
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.17), var(--surface-2));
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .drop-summary strong {
+      color: var(--gold-ink);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-left: auto;
+    }
+    .drop-cal-opt {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+      padding: 4px 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .drop-cal-opt input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+    }
+    .drop-cal-share {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .drop-cal-share.show { display: flex; }
+    .drop-cal-share label {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .drop-cal-share select,
+    .drop-cal-share input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-family: inherit;
+    }
+    .drop-cal-share input { flex: 0 0 82px; }
+    .drop-accrue-btn {
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      background: linear-gradient(135deg, #f6c866, #d98218);
+      color: #2a1a00;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(217, 130, 24, 0.23);
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .drop-accrue-btn:hover { filter: brightness(1.04); }
+    .drop-accrue-btn:active { transform: scale(0.99); }
+    .drop-log-wrap {
+      margin-top: 12px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+    .drop-log-wrap summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 4px 0;
+      user-select: none;
+    }
+    .drop-log-wrap summary::-webkit-details-marker { display: none; }
+    .drop-log-wrap summary .arrow { margin-left: auto; transition: transform 0.15s ease; }
+    .drop-log-wrap[open] summary .arrow { transform: rotate(180deg); }
+    .drop-log-count {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11px;
+      color: var(--gold);
+    }
+    .drop-log-list {
+      margin-top: 6px;
+      display: grid;
+      gap: 5px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .drop-log-empty {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      padding: 10px 6px;
+    }
+    .drop-log-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-2);
+      min-width: 0;
+    }
+    .drop-log-main { flex: 1; min-width: 0; }
+    .drop-log-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .drop-log-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .drop-log-undo {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .drop-log-undo:hover { border-color: var(--gold); color: var(--gold-ink); }
+    .cal-line.drop .k { color: var(--green); }
+    .cal-line.drop .v { color: var(--green); }
+    .entry-kind.drop { background: var(--green-bg); color: var(--green); }
+    @media (max-width: 430px) {
+      #dropCard { padding: 14px 13px; }
+      .drop-hint { font-size: 10px; }
+      .drop-member-top { gap: 6px; }
+      .dm-me-btn { padding: 5px 6px; font-size: 10px; }
+      .drop-chip { font-size: 11.5px; padding: 5px 6px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2761,6 +3415,119 @@
         <button type="button" id="goalSaveBtn" class="cfg-btn" style="padding:7px 14px; font-size:12.5px;">적용</button>
       </div>
     </div>
+    <!-- 💎 Boss Drop Distribution Ledger -->
+    <div class="card" id="dropCard">
+      <div class="card-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <span aria-hidden="true" style="font-size:18px; line-height:1;">💎</span>
+          <span>보스 드랍 분배 장부</span>
+        </h2>
+        <span id="dropPartyCount" class="drop-head-count">파티 0명</span>
+      </div>
+
+      <!-- Party members -->
+      <div class="drop-section">
+        <div class="drop-sec-head">
+          <span class="drop-sec-title">👥 파티원</span>
+          <span class="drop-hint">닉네임으로 캐릭터 자동 조회</span>
+        </div>
+        <div class="drop-add-row">
+          <input type="text" id="partyNameInput" maxlength="24" placeholder="파티원 닉네임" autocomplete="off" aria-label="파티원 닉네임" />
+          <button type="button" id="partyAddBtn" class="drop-add-btn">파티원 추가</button>
+        </div>
+        <div class="drop-add-sub">
+          <button type="button" id="partyManualAddBtn" class="drop-link-btn">＋ API 없이 직접 추가</button>
+          <span class="drop-hint">여러 명이면 차례로 추가!</span>
+        </div>
+        <div id="partyAddMsg" class="drop-msg"></div>
+        <div id="partyList" class="drop-party-list"></div>
+      </div>
+
+      <!-- Drop item -->
+      <div class="drop-section">
+        <div class="drop-sec-head">
+          <span class="drop-sec-title">🎁 드랍 아이템</span>
+          <span class="drop-hint">칩을 누르면 바로 선택!</span>
+        </div>
+        <div class="drop-tabs" id="dropTabs" role="tablist" aria-label="드랍 아이템 분류">
+          <button type="button" class="drop-tab active" data-dropcat="dark" role="tab" aria-selected="true">칠흑</button>
+          <button type="button" class="drop-tab" data-dropcat="light" role="tab" aria-selected="false">광휘</button>
+          <button type="button" class="drop-tab" data-dropcat="etc" role="tab" aria-selected="false">여명·기타</button>
+        </div>
+        <div class="drop-chips" id="dropChips"></div>
+        <div class="drop-custom-row">
+          <input type="text" id="dropCustomItem" maxlength="40" placeholder="직접 입력 (예: 오만의 원죄)" autocomplete="off" aria-label="드랍 아이템 직접 입력" />
+        </div>
+        <div class="drop-picked" id="dropPickedBar">
+          <img class="drop-ico" id="dropPickedIcon" alt="" />
+          <span>선택한 드랍 <b id="dropPickedName">루즈 컨트롤 머신 마크</b></span>
+        </div>
+      </div>
+
+      <!-- Price & split -->
+      <div class="drop-section">
+        <div class="drop-sec-head">
+          <span class="drop-sec-title">💰 판매가 &amp; 분배</span>
+          <span class="drop-hint">수수료 자동 계산</span>
+        </div>
+        <div class="drop-price-grid">
+          <label class="drop-money">
+            <input type="number" id="dropPriceEok" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="판매가 억" />
+            <span>억</span>
+          </label>
+          <label class="drop-money">
+            <input type="number" id="dropPriceMan" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="판매가 만" />
+            <span>만</span>
+          </label>
+        </div>
+        <div class="drop-fee-line">
+          <span class="drop-mini-label">경매장 수수료</span>
+          <div class="drop-seg" id="dropFeeSeg" role="group" aria-label="경매장 수수료">
+            <button type="button" class="drop-seg-btn active" data-dropfee="0.05">일반 5%</button>
+            <button type="button" class="drop-seg-btn" data-dropfee="0.03">MVP 3%</button>
+          </div>
+        </div>
+        <div class="drop-receive">
+          <span>실수령액</span>
+          <strong id="dropReceived">0만</strong>
+        </div>
+        <div class="drop-sub-block">
+          <div class="drop-sec-head" style="margin-bottom:6px;">
+            <span class="drop-mini-label">참여 파티원</span>
+            <span class="drop-hint" id="dropParticipantHint"></span>
+          </div>
+          <div id="dropParticipantList" class="drop-part-list"></div>
+        </div>
+        <div class="drop-summary" id="dropSummary" aria-live="polite">
+          <span id="dropSplitCount">선택 0명</span>
+          <span>·</span>
+          <strong id="dropSplitPer">1인당 0만</strong>
+        </div>
+        <label class="drop-cal-opt">
+          <input type="checkbox" id="dropCalCheck" />
+          <span>내 몫 캘린더에도 기록 <span class="drop-hint">(메진남 칭호 제외)</span></span>
+        </label>
+        <div class="drop-cal-share" id="dropCalShareRow">
+          <label for="dropCalMember">기록할 내 몫</label>
+          <select id="dropCalMember"></select>
+          <input type="number" id="dropCalCustom" min="0" step="1" inputmode="numeric" placeholder="내 몫(만)" aria-label="캘린더에 기록할 내 몫 (만)" />
+        </div>
+        <button type="button" id="dropAccrueBtn" class="drop-accrue-btn">
+          <span aria-hidden="true">💎</span><span>분배 장부에 적립</span>
+        </button>
+        <div id="dropCalcMsg" class="drop-msg"></div>
+      </div>
+
+      <!-- Recent split / settlement logs -->
+      <details class="drop-log-wrap" id="dropLogWrap">
+        <summary>
+          <span>최근 분배·정산 내역</span>
+          <span class="drop-log-count" id="dropLogCount">0건</span>
+          <span class="arrow">▾</span>
+        </summary>
+        <div id="dropLogList" class="drop-log-list"></div>
+      </details>
+    </div>
     </div>
 
     <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
@@ -2851,16 +3618,16 @@
       return (meso || 0) + (frag || 0) * fp + (extra || 0);
     }
 
-    // Boss crystal entries carry their income in mesoMan; hunting entries use meso + frag * fragPrice
+    // Boss crystal / boss drop entries carry their income in mesoMan; hunting entries use meso + frag * fragPrice
     function entryNet(e) {
-      if (e && e.type === "boss") return Number(e.mesoMan) || 0;
+      if (e && (e.type === "boss" || e.type === "drop")) return Number(e.mesoMan) || 0;
       return calcNet(e.meso, e.frag, e.extra, e.fragPrice);
     }
 
-    // 🏷️ 칭호는 순수 사냥(재획)으로 번 메소로만 올라간다 — 보스 결정석 수익은 빼고 센다
+    // 🏷️ 칭호는 순수 사냥(재획)으로 번 메소로만 올라간다 — 보스 결정석·보스 드랍 수익은 빼고 센다
     function getHuntNet(entries) {
       const list = Array.isArray(entries) ? entries : loadEntries();
-      return list.filter(e => e && e.type !== "boss").reduce((acc, e) => acc + entryNet(e), 0);
+      return list.filter(e => e && e.type !== "boss" && e.type !== "drop").reduce((acc, e) => acc + entryNet(e), 0);
     }
 
     function updatePreview() {
@@ -2939,6 +3706,33 @@
             </div>
           `;
         }
+        if (e.type === "drop") {
+          const net = Number(e.mesoMan) || 0;
+          const isConfirmDrop = pendingDeleteId === e.id;
+          return `
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-place" style="display:flex; align-items:center; gap:6px;">
+                    <span class="entry-kind drop">드랍</span>
+                    <span>${escapeHtml(e.dropItem || e.place || "보스 드랍")}</span>
+                  </div>
+                  <div class="entry-date">${escapeHtml(e.date)} · 분배 몫${e.dropMemberName ? ` · ${escapeHtml(e.dropMemberName)}` : ""}</div>
+                </div>
+                <div class="entry-net">
+                  <div class="entry-meso">${fmtMeso(net)}</div>
+                  <div class="entry-hourly">보스 드랍 수익</div>
+                </div>
+              </div>
+              <div class="entry-foot">
+                <div class="entry-memo">${e.memo ? escapeHtml(e.memo) : ""}</div>
+                <button type="button" class="del-btn ${isConfirmDrop ? "confirm" : ""}" data-del="${e.id}">
+                  ${isConfirmDrop ? "한 번 더 누르면 삭제" : "삭제"}
+                </button>
+              </div>
+            </div>
+          `;
+        }
         const net = entryNet(e);
         const h = Number(e.hours) || 1;
         const hourly = net / h;
@@ -2977,6 +3771,7 @@
       document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월 ▾`;
 
       const dayHunt = {};      // 재획(사냥) 순수익
+      const dayDrop = {};      // 날짜별 보스 드랍 분배 수익
       const dayBoss = {};      // 날짜별 주보·월보 결정석을 (종류, 캐릭터)로 묶어서 저장
       const dailyHours = {};
       const addBossGroup = (date, kind, charName, amt) => {
@@ -2990,6 +3785,7 @@
       let monthMesoMan = 0;
       let monthWeekMan = 0;
       let monthMonthMan = 0;
+      let monthDropMan = 0;
       let monthFragCount = 0;
       let monthFragMan = 0;
       for (const e of entries) {
@@ -2999,6 +3795,8 @@
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
         if (e.type === "boss") {
           addBossGroup(e.date, entryBossKind(e), e.charName, net);
+        } else if (e.type === "drop") {
+          dayDrop[e.date] = (dayDrop[e.date] || 0) + net;
         } else {
           dayHunt[e.date] = (dayHunt[e.date] || 0) + net;
         }
@@ -3008,6 +3806,8 @@
           if (e.type === "boss") {
             if (entryBossKind(e) === "monthly") monthMonthMan += net;
             else monthWeekMan += net;
+          } else if (e.type === "drop") {
+            monthDropMan += net;
           } else {
             const m = Number(e.meso) || 0;
             const f = Number(e.frag) || 0;
@@ -3035,7 +3835,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span>${monthDropMan > 0 ? `<span>드랍 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span>` : ""}<span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -3050,13 +3850,15 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${ym}-${String(day).padStart(2, "0")}`;
         const hunt = dayHunt[ds];
+        const drop = dayDrop[ds];
         const bossBucket = dayBoss[ds];
-        const hasData = hunt !== undefined || !!bossBucket;
+        const hasData = hunt !== undefined || drop !== undefined || !!bossBucket;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
-        // 줄 순서는 언제나 재획 → 주보(캐릭터별) → 월보(캐릭터별)
+        // 줄 순서는 언제나 재획 → 드랍 → 주보(캐릭터별) → 월보(캐릭터별)
         const lines = [];
         if (hunt !== undefined) lines.push(`<span class="cal-line hunt"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
+        if (drop !== undefined) lines.push(`<span class="cal-line drop"><b class="k">드랍</b><i class="v">${fmtCalMeso(drop)}</i></span>`);
         if (bossBucket) {
           bossBucket.weekly.forEach((amt, name) => {
             const label = name ? `주보(${escapeHtml(name)})` : "주보";
@@ -3078,7 +3880,8 @@
       const selEntries = entries.filter(e => e.date === selectedDate);
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
-      const selHunt = selEntries.filter(e => e.type !== "boss").reduce((acc, e) => acc + entryNet(e), 0);
+      const selHunt = selEntries.filter(e => e.type !== "boss" && e.type !== "drop").reduce((acc, e) => acc + entryNet(e), 0);
+      const selDrop = selEntries.filter(e => e.type === "drop").reduce((acc, e) => acc + entryNet(e), 0);
       const selWeekGroups = new Map();
       const selMonthGroups = new Map();
       selEntries.forEach(e => {
@@ -3089,6 +3892,7 @@
       });
       const selParts = [];
       if (selHunt) selParts.push(`재획 ${fmtMeso(selHunt)}`);
+      if (selDrop) selParts.push(`드랍 ${fmtMeso(selDrop)}`);
       selWeekGroups.forEach((amt, name) => {
         if (amt) selParts.push(`${name ? `주보(${escapeHtml(name)})` : "주보"} ${fmtMeso(amt)}`);
       });
@@ -3910,9 +4714,9 @@
     });
 
     function getDayMesoSavedMan(dateStr) {
-      // Boss crystal sales do NOT count toward the daily hunting meso cap
+      // Boss crystal sales and boss drop shares do NOT count toward the daily hunting meso cap
       return loadEntries()
-        .filter(e => e.date === dateStr && e.type !== "boss")
+        .filter(e => e.date === dateStr && e.type !== "boss" && e.type !== "drop")
         .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
     }
 
@@ -5418,6 +6222,820 @@
         handleBossSellDateInput(inp, evtName === "change");
       });
     });
+
+
+    // ===== 💎 보스 드랍 분배 장부 =====
+    const DROP_PARTY_KEY = "ml_party_v1";
+    const DROP_LOGS_KEY = "ml_drop_logs_v1";
+    const DROP_FEE_KEY = "ml_drop_fee_v1";
+    const DROP_ITEMS = [
+      {
+        "key": "rukon",
+        "name": "루컨마",
+        "full": "루즈 컨트롤 머신 마크",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIUSURBVEhL1ZZhtaQwDEaxsBawMBawMBawgIVaqIVaqIVaqAUsdHMD4RUWeK+z7I/NOd8pkOS7UFpmupMo/0DfRplzfFz4LvbXoYUp+ltRh85yR4XgngFrzTyrOD6rqfX/gxF16Cx31KPgFjWBp3EowU/PjD8FE869S4zxsRHfxf46FGyLB9WBiWmaJjPc1da96CNwHRhIZtGcSkl+E33ka6CpGbyPFXgCVa3X6P8r8D5+BjXh8QC4DaqKo4Js6pvBNDRDUQU2ca7uN7GDznMuKYTiRtkWsi838wOUHDVaJ1so+9cOzrG638QGBpqTfMWc2wBZPgZHqF5bj6lFQT4ceKWU2sEpxPLq3qrp/S5+HC+nlxw1Vu+GQfd58zumiTvHJMeso5+Cmh+hNdBqU5DpF6D3y4jvYn8dCtZRTPuu1/PoeOel5HEPRXpNwvUy5YzT8jrw+Bicu1EWikyvRHz9CTVpTkJr5ak/Xly8Gz1OYiJwNXfLeCbN8f4FWsLX0+ac28E0+G74Mj7AdhIou4A9TA8+QIkmMGENTFt0yw2YbM8aVH7EtcammG3Ezdc+mN+FFtNUbwU/9mrKE6nkz8KioFBy1FBbQ4mPwDUcATDN69NybPkj9ND/S3QZW0MtmusbYJ/X57aQqLWoe9e6l+gUzsVtJT4pfEW3YJJW+KR60e1Uk6TIxI0cNZxcQ3Ufwst0iK77Ddg2SD3Rlc2uAAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "magian",
+        "name": "마깃안",
+        "full": "마력이 깃든 안대",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAXCAYAAADz/ZRUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGfSURBVEhLtZMBEYMwDEWxgIVawEItYAELWMDCLEzLPG35TX8vzcIGO5a7d2WsyUsKDEE8L+ZQlM05TY01zx32P8+UUgjrVsLoiozDeBk7jbT4izTCNVGi3YgS/oFtwHcUJlwFHRWV22duN0QFzmLrpbG718stvpFfQR3iGirRfU6+mVnYcu6wn6DNJVbIaS1wqloukGALMSnLuuK/gKWSx15EvNACp6o1wgaybIToIetTJAT3tnp/lt9s4IgcLlX28dYAjhiCIpOCANdsYJV1KXL5hKr0VzmiawByiG4yFadGA2wI613uYXorj6QEDlXFoUcuxfGyQYAjhhjXaITyVUR4NJOQKpGQoLYqPodMIhOJAC9VEQloAiuPHUdenrl73hFn5Iiy2TZxr8evU+sJ8IWLhJZa73hsujCxvFiQUUj8m+45O3UXozDp0hqJJHvUnMMBEUgG8RdypTWCySKpmRj5qPcxKKRkFpbKasATsbRGApCLOqi52wDFlHrR7Qu2GYL8w/JvE+/BvRQR1ELNU8dOkOhhQY/NA6hFXAzDC3Jfp+wF9M5fAAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "mongbel",
+        "name": "몽벨",
+        "full": "몽환의 벨트",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAjCAYAAAD8BaggAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARzSURBVFhHvZdhlaswEIWxgIVaWAu1gAUsYAELtVALWKiFWqiFvvuFuWEC7G7P+7E5576QyWTmYxLSfd137dZ9Wf2Jytyftkh6ka7SkMQYewVDn7a05vf12UFiwXXoL2+k5yU9H6B+avYJf8Tar1CJcWgYQ3nBYIgs7Pjo+a7+PGBqzIdfiSlNWvsa+8sjbH24bk3GukiOi3pv1byDmcPuN0S8wF4FNIm4D0Cm/oueeC/ZydMCxYIKg3OGGhVA/U39U/30gUbJ583QbP8rQIqmrlT4ZyAcEkwBkkhCZW7SXUvenyj8WWfQ2dVhLnpyngOFgyEMcpNLk+j9mqR501M29Gi1X6dYVMSVpoqlOpKmU8MQE6VCEs4VZJ/UJf9NGe4VgCqFwXjZX4FwmGVaQQJivlybRJPGCPuZPJ/XfHV9gXotTcXYziMUA4nqFBiD5IDa+02R8AwGeT6vMRRy1chFzshdWAzDZzriYBAvPgX6DzlOjpugOCIwNNUpZwYgL8pAWbo8DvJbZ52tzbHxCSC+xrVK+of9GwxDnxc5UE6OzyfKcDmmZR96GGAx0Lpd+pro86IzCPnv75e9yp2V1zhOjo09AbFtFWit0A4og8iHT5VEvj8ocf6pyGLO1wdr6mWaoRifVQixeD1D7xXKMLJzaxuGt2chSdtPVY1xiHkDuWpUdZFbjZ1gmMP/+MlDbqhw5nfskcaGAyxXylXB3lSF51ABQsBwNmMef9Yfgco9os/0/dKb6BKrpRXkCShJfJ7oGVd4kroKeYsMQ56IdQDatkxf2u0y1PvjMW2Bnv11DZjAhu7yvioZvW1sCX6KWbeHOH5Bw6Rj0WxZPdQ44AjQchmLGM8S84ZCJWmALdcVBhtSvBZm6AW93kGGseahQjWf/bUkjFsaIJ4NdeMnIaCeSk7gUQkMZhggsDNvSI+JawEIDM9eD4OBUD1DgOBsGG/hM7ZOf+4VEBLNCeqhnjF2xXo/xtWf5M95TYoMBWSCOZyhUiWpgULAFCkhcwTxtlnAIK0vAszJqCxxGBMXm+PQy9/nZ7tGeAhDA8UigyFvG3ZDZBCUYbzOW4SIS2Ne/txx3FFcGzKlhkFqoBDBEWVft6mFkm/ZHkCaysiOP4fZf5YwV8E2qG279g2jBBQO3LL194i/9HhTnnlLwxiA3lDeGp8fzgsyWL3rNihyHatEwxjy7eubd/Fd4+30wdX/HlYAjbEbCP8L/txdshmKZ28fforNOTqvkpsuu04Be5X9ooSDtqBsoyEsBVERyq39zHb7yb7d3AkK8Zyg1nvoh8akXlCl6vpBcPVcaVuegnwIVlXr74K/0zPGLlU4bLYzNhQV2gGxbd8CGYYLc9BgEtSNxNKiQIsm77LzA8o5K2KMXfPFD3893xDPgio/roZCn1aICTa0AEkjUKEZyYamM9lXcKzjj79Bz1R51PbW38wE8/2XlppilSpZeO8F8Jk9r0O9gvUC0r6310rAtBfjXzUSRmKqAQTi+e9h3EgcAqKAoLV13T9ZyukZHzxL7gAAAABJRU5ErkJggg=="
+      },
+      {
+        "key": "geogong",
+        "name": "거공",
+        "full": "거대한 공포",
+        "cat": "dark",
+        "icon": "data:image/png;base64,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"
+      },
+      {
+        "key": "gogeun",
+        "name": "고근",
+        "full": "고통의 근원",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAT5SURBVFhHxZcNEaw6DIWxUAtrAQtYwAIWsIAFLGABC1jAAhb6zpc2pcuyP3Nn3r2ZOdv/5DRJS7e5SowFwev/VCoyj1z+ibDqDr9LJuJk2iOKTyaVp1znWP0i9MS2bWM/pdJB28eZ+FEqIxDoMtrcV4R67nPv1cTi4/EwUL+Dk8vt95KVYqSPcVlVDkIhBOQxjYVZ9Uf2HuPuwdjPp2HmA80DQWixwxj4SiorkIFVZBBKM+hjIgaZsKkOiYJpGmUgxBA0LfUVooJtpLJhoDltgVpqXSVPRIm8YGRUFqUYkMeK5winjQ1DE9ftYWTkg9j1aq8jxHw9hEaBNdhAn63FbNf196Quk/MO8UaABGFazHFWQip0MjIsa9ql6hoLKieblUkVD+MljaNHWPDy0GoDfd/ZeiNxlWqxtFqIMCwF825WikyH+lfN22xZXOJ2kMzJQ9s+Wikd5qEM9LGZrCttDM92n0ghaTHKJi0K2moD3EMCnngYbLoIUQ5K6mHo4jwPcRIwpjl4Onv8urFlw0sfc0kKtJgw4ZmVXRB71YOUrcoiTogtVvybOE6JHG2Hn7ZdXqPUev3gbQu9e4iwTbdhSwsMHE8tsFgrbJtC00DuIHkhQGggcAfIgWVXOSaQtKzTOJuClGA5pLiTd01rYauTW51GRsC9kCCHtMh2ohCk3WrshcQdstd24aC+bq2SXOpjkBKzQwgdr6dNnZkQR2MWITxTi5xkp4c0ml8I1NiO1sp5MVIHYDPklZk6N+8wCqyjTK1zEh7CO+SOkVo3lGjIIK+LlBt/BwhQZlLgIHxPRp/l1kM1KU7XcRxr3DMZN/YLIOSkcv7knJpOo6/yiRQnKhzLMuqgsrMzFL/ghhChGzHzgdTbPLJThVfGsX8y9AsgXoM+1KtcKD2X1C5Pmiw2nzK1EiG7pYWj102LsnlpdTPpFhbcwDvURAAXHv2oV7n7tcGNrja2zHaW+5Bp0sq1j6KaDHADV1yJOJhPiXrN29M91dkNbkaf5ZmQixauKsyQE+FbA1DuJCALvO3GazJ3hPrhDIv6iMZEXfKdEAadTO0d6rXnmOckajLezvqMUNe9EDqoS0w3ZWpmUacRQlG6CBOY7F6qyTjov5K5EPr2Ib0/gRByUjUZ9xYKayL0UdZeuiGDTjv2H56u3wlB5AqM1GQcXwjxbkIKoXTFGOww0feOkO0EZRDAkJNxOKmajPd/8A5ihDhlIlE+rk4IHZTWclEnD3IbxBgluBKrwwk+kRH4x2FjJxneWvbeKl/8Ww/BFkVUAcZqYm7UDTto+5q8rnhGZUefe+eoCFGn7+0nBUIw1qdD75CTmBv2NqjJOaFMZNW3jPuFnQdOl+eOLt0wL027bU237U2r1wTX9SuhTATgQn/V8cjX46jEthg8jpOsQyQ2sG5hVjt75SST+zp9Ojr1d/qU2JxK/ymZDAnGM5MEIdYqg9waBhZBYtvDLGW9jC7bbq9C/ct47Hr7PBHk79E4pmsi9xG+GtZfeeb5Y5sJKVvxTC3Lpod9q12BXmRG7YzH+aTYExaAR0w5YeUTUH0GbsHcigxJf0voxUNKumGalHgihGf0CuDUkAuTCD7t2I0w7vV3beZnkEPXp0ghBEoOQeY4mnacmiBvBHmm1b+PTu2+V0keaCm7c9SGvsESXvgsmRSe8n8IRfKYj1v9f5fKaMHflab5D6H8y1Aktg/YAAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "keopo",
+        "name": "커포",
+        "full": "커맨더 포스 이어링",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAiCAYAAADVhWD8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASfSURBVFhHlZcBFaMwEERrAQtYiIVYiAUsYAELWMBCLdRCLZyF3vyFSQOFu5a+eaEhyf7sbkK4Ha9hGK/UNar14zjdpul+m9H8UPno0DKrnO+6v3fTOHdj038cpo5+R9WrNXAQA/RSasT/Wq/BswzmaVqSjCeBJIHoflHdXGSoqJ2V6SPR1wq4K5A6CykMSu2Ao7RI902LgBYNOE3jUgRUBKFW06RncykDmqRxUG+JX5bSUFYw9b8EaalpzGw0SoV4SE+kubyOGsd52kCWUsq9ZKmUCiQxFmOGBNKHZ/TnCEIDZg+EZRhAgPhjwyWnV9f1r5RSKOdSoWT0IQhpkPeGWf0A1IwmvJYFLU1JZS9P7mAMwuwRxh2WDxAgWhAD8B8gtatAuo9QSnhMNMDMCiU5tSSFVjBL14LgAcjpyAB0ZjaIuj9SGJjG/AHCfSt7SH0YS5J3yhBjyjMBJQDyK4AEt4Nh9nSMWW0CICCQQZapXHrFcr36PQXxLBGy0JrwkexzAG3e+YCphi0bsvq+f93n4QNGBj/auv8GE9J9hE0wM4keQOu28IY5DmRh/KgrmKOoV2LuxtOMA2ZTeEjawaCBxsquiPcZRKsWKIwA8A7rqg1I91E24DVk0qL/RGUPI8VK+QYIGPLnG+8gJ7TbbjBIe5H2wTL0BiFnWEmRMzQ2UNeRmG9dAdlDZ2qf7eDXULFagUmGYX/ZrSQaXwG1AuhMKb3DZ4hW9pSSV4ksP2wwbPnQVa+0+hUIiBYkxj0BsncEQwKTIgGzW0ld1+1E3f+AWgiSmj4V5AIG2Tta4jIx1TAlKkspGpAc+A2oBcHIB8x/vMPyVptsGMSBogJxf9QVEBBWa+Qb7+hZ1Jcy7GCI2/bgNyAgju+rb4EcKj2vYUK7pf0LEBDkzdE7H0D/htlteizvOCzN49rgDMgrBRnGXjkCDSWFaBtAJzAV+AATSQyIE5L/RyDq3QbjgLhkcAPZEPU2aJ3BaIm/D1dt43+JmZ4BeWDUAnF/BeV67vm6MAyvAza+OMltpbU2lnFAXLLkr4COMG39OplV1HM22mBqmDjl+UQXx8PtP6+ImtQtiN9PLVCrFqYNG1rHWEG4X2HWI0R75ESceX0ANxAJdgpkGJ5hFA+hFsZA9EP2okHicKVDuWF4P2EckKsvggpkKAsY79SGsico+Q8QnnCOWNjQmVgfevP6btpkCIENvZahPrDiQ0veik+NCoQ8mEHwEvf2EkYxDoQ9hTYAxBEUz2vGYxFQhcEzK1QZuqKDTiml14bETx9d8QHGqYxzLJuX8oiNbN030DjkGkLUgrWib4yTY0xA/A1VYShDanATRKe9pZebszSqmKUl53zXM53OSkBJryPUUW63lepXnjll3oNJ3lQE+M7mI25/Bg7J+K3vpY6mfVZZVI7StCoJLAnsDbUC4fpq1HpqAhwrH2q/AKG+g8LKBsvRpV4C2n/eAsKlxoirX9UnlVYGUhfhC0OCAIjwAVfPtgIYNKaalkIHweCNHcTuMogvGaslamEPItlZfcS93RIovSqdAs7Jm4Dk+T5s/HRtA13JiV8Nfavz63b7CyllCxQMM857AAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "changbaet",
+        "name": "창뱃",
+        "full": "창세의 뱃지",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAeCAYAAACmPacqAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOWSURBVFhHrZcBtas6EEWxgAUsYOFaqAUsXAtYwAIWsFALtYCF/LOHHDoF2t+33pt1zwKSkNk9k6S9zb+Itvkp9fbvo2uaklWbv4pe40fB/ClQ27YlqzZvMI4MQyJUH09BX+na8miHcm8/A9GX+wEYhqH8/Kj9CmZZlt0dJ0JXUE+QrizSLJhFUEcgQ0ztEorn6gYgXdedYaz7cg9x/9AgZKjb7RaibwPZYNpmg5nbm4DGPRkyxNhOIdoAsCNWRXmGYdZ1jSuJDcS9I4MOjT6hnjegmxLLHbWT0J/6CuTkyFVcAaH1sT0bBgVI2wSMgUjgpH3fh3JbdqSmfB+sBZIbyPcGiqvagQkQaR37J5BBVDaD2IXsyHFtXYYXJkmRA6BRJSjTI54NBEhZe5XsmRj9dlMABdjBIS/kmvI1Br1Ub19gXBYiQKwKZHcAya4AUjQNGrSgDWNXjjB9c9vuASkLL22dLpNLsjsisYWRgfZyVZHIIFEm5q5ABtkdqjCAPGaNByhgRn2KdQNiciLWjIAyCOUoC+fJE8gwR5Dy0Jj5FejoEACrzL8r/w7zUI7Si0Z/hiFizVASwwjkaxiBlPF3h8lryDCAzMo9SC+lMhCTW5QhIgEZZJ010031VZ9BBq2dTjJQBskQ1gnEARB6HvNajBdA6D4uUUZkkDEl+dHhB8Q7EC9gIE4gxNjrTa2JDIP9Ly4BhOTING4nKskW9WcQHKIduT36NI6T2DDkG7rDF3GAFO0aXY8wE9tW29dQKJfmoec9mUBwKEMwB/LXRoZx3hegdzBHIOsdCA4ZxBBHkAzDXNcwsoxOnt+58wmEZ4OU5fX8uXKFPAHztlTLlvSdO9+AxKnNLqtABpn0JXpyRflOIA46DBSDE9A3ICxq77J7/6tDZDuH/hjEEQM5PTXYDn0DghPeZZdAFYR5mZ88NeXnsDPIIMftm0EoRewyAQGQgaZGyaftl2Oet6b6HAyEfF2eIHOFuALxIkUBJCc+ATHvV87EmtFWY2AGAcAgefsuKuGiK2vCMhAAAIWAuc0BZodOW/oYdDLw6AoQiHuDeHEDM+v7Kv8gDyA5EUBVwBB2hzz/C2PiDGMZhIX93P6d1Mf/Tf5XBRkoIKwKk/PU1OeIQYf1kkWbho3ShAyFDFH7GDOSmNLksDPk+QhDMKAO6kmepbbfLzQk3UiepbYu5fg6Wknv75IBJ2kTXbbn9xBzWW+iaf4DtkwbsaMDbasAAAAASUVORK5CYII="
+      },
+      {
+        "key": "mados",
+        "name": "마도서",
+        "full": "저주받은 마도서",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAdCAYAAAC9pNwMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIDSURBVEhLrZYLtYMwEAVroRZqAQtYwEIsYAELWMACFmoBC7XAy5De10v4FNrmnDmE3WSHpHx62WrX63X8Fc+S7xuDq7IcQxW+ghpwSM4gJt37MI6P9iuGoR7rUI5lsSPv78OUlDSHIrPC493w9oojbZs3YkkZ9C1cGNLD4qHrx0dced6IOYzbom/bSYQQcdceFIeqMtZvmj2o4eK+q96Lmdg17XLVw2OxagdZWzczMSs9JaZQVVb/+MrTjuSrTOPI8ehIjPAj8VKQdmMe0wUmYS5m1afEFGTrHBfmuT0x/TrO2ZSviSkCLhXK7YldelosEXHw2J7YpcWtOCd2qfrgcoklEy49IU4F1yTqK06MopzTh1wKq1JaLvbiEnDet90sz2qZS75p4oWF+BjFnIvJHxLr6iX2vss1TmKkZVnMxOQ2t5nmYo4qrL7kWytG5kh2+DlOstfNlcvVl5SY5DlIPxa/Yqmvc2QuVoyjSw+K49tmei0un2P6QlL6e+ITr8yl2EWOchLreI/3gMR8Gg+LU4H0VaIvvLjHGec5/gicFjOxCfV0XEOStXhTp3m5eFdKkxiQ5/gqgZ9EINPn0cUmvaGYRHljQB1e/4U/RWKThkgVKdBEFi2OS3KxttI9dGOZtI68F0cKJvyCWAtZSc3I9lY/G0kGCSblqFiOzwNqiaxdLn+kCvdPkfqIEAAAAABJRU5ErkJggg=="
+      },
+      {
+        "key": "mitra",
+        "name": "미트라",
+        "full": "미트라의 분노",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAhCAYAAAC4JqlRAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUZSURBVFhHpZcNsdwwDISPQiiEQiiEQiiYQiiYQiiEQiiEQiiEgrufZPmc63VeO9WMap//drWSndfXv9gwDM3LOTNUqv+/lXOy5k8+juOrXAvgJVwkyr2Pn2tf5V6t4Z+/sgBXW5rdqztjcuZFooiEQAGe68LDSODHOjQi7I1+71qnprMePI9TuabUfB9n83UQCR24b7ncxyLQ06DP7OQgEUSsr7WQsbkukFBLaxzTWwcHJAAhch8COS9FfGthaSSmaSrzvMhFbBrLOg42Fh5K+Lj3zbTXFBRWBQ9V+CGcGrGBn2e5UpbauRFgXLst9+u6ylM5FhGeh7IsIrWIlBwSgC+aszoRMC3jgDdCTwICRPa8KwKkPMo1C/x2cMwI1Cj2fdP+tdw5lXtRVJtA16WktIq00ihnXTjEINWDc9abgH5AwOeucicB1MixezucQJVvy+Q1mwqzZOY2zLOA5FciFaN5gEMSFfLyTkfUw4MAKTD7Au4ED5O2HKgj31FBxLgZaleBJ0VPSiCAMqMiB7yPPsDVgi8CiszAKbzA3k9LBeDMGQGtSzO1ILs3pSKXrDRAwGzT9cwqThFRDqsKTqCP3q2vAR3sVe5TocSVBaI+zvy1jSWvVaVKYOsJqN030pNUD9wWrwXy78Z1rW3UgMCdhAbiKlpBVu/BkTfsPDZdVd0EpQFvVkmgxCICt/a8CVSr4GrBNlM6lTPkwaWIOX2xfYAr99e5mUurcuk24KecyM1EYjMSUkHXb+QKNlP0OhtMh4aJBikMmO/7bo8M4/io705SdZsBrshpbxUirgtaLhQQ+IOEXkxUsDR8EACLtmK4/MbMWplaHo6UlO9N+a2HngK8Atjy7k8yEV27UiYiZ6RD85YGKTfaI1bz32EZAXWchJkfmOaXro02GcjbONw/QhX4YR7ZKSIP023gOqYpMJxIDRxss8rMjWtD9VreIREKiIDlnCj1+DQiKLChAEX5rgPcFfCHqFlE35kdEuyCAJuRMZQ4BGIRihCAZtZ3kswd9DHtiZvwJCCMb0XoCjgBrs2uR4QCMgL2CZbdXLHFgFxqfUP0m8jPfXFwrTHrivBUEaf+LahYYDuBFr0TgDGFY59X1YI9PlUF2j07mEd7WAuxBq41q/ac2muvoc55KICHCuo4iU6BYdCV1EY2hwoPErJNY4Da9UWlMK1h7SVn76RgOOtBoNZAxTbzu2kkPAWbNvFZ5ZCLG6EcfyqRQ52IXK3/VkogoDN2yb/rjCUICAMsMB1apgEam8TIFwRQwL5qukpEdCnSFTIYMuu99w+PE2CONUj//hjpr6Kk29ARAKtiPqyrBb8JJpvucKSCW8HhkAGU7//CK6k+ETPHmpCevTln7a+kdfZv0Vd7f6+NxJuAF6SiEJARsai0Vu9AI6k+Y6EYsvvV05dQf77RxyzNMrDAdGi3RsDbqsLLAXDqYp34W29xUEXXCFj/pb9+ZksdzriT8HM5MzD42wBMh3YzdiwIlkFC/xOx/OEcyFp3wB2AfoyzZtYYzm83P4uzAf+WBpdeBWKM1TcitSi/GXtY6wQC6IvVqic4V0Nk4g3orIH37mr4hkaK35UY+2wvZmO+NgD5Tf/zXNbWvc0aQ9vIYYCq7Q8I+XoSZhWcOdbEelsbZ8l7DDAdWqYBmgZOy2Y7oEYUzlz8gRnz0e/3xe9w21NJgAXgN4vJH53Dog9YP/cX/qMhCU9VOI/2p3PQt36/D+es8A97vX4BLThbV5HjdNQAAAAASUVORK5CYII="
+      },
+      {
+        "key": "comp",
+        "name": "컴언컨",
+        "full": "컴플리트 언더컨트롤 (컴언컨)",
+        "cat": "dark",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAhCAYAAABTERJSAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQVSURBVFhHtZZhueIwEEWxgAUsYAELtVALtVALWKgFLGABC1jo3jP0DtMQ9u37sfm+S5NJOnOYSdoealv2OkmDNBUxxp7r/ksrAQxx03BthX2bTyg3j1v9qpUbCXBVNwI/LpfUcjqtk+Q51m3r6/32AexHFr8pWzEmiAHot1qOh3U4Hl/9T6D00ZnnCmC35NG2QTpxFujLRklw+LDCvgfC6c7Hcj6v0zF9OPBH2VkvvYG2zsBkA8LCC1fGmw24BNpsQBIwghlEDj0fV+SMd+IEkP9ROGJRWZAg621Zb5ez53YwrXog7DX7tnpAu6xsE/x7AMNukPldloCxmH9O426NYaIvW/Ed99tHAzQAM3liM5LytBOogIToA9GCVJjMjoJ5f1nykeWucX+EcaBjcdjLhlXL1Ip7uJe+/Me1hYlyFKPLFDAIkOv1uk7TtF60jnGF01pST93Txjxrx3GMsUFqplEL09vAmUYg0DAMKYKcdWqet8HrgQkfzBkYkJPKRPAKQkZZG/e+90zAZHaorSeRIXCKCM4VG/3hsa7P5b0eCMaGnec51gLQgijm69qBITtxjAHyYx+YBFGQCC4Igq3r/a3nq3xec59PCYPdQGgLnDCOpXGcpg8g1GbFQAbwvrEAQoAAgLAbCFEy/DhGAYl9qn7CGChqX2FqNhycoIfnYz1N8w4AIIJi81qA/IdYg/9aAcWMV0q2DQbFKTKM94ZBztdbQFxlQR4j+gY6KoEVqAr/BeT9OnDbQBKGYwwMzl2ecPR8BSUjaF6fcTWUYZwt9o7F/WQN/0ixEgRF82CbiDL5mRLONxACkA1DuBmIOUMA9DcYxUG8/76C5AY2DGUyjDNQQdywOWOGAayCcA3fnRKhDxCfe2Da/eK9QsC2OTMuFfeyb5bx8AFDjO6e4UeKh15dhPI4syHl7DdlAqYHYjVAr9Okn9wn5XWQnwk4MRBBCPhtAzNnkG8lwncn3us5o5/ei3JYKIvGOCfduSG3U0Ngg9W+YbinBdn8+9u3Bfr6PcNibooMkZmaHcQ/B4qsuDQGcUZaGPmrG/Yj7jcY7DHnDY1DA1WoCvFDefxpkr6x/ytMppJgOPZbmgAAGQAxD8i38uiozrpmk2/GP8LsvvZRgOhp7ADIgTkx2OtcBXHm6CtQvAy5Cu6OrYWJDcwx80SVv9B6QD66Vcz7KQvEsiz5pgZA6bhWEG+D4NAP5YgHnoFikcbY6hdaDUS/p/ruAQYQgGyzGpDY2MDsgKpkiFLVLzSkXOdaAMhIhVCqb3WNRXD/Wdu0aJEoW4BUII7zrIlZ6RwvepFpCvnmUWKPhRQwNqG1jZljXUi2SR1Kkw9SpPFdGiUtKc1AnXaUWGydOwK2Z6/3nZStM3+QPwqE+thLOxz+AK2Zp+AP59dPAAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "jukmaeng",
+        "name": "죽음의 맹세",
+        "full": "죽음의 맹세 (죽맹)",
+        "cat": "light",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAnCAYAAACFSPFPAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAZPSURBVFhHpZcLEewqEERjAQtYwEIsxEIsxAIWYgELWIgFLGCB1z3DEJLdvXVvPap6s+Q3J81vWP53adcs99L7uupPxeX8U38szyAMvkI7dEBbr/uuAedjXMK2PzTKNwjTz/IJwuCJV0TtKlCGTsjg/HJlBxgHAOoJMwV2kIdCP7L+gAqlDeHFbxDe1LbWms+XAs1q1wXFpeTVpTP4ffczkJQejIE36Fy2rfDY6wNoAvHQGmoz6x8gLAbkQ2hh3Zo/jhuqwpqcjgVvnoGk9GB0ggCVD/DY6zxvMK6DbEu6GmDYHyhpGgbm8ZczhHJn1HrBV+a0o06YD2cCHZEbTeoQm8xAdpdLxTESyNVKkMh713jqM+2Sj6F8WO9zj/MKDaATCmiyhZLSYb47c+HLS/G+NECVSkd49ArCUSMfMAJY4B78G9B0jn2ITTxG2bJkvC8XwFz48pzgCEHScuGrr3IAZnelrnDjEGdqO5ZaCCL9hK4QZk1Jg9TKQB3yAcOR9QaKEPseaoRJzUGBXy3KJUEnQHhVHyJQrUEceYE479uK/rDmLPe60hTmM3Cy536602G0UxYMFwJdVV40+kIBYC1b1wAhhMCc+H/1Tpvxjornv8PQibdrnIPUnQ6zEyJiJAwg3DjBVCgDRNyaQUKM6swMc8EdAqH+gmHgPvoe5wOE6nAGtQ5kMNt+PIFwZF3Oz67gP4c0r6NvCRCbS3T04axNQhgZgRMMm1SbChCUh+I3dxjYHuTRQLSOjju5kvAsJe50GVTv2FwafjdVh1F3citvdwzgG4jBmCssAoNmokPi0gUI1F9A0txyXWF4bsBQKzSa6ps7fwPDoObQgGFAk/YRgeHz/RxhwtOZpM6wzO6EDmMvnEHECZwjxFzMIXkez/qkQ7/DyIh0pZ+rgKllwIw+Q0dY3u5QDP6vIHL/DaIr95hvujMTzMdosjIDBTxokqENGQyPVvhf+oeBQK5qHUEJsuP4WFwB8oA5DMRkhf95zTXkDBg1hBhBcI4vm/uJvJyBCLxh+A8QzFE6aXIW58r4Zxi68AuGjgiQgfiuDjSL5wki91o6UUuEvATtMJyn+rWPZpLOa0BWzBUDGRCzeB2TH/KSB8zkSoHoioPojHbgJ0wf2hnDOjckLhgxL4fMlTcIA8+Sl3YQQtCRCYZrGx0hDKFk0hswRbIDwLCjZ6zauYp1gbMpAExhxbCcQN7BTbzG4U9HTKOJLJjq0PsHSIE2CMsB86lc/YCBK0wRVTfIG0KaEE0jkpffwIQarnDFv8qGRA07A7hTXv2FCzDyJUyOqN4wQsyFTzreyw15ELKCl+A8gCGeFwjMJ4QYIFctAIhI1vblOCKADtRlWDt8bL8HuVMNCsOfqzqIdJqrAOgNwv9WHiDsuJih5cVv4X3IIJEh5thzarokMYKs5u4rjAHtkK6oCDBAHB7qTWIQM8hJQAbPmsOMJmDTH1G2P1JHSotnCrYpzZ8cOQMGTYhHEXAGYgfTfINJEwH4H32HL3B7fILgSJDQU84vMNJEtzNYBpjY850Gw+6h3URhTJgrcBKJTrdSHgIIg9IdazqCsAxHNPAb5FpOTP3xXPHeDX0GuTVg6Ao+tIMUCKkLWuUF4/y2r9j9bS4l7AxoFduWzcWsjv0HR7T1DCFwGvwJc2L92Y59wYq67Die2CelnorergAQ/UWnlwHDLWZwzmccsSsP15KTJkCAYcAVENY8ch7/pfkYmFkdjgOEQQ88v8ENKmYswtY8Ojjo0HKiS5zXvavsfwizQtpf9j1hlycwMwi1YyTxvLg0XPmAYSB0VqSXPPIcxD33BJJdRH86zq8wtzMeziR1ZkfnZGA2jYGsaPPJFQTlThAwGH0DaBI+ThyWpqEURDf/23Fv/vnTJUB+3VYX445mkslphhD1XcKYW9gpT/SxpDmKAvVJk/9td0BJzlTRNJiRjxRmEGqGMSDwJkzbGAn2EkrzEUzdusjZsMd0gFmVnRCTZl9SPiQQzCQbswMPGOf3U2JNsT9gFgSkuLpylUVWJnkI99e2o5RlQ8R1RmduDk2KQJg3GkbOEHKlphCarkimAJjP2B8F00MXgZgMmVhXSF1l977Acea2NY5AmKskMPbvcnxADP1VuWEgcektB5BbNnsrTNcr8KyfZVn+AzIklLcCz2fLAAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "geunwon",
+        "name": "근원의 속삭임",
+        "full": "근원의 속삭임",
+        "cat": "light",
+        "icon": "data:image/png;base64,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"
+      },
+      {
+        "key": "bulmyeol",
+        "name": "불멸의 유산",
+        "full": "불멸의 유산",
+        "cat": "light",
+        "icon": "data:image/png;base64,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"
+      },
+      {
+        "key": "hwanghol",
+        "name": "황홀한 악몽",
+        "full": "황홀한 악몽",
+        "cat": "light",
+        "icon": "data:image/png;base64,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"
+      },
+      {
+        "key": "gaenring",
+        "name": "가엔링",
+        "full": "여명의 가디언 엔젤 링",
+        "cat": "etc",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAN+SURBVFhHrZcNkeswDIRL4SiUQimEQiiEQiiEQimUQiiEQimUgp8+ResqbtL23dzO7NiW9bOW3fbu9FvMj/6IXdDXfw4lbrgpGvNb8HdiHmWqbKGEkVwF2qK+NvcCZS+lnMSvECKKhCjYkmURuXBb1NeP5bwRYiQPMPMXUDdgKUOwkLCKMLdahJGi5X5xW12vFVshzq/xFDCMBJIkkj0Ll2dhREyXH7cvFnYkJINt8RBPEYP5DeOeCBVu5wiRyCwCZpgT7BkPEUIgYjbduN/OXphRnchzCcKXmIj1vCAEiHNeb5DfBwkikYvQ6SnMyVtKEL7ERKznSYcjEZ1ABGB87UwIIdGLEE6LEIq+Iq5lRwgIEZsOGN93hOAYSVSFcGJGtT5TYI5/xHkugBDmGtl/lHliDFZfhwyxSUIXITb3X6n9WHtifHWwRBXexIfNUhiYBN2RxJB2q+UaRfwaqpDnMjF0V588zwtzjpSn2xXhj89OJVZbiNFV5UQxap6veCNA4N3l+EMRuZiovbzO+1CJc06oQyGgFWGs11KDsghsmdgkpl5ZQpN8zRfXS3F93Bs/1/BJBHuZ9YTZH6S4lK/U7xk+/upI+L0XcqQ46L5Q/hQhpilQhSinuuKCopvh6zW+EgIYg9UfESSXiCa2isFeuxKCkt+ekDXoxSnAPGzun6lTQvblo5y6msbH88OvhECgedi9GFxj1yI5frWvOY86AR2x+ChGYB7EXuNofXtiRuXLD1b7EW9LA5MwvBUCBa3TN+dTTLoivbksYvd9ACbBr8TwjZmo35QXMTo5AiD2t1cDwvAi5I2YERGA8V5G9j02U8XbK8u5NpAxHD6JsZ/xZ0cM2zjrBgKYZ0Z8eyDbaqDNcAwx6x03Ym6PMnhCOnF7dGbo+hqThMg/6IcwuzpqHFluoRPCCNoVA9mz4htix0ePFdt16XrRbD9Ghx1gMhE7KgxZCOvbPZ3SxOwJysTOe1A3rPg8XC8Uowv2H58LvBjPxirqBQhp8DPdLoMJmm3uycvDHp5RgjIRMdvf3vhNc3fvhzOHQEjmYKQ7CDoWk4ATyrthPE/XuVuMd1tvBGVqb5ov9244I35aloUYTgh/LQRn2tr34/kKW0GZ2NnHz9YUVFGRXJ+vZgfqingZ7c4h13WzN+BkbtQefk0cJJf4N7Bi+ohvaGJ8D/4/Tqd/0GXfUHCaQU4AAAAASUVORK5CYII="
+      },
+      {
+        "key": "twalma",
+        "name": "트왈마",
+        "full": "트와일라이트 마크",
+        "cat": "etc",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAYAAADwbH0HAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGjSURBVEhLvZYLdYNQEERjAQu1UAu1EAvxFAuxEAuxEAtYSLlvs2XYLJ/lcDrnTCnsMJdHfpym6vBr+JO6G2Y4m32a3F92Va/n83m46bX6ebXg/X5fdNfZqrJZ9PV6PQZMxqJNaUZ9OLi9G/4TjMnhbBa9Ch5eN7wJXHFpxYTP5/MhW0yv1c/rhbjSy+VyyLYEZtW47/vJvipm5gScXqtP9GVu4W3Q/uM48ry7BN6y0sfjc6U+U5fAyE9UTQunYJ2py7caq7QM3W7jXGfRq2D/JvIilRbZvoH9dZ4zWgW/1cKqWIS4zYDZ6lzt2gXOiwzKoTm4qgyORWwc6u9otg7n/whFJbABrcxh7tjNvs7tIuwjSc8O8JTAhSytmLnKO8rgqHEFBiPi0CiHlsFRDh3LxpVGac6yO8ERiv0Wz91e9S5wBnUDVmUZXAYvQZHe5iyDUQm8BkV8ZFCWwa4SOCvCqi0XhwTMz8GsWjgWAcGqmHFHCfh7cArnYDuZ8FGWZ65FMEMP1j08Hg8l2Yyf+xTqYvh+JmjmQqJ/kmNYz8N0uYNOp1+QAFeREArpqQAAAABJRU5ErkJggg=="
+      },
+      {
+        "key": "estella",
+        "name": "에스텔라",
+        "full": "에스텔라 이어링",
+        "cat": "etc",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAfCAYAAACGVs+MAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANLSURBVFhHjZYBtesgEERroRZqoRZqoRZiIRZqIRa+hWchFmIhFvh7FwY2hLy+OWcOYYGdYSFpbyClJP4EeiwipbnnvY9F9GORFRJCdHrc0vOeSV9jQkiA8NP4Lm01EqFY4cFsRRFx8QzLtz2HJkICRGcm5Nb7cbwn4o/SeqyC5EY3sP2zOY6RiUMy23mEV0LJDzst/ZK4mah4v99pXdfkFTBRTPCs4zCMDLyMHwatVQWIF7EsEniKV2AgY6sm1im3AwNKhCAm4h0oY+DSRO1XYGDfl7TMU9q2bAJh6EaygcKd1lAFRiKdeFzfKllhBtzEzzKnfVv8OOIiTGBqft7Siwq5iYMALPM9dhDXcXp18zweirqhGHATMmL0SSzwhRyLhcKRSKzOOR5XM6X1+/o4zDkgmLghjgnMxMsJqIaOx9AEDBojBnmOa7nclwYiihE/jn3ffFFvQsmIs7M+Dv2V7sSh4e8GACZGlXAB+170Boj9snMXh5eQgd5Ev6soqD7P3g6qZfguDoqBaqQ30VciG8jCI4O9gRPabT5SBrafTzWRE513SWwkTvy4+7NO7Bw+KrEK+kDBuLMs+Ez/9pSWZUPIx7kXkGetM5iJs44eCFrGNoi4XT5YEuTdNWRxCQOMXM2bX+TY7Ct3/AkP4qCZ0O6hzp8diVSANota6m13M9p5ZD4GFz/9hPtujaMKmHA+e4FEOlsS6xVsR9DitMxtd2D8Ey4DMiFWE5CLaDsoyfKFk3gzom9CHI+X0Hd8WQGIMMHDGdVK2DFwF67EVRn1VYFmwn/ETvmjAYInhxj4TVwiUbA3EaqATq0w1APB0xlNUxaXgdHucnt892VOz82As4rD2DlVYLOLi/CVOIkZAxLKYtFEPyYT5atYxGG9A5/PZBZa6SWucortG9FEgMbb2lahMsdN9AbEO6XfVl7BZiAuRhj4/bA+cxgjnteZ94ujOxkYwV89S8TrR1IWifu+rzblxRxaSCzGWcubgwmvkH2yMREN2NxL3I0PEon2W1BhY3ZznJ8BZ+bz44UJ/lnpmMRvBlzcyM7exl5s+UKfF81rA6rSX3b/NMrAVCgjv1FzIWtFcpGTjZH/K1QFkcU9lbRnXAfJJQ5wu/0H5ZCbGtUf948AAAAASUVORK5CYII="
+      },
+      {
+        "key": "devpen",
+        "name": "데브펜",
+        "full": "데이브레이크 펜던트",
+        "cat": "etc",
+        "icon": "data:image/png;base64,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"
+      },
+      {
+        "key": "etherbox",
+        "name": "에테르넬 상자",
+        "full": "에테르넬 방어구 상자",
+        "cat": "etc",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAaCAYAAABPY4eKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMZSURBVEhLtZUB0eMgEIVr4bdQC7UQC7FQC7EQC7GABSxgAQtY4N63sClJ097dzN3OvCFtYb+3C6G3L1H/k76GTSrpWXOYasqlxpR/K+ZdyfOE593U819GrWWxBaVUCxKPMcU25ty+Z0TneZkEyuXQLSTTJwMN3KGEJ0xJC7fNwPcl1Z9HsM/Lspiu4OTyioHyO+IZVkO2sMm0aQxPSHIMFDk7g4kz2AroVa9b3MGus4FDqy1KqjmubRQ4xWDPJcWawtY+13Ye3uJD1Vdwm3yuusZJ36vP4aG+CxSetW4yuOp7jVXGMHF03OND1UBdb3DylJwaePtpiRhRZt5JMlLipjXZtsTW4+UEH6FoWcI1vCaq6UfaQ5/LcqvpeVQzoM4E7X3UYc2ahwFtocO/gI9wlK3FSjhUXtZWPQZcNT6aATqySja33Qu+34CuwNO0HOG0h0U1ztbOGgW0PW9QYKZuwp7r2p5zO3yY8Dxn+Aie5/UIL6q2hLmWTXC1M5M03LUNk46AkkqFSkcDOv2taoFloGwPA49whzr4Dd4qphKFEgCnpQBaZTKkKq3SbmCvnm0Crj2vbE+aLd8yN+AIvYQzkcrrpkpJULUNqtSg7D0QpM/AzRQm6AwnjOp7B4pykO8xzW9Q1wgn7GSGdVO7BRF8e3T4CO1Vm6gcICOVdxNhXWuIbY+vwOgNbsEecoE4nFZjoJvwLTATgDlo7cVuz3SNHGQQHMgVXImu4LoquVJ3OInbXiOv3kx41YwmtkuRmPuCXxm4rtwq0OvFq9YN7ECH6gzsl4y/Yh6cj1PlI5yDyAivYVvYAgvayAnm5uoGXIFDaAAZZKRijwFMjHDa7AZgNeQr+pIeu4HWgV3svV+9jFxIvKa6H0YwAZxKx+rhNNwx7Fo8BAbYAs4Ah5DLxzRU7kYuYqyc/F0fY7/fX9JVqf/yrP/wHCUb9S8mQzy/z38JODm7HtJd+pE+xrjgX2jpekqzhImPBvgBh5PEZF+8dm2/kc8b9VdwJjicRchNfJPPdZCLXH/UdsKrd7HwLE941rgOkct1itvtF0XcJzyNaOS6AAAAAElFTkSuQmCC"
+      },
+      {
+        "key": "lifegem",
+        "name": "생명의 연마석",
+        "full": "생명의 연마석",
+        "cat": "etc",
+        "icon": "data:image/png;base64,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"
+      }
+    ];
+    const DROP_ITEM_BY_KEY = {};
+    DROP_ITEMS.forEach(it => { DROP_ITEM_BY_KEY[it.key] = it; });
+
+    let dropParty = loadDropParty();
+    let dropLogs = loadDropLogs();
+    let dropTab = "dark";
+    let selectedDropKey = "rukon";
+    let dropCustomName = "";
+    let dropFee = localStorage.getItem(DROP_FEE_KEY) === "0.03" ? 0.03 : 0.05;
+    let pendingDropMemberDelId = null;
+    let dropCalUsesCustom = false;
+
+    function loadDropParty() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DROP_PARTY_KEY) || "[]");
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(m => m && m.id && m.name).map(m => ({
+          id: String(m.id),
+          name: String(m.name),
+          level: (m.level !== undefined && m.level !== null && m.level !== "") ? m.level : null,
+          job: m.job || "",
+          world: m.world || "",
+          image: m.image || "",
+          ocid: m.ocid || "",
+          balance: Math.max(0, Math.round(Number(m.balance) || 0)),
+          isMe: !!m.isMe,
+          include: m.include !== false
+        }));
+      } catch (_) { return []; }
+    }
+
+    function loadDropLogs() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(DROP_LOGS_KEY) || "[]");
+        if (!Array.isArray(raw)) return [];
+        return raw.filter(x => x && x.id).slice(0, 80);
+      } catch (_) { return []; }
+    }
+
+    // mini-app state hooks: party & drop logs live in localStorage and are re-readable from here
+    function syncSave() {
+      try {
+        localStorage.setItem(DROP_PARTY_KEY, JSON.stringify(dropParty));
+        localStorage.setItem(DROP_LOGS_KEY, JSON.stringify(dropLogs.slice(0, 80)));
+        localStorage.setItem(DROP_FEE_KEY, String(dropFee));
+      } catch (_) {}
+    }
+
+    function applyState() {
+      dropParty = loadDropParty();
+      dropLogs = loadDropLogs();
+      dropFee = localStorage.getItem(DROP_FEE_KEY) === "0.03" ? 0.03 : 0.05;
+      if (!DROP_ITEM_BY_KEY[selectedDropKey]) selectedDropKey = "rukon";
+      pendingDropMemberDelId = null;
+      renderDropTabs();
+      renderDropChips();
+      updateDropPicked();
+      syncDropFeeUI();
+      renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      syncDropCalRow();
+      updateDropCalc();
+    }
+    window.syncSave = syncSave;
+    window.applyState = applyState;
+    window.addEventListener("storage", e => {
+      if (e.key === DROP_PARTY_KEY || e.key === DROP_LOGS_KEY || e.key === DROP_FEE_KEY) applyState();
+    });
+
+    function showDropMsg(id, html, kind) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!html) {
+        el.textContent = "";
+        el.className = "drop-msg";
+        el.style.display = "none";
+        return;
+      }
+      el.className = "drop-msg " + (kind || "warn");
+      el.innerHTML = html;
+      el.style.display = "block";
+    }
+
+    function getDropSelectedName() {
+      if (dropCustomName) return dropCustomName;
+      const it = DROP_ITEM_BY_KEY[selectedDropKey] || DROP_ITEMS[0];
+      return it.full || it.name;
+    }
+
+    function updateDropPicked() {
+      const it = DROP_ITEM_BY_KEY[selectedDropKey] || DROP_ITEMS[0];
+      const custom = dropCustomName.trim();
+      const iconEl = document.getElementById("dropPickedIcon");
+      const nameEl = document.getElementById("dropPickedName");
+      if (!iconEl || !nameEl) return;
+      if (custom) {
+        iconEl.style.display = "none";
+        iconEl.removeAttribute("src");
+        nameEl.textContent = custom;
+      } else {
+        iconEl.src = it.icon;
+        iconEl.style.display = "block";
+        nameEl.textContent = it.full || it.name;
+      }
+    }
+
+    function renderDropTabs() {
+      document.querySelectorAll("#dropTabs .drop-tab").forEach(btn => {
+        const active = btn.dataset.dropcat === dropTab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    function renderDropChips() {
+      const wrap = document.getElementById("dropChips");
+      if (!wrap) return;
+      const list = DROP_ITEMS.filter(it => it.cat === dropTab);
+      wrap.innerHTML = list.map(it => {
+        const active = !dropCustomName && it.key === selectedDropKey;
+        return `<button type="button" class="drop-chip ${active ? "active" : ""}" data-dropitem="${it.key}" title="${escapeHtml(it.full || it.name)}"><img class="drop-ico" src="${it.icon}" alt="" draggable="false"><span>${escapeHtml(it.name)}</span></button>`;
+      }).join("");
+    }
+
+    function syncDropChipActive() {
+      document.querySelectorAll("#dropChips .drop-chip").forEach(btn => {
+        btn.classList.toggle("active", !dropCustomName && btn.dataset.dropitem === selectedDropKey);
+      });
+    }
+
+    function dropAvatarHtml(m) {
+      const initial = escapeHtml(String(m.name || "?").slice(0, 1));
+      if (m.image) {
+        return `<div class="dm-avatar-wrap"><img class="dm-avatar" src="${charImgSrc(m.image)}" alt="${escapeHtml(m.name)} 캐릭터" onerror="this.style.display='none';this.parentElement.classList.add('no-img');"><span class="dm-avatar-fallback">${initial}</span></div>`;
+      }
+      return `<div class="dm-avatar-wrap no-img"><span class="dm-avatar-fallback">${initial}</span></div>`;
+    }
+
+    function renderDropParty() {
+      const listEl = document.getElementById("partyList");
+      const countEl = document.getElementById("dropPartyCount");
+      if (!listEl) return;
+      if (countEl) countEl.textContent = `파티 ${dropParty.length}명`;
+      if (!dropParty.length) {
+        listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
+        renderDropParticipants();
+        renderDropCalOptions();
+        updateDropCalc();
+        return;
+      }
+      listEl.innerHTML = dropParty.map(m => {
+        const metaParts = [];
+        if (m.level !== null && m.level !== undefined && m.level !== "") metaParts.push(`Lv.${m.level}`);
+        if (m.job) metaParts.push(m.job);
+        if (m.world) metaParts.push(m.world);
+        const meta = metaParts.length ? metaParts.join(" · ") : "직접 추가";
+        const isConfirm = pendingDropMemberDelId === m.id;
+        return `
+          <div class="drop-member ${m.isMe ? "is-me" : ""}">
+            <div class="drop-member-top">
+              ${dropAvatarHtml(m)}
+              <div class="dm-info">
+                <div class="dm-name">${escapeHtml(m.name)}</div>
+                <div class="dm-meta">${escapeHtml(meta)}</div>
+              </div>
+              <button type="button" class="dm-me-btn ${m.isMe ? "active" : ""}" data-dropme="${escapeHtml(m.id)}" aria-pressed="${m.isMe ? "true" : "false"}" title="내 캐릭터로 표시">${m.isMe ? "★ 내 캐릭" : "내 캐릭"}</button>
+              <button type="button" class="dm-remove ${isConfirm ? "confirm" : ""}" data-dropdelmember="${escapeHtml(m.id)}" aria-label="${escapeHtml(m.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
+            </div>
+            <div class="drop-member-bottom">
+              <span class="dm-balance">현재 미정산 <b>${fmtMeso(m.balance)}</b></span>
+              <button type="button" class="dm-settle-btn" data-dropsettle="${escapeHtml(m.id)}">정산 완료</button>
+            </div>
+          </div>`;
+      }).join("");
+      renderDropParticipants();
+      renderDropCalOptions();
+      updateDropCalc();
+    }
+
+    function renderDropParticipants() {
+      const el = document.getElementById("dropParticipantList");
+      const hint = document.getElementById("dropParticipantHint");
+      if (!el) return;
+      if (!dropParty.length) {
+        el.innerHTML = `<div class="drop-empty" style="padding:7px 6px; text-align:left;">파티원을 추가하면 여기에 참여 체크박스가 생겨요.</div>`;
+        if (hint) hint.textContent = "";
+        return;
+      }
+      const checkedCount = dropParty.filter(m => m.include !== false).length;
+      if (hint) hint.textContent = checkedCount === dropParty.length ? "모두 체크됨" : `${checkedCount}/${dropParty.length}명 참여`;
+      el.innerHTML = dropParty.map(m => {
+        const checked = m.include !== false;
+        return `<label class="drop-part-row ${checked ? "checked" : ""}">
+          <input type="checkbox" data-droppart="${escapeHtml(m.id)}" ${checked ? "checked" : ""} />
+          <span class="drop-part-name">${escapeHtml(m.name)}${m.isMe ? ` <span class="drop-me-tag">내 캐릭</span>` : ""}</span>
+          <span class="drop-part-bal">${fmtMeso(m.balance)}</span>
+        </label>`;
+      }).join("");
+    }
+
+    function renderDropCalOptions() {
+      const sel = document.getElementById("dropCalMember");
+      const customInp = document.getElementById("dropCalCustom");
+      if (!sel || !customInp) return;
+      const participants = dropParty.filter(m => m.include !== false);
+      const prev = sel.value;
+      const prevValid = prev && (
+        prev === "custom"
+          ? customInp.value.trim() !== ""
+          : participants.some(m => "member:" + m.id === prev)
+      );
+      let html = participants.map(m => `<option value="member:${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.isMe ? " (내 캐릭)" : ""}</option>`).join("");
+      html += `<option value="custom">직접 입력</option>`;
+      sel.innerHTML = html;
+      let desired = prevValid ? prev : "";
+      if (!desired) {
+        const me = participants.find(m => m.isMe);
+        desired = me ? "member:" + me.id : (participants.length ? "member:" + participants[0].id : "custom");
+      }
+      sel.value = desired;
+      if (!sel.value) sel.value = "custom";
+      dropCalUsesCustom = sel.value === "custom";
+      customInp.style.display = dropCalUsesCustom ? "block" : "none";
+    }
+
+    function syncDropCalRow() {
+      const checked = document.getElementById("dropCalCheck");
+      const row = document.getElementById("dropCalShareRow");
+      if (!checked || !row) return;
+      row.classList.toggle("show", checked.checked);
+    }
+
+    function syncDropFeeUI() {
+      document.querySelectorAll("#dropFeeSeg .drop-seg-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.dropfee) === dropFee);
+      });
+    }
+
+    function getDropPriceMan() {
+      const eok = Number(document.getElementById("dropPriceEok").value) || 0;
+      const man = Number(document.getElementById("dropPriceMan").value) || 0;
+      return Math.max(0, Math.round(eok * 10000 + man));
+    }
+
+    function updateDropCalc() {
+      const priceMan = getDropPriceMan();
+      const received = Math.floor(priceMan * (1 - dropFee));
+      const receivedEl = document.getElementById("dropReceived");
+      if (receivedEl) receivedEl.textContent = fmtMeso(received);
+      const participants = dropParty.filter(m => m.include !== false);
+      const count = participants.length;
+      const perPerson = count > 0 ? Math.floor(received / count) : 0;
+      const cntEl = document.getElementById("dropSplitCount");
+      const perEl = document.getElementById("dropSplitPer");
+      if (cntEl) cntEl.textContent = `선택 ${count}명`;
+      if (perEl) perEl.textContent = `1인당 ${fmtMeso(perPerson)}`;
+    }
+
+    function pushDropMember(data) {
+      const name = String(data.name || "").trim();
+      if (!name) return null;
+      if (dropParty.some(m => m.name === name)) return null;
+      const m = {
+        id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name,
+        level: (data.level !== undefined && data.level !== null && data.level !== "") ? data.level : null,
+        job: data.job || "",
+        world: data.world || "",
+        image: data.image || "",
+        ocid: data.ocid || "",
+        balance: 0,
+        isMe: false,
+        include: true
+      };
+      dropParty.push(m);
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      updateDropCalc();
+      return m;
+    }
+
+    async function addDropPartyMember(manual) {
+      const input = document.getElementById("partyNameInput");
+      const btn = document.getElementById("partyAddBtn");
+      if (!input || !btn) return;
+      const name = input.value.trim();
+      if (!name) {
+        showDropMsg("partyAddMsg", "파티원 닉네임을 입력해 주세요!", "warn");
+        input.focus();
+        return;
+      }
+      if (dropParty.some(m => m.name === name)) {
+        showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
+        return;
+      }
+      if (manual) {
+        pushDropMember({ name, level: null, job: "", world: "", image: "" });
+        input.value = "";
+        showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(name)}</b> 파티원을 직접 추가했어요!`, "ok");
+        return;
+      }
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "조회 중…";
+      showDropMsg("partyAddMsg", "", "");
+      try {
+        const res = await fetch("api/maple?name=" + encodeURIComponent(name));
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data) {
+          showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. 아래 <b>API 없이 직접 추가</b>를 누르면 닉네임만으로도 추가돼요!", "warn");
+          return;
+        }
+        if (data.ok === false) {
+          if (data.error === "NEXON_API_KEY_NOT_SET") {
+            showDropMsg("partyAddMsg", "🔑 아직 넥슨 오픈API 키가 없어 자동 조회가 꺼져 있어요.<br>아래 <b>API 없이 직접 추가</b>를 누르면 닉네임만으로 저장할 수 있어요!", "info");
+          } else if (data.error === "CHARACTER_NOT_FOUND") {
+            showDropMsg("partyAddMsg", `🔍 <b>${escapeHtml(name)}</b> 캐릭터를 찾을 수 없어요. 닉네임을 확인하거나 <b>직접 추가</b>해 주세요!`, "warn");
+          } else {
+            showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. <b>API 없이 직접 추가</b>로도 넣을 수 있어요!", "warn");
+          }
+          return;
+        }
+        const c = data.character || {};
+        const cname = String(c.name || c.character_name || name).trim();
+        const added = pushDropMember({
+          name: cname,
+          level: (c.level !== undefined && c.level !== null) ? c.level : ((c.character_level !== undefined && c.character_level !== null) ? c.character_level : null),
+          job: c.job || c.character_class || "",
+          world: c.world || c.world_name || "",
+          image: c.image || c.character_image || "",
+          ocid: c.ocid || ""
+        });
+        if (!added) {
+          showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
+          return;
+        }
+        input.value = "";
+        showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(cname)}</b> 파티원 추가 완료!`, "ok");
+      } catch (_) {
+        showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회 중 네트워크 오류가 났어요. <b>API 없이 직접 추가</b>로도 넣을 수 있어요!", "warn");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    }
+
+    function settleDropMember(id) {
+      const m = dropParty.find(x => x.id === id);
+      if (!m) return;
+      const amount = Math.max(0, Math.round(Number(m.balance) || 0));
+      if (amount <= 0) {
+        showToast("정산할 미정산 금액이 없어요!");
+        return;
+      }
+      m.balance = 0;
+      dropLogs.unshift({
+        id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        kind: "settle",
+        memberId: m.id,
+        memberName: m.name,
+        amount,
+        createdAt: Date.now()
+      });
+      dropLogs = dropLogs.slice(0, 80);
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      updateDropCalc();
+      showToast(`✅ ${m.name} 정산 완료! ${fmtMeso(amount)}`);
+    }
+
+    function accrueDropSplit() {
+      const priceMan = getDropPriceMan();
+      const eokEl = document.getElementById("dropPriceEok");
+      if (priceMan <= 0) {
+        showDropMsg("dropCalcMsg", "판매가(억/만)를 먼저 입력해 주세요!", "warn");
+        if (eokEl) eokEl.focus();
+        return;
+      }
+      const participants = dropParty.filter(m => m.include !== false);
+      if (!participants.length) {
+        showDropMsg("dropCalcMsg", "참여할 파티원을 먼저 추가하고 체크해 주세요!", "warn");
+        return;
+      }
+      const receivedMan = Math.floor(priceMan * (1 - dropFee));
+      const perPerson = Math.floor(receivedMan / participants.length);
+      if (perPerson <= 0) {
+        showDropMsg("dropCalcMsg", "나눌 금액이 0만이에요. 판매가를 확인해 주세요!", "warn");
+        return;
+      }
+      const itemName = getDropSelectedName().trim();
+      if (!itemName) {
+        showDropMsg("dropCalcMsg", "드랍 아이템을 선택하거나 직접 입력해 주세요!", "warn");
+        return;
+      }
+      const wantCal = document.getElementById("dropCalCheck").checked;
+      let calShare = 0;
+      let calName = "";
+      let calMemberId = "";
+      if (wantCal) {
+        const selVal = document.getElementById("dropCalMember").value;
+        if (selVal === "custom") {
+          calShare = Math.round(Number(document.getElementById("dropCalCustom").value) || 0);
+          calName = "내 몫";
+          if (calShare <= 0) {
+            showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫(만)을 입력해 주세요!", "warn");
+            document.getElementById("dropCalCustom").focus();
+            return;
+          }
+        } else if (selVal && selVal.indexOf("member:") === 0) {
+          const mid = selVal.slice(7);
+          const pm = participants.find(x => x.id === mid);
+          if (!pm) {
+            showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫을 다시 선택해 주세요!", "warn");
+            return;
+          }
+          calShare = perPerson;
+          calName = pm.name;
+          calMemberId = pm.id;
+        } else {
+          showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫을 선택해 주세요!", "warn");
+          return;
+        }
+      }
+      const now = Date.now();
+      const logId = "d" + now.toString(36) + Math.random().toString(36).slice(2, 5);
+      let entryId = null;
+      if (wantCal) {
+        entryId = "e" + now.toString(36) + Math.random().toString(36).slice(2, 5);
+        const entryDate = (selectedDate && selectedDate <= todayStr()) ? selectedDate : todayStr();
+        const entry = {
+          id: entryId,
+          type: "drop",
+          date: entryDate,
+          place: itemName,
+          dropItem: itemName,
+          dropMemberId: calMemberId,
+          dropMemberName: calName,
+          mesoMan: calShare,
+          meso: 0,
+          frag: 0,
+          fragPrice: 0,
+          extra: 0,
+          hours: 0,
+          memo: `보스 드랍 분배${calName ? " · " + calName : ""}`,
+          createdAt: now
+        };
+        localStorage.setItem(PREFIX + entryId, JSON.stringify(entry));
+      }
+      participants.forEach(m => {
+        m.balance = Math.max(0, Math.round(Number(m.balance) || 0)) + perPerson;
+      });
+      const log = {
+        id: logId,
+        kind: "split",
+        item: itemName,
+        priceMan,
+        fee: dropFee,
+        receivedMan,
+        perPerson,
+        members: participants.map(m => ({ id: m.id, name: m.name, amount: perPerson })),
+        entryId,
+        calendarShare: wantCal ? calShare : 0,
+        calendarName: calName,
+        createdAt: now
+      };
+      dropLogs.unshift(log);
+      dropLogs = dropLogs.slice(0, 80);
+      syncSave();
+      document.getElementById("dropPriceEok").value = "";
+      document.getElementById("dropPriceMan").value = "";
+      showDropMsg("dropCalcMsg", "", "");
+      pendingDropMemberDelId = null;
+      renderDropParty();
+      renderDropLogs();
+      updateDropCalc();
+      if (entryId) {
+        viewMode = "cal";
+        render();
+      }
+      showToast(`💎 분배 완료! 1인당 ${fmtMeso(perPerson)} 적립!`);
+      const btn = document.getElementById("dropAccrueBtn");
+      if (typeof spawnMesoShower === "function") spawnMesoShower("boss", btn);
+    }
+
+    function renderDropLogs() {
+      const countEl = document.getElementById("dropLogCount");
+      const listEl = document.getElementById("dropLogList");
+      if (!countEl || !listEl) return;
+      countEl.textContent = `${dropLogs.length}건`;
+      if (!dropLogs.length) {
+        listEl.innerHTML = `<div class="drop-log-empty">아직 분배·정산 내역이 없어요.<br>첫 드랍을 야무지게 나눠보세요!</div>`;
+        return;
+      }
+      const fmtWhen = ts => {
+        const d = new Date(Number(ts) || Date.now());
+        return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+      };
+      listEl.innerHTML = dropLogs.map(log => {
+        if (log.kind === "settle") {
+          return `<div class="drop-log-row">
+            <div class="drop-log-main">
+              <div class="drop-log-title">✅ 정산 완료 · ${escapeHtml(log.memberName || "파티원")}</div>
+              <div class="drop-log-sub">${fmtMeso(Number(log.amount) || 0)} 정산 · ${fmtWhen(log.createdAt)}</div>
+            </div>
+            <button type="button" class="drop-log-undo" data-dropundo="${escapeHtml(log.id)}">↩ 되돌리기</button>
+          </div>`;
+        }
+        const cnt = Array.isArray(log.members) ? log.members.length : 0;
+        const feePct = Math.round((Number(log.fee) || 0) * 100);
+        return `<div class="drop-log-row">
+          <div class="drop-log-main">
+            <div class="drop-log-title">💎 ${escapeHtml(log.item || "보스 드랍")} · 1인당 ${fmtMeso(Number(log.perPerson) || 0)}</div>
+            <div class="drop-log-sub">${cnt}명 분배 · 실수령 ${fmtMeso(Number(log.receivedMan) || 0)} (${feePct}%)${log.entryId ? " · 캘린더 기록" : ""} · ${fmtWhen(log.createdAt)}</div>
+          </div>
+          <button type="button" class="drop-log-undo" data-dropundo="${escapeHtml(log.id)}">↩ 되돌리기</button>
+        </div>`;
+      }).join("");
+    }
+
+    function undoDropLog(id) {
+      const idx = dropLogs.findIndex(l => l.id === id);
+      if (idx < 0) return;
+      const log = dropLogs[idx];
+      if (log.kind === "settle") {
+        const m = dropParty.find(x => x.id === log.memberId) || dropParty.find(x => x.name === log.memberName);
+        if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0)) + Math.round(Number(log.amount) || 0);
+      } else if (log.kind === "split") {
+        (log.members || []).forEach(lm => {
+          const m = dropParty.find(x => x.id === lm.id) || dropParty.find(x => x.name === lm.name);
+          if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0) - Math.round(Number(lm.amount) || 0));
+        });
+        if (log.entryId) localStorage.removeItem(PREFIX + log.entryId);
+      }
+      dropLogs.splice(idx, 1);
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      updateDropCalc();
+      render();
+      showToast("↩️ 내역을 되돌렸어요!");
+    }
+
+    function removeDropMember(id) {
+      dropParty = dropParty.filter(m => m.id !== id);
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      updateDropCalc();
+      showToast("🗑️ 파티원을 뺐어요!");
+    }
+
+    function toggleDropMe(id) {
+      const m = dropParty.find(x => x.id === id);
+      if (!m) return;
+      const next = !m.isMe;
+      dropParty.forEach(x => { x.isMe = x.id === id ? next : false; });
+      syncSave();
+      renderDropParty();
+      if (next) {
+        const sel = document.getElementById("dropCalMember");
+        const val = "member:" + id;
+        if (sel && Array.from(sel.options).some(o => o.value === val)) {
+          sel.value = val;
+          dropCalUsesCustom = false;
+          document.getElementById("dropCalCustom").style.display = "none";
+        }
+      }
+      updateDropCalc();
+    }
+
+    // Event wiring
+    document.getElementById("dropTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-dropcat]");
+      if (!btn) return;
+      dropTab = btn.dataset.dropcat;
+      renderDropTabs();
+      renderDropChips();
+    });
+
+    document.getElementById("dropChips").addEventListener("click", e => {
+      const btn = e.target.closest("[data-dropitem]");
+      if (!btn) return;
+      selectedDropKey = btn.dataset.dropitem;
+      dropCustomName = "";
+      const custom = document.getElementById("dropCustomItem");
+      if (custom) custom.value = "";
+      renderDropChips();
+      updateDropPicked();
+    });
+
+    document.getElementById("dropCustomItem").addEventListener("input", e => {
+      dropCustomName = e.target.value.trim();
+      syncDropChipActive();
+      updateDropPicked();
+    });
+
+    ["dropPriceEok", "dropPriceMan"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateDropCalc);
+    });
+
+    document.getElementById("dropFeeSeg").addEventListener("click", e => {
+      const btn = e.target.closest("[data-dropfee]");
+      if (!btn) return;
+      dropFee = Number(btn.dataset.dropfee) === 0.03 ? 0.03 : 0.05;
+      syncDropFeeUI();
+      syncSave();
+      updateDropCalc();
+    });
+
+    document.getElementById("dropParticipantList").addEventListener("change", e => {
+      const cb = e.target.closest("[data-droppart]");
+      if (!cb) return;
+      const m = dropParty.find(x => x.id === cb.dataset.droppart);
+      if (!m) return;
+      m.include = !!cb.checked;
+      syncSave();
+      renderDropParticipants();
+      renderDropCalOptions();
+      updateDropCalc();
+    });
+
+    document.getElementById("partyList").addEventListener("click", e => {
+      const meBtn = e.target.closest("[data-dropme]");
+      if (meBtn) { toggleDropMe(meBtn.dataset.dropme); return; }
+      const settleBtn = e.target.closest("[data-dropsettle]");
+      if (settleBtn) { settleDropMember(settleBtn.dataset.dropsettle); return; }
+      const delBtn = e.target.closest("[data-dropdelmember]");
+      if (delBtn) {
+        const id = delBtn.dataset.dropdelmember;
+        if (pendingDropMemberDelId === id) removeDropMember(id);
+        else { pendingDropMemberDelId = id; renderDropParty(); }
+        return;
+      }
+    });
+
+    document.getElementById("partyAddBtn").addEventListener("click", () => addDropPartyMember(false));
+    document.getElementById("partyManualAddBtn").addEventListener("click", () => addDropPartyMember(true));
+    document.getElementById("partyNameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); addDropPartyMember(false); }
+    });
+
+    document.getElementById("dropCalCheck").addEventListener("change", () => {
+      syncDropCalRow();
+      if (document.getElementById("dropCalCheck").checked) renderDropCalOptions();
+    });
+    document.getElementById("dropCalMember").addEventListener("change", e => {
+      dropCalUsesCustom = e.target.value === "custom";
+      document.getElementById("dropCalCustom").style.display = dropCalUsesCustom ? "block" : "none";
+      if (dropCalUsesCustom) document.getElementById("dropCalCustom").focus();
+    });
+
+    document.getElementById("dropAccrueBtn").addEventListener("click", accrueDropSplit);
+
+    document.getElementById("dropLogList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-dropundo]");
+      if (!btn) return;
+      undoDropLog(btn.dataset.dropundo);
+    });
+
+    applyState();
 
     // Init characters & boss checklist
     renderChars();
