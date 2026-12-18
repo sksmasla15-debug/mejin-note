@@ -891,23 +891,15 @@
     .boss-toggle:hover { border-color: rgba(255, 190, 77, 0.55); }
     #bossCard.open .boss-toggle { border-color: rgba(255, 190, 77, 0.55); }
     #bossCard.open .boss-toggle .arrow { transform: rotate(180deg); }
-    .boss-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      visibility: hidden;
-      transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s linear 0.22s;
-    }
-    .boss-body-inner {
-      overflow: hidden;
-      min-height: 0;
-    }
-    #bossCard.open .boss-body-inner { padding-top: 12px; }
+    .boss-body { display: none; }
     #bossCard.open .boss-body {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      visibility: visible;
-      transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s;
+      display: block;
+      margin-top: 12px;
+      animation: bossReveal 0.2s ease;
+    }
+    @keyframes bossReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: none; }
     }
     .boss-summary-bar {
       display: flex;
@@ -1478,7 +1470,7 @@
         </span>
       </button>
 
-      <div id="bossBody" class="boss-body" inert>
+      <div id="bossBody" class="boss-body">
         <div class="boss-body-inner">
           <div id="bossNoCharWarn" class="boss-nochar">
             캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
@@ -2434,10 +2426,6 @@
         btn.addEventListener("click", () => {
           const isOpen = card.classList.toggle("open");
           btn.setAttribute("aria-expanded", String(isOpen));
-          if (cardId === "bossCard") {
-            const bossBody = document.getElementById("bossBody");
-            if (bossBody) bossBody.inert = !isOpen;
-          }
           if (isOpen && typeof updateAllChipScrollers === "function") {
             requestAnimationFrame(updateAllChipScrollers);
           }
