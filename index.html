@@ -374,6 +374,87 @@
       .mt-mascots .sp-rock, .mt-mascots .sp-shroom { animation: none; background-position: 0 0; }
     }
     .mt-headtext { min-width: 0; }
+    /* 🏷️ 메진남 칭호 뱃지 + 돌의 정령 말풍선 */
+    .mt-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .mt-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 10px 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.78);
+      background:
+        linear-gradient(180deg, rgba(255, 228, 154, 0.26) 0%, rgba(255, 190, 77, 0.10) 46%),
+        linear-gradient(135deg, rgba(124, 92, 232, 0.55) 0%, rgba(52, 44, 104, 0.72) 100%);
+      color: #ffeec2;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    .mt-title-badge.is-up { animation: titleUp 1.1s ease; }
+    @keyframes titleUp {
+      0% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 0 rgba(255, 216, 122, 0.85); }
+      35% { transform: scale(1.08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 6px rgba(255, 216, 122, 0.16); }
+      100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 0 rgba(255, 216, 122, 0); }
+    }
+    .mt-spirit {
+      position: relative;
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 6px;
+      padding: 4px 10px 4px 9px;
+      border-radius: 4px 12px 12px 12px;
+      border: 1px solid rgba(198, 176, 255, 0.5);
+      background: linear-gradient(180deg, rgba(126, 100, 226, 0.42) 0%, rgba(34, 29, 68, 0.78) 100%);
+      color: #f2ecff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 8px rgba(4, 7, 20, 0.35);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .mt-spirit:hover {
+      border-color: #d9c8ff;
+      background: linear-gradient(180deg, rgba(140, 114, 240, 0.5) 0%, rgba(40, 34, 80, 0.8) 100%);
+    }
+    .mt-spirit:active { transform: scale(0.985); }
+    .mt-spirit:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    .mt-spirit::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: -5px;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border-left: 1px solid rgba(198, 176, 255, 0.5);
+      border-top: 1px solid rgba(198, 176, 255, 0.5);
+      background: rgba(126, 100, 226, 0.42);
+    }
+    .mt-spirit.pop { animation: spiritPop 0.34s ease; }
+    @keyframes spiritPop {
+      0% { transform: translateY(2px) scale(0.97); opacity: 0.5; }
+      60% { transform: translateY(0) scale(1.012); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mt-title-badge.is-up, .mt-spirit.pop { animation: none; }
+    }
     .mt-nav {
       position: relative;
       z-index: 1;
@@ -424,6 +505,10 @@
       .mt-btn .sp-wealth-potion { --w: 14px; --h: 14px; }
       .mt-mascots .sp-rock { --w: 42px; --h: 45px; }
       .mt-mascots .sp-shroom { --w: 37px; --h: 40px; }
+      .mt-meta-row { gap: 5px; margin-top: 4px; }
+      .maple-toolbar .hero-sub { font-size: 11px; }
+      .mt-title-badge { font-size: 10.5px; padding: 2px 8px; }
+      .mt-spirit { font-size: 10.5px; margin-top: 5px; padding: 3px 8px 3px 7px; }
     }
     .jump-flash { animation: jumpFlash 1.1s ease; }
     @keyframes jumpFlash {
@@ -1079,6 +1164,38 @@
     }
     .goal-complete {
       animation: goalShimmer 2s ease-in-out infinite;
+    }
+    /* 🪙 저장 축하: 인게임 메소 도트 샤워 */
+    .meso-shower {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .meso-shower .ms-bit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+      animation: mesoArc var(--ms-dur, 1.1s) cubic-bezier(0.24, 0.68, 0.36, 1) var(--ms-delay, 0s) both;
+    }
+    @keyframes mesoArc {
+      0% { transform: translate(var(--ms-x), var(--ms-y)) scale(0.4) rotate(0deg); opacity: 0; }
+      12% { opacity: 1; }
+      48% {
+        transform: translate(calc(var(--ms-x) + var(--ms-dx) * 0.66), calc(var(--ms-y) - var(--ms-rise))) scale(1) rotate(calc(var(--ms-spin) * 0.5));
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(var(--ms-x) + var(--ms-dx)), calc(var(--ms-y) + var(--ms-drop))) scale(0.9) rotate(var(--ms-spin));
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .meso-shower { display: none; }
     }
     .save-toast {
       position: fixed;
@@ -1744,7 +1861,11 @@
         </div>
         <div class="mt-headtext">
           <h1 class="hero-title">메진남의 재획장부</h1>
-          <div class="hero-sub" id="mtGreeting">사냥 수익 · 메획 계산 · 월간 캘린더</div>
+          <div class="mt-meta-row">
+            <span class="mt-title-badge" id="mejinTitleBadge" title="메진남 칭호">🌱 메린이 견습생</span>
+            <div class="hero-sub" id="mtGreeting">사냥 수익 · 메획 계산 · 월간 캘린더</div>
+          </div>
+          <button type="button" class="mt-spirit" id="spiritBubble" title="콕 찍으면 돌의 정령이 한마디 더 해요">오늘 아직 사냥 전이네! 한 판 어때?</button>
         </div>
       </div>
       <nav class="mt-nav" aria-label="빠른 이동">
@@ -2523,6 +2644,8 @@
       document.getElementById("sumCount").textContent = `${new Set(entries.map(e => e.date).filter(Boolean)).size}일 기록`;
       document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
       document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
+      updateMefinTitle(totalNet, totalHours);
+      updateSpiritBubble(entries);
       updateTodayRemainLine();
 
       document.getElementById("calSection").style.display = viewMode === "cal" ? "block" : "none";
@@ -3380,8 +3503,10 @@
       if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
       pendingDeleteId = null;
       updatePreview();
+      spiritManual = false;
       render();
       showToast("🪙 창고에 야무지게 저장됐어요!");
+      spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
 
     document.getElementById("tabCal").addEventListener("click", () => {
@@ -3561,6 +3686,67 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), ms || 2000);
     }
 
+    // ===== 🪙 저장 축하: 인게임 메소 도트 샤워 =====
+    // kind: "hunt" | "boss" | "monthly". originEl: 요소 또는 {left, top, width, height}
+    function spawnMesoShower(kind, originEl) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!document.body) return;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      let ox = vw / 2;
+      let oy = vh * 0.72;
+      let rect = null;
+      if (originEl) {
+        rect = originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : originEl;
+      }
+      if (rect && rect.width) {
+        ox = rect.left + rect.width / 2;
+        oy = rect.top + rect.height / 2;
+      }
+      ox = Math.min(vw - 24, Math.max(24, ox));
+      oy = Math.min(vh - 18, Math.max(18, oy));
+
+      const pool = kind === "monthly"
+        ? ["sp-crystal-m", "sp-crystal-m", "sp-meso", "sp-meso"]
+        : kind === "boss"
+          ? ["sp-crystal-w", "sp-crystal-w", "sp-meso", "sp-bag"]
+          : ["sp-meso", "sp-meso", "sp-meso", "sp-bag"];
+
+      const layer = document.createElement("div");
+      layer.className = "meso-shower";
+      layer.setAttribute("aria-hidden", "true");
+
+      const count = 14 + Math.floor(Math.random() * 5); // 14~18개
+      let endAt = 0;
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement("span");
+        bit.className = `sprite ms-bit ${pool[Math.floor(Math.random() * pool.length)]}`;
+        const size = 18 + Math.round(Math.random() * 10);
+        const dur = 0.92 + Math.random() * 0.34;
+        const delay = Math.random() * 0.16;
+        const dx = (Math.random() * 2 - 1) * (60 + Math.random() * 90);
+        const rise = 54 + Math.random() * 76;
+        const drop = 20 + Math.random() * 50;
+        const spin = (Math.random() * 2 - 1) * 220;
+        bit.style.setProperty("--w", size + "px");
+        bit.style.setProperty("--h", Math.round(size * 1.08) + "px");
+        bit.style.setProperty("--ms-x", ox + "px");
+        bit.style.setProperty("--ms-y", oy + "px");
+        bit.style.setProperty("--ms-dx", Math.round(dx) + "px");
+        bit.style.setProperty("--ms-rise", Math.round(rise) + "px");
+        bit.style.setProperty("--ms-drop", Math.round(drop) + "px");
+        bit.style.setProperty("--ms-spin", Math.round(spin) + "deg");
+        bit.style.setProperty("--ms-dur", dur.toFixed(2) + "s");
+        bit.style.setProperty("--ms-delay", delay.toFixed(2) + "s");
+        layer.appendChild(bit);
+        endAt = Math.max(endAt, delay + dur);
+      }
+      document.body.appendChild(layer);
+      window.setTimeout(() => {
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }, Math.round(endAt * 1000) + 150);
+    }
+
     // ===== Characters (NEXON Open API lookup + manual add) =====
     const CHARS_KEY = "ml_chars";
     const ACTIVE_CHAR_KEY = "ml_active_char";
@@ -3633,6 +3819,100 @@
       const meta = metaParts.length ? ` ${metaParts.join(" ")}` : "";
       el.innerHTML = `<strong style="color:#ffd77a; font-weight:800;">${escapeHtml(ch.name)}</strong>${escapeHtml(meta)} · 오늘도 야무지게 재획 한 판!`;
     }
+
+    // ===== 🏷️ 메진남 칭호 (누적 순수익 기준) =====
+    const MEJIN_TITLES = [
+      { min: 10000000, emoji: "🐉", label: "메이플 월드 큰손" }, // 1,000억
+      { min: 3000000, emoji: "👑", label: "메소 재벌" },         // 300억
+      { min: 1000000, emoji: "💎", label: "아르카나 지주" },     // 100억
+      { min: 500000, emoji: "🔥", label: "메진남 정회원" },      // 50억
+      { min: 100000, emoji: "🧪", label: "재획비 단골" },        // 10억
+      { min: 10000, emoji: "🪙", label: "동전 좍는 사냥꾼" },   // 1억
+      { min: 0, emoji: "🌱", label: "메린이 견습생" }
+    ];
+    let mefinTitleIdx = null;
+
+    function mefinTitleIdxFor(netMan) {
+      for (let i = 0; i < MEJIN_TITLES.length; i++) {
+        if (netMan >= MEJIN_TITLES[i].min) return i;
+      }
+      return MEJIN_TITLES.length - 1;
+    }
+
+    function updateMefinTitle(netMan, totalHours) {
+      const badge = document.getElementById("mejinTitleBadge");
+      if (!badge) return;
+      const net = Math.max(0, Number(netMan) || 0);
+      const idx = mefinTitleIdxFor(net);
+      const t = MEJIN_TITLES[idx];
+      const jaefr = Number(((Number(totalHours) || 0) / 2).toFixed(1));
+      badge.textContent = `${t.emoji} ${t.label}`;
+      const next = idx > 0 ? MEJIN_TITLES[idx - 1] : null;
+      badge.title = next
+        ? `누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${next.emoji} ${next.label}까지 ${fmtMeso(next.min - net)}`
+        : `누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${t.emoji} ${t.label} 최고 칭호!`;
+      badge.setAttribute("aria-label", `메진남 칭호: ${t.label}`);
+      if (mefinTitleIdx !== null && idx < mefinTitleIdx) {
+        badge.classList.remove("is-up");
+        void badge.offsetWidth;
+        badge.classList.add("is-up");
+      }
+      mefinTitleIdx = idx;
+    }
+
+    // ===== 💭 돌의 정령 말풍선 =====
+    const SPIRIT_QUOTES = [
+      "메소는 쌓이고, 몸은 가볍게~",
+      "물약값은 내가 책임질게. 사냥은 네가!",
+      "아르카나 밤바람에서 메소 냄새가 난다…",
+      "콜렉터가 울고, 우리는 웃는다!",
+      "쉬는 것도 재획의 일부라구~",
+      "결정석은 반짝반짝, 수익은 야무지게!",
+      "'한 판만 더' …그 말 벌써 세 번 들었어 ㅋㅋ",
+      "메진남의 손끝에서 메소가 자란다!",
+      "오늘도 무사히 사냥하고 돌아왔네. 장하다!"
+    ];
+    let spiritManual = false;
+    let spiritManualIdx = -1;
+
+    function spiritAutoLine(todayHunt, todayBoss) {
+      if (todayHunt && todayBoss) return "재획에 결정석까지… 오늘 폼 미쳤다!";
+      if (todayBoss) return "결정석 달달하다~ 콜렉터가 울겠어!";
+      if (todayHunt) return "오늘 야무지게 벌었네! 물약값은 건졌다!";
+      return "오늘 아직 사냥 전이네! 한 판 어때?";
+    }
+
+    function updateSpiritBubble(entries) {
+      const el = document.getElementById("spiritBubble");
+      if (!el) return;
+      const today = todayStr();
+      let todayHunt = false;
+      let todayBoss = false;
+      (entries || []).forEach(e => {
+        if (!e || e.date !== today) return;
+        if (e.type === "boss") todayBoss = true;
+        else todayHunt = true;
+      });
+      const line = spiritManual
+        ? SPIRIT_QUOTES[((spiritManualIdx % SPIRIT_QUOTES.length) + SPIRIT_QUOTES.length) % SPIRIT_QUOTES.length]
+        : spiritAutoLine(todayHunt, todayBoss);
+      if (el.textContent !== line) {
+        el.textContent = line;
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      }
+    }
+
+    (function initSpiritBubble() {
+      const el = document.getElementById("spiritBubble");
+      if (!el) return;
+      el.addEventListener("click", () => {
+        spiritManual = true;
+        spiritManualIdx = spiritManualIdx + 1;
+        updateSpiritBubble(loadEntries());
+      });
+    })();
 
     function syncLevelFromChar(ch) {
       const lvNum = Number(ch && ch.level);
@@ -4435,10 +4715,13 @@
         if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
         pendingDeleteId = null;
         if (dateInp) dateInp.value = date;
+        const showerRect = saveBtn.getBoundingClientRect ? saveBtn.getBoundingClientRect() : null;
+        spiritManual = false;
         render();
         showToast(kind === "monthly"
           ? `🌑 ${ch.name} 월보 결정석 수익이 캘린더에 야무지게 기록됐어요!`
           : `💎 ${ch.name} 주보 결정석 수익이 캘린더에 야무지게 기록됐어요!`);
+        spawnMesoShower(kind === "monthly" ? "monthly" : "boss", showerRect);
         return;
       }
     });
