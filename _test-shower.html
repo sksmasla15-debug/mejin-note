@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>샤워 테스트 하네스</title>
+<style>
+  html, body { margin: 0; background: #0b0f1c; }
+  .row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+  iframe { border: 0; display: block; }
+</style>
+</head>
+<body>
+<div class="row">
+  <iframe id="desktop" src="index.html" style="width:900px;height:900px"></iframe>
+  <iframe id="mobile" src="index.html" style="width:390px;height:844px"></iframe>
+</div>
+<script>
+  // 페이지 위에서 메소 샤워를 계속 다시 띄워, 스크린샷 타이밍과 무관하게 입자를 확인한다.
+  document.querySelectorAll("iframe").forEach((f) => {
+    f.addEventListener("load", () => {
+      console.log("loaded", f.id);
+      setInterval(() => {
+        try {
+          f.contentWindow.spawnMesoShower(f.id === "mobile" ? "boss" : "hunt");
+        } catch (err) {
+          document.title = "ERR " + err.message;
+        }
+      }, 1300);
+    });
+  });
+</script>
+</body>
+</html>
