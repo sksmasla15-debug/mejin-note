@@ -1291,7 +1291,7 @@
       <div class="stat">
         <div class="stat-label">누적 순수익</div>
         <div class="stat-val gold" id="sumTotal">0만</div>
-        <div class="stat-sub" id="sumCount">0회 기록</div>
+        <div class="stat-sub" id="sumCount">0일 기록</div>
       </div>
       <div class="stat">
         <div class="stat-label">총 사냥</div>
@@ -2022,7 +2022,7 @@
       }
 
       document.getElementById("sumTotal").textContent = fmtMeso(totalNet);
-      document.getElementById("sumCount").textContent = `${entries.length}회 기록`;
+      document.getElementById("sumCount").textContent = `${new Set(entries.map(e => e.date).filter(Boolean)).size}일 기록`;
       document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
       document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
       updateTodayRemainLine();
