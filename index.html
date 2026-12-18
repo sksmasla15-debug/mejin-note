@@ -582,7 +582,7 @@
     }
     .thb-next-top b { color: #ffeec2; font-weight: 900; }
     .thb-remain { color: #ffd77a; font-size: 12.5px; }
-    .thb-bar { margin-top: 6px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .thb-bar { margin-top: 6px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
     .thb-bar span {
       display: block;
       height: 100%;
@@ -592,6 +592,15 @@
     }
     .thb-next-sub { margin-top: 5px; font-size: 10px; font-weight: 600; line-height: 1.4; color: #94a3ce; }
     .thb-next.is-top .thb-next-top { justify-content: flex-start; }
+    /* 넓은 화면에서는 기준표를 두 줄로 나눠 잡아 계단식으로 읽히게 */
+    @media (min-width: 900px) {
+      .thb-list {
+        grid-auto-flow: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, auto);
+        column-gap: 14px;
+      }
+    }
     .mt-nav {
       position: relative;
       z-index: 1;
