@@ -770,16 +770,28 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 9px;
       border: 1.5px solid var(--line);
       background: var(--surface-2);
       border-radius: 13px;
-      padding: 8px 26px 8px 9px;
-      cursor: pointer;
       min-width: 0;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .char-item:focus-visible {
+    .char-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 8px 26px 8px 9px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .char-main:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 2px;
     }
@@ -2940,12 +2952,14 @@
         if (ch.job) metaParts.push(ch.job);
         const meta = metaParts.length ? metaParts.join(" · ") : (ch.manual ? "직접 입력 캐릭터" : "");
         return `
-          <div class="char-item ${active ? "active" : ""}" data-char-id="${escapeHtml(ch.id)}" role="button" tabindex="0" aria-pressed="${active}">
-            ${charThumbHtml(ch)}
-            <div class="char-info">
-              <div class="char-name">${escapeHtml(ch.name)} ${lv}</div>
-              <div class="char-meta">${escapeHtml(meta)}</div>
-            </div>
+          <div class="char-item ${active ? "active" : ""}">
+            <button type="button" class="char-main" data-char-id="${escapeHtml(ch.id)}" aria-pressed="${active}">
+              ${charThumbHtml(ch)}
+              <span class="char-info">
+                <span class="char-name" style="display:block;">${escapeHtml(ch.name)} ${lv}</span>
+                <span class="char-meta" style="display:block;">${escapeHtml(meta)}</span>
+              </span>
+            </button>
             <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
           </div>`;
       }).join("");
@@ -2979,14 +2993,6 @@
       if (!item) return;
       if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
       else { pendingCharDelId = null; renderChars(); }
-    });
-
-    document.getElementById("charList").addEventListener("keydown", e => {
-      if (e.key !== "Enter" && e.key !== " ") return;
-      const item = e.target.closest("[data-char-id]");
-      if (!item || e.target.closest("[data-delchar]")) return;
-      e.preventDefault();
-      if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
     });
 
     function showCharMsg(html, kind) {
