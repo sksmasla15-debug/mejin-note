@@ -2478,54 +2478,140 @@
       cursor: text;
     }
     .drop-copy-preview.show { display: block; }
-    .drop-char-load-row {
+    .drop-char-select-row {
       display: none;
-      margin-top: 7px;
+      margin-top: 8px;
       min-width: 0;
     }
+    .drop-char-select-row.show { display: block; }
     .drop-char-load-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       font-size: 10.5px;
       font-weight: 800;
       color: var(--gold-ink);
       margin-bottom: 5px;
     }
-    .drop-char-load-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+    .drop-char-select {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 34px 9px 11px;
+      border: 1px solid rgba(255, 190, 77, 0.55);
+      border-radius: 10px;
+      background-color: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23d98218' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 12px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .drop-char-chip {
+    .drop-char-select:hover { border-color: var(--gold); }
+    .drop-char-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .drop-char-select option { background: #ffffff; color: #171c2e; }
+    .drop-help-box {
+      display: none;
+      margin: 0 0 12px;
+      padding: 11px 12px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(217, 130, 24, 0.42);
+      background: linear-gradient(180deg, rgba(255, 249, 232, 0.98) 0%, rgba(255, 242, 212, 0.98) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 16px rgba(120, 80, 20, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+    .drop-help-box.show { display: block; animation: thbIn 0.2s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .drop-help-box.show { animation: none; }
+    }
+    .dhb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dhb-title { font-size: 12.5px; font-weight: 900; color: #6b3d00; letter-spacing: -0.2px; }
+    .dhb-sub { margin: 4px 0 8px; font-size: 10.5px; font-weight: 700; line-height: 1.45; color: #7a5a22; }
+    .dhb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+    .dhb-step {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 7px;
+      align-items: start;
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(217, 130, 24, 0.18);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #3a2c14;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+    .dhb-num {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      max-width: 100%;
-      border: 1px solid rgba(255, 190, 77, 0.55);
-      background: var(--gold-bg);
-      color: var(--gold-ink);
+      justify-content: center;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
-      padding: 4px 9px 4px 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      min-width: 0;
-      transition: filter 0.15s ease, transform 0.12s ease;
-    }
-    .drop-char-chip:hover { filter: brightness(1.05); }
-    .drop-char-chip:active { transform: scale(0.97); }
-    .drop-char-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .drop-char-chip .dcc-img { width: 18px; height: 18px; flex: 0 0 auto; object-fit: contain; }
-    .drop-char-chip .dcc-lv {
+      background: #d98218;
+      color: #fff8e6;
       font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      opacity: 0.78;
-    }
-    .drop-char-load-empty {
-      display: block;
       font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 900;
+    }
+    .dhb-step b { color: #6b3d00; font-weight: 900; }
+    .dhb-key {
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 5px;
+      background: rgba(217, 130, 24, 0.14);
+      color: #8a4c00;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .drop-help-box .thb-close {
+      border-color: rgba(217, 130, 24, 0.3);
+      background: rgba(217, 130, 24, 0.08);
+      color: #7a5a22;
+    }
+    .drop-help-box .thb-close:hover { border-color: #d98218; color: #6b3d00; }
+    @media (prefers-color-scheme: dark) {
+      .drop-char-select {
+        background-color: rgba(22, 28, 52, 0.96);
+        border-color: rgba(246, 200, 102, 0.55);
+      }
+      .drop-char-select option { background: #161c33; color: #f5f7ff; }
+      .drop-help-box {
+        border-color: rgba(246, 200, 102, 0.42);
+        background: linear-gradient(180deg, rgba(30, 38, 74, 0.97) 0%, rgba(16, 21, 42, 0.97) 100%);
+        box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.14), 0 6px 16px rgba(3, 6, 18, 0.45);
+      }
+      .dhb-title { color: #ffeec2; }
+      .dhb-sub { color: #a9b6e0; }
+      .dhb-step {
+        background: rgba(255, 255, 255, 0.055);
+        border-color: rgba(246, 200, 102, 0.18);
+        color: #dfe5fa;
+      }
+      .dhb-num { background: #ffd77a; color: #2a2210; }
+      .dhb-step b { color: #ffeec2; }
+      .dhb-key { background: rgba(255, 190, 77, 0.16); color: #ffe099; }
+      .drop-help-box .thb-close {
+        border-color: rgba(246, 200, 102, 0.3);
+        background: rgba(255, 255, 255, 0.05);
+        color: #cfd9ff;
+      }
+      .drop-help-box .thb-close:hover { border-color: #ffd77a; color: #ffe9b0; }
+    }
+    @media (max-width: 430px) {
+      .drop-help-box { padding: 10px 9px 11px; }
+      .dhb-step { font-size: 11px; padding: 6px 7px; }
     }
     .drop-empty {
       border: 1px dashed var(--line);
@@ -3733,7 +3819,24 @@
           <span aria-hidden="true" style="font-size:18px; line-height:1;">💎</span>
           <span>보스 드랍 분배 장부</span>
         </h2>
-        <span id="dropPartyCount" class="drop-head-count">파티 0명</span>
+        <div style="display:flex; align-items:center; gap:7px;">
+          <span id="dropPartyCount" class="drop-head-count">파티 0명</span>
+          <button type="button" class="mt-title-help" id="dropHelpBtn" aria-expanded="false" aria-controls="dropHelpBox" aria-label="보스 드랍 분배 장부 사용법 보기" title="사용법">?</button>
+        </div>
+      </div>
+
+      <div class="drop-help-box" id="dropHelpBox" role="region" aria-label="보스 드랍 분배 장부 사용법">
+        <div class="dhb-head">
+          <span class="dhb-title">💎 보스 드랍 분배 장부 사용법</span>
+          <button type="button" class="thb-close" id="dropHelpClose" aria-label="사용법 닫기">✕</button>
+        </div>
+        <p class="dhb-sub">드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
+        <ol class="dhb-steps">
+          <li class="dhb-step"><span class="dhb-num">1</span><span><b>파티원 등록</b> · 위 <span class="dhb-key">내 캐릭터</span> 1번 캐릭은 자동 포함! 다른 캐릭은 아래 드롭다운이나 닉네임 조회(API)·직접 추가로 넣기</span></li>
+          <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
+          <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에도 기록</span> 체크 시 <span class="dhb-key">분배금</span>으로 달력에 반영)</span></li>
+          <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · <span class="dhb-key">📋 정산 복사</span>로 톡방/디코에 공유, 실제 메소 넘긴 뒤 <span class="dhb-key">정산 완료</span>로 0원 처리 (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
+        </ol>
       </div>
 
       <!-- Party members -->
@@ -3750,7 +3853,12 @@
           <button type="button" id="partyManualAddBtn" class="drop-link-btn">＋ API 없이 직접 추가</button>
           <span class="drop-hint">여러 명이면 차례로 추가!</span>
         </div>
-        <div id="partyCharChips" class="drop-char-load-row"></div>
+        <div id="partyCharSelectRow" class="drop-char-select-row">
+          <div class="drop-char-load-label">＋ 등록된 캐릭터에서 파티원 선택</div>
+          <select id="partyCharSelect" class="drop-char-select" aria-label="등록된 캐릭터에서 파티원 선택">
+            <option value="">등록된 캐릭터에서 파티원 선택...</option>
+          </select>
+        </div>
         <div id="partyAddMsg" class="drop-msg"></div>
         <div id="partyList" class="drop-party-list"></div>
         <div id="dropSettleBar" class="drop-settle-bar">
@@ -5739,7 +5847,8 @@
       const listEl = document.getElementById("charList");
       document.getElementById("charCountLabel").textContent = `${chars.length}명`;
       updateToolbarGreeting();
-      if (typeof renderPartyCharChips === "function") renderPartyCharChips();
+      if (typeof ensureFirstCharInParty === "function") ensureFirstCharInParty();
+      if (typeof renderPartyCharSelect === "function") renderPartyCharSelect();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
         return;
@@ -6954,7 +7063,7 @@
       const countEl = document.getElementById("dropPartyCount");
       if (!listEl) return;
       if (countEl) countEl.textContent = `파티 ${dropParty.length}명`;
-      renderPartyCharChips();
+      renderPartyCharSelect();
       syncDropSettleBar();
       hideDropCopyPreview();
       if (!dropParty.length) {
@@ -7105,9 +7214,10 @@
       if (!name) return;
       if (dropParty.some(m => m.name === name)) {
         showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
-        renderPartyCharChips();
+        renderPartyCharSelect();
         return;
       }
+      const hasMe = dropParty.some(m => m.isMe);
       const added = pushDropMember({
         name,
         level: (ch.level !== undefined && ch.level !== null && ch.level !== "") ? ch.level : null,
@@ -7115,7 +7225,7 @@
         world: ch.world || "",
         image: ch.image || "",
         ocid: ch.ocid || "",
-        isMe: true
+        isMe: !hasMe
       });
       if (!added) {
         showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
@@ -7123,35 +7233,66 @@
       }
       const input = document.getElementById("partyNameInput");
       if (input) input.value = "";
-      showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(name)}</b> 내 캐릭을 파티에 불러왔어요!`, "ok");
-      renderPartyCharChips();
+      showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(name)}</b> 파티원으로 불러왔어요!`, "ok");
+      renderPartyCharSelect();
     }
 
-    function renderPartyCharChips() {
-      const el = document.getElementById("partyCharChips");
-      if (!el) return;
+    function ensureFirstCharInParty() {
       const chars = loadChars();
-      if (!chars.length) {
-        el.style.display = "none";
-        el.innerHTML = "";
-        return;
-      }
+      if (!chars.length) return false;
+      const first = chars[0];
+      const firstName = String(first.name || "").trim();
+      if (!firstName) return false;
+      if (dropParty.some(m => m.name === firstName)) return false;
+      const m = {
+        id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        name: firstName,
+        level: (first.level !== undefined && first.level !== null && first.level !== "") ? first.level : null,
+        job: first.job || "",
+        world: first.world || "",
+        image: first.image || "",
+        ocid: first.ocid || "",
+        balance: 0,
+        isMe: true,
+        include: true
+      };
+      dropParty.forEach(x => { x.isMe = false; });
+      dropParty.unshift(m);
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      updateDropCalc();
+      return true;
+    }
+
+    function renderPartyCharSelect() {
+      const row = document.getElementById("partyCharSelectRow");
+      const sel = document.getElementById("partyCharSelect");
+      if (!row || !sel) return;
+      const chars = loadChars();
       const partyNames = {};
       dropParty.forEach(m => { partyNames[m.name] = true; });
       const remaining = chars.filter(ch => !partyNames[String(ch.name || "").trim()]);
       if (!remaining.length) {
-        el.style.display = "none";
-        el.innerHTML = "";
+        row.classList.remove("show");
+        sel.innerHTML = `<option value="">등록된 캐릭터에서 파티원 선택...</option>`;
+        sel.value = "";
         return;
       }
-      el.style.display = "block";
-      el.innerHTML = `<div class="drop-char-load-label">＋ 내 캐릭 불러오기</div>
-        <div class="drop-char-load-chips">${remaining.map(ch => {
-          const lvNum = Number(ch.level);
-          const lv = lvNum >= 1 ? `Lv.${escapeHtml(String(Math.floor(lvNum)))}` : "";
-          const img = ch.image ? `<img class="dcc-img" src="${charImgSrc(ch.image)}" alt="" onerror="this.style.display='none'">` : "";
-          return `<button type="button" class="drop-char-chip" data-dropaddchar="${escapeHtml(ch.id)}" title="${escapeHtml(ch.name)}${lv ? " · " + lv : ""} · 바로 파티에 추가">${img}<span>${escapeHtml(ch.name)}</span>${lv ? `<span class="dcc-lv">${lv}</span>` : ""}</button>`;
-        }).join("")}</div>`;
+      row.classList.add("show");
+      const prev = sel.value;
+      let html = `<option value="">등록된 캐릭터에서 파티원 선택...</option>`;
+      html += remaining.map(ch => {
+        const lvNum = Number(ch.level);
+        const metaParts = [];
+        if (lvNum >= 1) metaParts.push(`Lv.${Math.floor(lvNum)}`);
+        if (ch.job) metaParts.push(ch.job);
+        if (ch.world) metaParts.push(ch.world);
+        const meta = metaParts.length ? ` (${metaParts.join(" · ")})` : "";
+        return `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)}${escapeHtml(meta)}</option>`;
+      }).join("");
+      sel.innerHTML = html;
+      sel.value = remaining.some(ch => ch.id === prev) ? prev : "";
     }
 
     function syncDropSettleBar() {
@@ -7633,9 +7774,11 @@
 
     document.getElementById("partyAddBtn").addEventListener("click", () => addDropPartyMember(false));
     document.getElementById("partyManualAddBtn").addEventListener("click", () => addDropPartyMember(true));
-    document.getElementById("partyCharChips").addEventListener("click", e => {
-      const btn = e.target.closest("[data-dropaddchar]");
-      if (btn) addDropCharToParty(btn.dataset.dropaddchar);
+    document.getElementById("partyCharSelect").addEventListener("change", e => {
+      const id = e.target.value;
+      if (!id) return;
+      addDropCharToParty(id);
+      e.target.value = "";
     });
     document.getElementById("copyDropSummaryBtn").addEventListener("click", copyDropSummary);
     document.getElementById("partyNameInput").addEventListener("keydown", e => {
@@ -7659,6 +7802,40 @@
       if (!btn) return;
       undoDropLog(btn.dataset.dropundo);
     });
+
+    (function initDropHelp() {
+      const btn = document.getElementById("dropHelpBtn");
+      const box = document.getElementById("dropHelpBox");
+      if (!btn || !box) return;
+      const closeBtn = document.getElementById("dropHelpClose");
+      const setOpen = (open) => {
+        box.classList.toggle("show", open);
+        btn.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        setOpen(!box.classList.contains("show"));
+      });
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          setOpen(false);
+          btn.focus();
+        });
+      }
+      document.addEventListener("click", (ev) => {
+        if (!box.classList.contains("show")) return;
+        if (box.contains(ev.target) || btn.contains(ev.target)) return;
+        setOpen(false);
+      });
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Escape") return;
+        if (!box.classList.contains("show")) return;
+        setOpen(false);
+        btn.focus();
+      });
+    })();
 
     applyState();
 
