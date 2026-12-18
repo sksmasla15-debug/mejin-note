@@ -901,8 +901,8 @@
     .boss-body-inner {
       overflow: hidden;
       min-height: 0;
-      padding-top: 12px;
     }
+    #bossCard.open .boss-body-inner { padding-top: 12px; }
     #bossCard.open .boss-body {
       grid-template-rows: 1fr;
       opacity: 1;
@@ -1478,7 +1478,7 @@
         </span>
       </button>
 
-      <div id="bossBody" class="boss-body">
+      <div id="bossBody" class="boss-body" inert>
         <div class="boss-body-inner">
           <div id="bossNoCharWarn" class="boss-nochar">
             캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
@@ -2434,6 +2434,10 @@
         btn.addEventListener("click", () => {
           const isOpen = card.classList.toggle("open");
           btn.setAttribute("aria-expanded", String(isOpen));
+          if (cardId === "bossCard") {
+            const bossBody = document.getElementById("bossBody");
+            if (bossBody) bossBody.inert = !isOpen;
+          }
           if (isOpen && typeof updateAllChipScrollers === "function") {
             requestAnimationFrame(updateAllChipScrollers);
           }
