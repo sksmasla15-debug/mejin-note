@@ -26,6 +26,7 @@
       --green-bg: #e7f6ed;
       --red: #c93b2b;
       --red-bg: #fdece9;
+      --violet: #6a3fd0;
       --shadow: 0 8px 24px rgba(10, 14, 34, 0.28);
     }
 
@@ -44,6 +45,7 @@
         --green-bg: rgba(20, 52, 36, 0.88);
         --red: #ff7a6b;
         --red-bg: rgba(62, 26, 28, 0.88);
+        --violet: #c4a9ff;
         --shadow: 0 10px 28px rgba(4, 7, 20, 0.55);
       }
     }
@@ -564,6 +566,22 @@
       margin-top: 2px;
     }
 
+    .entry-kind {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .entry-kind.week { background: var(--gold-bg); color: var(--gold-ink); }
+    .entry-kind.month { background: rgba(148, 120, 255, 0.16); color: var(--violet); }
+    
+    .sel-breakdown {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .entry-tags {
       display: flex;
       flex-wrap: wrap;
@@ -674,15 +692,16 @@
       border: 1px solid transparent;
       background: var(--surface-2);
       border-radius: 10px;
-      min-height: 58px;
-      padding: 5px 2px 4px;
+      min-height: 64px;
+      padding: 4px 1px 3px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 2px;
+      justify-content: flex-start;
+      gap: 3px;
       cursor: pointer;
       min-width: 0;
+      overflow: hidden;
     }
     .cal-cell.empty-cell {
       background: transparent;
@@ -697,10 +716,11 @@
       box-shadow: 0 0 0 1.5px var(--gold);
     }
     .cal-day {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1;
+      flex: none;
     }
     .cal-cell.today {
       border-color: rgba(246, 200, 102, 0.55);
@@ -742,23 +762,50 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-    .cal-amt {
+    /* Calendar cell lines: 재획 / 주보 / 월보, always in that vertical order */
+    .cal-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      padding-bottom: 1px;
+    }
+    .cal-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: 2px;
+      max-width: 100%;
+      min-width: 0;
+      font-size: 8.5px;
+      line-height: 1.12;
+    }
+    .cal-line .k {
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      flex: none;
+    }
+    .cal-line .v {
       font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 9.5px;
+      font-style: normal;
       font-weight: 700;
-      color: var(--gold-ink);
+      letter-spacing: -0.3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    .cal-jae {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-      line-height: 1;
-      white-space: nowrap;
-    }
+    .cal-line.hunt .k { color: var(--muted); }
+    .cal-line.hunt .v { color: var(--ink); }
+    .cal-line.week .k { color: var(--gold); }
+    .cal-line.week .v { color: var(--gold); }
+    .cal-line.month .k { color: var(--violet); }
+    .cal-line.month .v { color: var(--violet); }
 
     /* Character Card */
     .char-list {
@@ -952,6 +999,7 @@
       white-space: nowrap;
     }
     .boss-acc-summary.full { color: var(--red); }
+    .boss-acc-summary.month { color: var(--violet); }
     .boss-acc-body { display: none; border-top: 1px dashed var(--line); }
     .boss-acc.open .boss-acc-body {
       display: block;
@@ -972,6 +1020,66 @@
       color: var(--gold-ink);
       border-radius: 12px;
       padding: 10px 12px;
+    }
+    .boss-summary-bar.monthly {
+      background: rgba(148, 120, 255, 0.14);
+      color: var(--violet);
+      border: 1px solid rgba(148, 120, 255, 0.3);
+    }
+    .boss-summary-bar.monthly .boss-reset-btn {
+      border-color: rgba(148, 120, 255, 0.45);
+      color: var(--violet);
+    }
+    .boss-kind-block {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .boss-kind-block.monthly { margin-top: 18px; }
+    .boss-save-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      padding: 11px;
+    }
+    .boss-save-btn.monthly {
+      background: linear-gradient(135deg, #8a5cf0, #b48cff);
+    }
+    .boss-daterow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+    }
+    .boss-daterow label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .boss-daterow input[type="date"] {
+      width: auto;
+      flex: 1;
+      min-width: 130px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .boss-daterow-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .boss-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-weight: 600;
     }
     .boss-count-badge {
       font-size: 11px;
@@ -1515,7 +1623,7 @@
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
           <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-          <span>주간 보스 결정석</span>
+          <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보 · 월보</span></span>
         </h2>
         <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
       </div>
@@ -1702,6 +1810,17 @@
       return `${man < 0 ? "-" : ""}${abs.toLocaleString()}만`;
     }
 
+    // 캘린더 칸 안에 세 줄이 나란히 들어가야 해서 쉼표를 빼고 짧게 쓴다
+    function fmtCalMeso(man) {
+      const abs = Math.round(Math.abs(man));
+      const sign = man < 0 ? "-" : "";
+      if (abs >= 10000) {
+        const eok = (abs / 10000).toFixed(1).replace(/\.0$/, "");
+        return `${sign}${eok}억`;
+      }
+      return `${sign}${abs}만`;
+    }
+
     let pendingDeleteId = null;
     let viewMode = "cal"; // "cal" | "list"
     const nowDate = new Date();
@@ -1719,6 +1838,8 @@
         if (e.type === "boss") {
           const net = Number(e.mesoMan) || 0;
           const count = Number(e.bossCount) || 0;
+          const kind = entryBossKind(e);
+          const kindLabel = kind === "monthly" ? "월보" : "주보";
           const summaryTags = e.bossSummary
             ? String(e.bossSummary).split(" · ").map(s => `<span class="tag">${escapeHtml(s)}</span>`).join("")
             : "";
@@ -1729,9 +1850,10 @@
                 <div>
                   <div class="entry-place" style="display:flex; align-items:center; gap:6px;">
                     <svg class="ico" style="width:14px; height:14px;" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-                    <span>${escapeHtml(e.charName || "캐릭터")} · 보스 결정석 ${count}마리</span>
+                    <span class="entry-kind ${kind === "monthly" ? "month" : "week"}">${kindLabel}</span>
+                    <span>${escapeHtml(e.charName || "캐릭터")} · ${count}마리</span>
                   </div>
-                  <div class="entry-date">${escapeHtml(e.date)} · 결정석 판매</div>
+                  <div class="entry-date">${escapeHtml(e.date)} · ${kind === "monthly" ? "월간 보스" : "주간 보스"} 결정석 판매</div>
                 </div>
                 <div class="entry-net">
                   <div class="entry-meso">${fmtMeso(net)}</div>
@@ -1785,25 +1907,34 @@
       const ym = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
       document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월 ▾`;
 
-      const dailySum = {};
+      const dayHunt = {};      // 재획(사냥) 순수익
+      const dayWeek = {};      // 주보 결정석
+      const dayMonth = {};     // 월보 결정석
       const dailyHours = {};
       let monthSum = 0;
       let monthHours = 0;
       let monthMesoMan = 0;
-      let monthBossMan = 0;
+      let monthWeekMan = 0;
+      let monthMonthMan = 0;
       let monthFragCount = 0;
       let monthFragMan = 0;
       for (const e of entries) {
         if (!e.date) continue;
         const net = entryNet(e);
         const h = Number(e.hours) || 0;
-        dailySum[e.date] = (dailySum[e.date] || 0) + net;
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
+        if (e.type === "boss") {
+          if (entryBossKind(e) === "monthly") dayMonth[e.date] = (dayMonth[e.date] || 0) + net;
+          else dayWeek[e.date] = (dayWeek[e.date] || 0) + net;
+        } else {
+          dayHunt[e.date] = (dayHunt[e.date] || 0) + net;
+        }
         if (e.date.startsWith(ym)) {
           monthSum += net;
           monthHours += h;
           if (e.type === "boss") {
-            monthBossMan += net;
+            if (entryBossKind(e) === "monthly") monthMonthMan += net;
+            else monthWeekMan += net;
           } else {
             const m = Number(e.meso) || 0;
             const f = Number(e.frag) || 0;
@@ -1831,7 +1962,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>결정석 <b style="color:var(--gold);">${fmtMeso(monthBossMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -1845,17 +1976,21 @@
       }
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${ym}-${String(day).padStart(2, "0")}`;
-        const amt = dailySum[ds];
-        const hrs = dailyHours[ds] || 0;
-        const jae = Number((hrs / 2).toFixed(1));
-        const hasData = amt !== undefined;
+        const hunt = dayHunt[ds];
+        const weekAmt = dayWeek[ds];
+        const monthAmt = dayMonth[ds];
+        const hasData = hunt !== undefined || weekAmt !== undefined || monthAmt !== undefined;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
+        // 줄 순서는 언제나 재획 → 주보 → 월보
+        const lines = [];
+        if (hunt !== undefined) lines.push(`<span class="cal-line hunt"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
+        if (weekAmt !== undefined) lines.push(`<span class="cal-line week"><b class="k">주보</b><i class="v">${fmtCalMeso(weekAmt)}</i></span>`);
+        if (monthAmt !== undefined) lines.push(`<span class="cal-line month"><b class="k">월보</b><i class="v">${fmtCalMeso(monthAmt)}</i></span>`);
         html += `
-          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-calday="${ds}">
+          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-calday="${ds}" aria-label="${ds}${hasData ? " 기록" : ""}">
             <span class="cal-day">${day}</span>
-            <span class="cal-jae">${hasData && jae > 0 ? `${jae}재획` : ""}</span>
-            <span class="cal-amt">${hasData ? fmtShortMeso(amt) : ""}</span>
+            <span class="cal-lines">${lines.join("")}</span>
           </button>
         `;
       }
@@ -1863,8 +1998,15 @@
       const selEntries = entries.filter(e => e.date === selectedDate);
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
+      const selHunt = selEntries.filter(e => e.type !== "boss").reduce((acc, e) => acc + entryNet(e), 0);
+      const selWeek = selEntries.filter(e => e.type === "boss" && entryBossKind(e) === "weekly").reduce((acc, e) => acc + entryNet(e), 0);
+      const selMonth = selEntries.filter(e => e.type === "boss" && entryBossKind(e) === "monthly").reduce((acc, e) => acc + entryNet(e), 0);
+      const selParts = [];
+      if (selHunt) selParts.push(`재획 ${fmtMeso(selHunt)}`);
+      if (selWeek) selParts.push(`주보 ${fmtMeso(selWeek)}`);
+      if (selMonth) selParts.push(`월보 ${fmtMeso(selMonth)}`);
       document.getElementById("selectedDateLabel").innerHTML = selEntries.length
-        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selJae > 0 ? ` (${selJae}재획)` : ""}`
+        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selJae > 0 ? ` (${selJae}재획)` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
         : `${selectedDate} 기록`;
     }
 
@@ -3179,7 +3321,7 @@
     const bossSellDates = {};         // charId -> chosen sell date (YYYY-MM-DD)
     const bossWarnState = {};         // charId -> warning HTML currently shown
     const bossWarnTimers = {};        // charId -> hide timer
-    let bossResetConfirmId = null;
+    let bossResetConfirmKey = null;   // "<charId>:weekly" | "<charId>:monthly"
     let bossResetTimer = null;
 
     // MapleStory weekly reset is Thursday 00:00 KST
@@ -3192,56 +3334,96 @@
       return th.toISOString().slice(0, 10);
     }
 
+    // Monthly bosses (검은 마법사) reset on the 1st at 00:00 KST
+    function mapleMonthKey() {
+      const kst = new Date(Date.now() + 9 * 3600 * 1000);
+      return `${kst.getUTCFullYear()}-${String(kst.getUTCMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function emptyBossState() {
+      return { week: mapleWeekKey(), month: mapleMonthKey(), checks: {}, monthlyChecks: {} };
+    }
+
     function bossMaxParty(boss, diffIndex) {
       const d = boss && Array.isArray(boss.diffs) ? boss.diffs[Number(diffIndex)] : null;
       const m = d && Number(d.maxParty) ? Number(d.maxParty) : (boss && Number(boss.maxParty) ? Number(boss.maxParty) : 6);
       return Math.max(1, Math.min(6, Math.floor(m)));
     }
 
-    function loadBossState(charId) {
-      const wk = mapleWeekKey();
-      if (!charId) return { week: wk, checks: {} };
-      let st = null;
-      try { st = JSON.parse(localStorage.getItem(BOSS_STATE_PREFIX + charId) || "null"); } catch (_) {}
-      if (!st || typeof st !== "object" || !st.checks || typeof st.checks !== "object" || st.week !== wk) {
-        return { week: wk, checks: {} };
-      }
-      // 저장된 파티 인원이 보스/난이도 최대 인원(스우 익스트림 2인, 3인 보스 3인 등)을 넘으면 자동으로 맞춰 둔다
-      let changed = false;
+    function normalizeBossChecks(src, monthly) {
+      const out = {};
+      if (!src || typeof src !== "object") return out;
       BOSSES.forEach(b => {
-        const c = st.checks[b.id];
+        if (!!b.monthly !== !!monthly) return;
+        const c = src[b.id];
         if (!c) return;
         const di = Number(c.diff);
         if (!(di >= 0 && di < b.diffs.length)) return;
-        const clamped = Math.min(bossMaxParty(b, di), Math.max(1, Math.floor(Number(c.party) || 1)));
-        if (Number(c.party) !== clamped) { c.party = clamped; changed = true; }
+        // 저장된 파티 인원이 보스/난이도 최대 인원(스우 익스트림 2인, 3인 보스 3인 등)을 넘으면 자동으로 맞춰 둔다
+        const party = Math.min(bossMaxParty(b, di), Math.max(1, Math.floor(Number(c.party) || 1)));
+        out[b.id] = { diff: di, party };
       });
-      if (changed) saveBossState(charId, st);
-      return st;
+      return out;
+    }
+
+    // 주보(주 단위)와 월보(월 단위)는 따로 저장하고 따로 초기화한다
+    function loadBossState(charId) {
+      const out = emptyBossState();
+      if (!charId) return out;
+      let st = null;
+      try { st = JSON.parse(localStorage.getItem(BOSS_STATE_PREFIX + charId) || "null"); } catch (_) {}
+      if (!st || typeof st !== "object") return out;
+
+      const legacy = !st.month && !st.monthlyChecks;   // 예전 저장: 주보·월보가 한 통에 들어 있음
+      const sameWeek = st.week === out.week;
+      const sameMonth = st.month ? st.month === out.month : sameWeek;
+      const src = (st.checks && typeof st.checks === "object") ? st.checks : {};
+
+      if (sameWeek) out.checks = normalizeBossChecks(src, false);
+      if (legacy) {
+        if (sameMonth) out.monthlyChecks = normalizeBossChecks(src, true);
+        saveBossState(charId, out);   // 한 번만 새 모양으로 옮겨 둔다
+      } else if (sameMonth) {
+        out.monthlyChecks = normalizeBossChecks(st.monthlyChecks, true);
+      }
+      return out;
     }
 
     function saveBossState(charId, st) {
       if (!charId) return;
-      localStorage.setItem(BOSS_STATE_PREFIX + charId, JSON.stringify(st));
+      const payload = {
+        week: (st && st.week) || mapleWeekKey(),
+        month: (st && st.month) || mapleMonthKey(),
+        checks: (st && st.checks) || {},
+        monthlyChecks: (st && st.monthlyChecks) || {}
+      };
+      localStorage.setItem(BOSS_STATE_PREFIX + charId, JSON.stringify(payload));
     }
 
     function bossById(id) {
       return BOSSES.find(b => b.id === id) || null;
     }
 
-    function getCheckedBosses(st) {
+    function getCheckedBosses(st, kind) {
+      const monthly = kind === "monthly";
+      const src = monthly ? (st && st.monthlyChecks) : (st && st.checks);
       const out = [];
-      if (!st || !st.checks) return out;
+      if (!src) return out;
       BOSSES.forEach(b => {
-        const c = st.checks[b.id];
+        if (!!b.monthly !== monthly) return;
+        const c = src[b.id];
         if (!c) return;
         const di = Number(c.diff);
         if (!(di >= 0 && di < b.diffs.length)) return;
         const party = Math.min(bossMaxParty(b, di), Math.max(1, Math.floor(Number(c.party) || 1)));
-        const d = b.diffs[di];
-        out.push({ boss: b, diffIndex: di, diff: d, party, share: Math.floor(d.m / party) });
+        out.push({ boss: b, diffIndex: di, diff: b.diffs[di], party, share: Math.floor(b.diffs[di].m / party) });
       });
       return out;
+    }
+
+    // 예전 기록(type:"boss", bossKind 없음)은 주보로 본다
+    function entryBossKind(e) {
+      return e && e.bossKind === "monthly" ? "monthly" : "weekly";
     }
 
     function bossAccItem(charId) {
@@ -3287,22 +3469,23 @@
 
     function bossAccHtml(ch, today) {
       const st = loadBossState(ch.id);
-      const checked = getCheckedBosses(st);
-      const weeklyCount = checked.filter(x => !x.boss.monthly).length;
-      const total = checked.reduce((s, x) => s + x.share, 0);
+      const weekly = getCheckedBosses(st, "weekly");
+      const monthly = getCheckedBosses(st, "monthly");
+      const weeklyCount = weekly.length;
+      const weeklyTotal = weekly.reduce((s, x) => s + x.share, 0);
+      const monthlyTotal = monthly.reduce((s, x) => s + x.share, 0);
       const full = weeklyCount >= 12;
       const isOpen = bossExpanded.has(ch.id);
       let dateVal = bossSellDates[ch.id] || today;
       if (dateVal > today) dateVal = today;
       bossSellDates[ch.id] = dateVal;
       const warnHtml = bossWarnState[ch.id] || "";
-      const isConfirm = bossResetConfirmId === ch.id;
       const meta = bossHeaderMeta(ch);
       const panelId = `bossPanel_${ch.id}`;
       const cid = escapeHtml(ch.id);
 
       const map = {};
-      checked.forEach(x => { map[x.boss.id] = x; });
+      weekly.concat(monthly).forEach(x => { map[x.boss.id] = x; });
 
       const rowHtml = (b) => {
         const c = map[b.id];
@@ -3332,6 +3515,8 @@
 
       const weeklyHtml = BOSSES.filter(b => !b.monthly).map(rowHtml).join("");
       const monthlyHtml = BOSSES.filter(b => b.monthly).map(rowHtml).join("");
+      const weeklyResetLabel = bossResetConfirmKey === `${ch.id}:weekly` ? "한 번 더 누르면 초기화" : "주보 초기화";
+      const monthlyResetLabel = bossResetConfirmKey === `${ch.id}:monthly` ? "한 번 더 누르면 초기화" : "월보 초기화";
 
       return `
         <div class="boss-acc ${isOpen ? "open" : ""}" data-bchar-id="${cid}">
@@ -3344,37 +3529,51 @@
               </span>
             </span>
             <span class="sub-toggle-right boss-acc-right">
-              <span class="boss-acc-summary ${full ? "full" : ""}">주간 ${weeklyCount}/12 · 총 ${fmtMeso(total)}</span>
+              <span class="boss-acc-summary ${full ? "full" : ""}">주보 ${weeklyCount}/12${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}</span>
+              ${monthly.length ? `<span class="boss-acc-summary month">월보 ${fmtShortMeso(monthlyTotal)}</span>` : ""}
               <span class="arrow">▾</span>
             </span>
           </button>
           <div class="boss-acc-body" id="${escapeHtml(panelId)}"${isOpen ? "" : " inert"}>
             <div class="boss-acc-inner">
-              <div class="boss-summary-bar">
-                <div>
-                  <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>주간 ${weeklyCount} / 12</div>
-                  <div class="boss-total-text">체크 ${checked.length}마리 · 총 ${fmtMeso(total)}</div>
-                </div>
-                <button type="button" class="boss-reset-btn" data-bossreset="${cid}">${isConfirm ? "한 번 더 누르면 초기화" : "체크 초기화"}</button>
+              <div class="boss-daterow">
+                <label for="bossSellDate_${cid}">판매 날짜</label>
+                <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
+                <span class="boss-daterow-hint">주보·월보 공통</span>
               </div>
 
-              <div class="boss-list">
-                ${weeklyHtml}
-                ${monthlyHtml ? `<div class="boss-monthly-sep">월간 보스 · 주간 12마리 제한 제외</div>${monthlyHtml}` : ""}
-              </div>
-
-              <div class="boss-save-area">
-                <div class="field" style="margin-bottom:0;">
-                  <label for="bossSellDate_${cid}">판매 날짜</label>
-                  <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
+              <div class="boss-kind-block">
+                <div class="boss-summary-bar">
+                  <div>
+                    <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>주보 ${weeklyCount} / 12</div>
+                    <div class="boss-total-text">주보 총 ${fmtMeso(weeklyTotal)}</div>
+                  </div>
+                  <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
                 </div>
-                <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
-                <button type="button" class="btn-primary" data-bosssave="${cid}" style="display:flex; align-items:center; justify-content:center; gap:7px;">
+                <div class="boss-list">${weeklyHtml}</div>
+                <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
                   <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-                  <span>결정석 캘린더에 야무지게 기록!</span>
+                  <span>주보 캘린더에 야무지게 기록!</span>
                 </button>
-                <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
               </div>
+
+              <div class="boss-kind-block monthly">
+                <div class="boss-summary-bar monthly">
+                  <div>
+                    <div class="boss-count-badge">월보 ${monthly.length}마리</div>
+                    <div class="boss-total-text">월보 총 ${fmtMeso(monthlyTotal)}</div>
+                  </div>
+                  <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="monthly">${monthlyResetLabel}</button>
+                </div>
+                <div class="boss-list">${monthlyHtml}</div>
+                <button type="button" class="btn-primary boss-save-btn monthly" data-bosssave="${cid}" data-bosskind="monthly">
+                  <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                  <span>월보 캘린더에 야무지게 기록!</span>
+                </button>
+              </div>
+
+              <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
+              <div class="boss-note">주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 새로 시작해요. 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
             </div>
           </div>
         </div>`;
@@ -3445,23 +3644,24 @@
         const boss = bossById(bossId);
         if (!boss) return;
         const st = loadBossState(ch.id);
-        const cur = st.checks[bossId];
+        const store = boss.monthly ? st.monthlyChecks : st.checks;
+        const cur = store[bossId];
         if (cur && Number(cur.diff) === diffIndex) {
-          delete st.checks[bossId];
+          delete store[bossId];
           saveBossState(ch.id, st);
           clearBossWarn(ch.id);
           renderBoss();
           return;
         }
         if (!boss.monthly) {
-          const weeklyCount = getCheckedBosses(st).filter(x => !x.boss.monthly).length;
+          const weeklyCount = getCheckedBosses(st, "weekly").length;
           if (!cur && weeklyCount >= 12) {
             showBossWarn(ch.id, "🔥 주간 보스는 캐릭터당 최대 <b>12마리</b>까지! 하나를 해제한 뒤 다시 체크해 주세요.");
             showToast("🔥 주간 보스는 최대 12마리까지!", 2200);
             return;
           }
         }
-        st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(bossMaxParty(boss, diffIndex), Math.max(1, Math.floor(Number(cur.party) || 1))) : 1 };
+        store[bossId] = { diff: diffIndex, party: cur ? Math.min(bossMaxParty(boss, diffIndex), Math.max(1, Math.floor(Number(cur.party) || 1))) : 1 };
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
         renderBoss();
@@ -3471,32 +3671,37 @@
       const resetBtn = e.target.closest("[data-bossreset]");
       if (resetBtn) {
         const charId = resetBtn.dataset.bossreset;
+        const kind = resetBtn.dataset.bosskind === "monthly" ? "monthly" : "weekly";
+        const confirmKey = `${charId}:${kind}`;
         const ch = loadChars().find(c => c.id === charId);
         if (!ch) return;
-        if (bossResetConfirmId !== charId) {
-          bossResetConfirmId = charId;
+        if (bossResetConfirmKey !== confirmKey) {
+          bossResetConfirmKey = confirmKey;
           renderBoss();
           if (bossResetTimer) clearTimeout(bossResetTimer);
           bossResetTimer = setTimeout(() => {
-            if (bossResetConfirmId === charId) {
-              bossResetConfirmId = null;
+            if (bossResetConfirmKey === confirmKey) {
+              bossResetConfirmKey = null;
               renderBoss();
             }
           }, 3000);
           return;
         }
-        bossResetConfirmId = null;
+        bossResetConfirmKey = null;
         if (bossResetTimer) clearTimeout(bossResetTimer);
-        saveBossState(ch.id, { week: mapleWeekKey(), checks: {} });
+        const st = loadBossState(ch.id);
+        if (kind === "monthly") st.monthlyChecks = {}; else st.checks = {};
+        saveBossState(ch.id, st);
         clearBossWarn(ch.id);
         renderBoss();
-        showToast(`🧹 ${ch.name} 이번 주 보스 체크를 싹 비웠어요!`);
+        showToast(kind === "monthly" ? `🧹 ${ch.name} 이번 달 월보 체크를 싹 비웠어요!` : `🧹 ${ch.name} 이번 주 주보 체크를 싹 비웠어요!`);
         return;
       }
 
       const saveBtn = e.target.closest("[data-bosssave]");
       if (saveBtn) {
         const charId = saveBtn.dataset.bosssave;
+        const kind = saveBtn.dataset.bosskind === "monthly" ? "monthly" : "weekly";
         const ch = loadChars().find(c => c.id === charId);
         if (!ch) return;
         const today = todayStr();
@@ -3510,9 +3715,11 @@
           return;
         }
         const st = loadBossState(ch.id);
-        const checked = getCheckedBosses(st);
+        const checked = getCheckedBosses(st, kind);
         if (!checked.length) {
-          showBossWarn(ch.id, "🧐 결정석을 판매할 보스를 먼저 체크해 주세요!");
+          showBossWarn(ch.id, kind === "monthly"
+            ? "🌑 결정석을 판매할 월보(<b>검은 마법사</b>)를 먼저 체크해 주세요!"
+            : "🧐 결정석을 판매할 주보를 먼저 체크해 주세요!");
           return;
         }
         const total = checked.reduce((s, x) => s + x.share, 0);
@@ -3521,6 +3728,7 @@
         const entry = {
           id,
           type: "boss",
+          bossKind: kind,
           date,
           charId: ch.id,
           charName: ch.name,
@@ -3537,12 +3745,13 @@
         const parts = date.split("-");
         if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
         pendingDeleteId = null;
-        bossSellDates[ch.id] = today;
         const itemEl = bossAccItem(ch.id);
         const inp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
-        if (inp) inp.value = today;
+        if (inp) inp.value = date;
         render();
-        showToast(`💎 ${ch.name} 결정석 수익이 캘린더에 야무지게 기록됐어요!`);
+        showToast(kind === "monthly"
+          ? `🌑 ${ch.name} 월보 결정석 수익이 캘린더에 야무지게 기록됐어요!`
+          : `💎 ${ch.name} 주보 결정석 수익이 캘린더에 야무지게 기록됐어요!`);
         return;
       }
     });
@@ -3556,10 +3765,11 @@
         if (!ch) return;
         const bossId = partySel.dataset.bossparty;
         const st = loadBossState(ch.id);
-        if (!st.checks[bossId]) return;
         const boss = bossById(bossId);
-        const maxParty = boss ? bossMaxParty(boss, st.checks[bossId].diff) : 6;
-        st.checks[bossId].party = Math.min(maxParty, Math.max(1, Math.floor(Number(partySel.value) || 1)));
+        const store = boss && boss.monthly ? st.monthlyChecks : st.checks;
+        if (!store[bossId]) return;
+        const maxParty = boss ? bossMaxParty(boss, store[bossId].diff) : 6;
+        store[bossId].party = Math.min(maxParty, Math.max(1, Math.floor(Number(partySel.value) || 1)));
         saveBossState(ch.id, st);
         renderBoss();
         return;
