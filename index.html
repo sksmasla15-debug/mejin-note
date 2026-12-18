@@ -52,27 +52,72 @@
 
     * { box-sizing: border-box; }
 
-    /* Custom dark/gold scrollbar (Arcana night-sky theme) */
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: rgba(246, 200, 102, 0.35) transparent;
+    /* Custom MapleStory dark/gold scrollbar: 12px gold thumb + maple leaf buttons */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #f2bf58 rgba(13, 17, 29, 0.86);
+      }
     }
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 12px;
+      height: 12px;
     }
     ::-webkit-scrollbar-track {
-      background: transparent;
+      background: linear-gradient(180deg, rgba(13, 17, 29, 0.9), rgba(20, 27, 54, 0.9));
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.2);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(246, 200, 102, 0.35);
+      background: linear-gradient(180deg, #fff0b8 0%, #f6c866 34%, #e09a2b 72%, #b96a10 100%);
       border-radius: 999px;
+      border: 2px solid rgba(13, 17, 29, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+      min-height: 38px;
+      background-clip: padding-box;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(246, 200, 102, 0.65);
+      background: linear-gradient(180deg, #fff8d8 0%, #ffd77a 36%, #f0a938 76%, #cf7d16 100%);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: linear-gradient(180deg, #ffe9a8 0%, #efb648 40%, #d68b22 80%, #ad620d 100%);
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-button:single-button {
+      display: block;
+      width: 12px;
+      height: 17px;
+      background-color: transparent;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 13px 14px;
+      border: none;
+    }
+    ::-webkit-scrollbar-button:single-button:vertical:decrement {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAeCAYAAAA/xX6fAAACLklEQVR42r2V/XHjIBDFH55rAJcgl0BKiEtQSrBLcEo4lxCVYJVgtUAJtyVkS+D+WJAWBUnEzoQZxp/w4z12n4CfH2Htx90zix8Zu99UtwUMwX1LZQgOuNv1NesKnUUlNISTkBr7jKWuqVMWYcSA5ctDwHGTTdiHqz3YhkK1yYKtAkvDs6h7wNJULGsXIjBrZXp6UqGz27dvbaaOSe5uT1cAMD/Zh7mVgx/fUtv8QuMrdbWWhtImmb2lwQxch0zdS3desjOkuStEkjE+NpUal3m7xEJhupRgQc/7dGbzB5A4OvIINdOG+Z3cRgcINExtoGABAHQPDz1L/bG6w8YC4cMh3F/T6Yzp+IsvrRO70ybEwJmuaJV6HQTpfweahAjw1QKdVJuCjrYRA6kuB5IDen9BD4HdNMgT0PlJGU7ZoU0xyloH9B7vHePvyWaKmKd9XRMPq4ptIJ0ZJxyoywrJZOkSK5IGHhf1fupx5jz5UjYMKmgmVQ7kLI79WxE42phibSABWJuDSmGTWycgAF9gaz2DVL1zWA5ZBRX3N1sxdlMfmliPhB4eAAHoy+sW960CvqketGjHivUAjoI0tdFmtp7ksR9NSW2Khf03oKYSJuKAz9vsj8nmF4Hu54lbAwzBAUZy4KBg6fWexZyyOtp7nMFYzQxoAXwG6XnEOjvPgPr92jPpfQajOFnbZQH8my2yBWDxYbXw3SqwUeBa0BzGC8BFS0vWYfYdVyhcOgT+A9IgD+/lTQQtAAAAAElFTkSuQmCC");
+    }
+    ::-webkit-scrollbar-button:single-button:vertical:increment {
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAeCAYAAAA/xX6fAAACLklEQVR42r2V/XHjIBDFH55rAJcgl0BKiEtQSrBLcEo4lxCVYJVgtUAJtyVkS+D+WJAWBUnEzoQZxp/w4z12n4CfH2Htx90zix8Zu99UtwUMwX1LZQgOuNv1NesKnUUlNISTkBr7jKWuqVMWYcSA5ctDwHGTTdiHqz3YhkK1yYKtAkvDs6h7wNJULGsXIjBrZXp6UqGz27dvbaaOSe5uT1cAMD/Zh7mVgx/fUtv8QuMrdbWWhtImmb2lwQxch0zdS3desjOkuStEkjE+NpUal3m7xEJhupRgQc/7dGbzB5A4OvIINdOG+Z3cRgcINExtoGABAHQPDz1L/bG6w8YC4cMh3F/T6Yzp+IsvrRO70ybEwJmuaJV6HQTpfweahAjw1QKdVJuCjrYRA6kuB5IDen9BD4HdNMgT0PlJGU7ZoU0xyloH9B7vHePvyWaKmKd9XRMPq4ptIJ0ZJxyoywrJZOkSK5IGHhf1fupx5jz5UjYMKmgmVQ7kLI79WxE42phibSABWJuDSmGTWycgAF9gaz2DVL1zWA5ZBRX3N1sxdlMfmliPhB4eAAHoy+sW960CvqketGjHivUAjoI0tdFmtp7ksR9NSW2Khf03oKYSJuKAz9vsj8nmF4Hu54lbAwzBAUZy4KBg6fWexZyyOtp7nMFYzQxoAXwG6XnEOjvPgPr92jPpfQajOFnbZQH8my2yBWDxYbXw3SqwUeBa0BzGC8BFS0vWYfYdVyhcOgT+A9IgD+/lTQQtAAAAAElFTkSuQmCC");
+      transform: rotate(180deg);
+    }
+    ::-webkit-scrollbar-button:single-button:hover {
+      filter: brightness(1.2);
     }
     ::-webkit-scrollbar-corner {
       background: transparent;
+    }
+    /* Inner scroll boxes keep a slimmer bar without leaf buttons */
+    .hours-drawer::-webkit-scrollbar,
+    .boss-list::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .hours-drawer::-webkit-scrollbar-button,
+    .boss-list::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     html {
@@ -175,6 +220,156 @@
       color: var(--muted);
       margin-top: 3px;
     }
+
+    /* ===== Authentic MapleStory in-game pixel sprites =====
+       Inline base64 data URIs (maplestory.io GMS/270 icons) so Pickle mini-app & Vercel render 100% identically offline. */
+    :root {
+      --sp-leaf: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAeCAYAAAA/xX6fAAACLklEQVR42r2V/XHjIBDFH55rAJcgl0BKiEtQSrBLcEo4lxCVYJVgtUAJtyVkS+D+WJAWBUnEzoQZxp/w4z12n4CfH2Htx90zix8Zu99UtwUMwX1LZQgOuNv1NesKnUUlNISTkBr7jKWuqVMWYcSA5ctDwHGTTdiHqz3YhkK1yYKtAkvDs6h7wNJULGsXIjBrZXp6UqGz27dvbaaOSe5uT1cAMD/Zh7mVgx/fUtv8QuMrdbWWhtImmb2lwQxch0zdS3desjOkuStEkjE+NpUal3m7xEJhupRgQc/7dGbzB5A4OvIINdOG+Z3cRgcINExtoGABAHQPDz1L/bG6w8YC4cMh3F/T6Yzp+IsvrRO70ybEwJmuaJV6HQTpfweahAjw1QKdVJuCjrYRA6kuB5IDen9BD4HdNMgT0PlJGU7ZoU0xyloH9B7vHePvyWaKmKd9XRMPq4ptIJ0ZJxyoywrJZOkSK5IGHhf1fupx5jz5UjYMKmgmVQ7kLI79WxE42phibSABWJuDSmGTWycgAF9gaz2DVL1zWA5ZBRX3N1sxdlMfmliPhB4eAAHoy+sW960CvqketGjHivUAjoI0tdFmtp7ksR9NSW2Khf03oKYSJuKAz9vsj8nmF4Hu54lbAwzBAUZy4KBg6fWexZyyOtp7nMFYzQxoAXwG6XnEOjvPgPr92jPpfQajOFnbZQH8my2yBWDxYbXw3SqwUeBa0BzGC8BFS0vWYfYdVyhcOgT+A9IgD+/lTQQtAAAAAElFTkSuQmCC");
+      --sp-meso: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAcCAYAAAB/E6/TAAACaUlEQVR42pWWa5HjMBCE26klMIYwC0EUvBBEIQvhFsIZwoXCQjhDyEDYgZCB4Psh2Zb1Kp+rXKkoqv7m0RplwLVn7fw2XBEYrgDWZ7ZKicD7Na23LuD1G9AZ8yMsOlfZ+BPIw7uuPWBtcV3XF2APzF8zAMB7a0ZqtgXBABGGUaq6Qwvy9Tnjfg8qnJRKNM2M9jqKKNzkADCG8bvQvvUgTGeIxuhVy8ycY8giQejlCwPdepD02SCOAZUGbHJQWaqwI6PYk/vdYBZKpGlrDGD3B2YAMyByhogoloeAnYOpFEHciq5u0THDFFiWhKWfsAQMACoKEQVRIVGA1vXnF+b5gWmy0F6KzXUMdiE7gA4hAogBEQM7F/YvgPfxZw5Zra/7Xr5bgSbs0alqKBkBmoVL0Y2qcvSLXTcjAHNxGKcpNJwoVIk5i4fDuml4vT/KeWpsxd7FFuJQBupssljqfDTlC7fCB8lZcc5BVdDs8XbOKJqm4rZuRikkq0D1OcOWakbbmFhffwHR4ILcpkSxR3TOXLQMgghwE4PYYxjnnfFWjpKzoGkQFAk94zgZtmC8j81MLGuqALh9TTg2iBIc2w4jBjyHclpytgOgdICpgtwTsLnao2H82DKyWMKzP3Z7d/plZjskLVtuhhNMLYraoW9azrh0ghF7AFJAmhff63m4j4hAsH1ilADex06I9vvSxXe6yjegGWXOomRCnAD/dZU3gMfxJ+L96zDu52Zszp8KqDZMCMCzE8xHY4Ih6bIN2eWfvzUoepFn6wZAAehbIsrJZyu7q4+1/tdRZ5NdFLRKNs3S9UpEDahdgf8Dl8w1ugucYesAAAAASUVORK5CYII=");
+      --sp-bag: url("data:image/png;base64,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");
+      --sp-crystal-w: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAEiklEQVR42qWY4ZHbOAyFP++kAaQEtMArgSnBV4JSgl2CXcK6hHUJxxKOJRxKuFdC7gcpi9LKe9lEMxpbEsUHPOCBoA78xOH84FeO4PDh88NvANvmWnuDsq+vb7FAfvkFYHsC/pERtnf/5ReADfB+pn7O17ZjlE2vTHvGvqN98gZa4kNgmya9zQ/KrRLkP7t30X/VabeRkZH2Z55bdjz5iuKHx9Okt5yNnA13Y7pknPK2x4DW7+/TfuEHl4VqO71y2kw0A7/mbNQb1BuotLMb8LpjgPe5bBvOwwhO5wzHBCZBqKfAABw9JCpbuuB2LgT5e58qkpOs5UUpQRll+LJcQIAFeAmogT4CnsFWad4ZyGsG/PWfFYtrz50f9HmSwCvUR9IPwJ5AAgUrI/YYKOdCIX93AzMMqIr26pwKD8/LkhjJwG0D/JlDBXJnIIRqUGoQzY7F+y9jAkSXiJZBK9Soi2hM7amgMTLngXZKxlJg5sSNlefJMQyXIdrcNk26bOOMuhG+0VFqFm+9P1Ivo1psiP2oc58uTBupLF73OI+e7QXD7EnB7DYO9q6LzO1MPEripNOs51WJE6TjexDvRdZseaYC6ZKYmvfUnq/vK5yw6UTaejtPMgPP8hpniWhjRgP+Z0HyNbhh9ytY83rK2R4SMutFILfYRi8IWK9w3QrPPOQ4GmX54f0qiVcxf/v3sUItN+dopXVMJYiyZqme+5jU3jNb2AsTBu5GMtt4LhHfvlIEhNS861LC22SeoZYleCtta/n13FhK/i4Z/fJGnrX+aCZ6KdV2Qu9Eee5a7jTv6LkZ3N/LE5SyyR3B+U9CXedf9jqOCK0m9/Teu48O8w/6Oi3r18ueTJ9O3jN8m82j/iVI6eeavpdN7/UOVloWDnPwY0/CjRzN2vN8+qC7W3o57YG3P5Fut17I51XsAZ7WoZiBPfVE64bV+zKjVDDlahsnX9ZCogrCdryv1wHsuO9cRKv79d7Yqus+cC6tMdJuwHFYWcNAFuk6eh+1GfBY2XZkRoDuQ34IpDumrHXPsvTtAu7DzYe06wYg6lKBIkYJBfcb5Kk91e2R1atcjQ34Yac/97mmGHjxepo87VI8A4fW/Lo5Zt69Ps6rcFVjtvZzrfPsbSMQrXGUP9kCbYFlGgJre8Or1j19i3lwIDjMeyq//M2r2YMf5Ujn216gn+101l6r9aKoe6tdnd/igFCc/9B3qUpUgvBKuIfdfsaARFrRHSjyhWQWg5DE7PBhf0tkZhxTstN0PLnfryEUIbc8x3+kftG7U+NM4kIQITOEkGoRVCMb6C7u72r7sDORg/x4wqcThozrFbeo9UokgJMfhw4J7uUMAuekSgnM7K9/3b99VQ1KQJKotQnnzLOFpSujxv1aq4HfbyGQhJtFFAOu3LMPoTCOpQm5KIgwuX37ai6iChUjJK4xKO0Z7fNFdrdkIc2F0A2zNsgQZq3ZRQZMr56u53oPlSpCNJo7qD73ZWKnBmz353PNkUGkZkmE1t32s88knwUfrXj0lLZsNvSZbzS/803m3RqtT34U+g+JTZu0k2bWQgAAAABJRU5ErkJggg==");
+      --sp-crystal-m: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAmCAYAAAClI5npAAAEjklEQVR42qWY7XnbOgyF3/jpAlgBGYF3BHUEdwR1BHsEe4R4hGiEaoRyhIsRekZIf5CSKUtK05R+5EQWxXMAHIAfT3ygvV2Mz7Sns/7c5x/AHx9so518CfiUF/dfPgFuOwTeI2J7BA+fADfA65XqNd3bBjGDS79HeBWCt7dU/rnGe+BG8tfpwThmOrNv1cqof4vFvVuF1lYIDrvx7d05um1anvyVroeuh2R0p45Ret30RKFiex6YCbz9ct5++f0Fezk9DDaBv9D1kM/ligyRJxIvGyQcezkhDK1Du/aAVHjH9yshbYJrAE/L9/ZJOPouwLnFSl93AgEERqh0HEJksQk+tT0SQUvCsZ/Fm74Ow+GBkWMkDMPrdwtOD3YBO75P4pLuJEIi/jsjYh7V7ph3D4yqYrM0Ay/A/6K1JLLEECNjBFT4piIcFqIICUlVtb5W7g0YQbloRXUkS+/RaQU5jTtr4e6BoxtmTqCqWMP9soq7VAj4sSlugnRc8r174XLPBvNHw74smKZLj855tmyRHUObJVuZ8ycvCGkqyXNpPiwGyeeYC4/7ac73BZDAT0trzYAOUveeF0D1s1MHDD+lTasjN+CXJm+nflGJbpBox4+5KvqagJnBreg0eU/XF+DWer/UuSdDDAVo6mMGHAuJ6mBF9UIPY+ZSEnDJ7rCIk/+cUvCBu0Hqm3BONf7RC8+1S7f4ufAXmDnJEm4bHpCC/DyWihh395vVAb1aOEAetqd3m7R1hO5SbpdBcNJr11bEO4EsyLUOrJYXE3iusd5RvQLiVvrRr7xQcL4FugvosOJo1V1t/El3NvaR9eFOHwlCEHqHwLtNu4Yrmgzn+OGq3WhgnaMzaFzvnvAL3DU0u9cA3MFe9u2wuQBpywPzj+Z20yjWQfSSZlv1P3ktUKmZN+o8N4jjxfLC1IaANW/lSSClarZe+Nok7GUnHFEmK24wnh8q9CyeeAyBNUEb67JE3nGNoeWQK4lxX3gxQJyX8+dVHF9M1Y5FBkyTkUpyzw80laW1HPJdD4o5MhGCGEnHGp6V9fO48eiBp9X63/D5Ax43Tn7cVv4E/ghmBu7G7SpOP6xYnsmIEZFrodjYGfVeNhslV4Vv590jeEtgo0wEQa7Si1Y8T2dxeDqrbCJPXqy3Hy+YTc6S95wXWvhTCVpaL8Im8Lyl3EO7aVQQiq/fc5Zyhgg8Mk7H7SMk3BvwV0OZwPoUghwohEnF8mnn/LS1/TKwY2fpdLLevfeImyIUHnSTHhYCnAnYlPNEEIaVdc6oEZE7xwTDkMvb53GpgXnRqHrhveOnEtZ89RFlv5UKNC2UU929DVcRWXQn0zgSZmZ+/N81POcxK5KhLMuAzuP+9tzmhAtFzrcMeOSbFMjNLEwjBuPNunbi9N5GBGNGkRXumA3PHqEsMQboOqh12H4IppuuM08JUwaTSMnc6sbCrGwiNOW4g6dLyuN5GAflCNQ5JqHrSOgzJyQbZwRWP2V5rblYCSdwE0aQFcuE2z+y+fKXxz7TRBIzlWkFKESWmi35x86R/umA6nGJqY9Z3bbfPD2eLnlVzXAAAAAASUVORK5CYII=");
+      --sp-erda: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAhCAYAAADOHBvaAAAEl0lEQVR42q2XK3fkuBaFv0yHCJ4LDc/AgqIDPbChLxxY/RPSMDD5CV3wDmvTYSMaKFpQ1HBTsRoguR5Jpbpz12gtr7JdkrbOPvs8fMcHx/j9cHoQmLh4Bpif7364zy8fAv378OadjP9r3H8YzE6WrfeyV5Z/FPhIo10BeQ/89fufHHcA07fDJW327kbGpU+1Pn/U1/cr6A+GnV8rw4CwBq713PqXfAx4B3PAsGa1gQQyUc7gLmCn7YF5d/cOsG76xgE3cDeid4sFKkKCcubx0i+dH2GaGqPzfHfFYr3rT3cjjkbMQgmKAdHwbrU/jERAzzO7k8f5Iem/3IhHc8MnZ8xAaUIqEjkXsvWN1fNIZycCjo56OI7tdLii6qfDcVo/gFkD3UZn+pqYj1Sq/w+uJq0mNh3pXrVeXvkfgF2n/P6CGDtK2BA2OqM1EJNwR0/KfXr3bpysqFAkcGN0BxVKKfSZb8EB7g+HA/99PuN3pcmaqPqh3KRobti4zmt7pVlujj1tDfcTvTmR5rkd6DwlPIwHntNd8/HDBN8feDrzjSO8xypWFI+kqE3K/c9pMqKZYVhKaLcjp0Rxx2NktBYV9lpun/b1kZcMcyIRGKg4gQ2wCWCbAStLpQbDqvjNjZcKVRUf4HMM1CCenytaQi0ZLZklGAwDts8Xfgfgsz/yabN5hNDZCAxT5I/BiKUQasHiBhssoAFqDZQKSxbsYVmg1MoiCIJSahgIC1Cp1MFg2VOCUIDar7Nw6mcZHY9OLKWromC71NVmYN79NBlFhmQogaUWR+cBZIblfEpCawZ8W48FpbQ0OMaGsyb/OUFJUEqLmy9f+xKtstUxKEzCe1pV0Urwm7j+tImP632VIATCGPltGtloIUQDdyhF1FypAQIVs8r3b4Gyr7gHBodgECoV1bqUKioL1Aq1O4O68vtp44/tMRzpZSnUEBj+esEYRC2VnPsWFR62xlIqLy+VwdvaReAmpofBSq6LFva0FLsEUKUuUBcItQFvusUVqAQqw1KxfQYbqFIY6iagfUW0ZctLPa6xAONna8J7Aany+Q8b9nNNAfbbv+1/+c/6HGgCq+34b3ou68Wh+SgjZWYl8MnYRk6prBULVCDPYhzBI+TUq0dsaXz3u369lrnea/Z0Vuqkwq4kkXsus54VihkS5JmMIEaTmaFC0alMXuy5quz+StNYWh3FPRJLJqeZQrFd3mmbV3la86mJBEjCrbNRknbKb0FvdSBHK+PI1oxohtJMAojYrqfVVgsNoZZDzTEVCmKXE3n6ZtP8Rbv36vL9xevLjLrrlqSuTsxa93HsMdSK4vTEtq9Jyo2BV6AX4F/Sf7ibxsPVDlWUfm9YK7nujpvjR6od88iIYcqk3dfSwFpm0VpkpMyufHm/2ZvT3ZuWy80xi7hFKXsxoRjN3c1paTGlOaecikCSSm9UhCRrpOl6X32jNbdT6nXMmp4Ns1NTL4mCtAKIK32XXgvs7lb//CrHrv1JRz319Gf76QeheexG7q+A+tnvFeuFrgv1Wq+qn23o7cYi3fhy0o17fYTqW59hdoPSnzkMAP8AiiCWrhxOnSgAAAAASUVORK5CYII=");
+      --sp-rock: url("data:image/png;base64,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");
+      --sp-shroom: url("data:image/png;base64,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");
+      --sp-shroom-sm: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAdCAYAAADLnm6HAAADyElEQVR42qWX7ZHyOgyFn7xDA4cSTAmhBCghlAAlsCVACVACKQFKiEvAJUQl+P6w8wm7y87NDOMkKD5HR7IsF/z9igCxLTEMEeAKBiy/epvi08mKvwDH+wZkIIAAZuBJ6N1gaVyd4XmkWJ3/J4EYS4rCx3grM4qln6wH7i8HlnkxkCnW1+/nX7wFvZUUOx9jLAEjtoKrnxqZBhQBVXpSB/wgqZNCVnxEIN6g2BExI54ED4+FkbMTp0fuVwOP/p9NfviFRDFRuwWur/GcKD160PixAukVwPJ86+vPBGJsk7GNEMcqU6YYg6A2Zv4OjMo0Sikf5Ec5UVGst29CENtkFMKcPhgCgQV1cmJyWXJDpJFx7DMtMSIzWsJj5RdANAP/GMsqfAfuHCAeD09ZOiRR155N6UDCzHDOITOcAjLrCZkNRLrwNHdYb4ecKIDYXCA8wAnqIHAlkggG3nu8T9LcLqdZAkxT8nA4czpWlARkYZRLyU7KySnIoSgKIN73ybIO4DYVBtR1qjDH4x5JGc+ynuO4a6gPmdhud2ZTOioHpRKRYIN5lz3rK8WiPVIEI1o2cp1HZlxOCXwOpnfpnt8ZcLscQSJ4Tx1gI8u8beCZzONimUvlfZ+Bg0eupKpK5MR2OxT45n7pM8r6xEvjdpfs7rdTyg3AlSU4R13X7PegYAQ/FXAB0OwpEPFUwe4aMAJmUFUVTXNjvd7RPptBu5yqy+Wa9tmk0MwFyWpc6weS4+vLczoJmWF+RmB9heZEwUbxhoEJq044pUxP4Al9uVzRts8E3j57Odu2IYTQkzFLS/Tx8NxvJw4Pj8mw8PtmFJv7BTnXx1rDSv/lMiwYIe9IlnX4Onxx3IhSRghDIq5risle0DT3VAUklEsM81Ks97W5e919O15+l71DFrDNkOTUyfnFbO5IB65vgmrf+Z4/kCUClhyxrjAJtrtX5ReTTkdkz2HKIK19vfg7V0L9GkvgIUl9tm97j3/dzbO558LdRf1V5rdbMe/DIbmPsubfROJ39z0dvZ1AptdGZcTPzKYl/FsC813txTObbZM2bNljEhq1RczufyKwWm1HMZx+01e9SaOgoXmYtAaW+XVl9+clvHjJ9A597JlmiTnzqis6gzg2VEczDofzZ11x2z7jpMfuOgkZP+WfiVRiGcAtd8/prYrvSCzeEIrDirK3ndds0fVNq2Xv+/wADofr384FbduApdbJPijANjordAp0Ycle/3j2eDkX5B2uWK7W8dncJxWga9fEFIzxfW5a9OGp6xOj+Mez41+Oe/wHdVwSihlJkLsAAAAASUVORK5CYII=");
+    }
+    .sprite {
+      display: inline-block;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      vertical-align: middle;
+      pointer-events: none;
+    }
+    .sp-leaf { background-image: var(--sp-leaf); width: var(--w, 24px); height: var(--h, 26px); }
+    .sp-meso { background-image: var(--sp-meso); width: var(--w, 22px); height: var(--h, 24px); }
+    .sp-bag { background-image: var(--sp-bag); width: var(--w, 26px); height: var(--h, 28px); }
+    .sp-crystal-w { background-image: var(--sp-crystal-w); width: var(--w, 24px); height: var(--h, 29px); }
+    .sp-crystal-m { background-image: var(--sp-crystal-m); width: var(--w, 24px); height: var(--h, 29px); }
+    .sp-erda { background-image: var(--sp-erda); width: var(--w, 20px); height: var(--h, 22px); }
+    .sp-rock { background-image: var(--sp-rock); width: var(--w, 50px); height: var(--h, 46px); }
+    .sp-shroom { background-image: var(--sp-shroom); width: var(--w, 45px); height: var(--h, 42px); }
+    .sp-shroom-sm { background-image: var(--sp-shroom-sm); width: var(--w, 32px); height: var(--h, 29px); }
+
+    /* In-game item slot chip used on save buttons */
+    .btn-item {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #2c3a6b 0%, #182040 100%);
+      border: 1px solid rgba(255, 232, 170, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.28);
+      flex-shrink: 0;
+    }
+    .btn-item .sprite { --w: 21px; --h: 22px; }
+    .btn-item .sp-crystal-w, .btn-item .sp-crystal-m { --w: 18px; --h: 22px; }
+    .btn-item .sp-meso { --w: 19px; --h: 20px; }
+
+    /* Cute Maple Mini Toolbar */
+    .maple-toolbar {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 180% at 6% 0%, rgba(255, 190, 77, 0.22) 0%, rgba(255, 190, 77, 0) 46%),
+        linear-gradient(135deg, rgba(18, 23, 46, 0.97) 0%, rgba(29, 38, 74, 0.97) 52%, rgba(15, 20, 40, 0.97) 100%);
+      border: 1.5px solid rgba(246, 200, 102, 0.62);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 240, 190, 0.18);
+      color: #f5f7ff;
+      padding: 9px 14px 9px 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .maple-toolbar::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 14px;
+      border: 1px solid rgba(246, 200, 102, 0.16);
+      pointer-events: none;
+    }
+    .maple-toolbar .hero-left { flex: 1 1 230px; gap: 9px; position: relative; z-index: 1; }
+    .maple-toolbar .hero-title { color: #fff7df; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); }
+    .maple-toolbar .hero-sub { color: #cfd9ff; font-size: 12.5px; }
+    .mt-mascots {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+    }
+    .mt-mascots .sprite { animation: mtBob 3.2s ease-in-out infinite; }
+    .mt-mascots .sp-shroom { animation-delay: -1.3s; margin-bottom: 2px; }
+    @keyframes mtBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mt-mascots .sprite { animation: none; }
+    }
+    .mt-headtext { min-width: 0; }
+    .mt-nav {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(246, 200, 102, 0.42);
+      background: linear-gradient(180deg, rgba(255, 224, 138, 0.16), rgba(255, 190, 77, 0.06));
+      color: #ffe9b0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mt-btn:hover {
+      border-color: #ffd77a;
+      background: linear-gradient(180deg, rgba(255, 224, 138, 0.28), rgba(255, 190, 77, 0.12));
+      box-shadow: 0 0 12px rgba(246, 200, 102, 0.22);
+    }
+    .mt-btn:active { transform: scale(0.96); }
+    .mt-btn .sprite { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4)); }
+    .mt-btn .sp-leaf { --w: 17px; --h: 19px; }
+    .mt-btn .sp-meso { --w: 17px; --h: 19px; }
+    .mt-btn .sp-crystal-w { --w: 17px; --h: 21px; }
+    .stat-label { display: flex; align-items: center; gap: 4px; }
+    .stat-label .sp-meso { --w: 16px; --h: 17px; }
+    .stat-label .sp-leaf { --w: 16px; --h: 17px; }
+    @media (max-width: 640px) {
+      .maple-toolbar { padding: 9px 11px; gap: 7px; }
+      .maple-toolbar .hero-title { font-size: 19px; }
+      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mt-btn { padding: 8px 2px; font-size: 11px; gap: 3px; min-width: 0; }
+      .mt-btn .sp-leaf, .mt-btn .sp-meso { --w: 14px; --h: 16px; }
+      .mt-btn .sp-crystal-w { --w: 14px; --h: 18px; }
+      .mt-mascots .sp-rock { --w: 42px; --h: 39px; }
+      .mt-mascots .sp-shroom { --w: 37px; --h: 34px; }
+    }
+    .jump-flash { animation: jumpFlash 1.1s ease; }
+    @keyframes jumpFlash {
+      0% { box-shadow: 0 0 0 0 rgba(246, 200, 102, 0.9), var(--shadow); }
+      45% { box-shadow: 0 0 0 5px rgba(246, 200, 102, 0.35), var(--shadow); }
+      100% { box-shadow: 0 0 0 0 rgba(246, 200, 102, 0), var(--shadow); }
+    }
+    #huntCard, #bossCard, #calendarCard { scroll-margin-top: 12px; }
 
     .cfg-btn {
       border: 1px solid var(--line);
@@ -1443,32 +1638,40 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- Hero -->
-    <div class="hero span-2">
+    <!-- Cute Maple Mini Toolbar -->
+    <div class="hero maple-toolbar span-2" id="mapleToolbar">
       <div class="hero-left">
-        <div class="coin-badge" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="10" fill="#F5A623" stroke="#9C5700" stroke-width="1.5"/>
-            <circle cx="12" cy="12" r="7.2" fill="#FFD263"/>
-            <path d="M9 15.5V8.5L12 12L15 8.5V15.5" stroke="#9C5700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="mt-mascots" aria-hidden="true">
+          <span class="sprite sp-rock"></span>
+          <span class="sprite sp-shroom"></span>
         </div>
-        <div>
+        <div class="mt-headtext">
           <h1 class="hero-title">메진남의 재획장부</h1>
-          <div class="hero-sub">사냥 수익 · 메획 계산 · 월간 캘린더</div>
+          <div class="hero-sub" id="mtGreeting">사냥 수익 · 메획 계산 · 월간 캘린더</div>
         </div>
       </div>
+      <nav class="mt-nav" aria-label="빠른 이동">
+        <button type="button" class="mt-btn" data-jump="hunt">
+          <span class="sprite sp-leaf" aria-hidden="true"></span><span>사냥 기록</span>
+        </button>
+        <button type="button" class="mt-btn" data-jump="boss">
+          <span class="sprite sp-crystal-w" aria-hidden="true"></span><span>보스 결정석</span>
+        </button>
+        <button type="button" class="mt-btn" data-jump="cal">
+          <span class="sprite sp-meso" aria-hidden="true"></span><span>캘린더</span>
+        </button>
+      </nav>
     </div>
 
     <!-- Summary -->
     <div class="summary-grid span-2">
       <div class="stat">
-        <div class="stat-label">누적 순수익</div>
+        <div class="stat-label"><span class="sprite sp-meso" aria-hidden="true"></span>누적 순수익</div>
         <div class="stat-val gold" id="sumTotal">0만</div>
         <div class="stat-sub" id="sumCount">0일 기록</div>
       </div>
       <div class="stat">
-        <div class="stat-label">총 사냥</div>
+        <div class="stat-label"><span class="sprite sp-leaf" aria-hidden="true"></span>총 사냥</div>
         <div class="stat-val" id="sumHours">0시간</div>
         <div class="stat-sub" id="sumJaehoek">0재획</div>
       </div>
@@ -1520,10 +1723,10 @@
     <!-- Left Column: Hunting Form + Boss Crystals -->
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <!-- Add Entry Form -->
-    <div class="card">
+    <div class="card" id="huntCard">
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
-          <svg class="ico" style="width:18px; height:18px;" viewBox="0 0 24 24"><path d="M12 2L14.4 7.2L19.8 6.4L17.2 11.4L21.5 14.5L16.5 16.5L17 20.5L12 18.2L7 20.5L7.5 16.5L2.5 14.5L6.8 11.4L4.2 6.4L9.6 7.2Z"/></svg>
+          <span class="sprite sp-leaf" aria-hidden="true"></span>
           <span>오늘도 야무지게 재획 한 판!</span>
         </h2>
       </div>
@@ -1676,7 +1879,7 @@
               <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
             </div>
             <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
-            <button type="button" class="cfg-btn" id="applyExpectedMesoBtn" style="width:100%; text-align:center; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;">저장고로 이동 !</button>
+            <button type="button" class="cfg-btn" id="applyExpectedMesoBtn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;"><span class="sprite sp-bag" style="--w:19px; --h:20px;" aria-hidden="true"></span>저장고로 이동 !</button>
           </div>
         </div>
       </div>
@@ -1730,20 +1933,20 @@
               <strong id="limitActualText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">4억 4,000만</strong>
             </div>
             <div id="limitTimeText" style="font-size:11.5px; color:var(--muted);">⏱️ 상한 채우는 데 약 5시간 11분</div>
-            <button type="button" class="cfg-btn" id="fillLimitInputBtn" style="width:100%; text-align:center; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;">저장고로 이동 !</button>
+            <button type="button" class="cfg-btn" id="fillLimitInputBtn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;"><span class="sprite sp-bag" style="--w:19px; --h:20px;" aria-hidden="true"></span>저장고로 이동 !</button>
           </div>
         </div>
       </div>
 
       <div class="field">
-        <label for="inMeso">순메소 (만 단위)</label>
+        <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>순메소 (만 단위)</label>
         <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (=1.2억)" />
         <div id="todayRemainLine" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
       </div>
 
       <div class="row-2">
         <div class="field">
-          <label for="inFrag">솔 에르다 조각 (개)</label>
+          <label for="inFrag" style="display:flex; align-items:center; gap:4px;"><span class="sprite sp-erda" style="--w:17px; --h:19px;" aria-hidden="true"></span>솔 에르다 조각 (개)</label>
           <input type="number" id="inFrag" inputmode="numeric" placeholder="0" />
         </div>
         <div class="field">
@@ -1774,7 +1977,7 @@
       </div>
 
       <div class="preview-bar">
-        <span>이번 기록 예상 순수익</span>
+        <span style="display:inline-flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>이번 기록 예상 순수익</span>
         <span class="preview-num" id="previewNet">0만 메소</span>
       </div>
 
@@ -1782,7 +1985,7 @@
 
       <div style="display:flex; gap:8px; align-items:stretch;">
         <button class="btn-primary" id="saveBtn" type="button" style="flex:1; display:flex; align-items:center; justify-content:center; gap:7px;">
-          <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M12 3c2 3.5 5 5.5 5 9a5 5 0 1 1-10 0c0-2 1-3.5 2-4.8.3 1.4 1.2 2.3 2.2 2.3 0-2.4.4-4.5.8-6.5z"/></svg>
+          <span class="btn-item"><span class="sprite sp-bag" aria-hidden="true"></span></span>
           <span>오늘도 달렸다! 메소 야무지게 창고로!</span>
         </button>
         <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; display:flex; align-items:center; gap:5px;">
@@ -1796,7 +1999,10 @@
     <div class="card" id="bossCard">
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+          <span style="display:inline-flex; align-items:center; gap:1px;">
+            <span class="sprite sp-crystal-w" style="--w:20px; --h:24px;" aria-hidden="true"></span>
+            <span class="sprite sp-crystal-m" style="--w:20px; --h:24px;" aria-hidden="true"></span>
+          </span>
           <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보 · 월보</span></span>
         </h2>
         <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
@@ -1812,10 +2018,10 @@
 
     <!-- Right Column: History + Monthly Goal -->
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
-    <div class="card cal-card">
+    <div class="card cal-card" id="calendarCard">
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="sprite sp-shroom-sm" aria-hidden="true"></span>
           <span>사냥 기록</span>
         </h2>
         <div class="view-tabs">
@@ -1856,7 +2062,7 @@
     <div class="card" id="monthGoalWrap" style="padding:16px 18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:'Jua', 'Pretendard', sans-serif; font-size:16px; cursor:pointer; padding:0; display:flex; align-items:center; gap:7px;">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="var(--gold)"/></svg>
+          <span class="sprite sp-bag" style="--w:22px; --h:24px;" aria-hidden="true"></span>
           <span>이번 달 목표 <span id="goalTargetLabel" style="color:var(--gold);">50억</span></span>
           <span style="font-size:12px; color:var(--muted); font-family:'Pretendard', sans-serif;">✎</span>
         </button>
@@ -3061,6 +3267,27 @@
       viewMode = "list";
       render();
     });
+
+    // Cute Maple Mini Toolbar quick jump buttons
+    document.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.jump;
+        if (key === "cal" && viewMode !== "cal") {
+          viewMode = "cal";
+          render();
+        }
+        const target = key === "hunt" ? document.getElementById("huntCard")
+          : key === "boss" ? document.getElementById("bossCard")
+          : document.getElementById("calendarCard");
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.classList.remove("jump-flash");
+        void target.offsetWidth;
+        target.classList.add("jump-flash");
+        clearTimeout(target._jumpTimer);
+        target._jumpTimer = setTimeout(() => target.classList.remove("jump-flash"), 1150);
+      });
+    });
     let warnTimer = null;
     function showFutureDateWarning() {
       const t = new Date();
@@ -3267,6 +3494,21 @@
       return loadChars().find(c => c.id === id) || null;
     }
 
+    function updateToolbarGreeting() {
+      const el = document.getElementById("mtGreeting");
+      if (!el) return;
+      const ch = getActiveChar();
+      if (!ch) {
+        el.textContent = "사냥 수익 · 메획 계산 · 월간 캘린더";
+        return;
+      }
+      const metaParts = [];
+      if (Number(ch.level) >= 1) metaParts.push(`Lv.${Number(ch.level)}`);
+      if (ch.job) metaParts.push(String(ch.job));
+      const meta = metaParts.length ? ` ${metaParts.join(" ")}` : "";
+      el.innerHTML = `<strong style="color:#ffd77a; font-weight:800;">${escapeHtml(ch.name)}</strong>${escapeHtml(meta)} · 오늘도 야무지게 재획 한 판!`;
+    }
+
     function syncLevelFromChar(ch) {
       const lvNum = Number(ch && ch.level);
       if (!Number.isFinite(lvNum) || lvNum < 1 || lvNum > 350) return;
@@ -3339,6 +3581,7 @@
       const activeId = getActiveCharId();
       const listEl = document.getElementById("charList");
       document.getElementById("charCountLabel").textContent = `${chars.length}명`;
+      updateToolbarGreeting();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
         return;
@@ -3845,7 +4088,7 @@
                   ${bossDateChipsHtml(cid, dateVal, today)}
                 </div>
                 <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
-                  <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                  <span class="btn-item"><span class="sprite sp-crystal-w" aria-hidden="true"></span></span>
                   <span>주보 캘린더에 야무지게 기록!</span>
                 </button>
               </div>
@@ -3860,7 +4103,7 @@
                 </div>
                 <div class="boss-list">${monthlyHtml}</div>
                 <button type="button" class="btn-primary boss-save-btn monthly" data-bosssave="${cid}" data-bosskind="monthly">
-                  <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                  <span class="btn-item"><span class="sprite sp-crystal-m" aria-hidden="true"></span></span>
                   <span>월보 캘린더에 야무지게 기록!</span>
                 </button>
               </div>
