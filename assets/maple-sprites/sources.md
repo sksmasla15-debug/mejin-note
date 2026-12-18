@@ -21,8 +21,8 @@
 | `final_union_coin.png` | 유니온 코인 (유니온 아티팩트 재화) | maplestory.io KMS 389 4310229 | 30×30 | 아티팩트 칸 아이콘. 16px 표시 |
 | `final_phantom_mask.png` | 탤런트 오브 팬텀시프 IV (팬텀 4차 스킬) | maplestory.io KMS 389 24121001 | 32×32 | 보랏빛 팬텀 모자·가면. 팬텀 칸 아이콘, 16px 표시 |
 | `final_greed.png` | 그리드 (섀도어 3차 패시브, 4210012) | maplestory.io KMS 389 job/421 skillbook | 32×32 | 금화 + 상승 화살표. 그리드 칩 아이콘, 16px 표시 |
-| `final_sym_tallahart.png` | 그랜드 어센틱심볼 : 탈라하트 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOB` | 40×41 | 보랏빛 보석 + 금빛 월계관. 20px 표시 |
-| `final_sym_geardrak.png` | 그랜드 어센틱심볼 : 기어드락 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOA` | 39×39 | 초록·금빛 보석 + 금빛 월계관. 20px 표시 |
+| `final_sym_tallahart.png` | 그랜드 어센틱심볼 : 탈라하트 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOB` | 40×41 | 보랏빛 보석 + 금빛 월계관. 투명 여백 크롭(31×32) 후 1/2로 16px 표시 |
+| `final_sym_geardrak.png` | 그랜드 어센틱심볼 : 기어드락 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOA` | 39×39 | 초록·금빛 보석 + 금빛 월계관. 투명 여백 크롭(31×32) 후 1/2로 16px 표시 |
 
 ## 참고
 
