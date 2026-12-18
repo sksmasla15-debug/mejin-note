@@ -51,6 +51,30 @@
     }
 
     * { box-sizing: border-box; }
+
+    /* Custom dark/gold scrollbar (Arcana night-sky theme) */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(246, 200, 102, 0.35) transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(246, 200, 102, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(246, 200, 102, 0.65);
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
     html {
       margin: 0;
       padding: 0;
@@ -427,6 +451,26 @@
       background: var(--surface);
     }
 
+    /* Dark-theme native dropdown lists (Windows/Chrome) */
+    select {
+      color-scheme: light dark;
+    }
+    select option,
+    select optgroup {
+      background-color: #f4f6fd;
+      color: #171c2e;
+    }
+    @media (prefers-color-scheme: dark) {
+      select {
+        color-scheme: dark;
+      }
+      select option,
+      select optgroup {
+        background-color: #1c2442;
+        color: #f5f7ff;
+      }
+    }
+
     .chips-wrap {
       display: flex;
       align-items: center;
@@ -696,8 +740,10 @@
       padding: 4px 1px 3px;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: stretch;
       justify-content: flex-start;
+      align-self: stretch;
+      text-align: center;
       gap: 3px;
       cursor: pointer;
       min-width: 0;
@@ -716,11 +762,16 @@
       box-shadow: 0 0 0 1.5px var(--gold);
     }
     .cal-day {
+      display: block;
+      width: 100%;
+      text-align: center;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1;
       flex: none;
+      margin: 0;
+      padding: 0;
     }
     .cal-cell.today {
       border-color: rgba(246, 200, 102, 0.55);
