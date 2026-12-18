@@ -2875,16 +2875,17 @@
     const BOSS_STATE_PREFIX = "ml_boss_";
 
     const BOSSES = [
-      { id: "baldrix", name: "발드릭스", diffs: [{ n: "익스트림", m: 960000 }, { n: "하드", m: 307800 }, { n: "노멀", m: 132000 }] },
-      { id: "limbo", name: "림보", diffs: [{ n: "익스트림", m: 750000 }, { n: "하드", m: 238500 }, { n: "노멀", m: 99500 }] },
-      { id: "upiter", name: "유피테르", diffs: [{ n: "하드", m: 538700 }, { n: "노멀", m: 156000 }] },
+      // maxParty: 3인 제한 보스는 보스 단위로, 스우 익스트림은 난이도 단위로 2인 제한을 둔다. (기본 6인)
+      { id: "baldrix", name: "발드릭스", maxParty: 3, diffs: [{ n: "익스트림", m: 960000 }, { n: "하드", m: 307800 }, { n: "노멀", m: 132000 }] },
+      { id: "limbo", name: "림보", maxParty: 3, diffs: [{ n: "익스트림", m: 750000 }, { n: "하드", m: 238500 }, { n: "노멀", m: 99500 }] },
+      { id: "upiter", name: "유피테르", maxParty: 3, diffs: [{ n: "하드", m: 538700 }, { n: "노멀", m: 156000 }] },
       { id: "kaling", name: "카링", diffs: [{ n: "익스트림", m: 484500 }, { n: "하드", m: 156000 }, { n: "노멀", m: 59300 }, { n: "이지", m: 32000 }] },
-      { id: "firstadversary", name: "최초의 대적자", diffs: [{ n: "익스트림", m: 471200 }, { n: "하드", m: 139000 }, { n: "노멀", m: 53200 }, { n: "이지", m: 26100 }] },
+      { id: "firstadversary", name: "최초의 대적자", maxParty: 3, diffs: [{ n: "익스트림", m: 471200 }, { n: "하드", m: 139000 }, { n: "노멀", m: 53200 }, { n: "이지", m: 26100 }] },
       { id: "kalos", name: "감시자 칼로스", diffs: [{ n: "익스트림", m: 410400 }, { n: "카오스", m: 123000 }, { n: "노멀", m: 47900 }, { n: "이지", m: 23800 }] },
-      { id: "belona", name: "벨로나", diffs: [{ n: "하드", m: 295000 }, { n: "노멀", m: 82400 }, { n: "이지", m: 39600 }] },
-      { id: "hyeongseong", name: "찬란한 흉성", diffs: [{ n: "하드", m: 267800 }, { n: "노멀", m: 57600 }] },
+      { id: "belona", name: "벨로나", maxParty: 3, diffs: [{ n: "하드", m: 295000 }, { n: "노멀", m: 82400 }, { n: "이지", m: 39600 }] },
+      { id: "hyeongseong", name: "찬란한 흉성", maxParty: 3, diffs: [{ n: "하드", m: 267800 }, { n: "노멀", m: 57600 }] },
       { id: "seren", name: "선택받은 세렌", diffs: [{ n: "익스트림", m: 184000 }, { n: "하드", m: 30200 }, { n: "노멀", m: 16700 }] },
-      { id: "wu", name: "스우", diffs: [{ n: "익스트림", m: 54500 }, { n: "하드", m: 4890 }, { n: "노멀", m: 835 }] },
+      { id: "wu", name: "스우", diffs: [{ n: "익스트림", m: 54500, maxParty: 2 }, { n: "하드", m: 4890 }, { n: "노멀", m: 835 }] },
       { id: "jinhilla", name: "진 힐라", diffs: [{ n: "하드", m: 10000 }, { n: "노멀", m: 6760 }] },
       { id: "dunkel", name: "듄켈", diffs: [{ n: "하드", m: 8960 }, { n: "노멀", m: 2370 }] },
       { id: "will", name: "윌", diffs: [{ n: "하드", m: 7320 }, { n: "노멀", m: 2050 }, { n: "이지", m: 1610 }] },
@@ -3191,6 +3192,12 @@
       return th.toISOString().slice(0, 10);
     }
 
+    function bossMaxParty(boss, diffIndex) {
+      const d = boss && Array.isArray(boss.diffs) ? boss.diffs[Number(diffIndex)] : null;
+      const m = d && Number(d.maxParty) ? Number(d.maxParty) : (boss && Number(boss.maxParty) ? Number(boss.maxParty) : 6);
+      return Math.max(1, Math.min(6, Math.floor(m)));
+    }
+
     function loadBossState(charId) {
       const wk = mapleWeekKey();
       if (!charId) return { week: wk, checks: {} };
@@ -3199,6 +3206,17 @@
       if (!st || typeof st !== "object" || !st.checks || typeof st.checks !== "object" || st.week !== wk) {
         return { week: wk, checks: {} };
       }
+      // 저장된 파티 인원이 보스/난이도 최대 인원(스우 익스트림 2인, 3인 보스 3인 등)을 넘으면 자동으로 맞춰 둔다
+      let changed = false;
+      BOSSES.forEach(b => {
+        const c = st.checks[b.id];
+        if (!c) return;
+        const di = Number(c.diff);
+        if (!(di >= 0 && di < b.diffs.length)) return;
+        const clamped = Math.min(bossMaxParty(b, di), Math.max(1, Math.floor(Number(c.party) || 1)));
+        if (Number(c.party) !== clamped) { c.party = clamped; changed = true; }
+      });
+      if (changed) saveBossState(charId, st);
       return st;
     }
 
@@ -3219,7 +3237,7 @@
         if (!c) return;
         const di = Number(c.diff);
         if (!(di >= 0 && di < b.diffs.length)) return;
-        const party = Math.min(6, Math.max(1, Math.floor(Number(c.party) || 1)));
+        const party = Math.min(bossMaxParty(b, di), Math.max(1, Math.floor(Number(c.party) || 1)));
         const d = b.diffs[di];
         out.push({ boss: b, diffIndex: di, diff: d, party, share: Math.floor(d.m / party) });
       });
@@ -3292,11 +3310,12 @@
         const diffsHtml = b.diffs.map((d, i) =>
           `<button type="button" class="boss-diff ${i === activeDiff ? "active" : ""}" data-bossdiff="${b.id}" data-diff="${i}">${escapeHtml(d.n)} ${fmtMeso(d.m)}</button>`
         ).join("");
+        const maxParty = bossMaxParty(b, c ? c.diffIndex : 0);
         const partyHtml = c ? `
           <div class="boss-party-line">
             <span>파티 인원</span>
             <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티 인원">
-              ${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n}인</option>`).join("")}
+              ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n}인</option>`).join("")}
             </select>
             <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:var(--gold); font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
           </div>` : "";
@@ -3442,7 +3461,7 @@
             return;
           }
         }
-        st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(6, Math.max(1, Number(cur.party) || 1)) : 1 };
+        st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(bossMaxParty(boss, diffIndex), Math.max(1, Math.floor(Number(cur.party) || 1))) : 1 };
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
         renderBoss();
@@ -3538,7 +3557,9 @@
         const bossId = partySel.dataset.bossparty;
         const st = loadBossState(ch.id);
         if (!st.checks[bossId]) return;
-        st.checks[bossId].party = Math.min(6, Math.max(1, Math.floor(Number(partySel.value) || 1)));
+        const boss = bossById(bossId);
+        const maxParty = boss ? bossMaxParty(boss, st.checks[bossId].diff) : 6;
+        st.checks[bossId].party = Math.min(maxParty, Math.max(1, Math.floor(Number(partySel.value) || 1)));
         saveBossState(ch.id, st);
         renderBoss();
         return;
