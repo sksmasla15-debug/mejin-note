@@ -4390,13 +4390,13 @@
             <span class="sprite sp-crystal-w" style="--w:20px; --h:24px;" aria-hidden="true"></span>
             <span class="sprite sp-crystal-m" style="--w:20px; --h:24px;" aria-hidden="true"></span>
           </span>
-          <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보 · 월보</span></span>
+          <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보·월보 야무지게 환전!</span></span>
         </h2>
-        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
+        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 아직 없음</span>
       </div>
 
       <div id="bossNoCharWarn" class="boss-nochar">
-        캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
+        어라, 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나 <b>직접 추가</b>로 한 마리 넣어주면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
       </div>
 
       <div id="bossCharList" class="boss-acc-list"></div>
@@ -7284,9 +7284,9 @@
         const maxParty = bossMaxParty(b, c ? c.diffIndex : 0);
         const partyHtml = c ? `
           <div class="boss-party-line">
-            <span>파티 인원</span>
-            <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티 인원">
-              ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n}인</option>`).join("")}
+            <span>파티원</span>
+            <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티원 수">
+              ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n === 1 ? "솔플(1인)" : `${n}인`}</option>`).join("")}
             </select>
             <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:${b.monthly ? "#dccbff" : "#ffe08a"}; font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
           </div>` : "";
@@ -7308,8 +7308,8 @@
 
       const weeklyHtml = BOSSES.filter(b => !b.monthly).map(rowHtml).join("");
       const monthlyHtml = BOSSES.filter(b => b.monthly).map(rowHtml).join("");
-      const weeklyResetLabel = bossResetConfirmKey === `${ch.id}:weekly` ? "한 번 더 누르면 초기화" : "주보 초기화";
-      const monthlyResetLabel = bossResetConfirmKey === `${ch.id}:monthly` ? "한 번 더 누르면 초기화" : "월보 초기화";
+      const weeklyResetLabel = bossResetConfirmKey === `${ch.id}:weekly` ? "한 번 더 누르면 싹 비워요!" : "주보 싹 비우기";
+      const monthlyResetLabel = bossResetConfirmKey === `${ch.id}:monthly` ? "한 번 더 누르면 싹 비워요!" : "월보 싹 비우기";
 
       return `
         <div class="boss-acc ${isOpen ? "open" : ""}" data-bchar-id="${cid}">
@@ -7322,8 +7322,8 @@
               </span>
             </span>
             <span class="sub-toggle-right boss-acc-right">
-              <span class="boss-acc-summary ${full ? "full" : ""}">주보 ${weeklyCount}/12${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}</span>
-              ${monthly.length ? `<span class="boss-acc-summary month">월보 ${fmtShortMeso(monthlyTotal)}</span>` : ""}
+              <span class="boss-acc-summary ${full ? "full" : ""}">주보 ${weeklyCount}/12마리${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}</span>
+              ${monthly.length ? `<span class="boss-acc-summary month">월보 ${monthly.length}마리 · ${fmtShortMeso(monthlyTotal)}</span>` : ""}
               <span class="arrow">▾</span>
             </span>
           </button>
@@ -7332,41 +7332,41 @@
               <div class="boss-kind-block">
                 <div class="boss-summary-bar">
                   <div>
-                    <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>주보 ${weeklyCount} / 12</div>
-                    <div class="boss-total-text">주보 총 ${fmtMeso(weeklyTotal)}</div>
+                    <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>이번 주 주보 ${weeklyCount}/12마리${full ? " · 만석!" : ""}</div>
+                    <div class="boss-total-text">주보 총액 ${fmtMeso(weeklyTotal)}</div>
                   </div>
                   <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
                 </div>
                 <div class="boss-list">${weeklyHtml}</div>
                 <div class="boss-daterow">
-                  <label for="bossSellDate_${cid}">판매 날짜</label>
+                  <label for="bossSellDate_${cid}">결정석 판 날</label>
                   <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
-                  <span class="boss-daterow-hint">주보·월보 공통</span>
+                  <span class="boss-daterow-hint">주보·월보 한 번에!</span>
                   ${bossDateChipsHtml(cid, dateVal, today)}
                 </div>
                 <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
                   <span class="btn-item"><span class="sprite sp-crystal-w" aria-hidden="true"></span></span>
-                  <span>주보 캘린더에 야무지게 기록!</span>
+                  <span>주보 결정석 야무지게 환전!</span>
                 </button>
               </div>
 
               <div class="boss-kind-block monthly">
                 <div class="boss-summary-bar monthly">
                   <div>
-                    <div class="boss-count-badge">월보 ${monthly.length}마리</div>
-                    <div class="boss-total-text">월보 총 ${fmtMeso(monthlyTotal)}</div>
+                    <div class="boss-count-badge">이번 달 월보 ${monthly.length}마리</div>
+                    <div class="boss-total-text">월보 총액 ${fmtMeso(monthlyTotal)}</div>
                   </div>
                   <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="monthly">${monthlyResetLabel}</button>
                 </div>
                 <div class="boss-list">${monthlyHtml}</div>
                 <button type="button" class="btn-primary boss-save-btn monthly" data-bosssave="${cid}" data-bosskind="monthly">
                   <span class="btn-item"><span class="sprite sp-crystal-m" aria-hidden="true"></span></span>
-                  <span>월보 캘린더에 야무지게 기록!</span>
+                  <span>월보 결정석 야무지게 환전!</span>
                 </button>
               </div>
 
               <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
-              <div class="boss-note">주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 새로 시작해요. 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
+              <div class="boss-note">주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 싹 새로 시작해요! 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
             </div>
           </div>
         </div>`;
@@ -7384,7 +7384,7 @@
       });
 
       if (!chars.length) {
-        labelEl.textContent = "캐릭터 없음";
+        labelEl.textContent = "캐릭터 아직 없음";
         noCharEl.style.display = "block";
         listEl.innerHTML = "";
         return;
@@ -7446,7 +7446,7 @@
         if (inp) inp.value = date;
         clearBossWarn(ch.id);
         syncBossDateUI(ch.id);
-        showToast(`📅 ${ch.name} 결정석 판매 날짜를 ${bossDateLabel(date)}로 잡았어요!`, 1600);
+        showToast(`📅 ${ch.name} 결정석 판 날, ${bossDateLabel(date)}로 야무지게 메모!`, 1600);
         return;
       }
 
@@ -7473,8 +7473,8 @@
         if (!boss.monthly) {
           const weeklyCount = getCheckedBosses(st, "weekly").length;
           if (!cur && weeklyCount >= 12) {
-            showBossWarn(ch.id, "🔥 주간 보스는 캐릭터당 최대 <b>12마리</b>까지! 하나를 해제한 뒤 다시 체크해 주세요.");
-            showToast("🔥 주간 보스는 최대 12마리까지!", 2200);
+            showBossWarn(ch.id, "🔥 이번 주 주보는 캐릭터당 <b>12마리</b>가 한계! 하나 빼고 다시 체크해요!");
+            showToast("🔥 주보는 이번 주 12마리까지!", 2200);
             return;
           }
         }
@@ -7511,7 +7511,7 @@
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
         renderBoss();
-        showToast(kind === "monthly" ? `🧹 ${ch.name} 이번 달 월보 체크를 싹 비웠어요!` : `🧹 ${ch.name} 이번 주 주보 체크를 싹 비웠어요!`);
+        showToast(kind === "monthly" ? `🧹 ${ch.name} 이번 달 월보 체크 싹 비움! 다음 달도 야무지게!` : `🧹 ${ch.name} 이번 주 주보 체크 싹 비움! 다음 주도 야무지게!`);
         return;
       }
 
@@ -7531,7 +7531,7 @@
           bossSellDates[ch.id] = today;
           if (dateInp) dateInp.value = today;
           syncBossDateUI(ch.id);
-          showBossWarn(ch.id, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+          showBossWarn(ch.id, "📅 미래 날짜는 결정석 판 날로 못 골라요! 오늘로 되돌렸어요.");
           return;
         }
         bossSellDates[ch.id] = date;
@@ -7539,8 +7539,8 @@
         const checked = getCheckedBosses(st, kind);
         if (!checked.length) {
           showBossWarn(ch.id, kind === "monthly"
-            ? "🌑 결정석을 판매할 월보(<b>검은 마법사</b>)를 먼저 체크해 주세요!"
-            : "🧐 결정석을 판매할 주보를 먼저 체크해 주세요!");
+            ? "🌑 환전할 월보(<b>검은 마법사</b>) 결정석을 먼저 체크해 주세요!"
+            : "🧐 환전할 주보 결정석을 먼저 체크해 주세요!");
           return;
         }
         const total = checked.reduce((s, x) => s + x.share, 0);
@@ -7571,8 +7571,8 @@
         spiritManual = false;
         render();
         showToast(kind === "monthly"
-          ? `🌑 ${ch.name} 월보 결정석 수익이 캘린더에 야무지게 기록됐어요!`
-          : `💎 ${ch.name} 주보 결정석 수익이 캘린더에 야무지게 기록됐어요!`);
+          ? `🌑 ${ch.name} 월보 결정석 야무지게 환전 완료! 캘린더에 콕!`
+          : `💎 ${ch.name} 주보 결정석 야무지게 환전 완료! 캘린더에 콕!`);
         spawnMesoShower(kind === "monthly" ? "monthly" : "boss", showerRect);
         return;
       }
@@ -7605,7 +7605,7 @@
         if (dateInp.value > today) {
           dateInp.value = today;
           bossSellDates[charId] = today;
-          showBossWarn(charId, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+          showBossWarn(charId, "📅 미래 날짜는 결정석 판 날로 못 골라요! 오늘로 되돌렸어요.");
         } else {
           bossSellDates[charId] = dateInp.value;
         }
@@ -7636,7 +7636,7 @@
           inp.value = today;
           bossSellDates[charId] = today;
           syncBossDateUI(charId);
-          showBossWarn(charId, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+          showBossWarn(charId, "📅 미래 날짜는 결정석 판 날로 못 골라요! 오늘로 되돌렸어요.");
         }
         return;
       }
