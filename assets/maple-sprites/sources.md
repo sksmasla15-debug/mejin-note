@@ -12,7 +12,7 @@
 | `final_crystal_weekly.png` | 강렬한 힘의 결정 (주간) | maplestory.io 4001928 | 31×38 | 주보 결정석 |
 | `final_crystal_monthly.png` | 강렬한 힘의 결정 (월간) | maplestory.io 4001929 | 32×38 | 월보 결정석 |
 | `final_meso.png` | 메소 | maplestory.io 4036313 | 26×28 | |
-| `final_meso_bag.png` | 1억 메소 주머니 | maplestory.io 4001934 | 30×32 | |
+| `final_meso_bag.png` | 메소 주머니 (100 Million Meso Pouch) | maplestory.io GMS 270 4001934 | 30×32 | 칭호 50억+ 단계. 화면 표기는 `메소 주머니` |
 | `final_maple_leaf.png` | 단풍잎 (Maple Leaf) | maplestory.io 4001126 | 28×30 | |
 | `final_sol_erda.png` | 솔 에르다 조각 (Sol Erda Fragment) | maplestory.io 4009547 | 30×33 | |
 | `final_wealth_potion.png` | 재물 획득의 비약 (Wealth Acquisition Potion, 소비) | maplestory.io 2003551 | 32×32 | 청록빛 물약 + 황금빛 줄기·반짝임. maplestory.io KMS 380(이름 확인)·GMS 270 아이콘 픽셀 동일 |
@@ -31,13 +31,16 @@
 | `final_sym_carcion.png` | 어센틱심볼 : 카르시온 | 넥슨 오픈 API 정적 아이콘 `KEIDIHOE` (maplestory.io 1713005와 동일) | 38×38 | 초록·보랏빛 산호 육각 젬. 크롭(29×32) |
 | `final_sym_ultimapolis.png` | 프라임 어센틱심볼 : 울티마 폴리스 | 넥슨 오픈 API 정적 아이콘 `KEIDOHOB` | 35×37 | 무지개빛 프리즘 육각 젬 + 금빛 월계관. 크롭(31×33). 2026-12-17 1.2.422 업데이트 추가(공식 분류는 그랜드가 아닌 '프라임 어센틱심볼'). 나무위키 어센틱포스 문서의 동일 아이콘과 외형 일치 확인 |
 | `final_sym_antaka.png` | 프라임 어센틱심볼 : 안타카 (임시 플레이스홀더) | 자체 제작 (공식 아이콘 미공개) | 31×33 | 안타카 지역은 2027-02-18 업데이트 예정이라 넥슨 CDN·나무위키 모두 공식 아이콘이 아직 없음. `final_sym_ultimapolis.png` 실루엣을 회색으로 낮추고 금빛 '?'를 얹은 임시 아이콘 — 공식 아이콘 공개 시 교체할 것 |
-| `final_title_snail.png` | 파란 달팽이 (Blue Snail, 몬스터) — 메진남 칭호 1단계 | maplestory.io KMS 380 100101 (`render/stand/1`) | 35×34 | 16~18px 표시. KMS 100100은 일반 달팽이(초록 껍데기), 100101이 파란 달팽이 |
-| `final_title_crown.png` | 골드 드래곤 크라운 (모자) — 메진남 칭호 6단계 | maplestory.io KMS 380 1002773 | 32×28 | 황금빛 용 모양 왕관. 16~18px 표시 |
-| `final_title_medal.png` | 메이플 월드의 구원자 (훈장) — 메진남 칭호 7단계 | maplestory.io KMS 380 1142804 | 27×32 | 금빛 날개 + 푸른 보석 메달. 16~18px 표시 |
+| `final_title_bronzecoin.png` | 동색 메소 (동色 메소, 구리빛 메소 코인) — 메진남 칭호 0만 | maplestory.io KMS 380 2435104 | 23×24 | 18px 표시. 실버 코인(4037158) 대신 구리빛 코인으로 교체. 2433909/2433940 은색, 2433910/2433941 금색 메소와 같은 계열 |
+| `final_title_goldpouch.png` | 금화 주머니 — 메진남 칭호 10억+ | maplestory.io KMS 380 4031891 | 29×29 | 금화가 가득 든 주머니. 18px 표시 |
+| `final_title_treasure.png` | 금은보화 — 메진남 칭호 100억+ | maplestory.io KMS 380 4031223 | 33×28 | 흥부의 박에서 나온 보석 가득한 보물상자. 18px 표시 |
+| `final_title_ingots.png` | 금괴 더미 — 메진남 칭호 300억+ | maplestory.io KMS 380 4011006 (금괴) 조합 | 50×45 | 게임에 '쌓인 금괴' 단일 아이콘이 없어, 인게임 금괴 도트 3개(아래 2 + 위 1)를 픽셀 그대로 쌓아 만든 합성 스프라이트. AI 생성 아님. 18px 표시 |
+| `final_title_trophy.png` | 이벤트 트로피 — 메진남 칭호 1,000억+ | maplestory.io KMS 380 4000038 | 29×30 | 황금 트로피. 18px 표시 |
 
 ## 참고
 
 - maplestory.io에는 KMS 389까지만 데이터가 있어 그랜드 어센틱심볼(탈라하트·기어드락, 2024-09 추가)이 없습니다. 두 심볼 아이콘은 넥슨 공식 오픈 API 아이콘 주소(`https://open.api.nexon.com/static/maplestory/item/icon/{code}`)에서 직접 받았습니다.
 - 넥슨 오픈 API 정적 아이콘 코드는 `https://open.api.nexon.com/static/maplestory/item/icon/{code}` 주소로 받았습니다. 어센틱심볼 6종 코드는 maple-info.com 심볼 페이지의 매핑에서 확인했고, 프라임 어센틱심볼(울티마 폴리스) 코드 `KEIDOHOB`는 같은 `KEID?HO?` 계열 코드 조회로 찾아 나무위키 아이콘과 외형을 대조했습니다.
 - `final_sym_*.png`(탈라하트·기어드락·프라임)는 원본의 발광 테두리가 18~20px에서 뭉개져 보여 알파 230 초과 영역만 잘라냈고, 어센틱심볼 6종도 같은 기준으로 크롭해 크기를 맞췄습니다.
+- 메진남 칭호는 2026-12-18에 '1안: 메소 진화' 7단계(동색 메소 → 메소 → 금화 주머니 → 메소 주머니 → 금은보화 → 금괴 더미 → 황금 트로피)로 통일했습니다. 이전에 쓰던 `final_title_snail.png`(파란 달팽이)·`final_title_crown.png`(골드 드래곤 크라운)·`final_title_medal.png`(메이플 월드의 구원자)는 화면에서 빠졌지만 파일은 남겨 둡니다.
 - 그리드 스킬 아이콘은 `https://maplestory.io/api/KMS/389/job/421/skillbook`의 4210012 항목 base64 아이콘입니다.
