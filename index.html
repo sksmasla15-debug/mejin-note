@@ -3354,6 +3354,377 @@
       .easter-modal, .easter-card, .easter-react { animation: none; }
     }
 
+
+    /* ===== 👑 대표 캐릭터 / 상단 표시 ===== */
+    .mt-main-char {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.65);
+      background: linear-gradient(135deg, rgba(124, 92, 232, 0.55) 0%, rgba(45, 36, 92, 0.82) 100%);
+      color: #fff2c9;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      min-width: 0;
+      max-width: 100%;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    .mt-main-avatar {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.22);
+      flex: 0 0 auto;
+    }
+    .mt-main-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mt-main-initial { font-family: Jua, Pretendard, sans-serif; font-size: 12px; font-weight: 800; color: #ffe7a8; }
+    .mt-main-avatar.no-img img { display: none; }
+    .mt-main-avatar:not(.no-img) .mt-main-initial { display: none; }
+    .mt-main-name { font-weight: 900; color: #ffe7a8; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+    .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; }
+    .mt-main-crown { font-size: 11px; line-height: 1; }
+
+    .char-item { flex-direction: column; align-items: stretch; padding-bottom: 2px; }
+    .char-main { padding: 8px 9px 4px; }
+    .char-foot { display: flex; align-items: center; justify-content: flex-end; gap: 5px; padding: 0 6px 3px; }
+    .char-main-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .char-main-btn:hover { border-color: var(--gold); color: var(--gold-ink); }
+    .char-main-btn:active { transform: scale(0.96); }
+    .char-main-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 1px rgba(255, 190, 77, 0.25); }
+    .char-foot .char-del { position: static; width: 24px; height: 24px; padding: 0; display: inline-grid; place-items: center; }
+
+    /* ===== ⚡ 직전 사냥 1클릭 기록 ===== */
+    .quick-repeat-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(246, 200, 102, 0.7);
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.2), var(--surface-2));
+      color: var(--gold-ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .quick-repeat-btn:hover { filter: brightness(1.03); }
+    .quick-repeat-btn:active { transform: scale(0.985); }
+    .quick-repeat-btn .qr-head { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+    .quick-repeat-btn .qr-sub {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    /* ===== 📌 고정팟 프리셋 / 파티 관리 ===== */
+    .drop-party-presets-wrap { margin-top: 9px; min-width: 0; }
+    .drop-party-presets { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+    .drop-party-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .drop-party-chip:hover { border-color: var(--gold); }
+    .drop-party-chip:active { transform: scale(0.97); }
+    .drop-party-chip.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 1px rgba(255, 190, 77, 0.25); }
+    .drop-party-chip.add { border-style: dashed; color: var(--gold-ink); background: transparent; }
+    .drop-party-chip .pc-dot { font-size: 8px; color: var(--gold); line-height: 1; }
+    .drop-party-manage-row { display: none; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .drop-party-manage-row.show { display: flex; }
+    .drop-link-btn.danger { color: var(--red); }
+    .drop-link-btn.danger.confirm { background: var(--red-bg); border-radius: 6px; padding: 4px 7px; }
+    .drop-party-form { display: none; align-items: stretch; gap: 6px; margin-top: 7px; min-width: 0; }
+    .drop-party-form.show { display: flex; flex-wrap: wrap; }
+    .drop-party-form input {
+      flex: 1 1 140px;
+      min-width: 0;
+      padding: 9px 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+    .drop-party-form .drop-add-btn { min-height: 38px; }
+
+    /* ===== 💰 파티별 미정산 현황 ===== */
+    #unsettledCard { padding: 16px 18px; }
+    #unsettledCard .card-head { margin-bottom: 11px; }
+    .unsettled-body { display: grid; gap: 10px; }
+    .unsettled-empty {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 16px 12px;
+      line-height: 1.5;
+    }
+    .unsettled-party {
+      border: 1px solid rgba(255, 190, 77, 0.45);
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.1), var(--surface-2));
+      padding: 10px 11px 9px;
+      display: grid;
+      gap: 8px;
+      min-width: 0;
+    }
+    .unsettled-party-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .unsettled-party-name { font-size: 13px; font-weight: 900; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+    .unsettled-party-name .up-count { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .unsettled-party-total { font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+    .unsettled-party-total b { font-family: "JetBrains Mono", Pretendard, monospace; font-size: 13px; color: var(--gold); margin-left: 3px; }
+    .unsettled-members { display: grid; gap: 6px; }
+    .unsettled-member {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      min-width: 0;
+    }
+    .unsettled-member .dm-avatar-wrap { width: 30px; height: 30px; border-radius: 9px; }
+    .unsettled-member .dm-info { flex: 1; min-width: 0; }
+    .unsettled-member .um-name { font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .unsettled-member .um-amt { font-family: "JetBrains Mono", Pretendard, monospace; font-size: 12.5px; font-weight: 800; color: var(--gold); white-space: nowrap; flex: 0 0 auto; }
+    .unsettled-member .um-settle {
+      flex: 0 0 auto;
+      border: 1px solid var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 32px;
+    }
+    .unsettled-member .um-settle:hover { filter: brightness(1.04); }
+    .unsettled-member .um-settle:active { transform: scale(0.97); }
+    .unsettled-party-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--line); }
+    .unsettled-party-foot .up-copy {
+      border: 1px solid var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .unsettled-party-foot .up-all {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .unsettled-party-foot .up-copy:hover, .unsettled-party-foot .up-all:hover { filter: brightness(1.04); }
+    @media (max-width: 430px) {
+      #unsettledCard { padding: 14px 13px; }
+      .unsettled-member .um-name { font-size: 12px; }
+      .unsettled-member .um-amt { font-size: 11.5px; }
+      .mt-main-name { max-width: 92px; }
+    }
+
+    /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
+    .jackpot-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 206, 92, 0.32), rgba(5, 8, 20, 0.78) 62%);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      animation: easterBackdropIn 0.18s ease both;
+    }
+    .jackpot-modal[hidden] { display: none; }
+    .jackpot-card {
+      position: relative;
+      width: min(344px, 100%);
+      padding: 18px 20px 18px;
+      border: 2px solid #ffd66e;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 214, 110, 0.3), transparent 58%),
+        linear-gradient(180deg, #2a2146 0%, #1a1838 55%, #0f1228 100%);
+      box-shadow:
+        0 0 0 4px rgba(255, 214, 110, 0.14),
+        0 24px 64px rgba(0, 0, 0, 0.66),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #f6f2e4;
+      text-align: center;
+      animation: easterCardPop 0.34s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .jackpot-card::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -6px;
+      background: #2a2146;
+      border: 2px solid #ffd66e;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(255, 214, 110, 0.6);
+    }
+    .jackpot-stage {
+      position: relative;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+    .jackpot-glow {
+      position: absolute;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 110, 0.58) 0%, rgba(255, 190, 77, 0.18) 44%, transparent 70%);
+      animation: jackpotGlow 1.3s ease-in-out infinite alternate;
+    }
+    .jackpot-card .sprite {
+      position: absolute;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+    }
+    .jackpot-card .jp-trophy {
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      animation: jackpotBounce 0.82s ease-in-out infinite alternate;
+    }
+    .jackpot-card .jp-left { left: 11%; top: 30px; animation: jackpotFloat 1.05s ease-in-out infinite alternate; }
+    .jackpot-card .jp-right { right: 10%; top: 36px; animation: jackpotFloat 1.15s ease-in-out 0.15s infinite alternate-reverse; }
+    .jackpot-card .jp-ingots { left: 20%; bottom: 4px; animation: jackpotFloat 0.95s ease-in-out 0.1s infinite alternate-reverse; }
+    .jackpot-card .jp-coin-a { right: 20%; bottom: 8px; animation: jackpotCoin 1.2s ease-in-out infinite alternate; }
+    .jackpot-card .jp-coin-b { left: 46%; top: 6px; animation: jackpotCoin 1.05s ease-in-out 0.2s infinite alternate-reverse; }
+    @keyframes jackpotGlow {
+      from { transform: scale(0.92); opacity: 0.75; }
+      to { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes jackpotBounce {
+      from { transform: translate(-50%, -50%) translateY(3px) scale(0.97); }
+      to { transform: translate(-50%, -50%) translateY(-7px) scale(1.04); }
+    }
+    @keyframes jackpotFloat {
+      from { transform: translateY(3px) rotate(-4deg); }
+      to { transform: translateY(-7px) rotate(4deg); }
+    }
+    @keyframes jackpotCoin {
+      from { transform: translateY(2px) rotate(-14deg) scale(0.94); }
+      to { transform: translateY(-6px) rotate(14deg) scale(1.06); }
+    }
+    .jackpot-headline {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 23px;
+      line-height: 1.22;
+      margin: 2px 0 8px;
+      color: #ffe08a;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 214, 110, 0.62);
+      word-break: keep-all;
+    }
+    .jackpot-sub {
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 700;
+      color: #f6f2e4;
+      margin: 0 0 15px;
+      word-break: keep-all;
+    }
+    .jackpot-close-btn {
+      position: relative;
+      z-index: 3;
+      border: none;
+      border-radius: 13px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, #ffe08a 0%, #f6c866 40%, #dd8f23 100%);
+      color: #2a1a00;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9d5c08, 0 10px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+    .jackpot-close-btn:hover { filter: brightness(1.05); }
+    .jackpot-close-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9d5c08, 0 4px 10px rgba(0, 0, 0, 0.35); }
+    .jackpot-close-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 2px; }
+    @media (max-width: 360px) {
+      .jackpot-card { padding: 16px 14px 14px; }
+      .jackpot-headline { font-size: 20px; }
+      .jackpot-stage { height: 114px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .jackpot-modal, .jackpot-card, .jackpot-glow, .jackpot-card .sprite { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -3370,6 +3741,7 @@
           <div class="mt-meta-row">
             <span class="mt-title-badge" id="mejinTitleBadge" title="메진남 칭호"><span class="sprite sp-title-bronzecoin" aria-hidden="true"></span><span>재획비 첫 모금</span></span>
             <button type="button" class="mt-title-help" id="titleHelpBtn" aria-expanded="false" aria-controls="titleHelpBox" aria-label="메진남 칭호 기준표 보기" title="칭호 기준표">?</button>
+            <div class="mt-main-char" id="mtMainChar" style="display:none;" title="대표 캐릭터"></div>
             <div class="hero-sub" id="mtGreeting">사냥 수익 · 메획 계산 · 월간 캘린더</div>
           </div>
           <button type="button" class="mt-spirit" id="spiritBubble" title="콕 찍으면 돌의 정령이 한마디 더 해요">오늘 아직 사냥 전이네! 한 판 어때?</button>
@@ -3727,6 +4099,10 @@
           <span>싹 비우기</span>
         </button>
       </div>
+      <button type="button" id="quickRepeatBtn" class="quick-repeat-btn" style="display:none;" aria-label="직전 사냥 그대로 1클릭 기록">
+        <span class="qr-head"><span aria-hidden="true">⚡</span><span>직전 사냥 그대로 1클릭 기록</span></span>
+        <span class="qr-sub" id="quickRepeatSummary"></span>
+      </button>
     </div>
 
     <!-- Boss Crystal Card -->
@@ -3832,10 +4208,10 @@
         </div>
         <p class="dhb-sub">드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
         <ol class="dhb-steps">
-          <li class="dhb-step"><span class="dhb-num">1</span><span><b>파티원 등록</b> · 위 <span class="dhb-key">내 캐릭터</span>의 1번 캐릭이 자동으로 들어가며, 드롭다운으로 1번(내 캐릭) 자리를 다른 등록 캐릭으로 바꿀 수 있어요. 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
+          <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
           <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에도 기록</span> 체크 시 <span class="dhb-key">분배금</span>으로 달력에 반영)</span></li>
-          <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · <span class="dhb-key">📋 정산 복사</span>로 톡방/디코에 공유, 실제 메소 넘긴 뒤 <span class="dhb-key">정산 완료</span>로 0원 처리 (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
+          <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · 아래 <span class="dhb-key">💰 파티별 미정산 현황</span>에서 파티별 총액을 한눈에 보고, 멤버별 <span class="dhb-key">정산 완료</span>·파티 <span class="dhb-key">📋 복사</span>·<span class="dhb-key">전체 정산</span>까지 한 번에! (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
         </ol>
       </div>
 
@@ -3854,10 +4230,23 @@
           <span class="drop-hint">여러 명이면 차례로 추가!</span>
         </div>
         <div id="partyCharSelectRow" class="drop-char-select-row">
-          <div class="drop-char-load-label">＋ 1번(내 캐릭) 변경</div>
-          <select id="partyCharSelect" class="drop-char-select" aria-label="1번(내 캐릭) 자리를 다른 등록 캐릭으로 변경">
-            <option value="">1번(내 캐릭) 변경...</option>
+          <div class="drop-char-load-label">🔄 1번(내 캐릭) 전환 · 캐릭별 파티/미정산</div>
+          <select id="partyCharSelect" class="drop-char-select" aria-label="1번(내 캐릭)을 다른 등록 캐릭으로 전환 (그 캐릭의 파티·미정산으로 바뀜)">
+            <option value="">1번(내 캐릭) 전환...</option>
           </select>
+        </div>
+        <div class="drop-party-presets-wrap">
+          <div class="drop-char-load-label">📌 고정팟 프리셋 (파티 전환·생성)</div>
+          <div id="dropPartyPresets" class="drop-party-presets" role="tablist" aria-label="고정팟 파티 프리셋"></div>
+          <div id="dropPartyManageRow" class="drop-party-manage-row">
+            <button type="button" id="dropPartyRenameBtn" class="drop-link-btn">✏️ 이 파티 이름 바꾸기</button>
+            <button type="button" id="dropPartyDeleteBtn" class="drop-link-btn danger">🗑 이 파티 삭제</button>
+          </div>
+          <div id="dropPartyForm" class="drop-party-form">
+            <input type="text" id="dropPartyNameInput" maxlength="24" placeholder="새 파티 이름 (예: 림보 3인팟)" autocomplete="off" aria-label="새 파티 이름" />
+            <button type="button" id="dropPartyFormSave" class="drop-add-btn">만들기</button>
+            <button type="button" id="dropPartyFormCancel" class="cfg-btn">취소</button>
+          </div>
         </div>
         <div id="partyAddMsg" class="drop-msg"></div>
         <div id="partyList" class="drop-party-list"></div>
@@ -3930,8 +4319,8 @@
           <strong id="dropSplitPer">1인당 0만</strong>
         </div>
         <label class="drop-cal-opt">
-          <input type="checkbox" id="dropCalCheck" />
-          <span>내 몫 캘린더에도 기록 <span class="drop-hint">(메진남 칭호 제외)</span></span>
+          <input type="checkbox" id="dropCalCheck" checked />
+          <span>내 몫 캘린더에 자동 기록 <span class="drop-hint">(내 캐릭 몫을 '닉네임 물욕'으로 기록 · 칭호 제외)</span></span>
         </label>
         <div class="drop-cal-share" id="dropCalShareRow">
           <label for="dropCalMember">기록할 내 몫</label>
@@ -3956,6 +4345,19 @@
     </div>
     </div>
 
+    <!-- 💰 Party-scoped Unsettled Summary Card -->
+    <div class="card" id="unsettledCard">
+      <div class="card-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <span aria-hidden="true" style="font-size:18px; line-height:1;">💰</span>
+          <span>파티별 미정산 현황</span>
+        </h2>
+        <span id="unsettledCharLabel" class="drop-head-count">내 캐릭터</span>
+      </div>
+      <div id="unsettledBody" class="unsettled-body"></div>
+      <pre id="unsettledCopyPreview" class="drop-copy-preview" aria-live="polite"></pre>
+    </div>
+
     <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
 
   </div>
@@ -3976,10 +4378,28 @@
     </div>
   </div>
 
+  <div id="jackpotModal" class="jackpot-modal" role="dialog" aria-modal="true" aria-labelledby="jackpotHeadline" aria-describedby="jackpotSub" hidden>
+      <div class="jackpot-card">
+        <div class="jackpot-stage" aria-hidden="true">
+          <span class="jackpot-glow"></span>
+          <span class="sprite sp-title-goldpouch jp-left" style="--w:44px; --h:44px;"></span>
+          <span class="sprite sp-title-treasure jp-right" style="--w:50px; --h:50px;"></span>
+          <span class="sprite sp-title-ingots jp-ingots" style="--w:42px; --h:42px;"></span>
+          <span class="sprite sp-meso jp-coin-a" style="--w:32px; --h:35px;"></span>
+          <span class="sprite sp-meso jp-coin-b" style="--w:28px; --h:30px;"></span>
+          <span class="sprite sp-title-trophy jp-trophy" style="--w:94px; --h:94px;"></span>
+        </div>
+        <h2 class="jackpot-headline" id="jackpotHeadline">미쳤다!! 인당 100억 돌파!! 🔥</h2>
+        <p class="jackpot-sub" id="jackpotSub">1인당 <b style="color:#ffe08a;">100억</b>?! 오늘 치킨 쏘시는 거죠?ㅋ</p>
+        <button type="button" id="jackpotCloseBtn" class="jackpot-close-btn">크으으!! (받기)</button>
+      </div>
+    </div>
+
   <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
 
   <script>
     const PREFIX = "ml_entry_";
+    const LAST_HUNT_KEY = "ml_last_hunt_v1";
     const CFG_FRAG = "ml_cfg_frag";
     const CFG_MANUAL = "ml_cfg_manual";
     const CFG_MESO_RATE = "ml_cfg_meso_rate";
@@ -4151,15 +4571,17 @@
         if (e.type === "drop") {
           const net = Number(e.mesoMan) || 0;
           const isConfirmDrop = pendingDeleteId === e.id;
+          const dropMember = e.dropMemberName ? String(e.dropMemberName) : "내 캐릭";
+          const itemLabel = e.dropItem || e.place || "보스 드랍";
           return `
             <div class="entry">
               <div class="entry-top">
                 <div>
                   <div class="entry-place" style="display:flex; align-items:center; gap:6px;">
-                    <span class="entry-kind drop">드랍</span>
-                    <span>${escapeHtml(e.dropItem || e.place || "보스 드랍")}</span>
+                    <span class="entry-kind drop">물욕</span>
+                    <span>${escapeHtml(dropMember)} 물욕</span>
                   </div>
-                  <div class="entry-date">${escapeHtml(e.date)} · 분배 몫${e.dropMemberName ? ` · ${escapeHtml(e.dropMemberName)}` : ""}</div>
+                  <div class="entry-date">${escapeHtml(e.date)} · ${escapeHtml(itemLabel)}${e.dropPartyName ? ` · ${escapeHtml(e.dropPartyName)}` : ""}</div>
                 </div>
                 <div class="entry-net">
                   <div class="entry-meso">${fmtMeso(net)}</div>
@@ -4213,7 +4635,7 @@
       document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월 ▾`;
 
       const dayHunt = {};      // 재획(사냥) 순수익
-      const dayDrop = {};      // 날짜별 보스 드랍 분배 수익
+      const dayDrop = {};      // 날짜별 물욕(보스 드랍 분배) 수익: Map<닉네임, 금액(만)>
       const dayBoss = {};      // 날짜별 주보·월보 결정석을 (종류, 캐릭터)로 묶어서 저장
       const dailyHours = {};
       const addBossGroup = (date, kind, charName, amt) => {
@@ -4238,7 +4660,9 @@
         if (e.type === "boss") {
           addBossGroup(e.date, entryBossKind(e), e.charName, net);
         } else if (e.type === "drop") {
-          dayDrop[e.date] = (dayDrop[e.date] || 0) + net;
+          if (!dayDrop[e.date]) dayDrop[e.date] = new Map();
+          const dropNm = e.dropMemberName ? String(e.dropMemberName) : "";
+          dayDrop[e.date].set(dropNm, (dayDrop[e.date].get(dropNm) || 0) + net);
         } else {
           dayHunt[e.date] = (dayHunt[e.date] || 0) + net;
         }
@@ -4277,7 +4701,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>분배금 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>물욕 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -4292,15 +4716,20 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${ym}-${String(day).padStart(2, "0")}`;
         const hunt = dayHunt[ds];
-        const drop = dayDrop[ds];
+        const dropMap = dayDrop[ds];
         const bossBucket = dayBoss[ds];
-        const hasData = hunt !== undefined || drop !== undefined || !!bossBucket;
+        const hasData = hunt !== undefined || !!dropMap || !!bossBucket;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
-        // 줄 순서는 언제나 재획 → 드랍 → 주보(캐릭터별) → 월보(캐릭터별)
+        // 줄 순서는 언제나 재획 → 물욕(닉네임별) → 주보(캐릭터별) → 월보(캐릭터별)
         const lines = [];
         if (hunt !== undefined) lines.push(`<span class="cal-line hunt"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
-        if (drop !== undefined) lines.push(`<span class="cal-line drop"><b class="k">드랍</b><i class="v">${fmtCalMeso(drop)}</i></span>`);
+        if (dropMap) {
+          dropMap.forEach((amt, name) => {
+            const label = name ? `${escapeHtml(name)} 물욕` : "물욕";
+            lines.push(`<span class="cal-line drop"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+          });
+        }
         if (bossBucket) {
           bossBucket.weekly.forEach((amt, name) => {
             const label = name ? `주보(${escapeHtml(name)})` : "주보";
@@ -4323,7 +4752,12 @@
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
       const selHunt = selEntries.filter(e => e.type !== "boss" && e.type !== "drop").reduce((acc, e) => acc + entryNet(e), 0);
-      const selDrop = selEntries.filter(e => e.type === "drop").reduce((acc, e) => acc + entryNet(e), 0);
+      const selDropGroups = new Map();
+      selEntries.forEach(e => {
+        if (e.type !== "drop") return;
+        const dropNm = e.dropMemberName ? String(e.dropMemberName) : "";
+        selDropGroups.set(dropNm, (selDropGroups.get(dropNm) || 0) + entryNet(e));
+      });
       const selWeekGroups = new Map();
       const selMonthGroups = new Map();
       selEntries.forEach(e => {
@@ -4334,7 +4768,9 @@
       });
       const selParts = [];
       if (selHunt) selParts.push(`재획 ${fmtMeso(selHunt)}`);
-      if (selDrop) selParts.push(`드랍 ${fmtMeso(selDrop)}`);
+      selDropGroups.forEach((amt, name) => {
+        if (amt) selParts.push(`${name ? `${escapeHtml(name)} 물욕` : "물욕"} ${fmtMeso(amt)}`);
+      });
       selWeekGroups.forEach((amt, name) => {
         if (amt) selParts.push(`${name ? `주보(${escapeHtml(name)})` : "주보"} ${fmtMeso(amt)}`);
       });
@@ -4363,6 +4799,7 @@
       document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
       document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
       updateMefinTitle(huntNet, totalHours);
+      updateMainCharHeader();
       syncTitleHelp(huntNet);
       updateSpiritBubble(entries);
       updateTodayRemainLine();
@@ -5166,12 +5603,18 @@
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
     });
 
-    document.getElementById("saveBtn").addEventListener("click", () => {
-      const date = todayStr();
-      const hours = Number(document.getElementById("inHours").value) || 2;
-      const place = selectedPlace || "기어드락";
-      const meso = Number(document.getElementById("inMeso").value) || 0;
-      const frag = Number(document.getElementById("inFrag").value) || 0;
+    // 사냥 기록 저장 공통 로직: 일일 메소 상한 가드 → 저장 → 마지막 사냥 프리셋(ml_last_hunt_v1) 저장
+    function saveHuntSession(opts) {
+      const today = todayStr();
+      const date = (opts.date && isDateStr(opts.date) && opts.date <= today) ? opts.date : today;
+      const hours = Number(opts.hours) || 2;
+      const place = String(opts.place || "기어드락").trim() || "기어드락";
+      const meso = Number(opts.meso) || 0;
+      const frag = Number(opts.frag) || 0;
+      const fragPrice = (opts.fragPrice !== undefined && opts.fragPrice !== null && Number.isFinite(Number(opts.fragPrice)))
+        ? Number(opts.fragPrice)
+        : getFragPrice();
+      const dayLabel = date === today ? "오늘" : date;
 
       const limitMan = getActualMesoLimitMan();
       const alreadyMan = getDayMesoSavedMan(date);
@@ -5180,53 +5623,163 @@
 
       if (meso <= 0 && frag <= 0) {
         warnEl.innerHTML = alreadyMan >= limitMan
-          ? `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채웠고, 솔 에르다 조각도 입력되지 않아 기록할 수 없어요!</div>`
+          ? `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채웠고, 솔 에르다 조각도 입력되지 않아 기록할 수 없어요!</div>`
           : `<div>⚠️ 순메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`;
         warnEl.style.display = "block";
-        return;
+        try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        return null;
       }
 
       if (meso > 0 && alreadyMan >= limitMan) {
-        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">순메소 0으로 비우기</button>`;
+        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">순메소 0으로 비우기</button>`;
         warnEl.style.display = "block";
         document.getElementById("capFixBtn").addEventListener("click", () => {
           document.getElementById("inMeso").value = "";
           warnEl.style.display = "none";
           updatePreview();
         });
-        return;
+        try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        return null;
       }
 
       if (meso > 0 && meso > remainMan) {
-        warnEl.innerHTML = `<div>⚠️ 오늘 남은 메소 상한은 <b>${fmtMeso(remainMan)}</b>이에요! (일일 상한 ${fmtMeso(limitMan)} 중 ${fmtMeso(alreadyMan)} 기록됨)</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">남은 상한(${fmtMeso(remainMan)})으로 맞추기</button>`;
+        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 남은 메소 상한은 <b>${fmtMeso(remainMan)}</b>이에요! (일일 상한 ${fmtMeso(limitMan)} 중 ${fmtMeso(alreadyMan)} 기록됨)</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">남은 상한(${fmtMeso(remainMan)})으로 맞추기</button>`;
         warnEl.style.display = "block";
         document.getElementById("capFixBtn").addEventListener("click", () => {
           document.getElementById("inMeso").value = remainMan;
           warnEl.style.display = "none";
           updatePreview();
         });
-        return;
+        try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        return null;
       }
 
       warnEl.style.display = "none";
 
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const entry = { id, date, hours, place, meso, frag, fragPrice: getFragPrice(), extra: 0, memo: "", createdAt: Date.now() };
+      const entry = { id, date, hours, place, meso, frag, fragPrice, extra: 0, memo: "", createdAt: Date.now() };
       localStorage.setItem(PREFIX + id, JSON.stringify(entry));
 
-      document.getElementById("inMeso").value = "";
-      document.getElementById("inFrag").value = "";
+      // ⚡ 직전 사냥 그대로 1클릭 기록용 프리셋
+      const netMan = Math.round(meso + frag * fragPrice);
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const preset = {
+        region: place,
+        mob: (opts.mob !== undefined && opts.mob !== null && opts.mob !== "") ? String(opts.mob) : selectedMobName,
+        mobLv: Number(opts.mobLv) || selectedMobLv,
+        hours,
+        meso,
+        solErda: frag,
+        solPrice: fragPrice,
+        netMan,
+        mesoPct: rate,
+        savedAt: Date.now()
+      };
+      try { localStorage.setItem(LAST_HUNT_KEY, JSON.stringify(preset)); } catch (_) {}
+
       viewMode = "cal";
       selectedDate = date;
       const parts = date.split("-");
       if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
       pendingDeleteId = null;
-      updatePreview();
       spiritManual = false;
       render();
+      showQuickRepeatButton();
+      return { entry, netMan };
+    }
+
+    function loadLastHuntPreset() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(LAST_HUNT_KEY) || "null");
+        if (!raw || typeof raw !== "object") return null;
+        const hours = Number(raw.hours);
+        const meso = Number(raw.meso) || 0;
+        const frag = Number(raw.solErda) || 0;
+        const solPrice = Number(raw.solPrice);
+        const place = String(raw.region || raw.place || "").trim();
+        if (!place || !(hours > 0) || (meso <= 0 && frag <= 0)) return null;
+        const safePrice = Number.isFinite(solPrice) && solPrice >= 0 ? solPrice : 0;
+        return {
+          region: place,
+          mob: raw.mob || "",
+          mobLv: Number(raw.mobLv) || null,
+          hours,
+          meso,
+          solErda: frag,
+          solPrice: safePrice,
+          netMan: Number.isFinite(Number(raw.netMan)) ? Math.round(Number(raw.netMan)) : Math.round(meso + frag * safePrice),
+          mesoPct: raw.mesoPct,
+          savedAt: Number(raw.savedAt) || 0
+        };
+      } catch (_) { return null; }
+    }
+
+    function fmtPresetHours(h) {
+      const val = Number(h) || 0;
+      const found = HOURS_OPTIONS.find(o => o.h === val);
+      if (found) return found.label.replace(/\s*\(.*\)$/, "");
+      return `${val}시간`;
+    }
+
+    function showQuickRepeatButton() {
+      const btn = document.getElementById("quickRepeatBtn");
+      const sumEl = document.getElementById("quickRepeatSummary");
+      if (!btn || !sumEl) return;
+      const p = loadLastHuntPreset();
+      if (!p) {
+        btn.style.display = "none";
+        sumEl.textContent = "";
+        return;
+      }
+      sumEl.textContent = `${p.region} · ${fmtPresetHours(p.hours)} · +${fmtMeso(p.netMan)}`;
+      btn.style.display = "flex";
+    }
+
+    function oneClickRepeatHunt() {
+      const preset = loadLastHuntPreset();
+      if (!preset) {
+        showQuickRepeatButton();
+        showToast("⚡ 직전 사냥 기록이 아직 없어요!");
+        return;
+      }
+      const today = todayStr();
+      const date = (selectedDate && isDateStr(selectedDate) && selectedDate <= today) ? selectedDate : today;
+      const res = saveHuntSession({
+        date,
+        hours: preset.hours,
+        place: preset.region,
+        meso: preset.meso,
+        frag: preset.solErda,
+        fragPrice: preset.solPrice,
+        mob: preset.mob,
+        mobLv: preset.mobLv
+      });
+      if (!res) return;
+      showToast(`⚡ ${preset.region} ${fmtPresetHours(preset.hours)} 사냥을 그대로 기록! 🪙 ${fmtMeso(res.netMan)}`, 2400);
+      spawnMesoShower("hunt", document.getElementById("quickRepeatBtn"));
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const date = todayStr();
+      const hours = Number(document.getElementById("inHours").value) || 2;
+      const place = selectedPlace || "기어드락";
+      const meso = Number(document.getElementById("inMeso").value) || 0;
+      const frag = Number(document.getElementById("inFrag").value) || 0;
+      const res = saveHuntSession({
+        date, hours, place, meso, frag,
+        fragPrice: getFragPrice(),
+        mob: selectedMobName,
+        mobLv: selectedMobLv
+      });
+      if (!res) return;
+      document.getElementById("inMeso").value = "";
+      document.getElementById("inFrag").value = "";
+      updatePreview();
       showToast("🪙 창고에 야무지게 저장됐어요!");
       spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
+
+    document.getElementById("quickRepeatBtn").addEventListener("click", oneClickRepeatHunt);
 
     document.getElementById("tabCal").addEventListener("click", () => {
       viewMode = "cal";
@@ -5406,7 +5959,7 @@
     }
 
     // ===== 🪙 저장 축하: 인게임 메소 도트 샤워 =====
-    // kind: "hunt" | "boss" | "monthly". originEl: 요소 또는 {left, top, width, height}
+    // kind: "hunt" | "boss" | "monthly" | "jackpot". originEl: 요소 또는 {left, top, width, height}
     function spawnMesoShower(kind, originEl) {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (!document.body) return;
@@ -5425,27 +5978,30 @@
       ox = Math.min(vw - 24, Math.max(24, ox));
       oy = Math.min(vh - 18, Math.max(18, oy));
 
-      const pool = kind === "monthly"
-        ? ["sp-crystal-m", "sp-crystal-m", "sp-meso", "sp-meso"]
-        : kind === "boss"
-          ? ["sp-crystal-w", "sp-crystal-w", "sp-meso", "sp-bag"]
-          : ["sp-meso", "sp-meso", "sp-meso", "sp-bag"];
+      const isJackpot = kind === "jackpot";
+      const pool = isJackpot
+        ? ["sp-meso", "sp-meso", "sp-meso", "sp-title-ingots", "sp-title-ingots", "sp-title-trophy", "sp-title-goldpouch", "sp-title-treasure", "sp-title-goldcoin", "sp-bag"]
+        : kind === "monthly"
+          ? ["sp-crystal-m", "sp-crystal-m", "sp-meso", "sp-meso"]
+          : kind === "boss"
+            ? ["sp-crystal-w", "sp-crystal-w", "sp-meso", "sp-bag"]
+            : ["sp-meso", "sp-meso", "sp-meso", "sp-bag"];
 
       const layer = document.createElement("div");
       layer.className = "meso-shower";
       layer.setAttribute("aria-hidden", "true");
 
-      const count = 14 + Math.floor(Math.random() * 5); // 14~18개
+      const count = isJackpot ? 36 + Math.floor(Math.random() * 9) : 14 + Math.floor(Math.random() * 5); // 잭팟은 36~44개
       let endAt = 0;
       for (let i = 0; i < count; i++) {
         const bit = document.createElement("span");
         bit.className = `sprite ms-bit ${pool[Math.floor(Math.random() * pool.length)]}`;
-        const size = 18 + Math.round(Math.random() * 10);
-        const dur = 0.92 + Math.random() * 0.34;
-        const delay = Math.random() * 0.16;
-        const dx = (Math.random() * 2 - 1) * (60 + Math.random() * 90);
-        const rise = 54 + Math.random() * 76;
-        const drop = 20 + Math.random() * 50;
+        const size = isJackpot ? 24 + Math.round(Math.random() * 16) : 18 + Math.round(Math.random() * 10);
+        const dur = isJackpot ? 1.25 + Math.random() * 0.5 : 0.92 + Math.random() * 0.34;
+        const delay = isJackpot ? Math.random() * 0.35 : Math.random() * 0.16;
+        const dx = (Math.random() * 2 - 1) * (isJackpot ? 110 + Math.random() * 150 : 60 + Math.random() * 90);
+        const rise = isJackpot ? 90 + Math.random() * 110 : 54 + Math.random() * 76;
+        const drop = isJackpot ? 30 + Math.random() * 70 : 20 + Math.random() * 50;
         const spin = (Math.random() * 2 - 1) * 220;
         bit.style.setProperty("--w", size + "px");
         bit.style.setProperty("--h", Math.round(size * 1.08) + "px");
@@ -5469,6 +6025,7 @@
     // ===== Characters (NEXON Open API lookup + manual add) =====
     const CHARS_KEY = "ml_chars";
     const ACTIVE_CHAR_KEY = "ml_active_char";
+    const MAIN_CHAR_KEY = "ml_main_char_v1"; // 👑 대표 캐릭터 (기본: chars[0].id)
     const BOSS_STATE_PREFIX = "ml_boss_";
 
     // 보스 카드 풀배경 일러스트 (420×165 JPEG q78 progressive/optimize, base64 인라인)
@@ -5571,6 +6128,56 @@
     function getActiveChar() {
       const id = getActiveCharId();
       return loadChars().find(c => c.id === id) || null;
+    }
+
+    // ===== 👑 대표 캐릭터 =====
+    function getMainCharId() {
+      const chars = loadChars();
+      if (!chars.length) return null;
+      const stored = localStorage.getItem(MAIN_CHAR_KEY);
+      if (stored && chars.some(c => c.id === stored)) return stored;
+      return chars[0].id;
+    }
+
+    function getMainChar() {
+      const id = getMainCharId();
+      if (!id) return null;
+      return loadChars().find(c => c.id === id) || null;
+    }
+
+    function setMainChar(id) {
+      const ch = loadChars().find(c => c.id === id);
+      if (!ch) return;
+      localStorage.setItem(MAIN_CHAR_KEY, ch.id);
+      renderChars();
+      renderBoss();
+      const nm = String(ch.name || "");
+      const lastCode = nm.charCodeAt(nm.length - 1);
+      const hasBatchim = lastCode >= 0xAC00 && lastCode <= 0xD7A3 && ((lastCode - 0xAC00) % 28) !== 0;
+      showToast(`👑 ${nm}${hasBatchim ? "을" : "를"} 대표 캐릭터로 지정했어요!`);
+    }
+
+    function updateMainCharHeader() {
+      const el = document.getElementById("mtMainChar");
+      if (!el) return;
+      const ch = getMainChar();
+      if (!ch) {
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+      const initial = escapeHtml(String(ch.name || "?").slice(0, 1));
+      const metaParts = [];
+      if (Number(ch.level) >= 1) metaParts.push(`Lv.${Math.floor(Number(ch.level))}`);
+      if (ch.job) metaParts.push(String(ch.job));
+      const meta = metaParts.join(" · ");
+      const avatar = ch.image
+        ? `<span class="mt-main-avatar"><img src="${charImgSrc(ch.image)}" alt="" onerror="this.style.display='none';this.parentElement.classList.add('no-img');"><span class="mt-main-initial">${initial}</span></span>`
+        : `<span class="mt-main-avatar no-img"><span class="mt-main-initial">${initial}</span></span>`;
+      el.innerHTML = `<span class="mt-main-crown" aria-hidden="true">👑</span>${avatar}<span class="mt-main-name">${escapeHtml(ch.name)}</span>${meta ? `<span class="mt-main-meta">${escapeHtml(meta)}</span>` : ""}`;
+      el.title = `대표 캐릭터 · ${ch.name}${meta ? " (" + meta + ")" : ""}`;
+      el.setAttribute("aria-label", `대표 캐릭터 ${ch.name}${meta ? " " + meta : ""}`);
+      el.style.display = "inline-flex";
     }
 
     function updateToolbarGreeting() {
@@ -5844,17 +6451,19 @@
     function renderChars() {
       const chars = loadChars();
       const activeId = getActiveCharId();
+      const mainId = getMainCharId();
       const listEl = document.getElementById("charList");
       document.getElementById("charCountLabel").textContent = `${chars.length}명`;
       updateToolbarGreeting();
-      if (typeof ensureFirstCharInParty === "function") ensureFirstCharInParty();
-      if (typeof renderPartyCharSelect === "function") renderPartyCharSelect();
+      updateMainCharHeader();
+      if (typeof syncDropAfterCharsChange === "function") syncDropAfterCharsChange();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
         return;
       }
       listEl.innerHTML = chars.map(ch => {
         const active = ch.id === activeId;
+        const isMain = ch.id === mainId;
         const isConfirm = pendingCharDelId === ch.id;
         const lv = Number(ch.level) >= 1 ? `<span class="char-lv">Lv.${escapeHtml(String(ch.level))}</span>` : "";
         const metaParts = [];
@@ -5870,12 +6479,23 @@
                 <span class="char-meta" style="display:block;">${escapeHtml(meta)}</span>
               </span>
             </button>
-            <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
+            <div class="char-foot">
+              <button type="button" class="char-main-btn ${isMain ? "active" : ""}" data-mainchar="${escapeHtml(ch.id)}" aria-pressed="${isMain}" title="대표 캐릭터로 지정">👑 대표</button>
+              <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
+            </div>
           </div>`;
       }).join("");
     }
 
     document.getElementById("charList").addEventListener("click", e => {
+      const mainBtn = e.target.closest("[data-mainchar]");
+      if (mainBtn) {
+        e.stopPropagation();
+        const id = mainBtn.dataset.mainchar;
+        if (getMainCharId() !== id) setMainChar(id);
+        else showToast("👑 이미 대표 캐릭터예요!");
+        return;
+      }
       const delBtn = e.target.closest("[data-delchar]");
       if (delBtn) {
         e.stopPropagation();
@@ -5887,6 +6507,8 @@
           if (localStorage.getItem(ACTIVE_CHAR_KEY) === id) {
             localStorage.setItem(ACTIVE_CHAR_KEY, chars.length ? chars[0].id : "");
           }
+          if (localStorage.getItem(MAIN_CHAR_KEY) === id) localStorage.removeItem(MAIN_CHAR_KEY);
+          if (typeof removeDropBucketForChar === "function") removeDropBucketForChar(id);
           pendingCharDelId = null;
           const next = getActiveChar();
           if (next) syncLevelFromChar(next);
@@ -6852,76 +7474,292 @@
     const DROP_ITEM_BY_KEY = {};
     DROP_ITEMS.forEach(it => { DROP_ITEM_BY_KEY[it.key] = it; });
 
-    let dropParty = loadDropParty();
-    let dropLogs = loadDropLogs();
+    // ===== 🗂️ 캐릭별 드랍 장부 저장소 (v2) =====
+    // 구조: ml_drop_store_v2 = { [charId 또는 "default"]: { activePartyId, parties: [{ id, name, custom, members, createdAt }], dropLogs: [] } }
+    // 각 캐릭터가 자기만의 고정팟(파티들)과 최근 분배·정산 내역을 따로 가진다.
+    const DROP_STORE_KEY = "ml_drop_store_v2";
+    const ACTIVE_DROP_CHAR_KEY = "ml_active_drop_char_v1";
+    const DROP_CAL_RECORD_KEY = "ml_drop_cal_record_v1";
+    const DROP_DEFAULT_PARTY_ID = "pt_default";
+    const DROP_DEFAULT_PARTY_NAME = "기본 파티";
+    const DROP_JACKPOT_THRESHOLD = 1000000; // 1인당 100억(1,000,000만) 이상이면 잭팟 이스터에그!
+
+    let dropStore = {};
+    let dropParty = [];
+    let dropLogs = [];
+    let activeDropCharId = null;
+    let activePartyId = DROP_DEFAULT_PARTY_ID;
     let dropTab = "dark";
     let selectedDropKey = "rukon";
     let dropCustomName = "";
     let dropFee = localStorage.getItem(DROP_FEE_KEY) === "0.03" ? 0.03 : 0.05;
     let pendingDropMemberDelId = null;
+    let pendingPartyDelId = null;
+    let dropPartyFormMode = null; // "new" | "rename" | null
     let dropCalUsesCustom = false;
+    let dropCalRecordDefault = localStorage.getItem(DROP_CAL_RECORD_KEY) !== "0";
     const DROP_EASTER_KEYS = ["devpen", "gaenring", "twalma", "estella"];
     const DROP_EASTER_MSG = "이것도 분배하시게요?ㅋ";
     const DROP_ACCRUE_HTML = `<span aria-hidden="true">💎</span><span>분배 장부에 적립</span>`;
 
-    function loadDropParty() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(DROP_PARTY_KEY) || "[]");
-        if (!Array.isArray(raw)) return [];
-        return raw.filter(m => m && m.id && m.name).map(m => ({
-          id: String(m.id),
-          name: String(m.name),
-          level: (m.level !== undefined && m.level !== null && m.level !== "") ? m.level : null,
-          job: m.job || "",
-          world: m.world || "",
-          image: m.image || "",
-          ocid: m.ocid || "",
-          charId: m.charId || "",
-          balance: Math.max(0, Math.round(Number(m.balance) || 0)),
-          isMe: !!m.isMe,
-          include: m.include !== false
-        }));
-      } catch (_) { return []; }
+    function normalizeDropMember(m) {
+      if (!m || !m.id || !m.name) return null;
+      return {
+        id: String(m.id),
+        name: String(m.name),
+        level: (m.level !== undefined && m.level !== null && m.level !== "") ? m.level : null,
+        job: m.job || "",
+        world: m.world || "",
+        image: m.image || "",
+        ocid: m.ocid || "",
+        charId: m.charId || "",
+        balance: Math.max(0, Math.round(Number(m.balance) || 0)),
+        isMe: !!m.isMe,
+        include: m.include !== false
+      };
     }
 
-    function loadDropLogs() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(DROP_LOGS_KEY) || "[]");
-        if (!Array.isArray(raw)) return [];
-        return raw.filter(x => x && x.id).slice(0, 80);
-      } catch (_) { return []; }
+    function normalizeDropLog(l) {
+      if (!l || !l.id) return null;
+      const out = Object.assign({}, l);
+      out.id = String(l.id);
+      if (l.kind === "settle") {
+        out.kind = "settle";
+        out.amount = Math.max(0, Math.round(Number(l.amount) || 0));
+      } else {
+        out.kind = "split";
+        out.perPerson = Math.max(0, Math.round(Number(l.perPerson) || 0));
+        out.priceMan = Math.max(0, Math.round(Number(l.priceMan) || 0));
+        out.receivedMan = Math.max(0, Math.round(Number(l.receivedMan) || 0));
+      }
+      return out;
     }
 
-    // mini-app state hooks: party & drop logs live in localStorage and are re-readable from here
+    function normalizeDropParty(p, idx) {
+      if (!p || typeof p !== "object") return null;
+      const rawId = p.id ? String(p.id) : (idx === 0 ? DROP_DEFAULT_PARTY_ID : "pt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      const isDefault = rawId === DROP_DEFAULT_PARTY_ID;
+      const name = isDefault ? DROP_DEFAULT_PARTY_NAME : (String(p.name || "").trim() || `파티 ${idx + 1}`);
+      const seen = {};
+      const members = (Array.isArray(p.members) ? p.members : []).map(normalizeDropMember).filter(m => {
+        if (!m || seen[m.id]) return false;
+        seen[m.id] = true;
+        return true;
+      });
+      const meIdx = members.findIndex(m => m.isMe);
+      if (meIdx > 0) {
+        const me = members.splice(meIdx, 1)[0];
+        members.unshift(me);
+      }
+      return {
+        id: rawId,
+        name,
+        custom: isDefault ? false : (p.custom === undefined ? true : !!p.custom),
+        members,
+        createdAt: Number(p.createdAt) || Date.now()
+      };
+    }
+
+    function normalizeDropCharBucket(raw) {
+      const partiesRaw = Array.isArray(raw && raw.parties) ? raw.parties : [];
+      const parties = partiesRaw.map(normalizeDropParty).filter(Boolean);
+      if (!parties.length) {
+        parties.push({ id: DROP_DEFAULT_PARTY_ID, name: DROP_DEFAULT_PARTY_NAME, custom: false, members: [], createdAt: Date.now() });
+      }
+      const defIdx = parties.findIndex(p => p.id === DROP_DEFAULT_PARTY_ID);
+      if (defIdx > 0) {
+        const def = parties.splice(defIdx, 1)[0];
+        def.custom = false;
+        def.name = DROP_DEFAULT_PARTY_NAME;
+        parties.unshift(def);
+      } else if (defIdx === -1) {
+        parties.unshift({ id: DROP_DEFAULT_PARTY_ID, name: DROP_DEFAULT_PARTY_NAME, custom: false, members: [], createdAt: Date.now() });
+      }
+      const seenIds = {};
+      parties.forEach(p => {
+        if (!p.id || seenIds[p.id]) p.id = "pt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        seenIds[p.id] = true;
+      });
+      const logs = (Array.isArray(raw && raw.dropLogs) ? raw.dropLogs : []).map(normalizeDropLog).filter(Boolean).slice(0, 80);
+      const activeId = (raw && raw.activePartyId && parties.some(p => p.id === raw.activePartyId)) ? raw.activePartyId : parties[0].id;
+      return { activePartyId: activeId, parties, dropLogs: logs };
+    }
+
+    // 예전 단일 파티(ml_party_v1 / ml_drop_logs_v1) 데이터를 캐릭별 장부(v2)로 깔끔하게 이사시킨다
+    function migrateLegacyDropData(store) {
+      if (Object.keys(store).length) return false;
+      let legacyParty = [];
+      let legacyLogs = [];
+      try { legacyParty = JSON.parse(localStorage.getItem(DROP_PARTY_KEY) || "[]"); } catch (_) { legacyParty = []; }
+      try { legacyLogs = JSON.parse(localStorage.getItem(DROP_LOGS_KEY) || "[]"); } catch (_) { legacyLogs = []; }
+      if (!Array.isArray(legacyParty)) legacyParty = [];
+      if (!Array.isArray(legacyLogs)) legacyLogs = [];
+      if (!legacyParty.length && !legacyLogs.length) return false;
+      const chars = loadChars();
+      let key = "default";
+      const me = legacyParty.find(m => m && m.isMe);
+      if (me && me.charId && chars.some(c => c.id === me.charId)) key = me.charId;
+      else if (chars.length) key = getActiveCharId() || chars[0].id;
+      const members = legacyParty.map(normalizeDropMember).filter(Boolean);
+      const logs = legacyLogs.map(normalizeDropLog).filter(Boolean).map(l => Object.assign({ partyId: DROP_DEFAULT_PARTY_ID, partyName: DROP_DEFAULT_PARTY_NAME }, l));
+      store[key] = normalizeDropCharBucket({
+        activePartyId: DROP_DEFAULT_PARTY_ID,
+        parties: [{ id: DROP_DEFAULT_PARTY_ID, name: DROP_DEFAULT_PARTY_NAME, custom: false, members, createdAt: Date.now() }],
+        dropLogs: logs
+      });
+      return true;
+    }
+
+    function loadDropStore() {
+      let raw = null;
+      try { raw = JSON.parse(localStorage.getItem(DROP_STORE_KEY) || "null"); } catch (_) { raw = null; }
+      const store = {};
+      if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+        Object.keys(raw).forEach(k => {
+          if (raw[k] && typeof raw[k] === "object") store[k] = normalizeDropCharBucket(raw[k]);
+        });
+      }
+      const migrated = migrateLegacyDropData(store);
+      if (migrated) {
+        try { localStorage.setItem(DROP_STORE_KEY, JSON.stringify(store)); } catch (_) {}
+      }
+      return store;
+    }
+
+    // 현재 드랍 장부에서 보고 있는 캐릭터 키 (등록 캐릭 없으면 "default")
+    function getDropCharKey() {
+      const chars = loadChars();
+      if (!chars.length) return "default";
+      const valid = id => !!(id && chars.some(c => c.id === id));
+      if (valid(activeDropCharId)) return activeDropCharId;
+      const stored = localStorage.getItem(ACTIVE_DROP_CHAR_KEY);
+      if (valid(stored)) { activeDropCharId = stored; return stored; }
+      const act = getActiveCharId();
+      if (valid(act)) {
+        activeDropCharId = act;
+        try { localStorage.setItem(ACTIVE_DROP_CHAR_KEY, act); } catch (_) {}
+        return act;
+      }
+      activeDropCharId = chars[0].id;
+      return activeDropCharId;
+    }
+
+    function getActiveDropChar() {
+      const key = getDropCharKey();
+      if (key === "default") return null;
+      return loadChars().find(c => c.id === key) || null;
+    }
+
+    function ensureDropBucket() {
+      const key = getDropCharKey();
+      if (!dropStore || typeof dropStore !== "object") dropStore = {};
+      if (!dropStore[key]) dropStore[key] = normalizeDropCharBucket(null);
+      const bucket = dropStore[key];
+      const ch = key === "default" ? null : loadChars().find(c => c.id === key);
+      if (ch) {
+        const chName = String(ch.name || "").trim();
+        bucket.parties.forEach(p => {
+          // 1번(★ 내 캐릭) 자리는 항상 이 캐릭터!
+          let me = p.members.find(m => m.isMe && (m.name === chName || m.charId === ch.id));
+          if (!me) {
+            p.members.forEach(x => { x.isMe = false; });
+            me = p.members.find(m => m.name === chName);
+            if (!me) {
+              me = {
+                id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                name: chName,
+                level: null,
+                job: "",
+                world: "",
+                image: "",
+                ocid: "",
+                charId: ch.id,
+                balance: 0,
+                isMe: true,
+                include: true
+              };
+              p.members.unshift(me);
+            }
+            me.isMe = true;
+          }
+          applyCharToDropMember(me, ch);
+          me.isMe = true;
+          me.charId = ch.id;
+          const idx = p.members.indexOf(me);
+          if (idx > 0) {
+            p.members.splice(idx, 1);
+            p.members.unshift(me);
+          }
+        });
+      }
+      if (!bucket.parties.some(p => p.id === bucket.activePartyId)) bucket.activePartyId = bucket.parties[0].id;
+      return bucket;
+    }
+
+    function getActiveDropParty() {
+      const bucket = ensureDropBucket();
+      return bucket.parties.find(p => p.id === bucket.activePartyId) || bucket.parties[0];
+    }
+
+    // 현재 캐릭터의 현재 파티를 가리키도록 전역 포인터(dropParty / dropLogs)를 다시 묶는다
+    function resolveDropPointers() {
+      const bucket = ensureDropBucket();
+      if (!bucket.parties.some(p => p.id === bucket.activePartyId)) bucket.activePartyId = bucket.parties[0].id;
+      const party = bucket.parties.find(p => p.id === bucket.activePartyId) || bucket.parties[0];
+      activePartyId = party.id;
+      bucket.activePartyId = party.id;
+      dropParty = party.members;
+      dropLogs = bucket.dropLogs;
+      return party;
+    }
+
+    function removeDropBucketForChar(charId) {
+      if (!charId) return;
+      if (dropStore && typeof dropStore === "object" && dropStore[charId]) {
+        delete dropStore[charId];
+      }
+      if (localStorage.getItem(ACTIVE_DROP_CHAR_KEY) === charId) localStorage.removeItem(ACTIVE_DROP_CHAR_KEY);
+      if (activeDropCharId === charId) activeDropCharId = null;
+      try { localStorage.setItem(DROP_STORE_KEY, JSON.stringify(dropStore || {})); } catch (_) {}
+    }
+
+    // mini-app state hooks: 캐릭별 파티·분배/정산 내역이 모두 이 저장소에 들어간다
     function syncSave() {
       try {
-        localStorage.setItem(DROP_PARTY_KEY, JSON.stringify(dropParty));
-        localStorage.setItem(DROP_LOGS_KEY, JSON.stringify(dropLogs.slice(0, 80)));
+        localStorage.setItem(DROP_STORE_KEY, JSON.stringify(dropStore || {}));
         localStorage.setItem(DROP_FEE_KEY, String(dropFee));
+        localStorage.setItem(DROP_CAL_RECORD_KEY, dropCalRecordDefault ? "1" : "0");
+        if (activeDropCharId) localStorage.setItem(ACTIVE_DROP_CHAR_KEY, activeDropCharId);
       } catch (_) {}
     }
 
     function applyState() {
-      dropParty = loadDropParty();
-      dropLogs = loadDropLogs();
+      dropStore = loadDropStore();
+      activeDropCharId = null;
       dropFee = localStorage.getItem(DROP_FEE_KEY) === "0.03" ? 0.03 : 0.05;
+      dropCalRecordDefault = localStorage.getItem(DROP_CAL_RECORD_KEY) !== "0";
+      const calCheck = document.getElementById("dropCalCheck");
+      if (calCheck) calCheck.checked = dropCalRecordDefault;
+      resolveDropPointers();
       if (!DROP_ITEM_BY_KEY[selectedDropKey]) selectedDropKey = "rukon";
       pendingDropMemberDelId = null;
+      pendingPartyDelId = null;
+      closeDropPartyForm();
       renderDropTabs();
       renderDropChips();
       updateDropPicked();
       updateDropEasterLock(false);
       syncDropFeeUI();
+      syncDropCalRow();
       renderDropParty();
       renderDropLogs();
       renderDropCalOptions();
-      syncDropCalRow();
       updateDropCalc();
     }
     window.syncSave = syncSave;
     window.applyState = applyState;
     window.addEventListener("storage", e => {
-      if (e.key === DROP_PARTY_KEY || e.key === DROP_LOGS_KEY || e.key === DROP_FEE_KEY) applyState();
+      if (e.key === DROP_STORE_KEY || e.key === DROP_FEE_KEY || e.key === ACTIVE_DROP_CHAR_KEY || e.key === DROP_PARTY_KEY || e.key === DROP_LOGS_KEY || e.key === DROP_CAL_RECORD_KEY) applyState();
     });
 
     function showDropMsg(id, html, kind) {
@@ -7060,18 +7898,23 @@
     }
 
     function renderDropParty() {
+      resolveDropPointers();
       const listEl = document.getElementById("partyList");
       const countEl = document.getElementById("dropPartyCount");
       if (!listEl) return;
       if (countEl) countEl.textContent = `파티 ${dropParty.length}명`;
       renderPartyCharSelect();
+      renderPartyPresets();
       syncDropSettleBar();
       hideDropCopyPreview();
+      const ownerChar = getActiveDropChar();
+      const allowMeToggle = !ownerChar; // 등록 캐릭이 소유한 파티는 1번 자리가 항상 그 캐릭
       if (!dropParty.length) {
         listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
         renderDropParticipants();
         renderDropCalOptions();
         updateDropCalc();
+        renderUnsettledSummary();
         return;
       }
       listEl.innerHTML = dropParty.map(m => {
@@ -7081,6 +7924,14 @@
         if (m.world) metaParts.push(m.world);
         const meta = metaParts.length ? metaParts.join(" · ") : "직접 추가";
         const isConfirm = pendingDropMemberDelId === m.id;
+        let meBtn = "";
+        if (m.isMe) {
+          meBtn = allowMeToggle
+            ? `<button type="button" class="dm-me-btn active" data-dropme="${escapeHtml(m.id)}" aria-pressed="true" title="내 캐릭터로 표시">★ 내 캐릭</button>`
+            : `<span class="dm-me-btn active" aria-pressed="true" title="이 캐릭터의 1번(내 캐릭) 자리">★ 내 캐릭</span>`;
+        } else if (allowMeToggle) {
+          meBtn = `<button type="button" class="dm-me-btn" data-dropme="${escapeHtml(m.id)}" aria-pressed="false" title="내 캐릭터로 표시">내 캐릭</button>`;
+        }
         return `
           <div class="drop-member ${m.isMe ? "is-me" : ""}">
             <div class="drop-member-top">
@@ -7089,7 +7940,7 @@
                 <div class="dm-name">${escapeHtml(m.name)}</div>
                 <div class="dm-meta">${escapeHtml(meta)}</div>
               </div>
-              <button type="button" class="dm-me-btn ${m.isMe ? "active" : ""}" data-dropme="${escapeHtml(m.id)}" aria-pressed="${m.isMe ? "true" : "false"}" title="내 캐릭터로 표시">${m.isMe ? "★ 내 캐릭" : "내 캐릭"}</button>
+              ${meBtn}
               <button type="button" class="dm-remove ${isConfirm ? "confirm" : ""}" data-dropdelmember="${escapeHtml(m.id)}" aria-label="${escapeHtml(m.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
             </div>
             <div class="drop-member-bottom">
@@ -7101,6 +7952,7 @@
       renderDropParticipants();
       renderDropCalOptions();
       updateDropCalc();
+      renderUnsettledSummary();
     }
 
     function renderDropParticipants() {
@@ -7129,22 +7981,24 @@
       const customInp = document.getElementById("dropCalCustom");
       if (!sel || !customInp) return;
       const participants = dropParty.filter(m => m.include !== false);
+      const me = participants.find(m => m.isMe) || null;
       const prev = sel.value;
-      const prevValid = prev && (
+      const prevValid = !!prev && (
         prev === "custom"
           ? customInp.value.trim() !== ""
-          : participants.some(m => "member:" + m.id === prev)
+          : (prev === "none" ? !me : participants.some(m => "member:" + m.id === prev))
       );
-      let html = participants.map(m => `<option value="member:${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.isMe ? " (내 캐릭)" : ""}</option>`).join("");
+      let html = participants.map(m => `<option value="member:${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.isMe ? " (내 캐릭 · 자동)" : ""}</option>`).join("");
       html += `<option value="custom">직접 입력</option>`;
+      if (!me) html += `<option value="none">기록 안 함 (내 캐릭 미참여)</option>`;
       sel.innerHTML = html;
       let desired = prevValid ? prev : "";
       if (!desired) {
-        const me = participants.find(m => m.isMe);
-        desired = me ? "member:" + me.id : (participants.length ? "member:" + participants[0].id : "custom");
+        // 기본값: 내 캐릭 몫 자동 선택! (내 캐릭이 참여하지 않았으면 기록 안 함)
+        desired = me ? "member:" + me.id : "none";
       }
       sel.value = desired;
-      if (!sel.value) sel.value = "custom";
+      if (!sel.value) { sel.value = "none"; }
       dropCalUsesCustom = sel.value === "custom";
       customInp.style.display = dropCalUsesCustom ? "block" : "none";
     }
@@ -7223,107 +8077,38 @@
       m.charId = ch.id || "";
     }
 
-    // 드롭다운에서 고른 등록 캐릭으로 1번(★ 내 캐릭) 슬롯의 캐릭터 정보를 교체한다.
-    // 2번 이후 파티원은 그대로 두고, 슬롯의 미정산 잔액·참여 체크·id도 그대로 승계.
-    function replaceDropMeChar(charId) {
-      const ch = loadChars().find(c => c.id === charId);
-      if (!ch) return false;
-      const name = String(ch.name || "").trim();
-      if (!name) return false;
-      if (!dropParty.some(m => m.isMe)) ensureFirstCharInParty();
-      let me = getDropMeMember();
-      if (!me) {
-        me = {
-          id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-          name: "",
-          level: null,
-          job: "",
-          world: "",
-          image: "",
-          ocid: "",
-          charId: "",
-          balance: 0,
-          isMe: true,
-          include: true
-        };
-        dropParty.unshift(me);
-      }
-      if (me.name === name) {
-        renderPartyCharSelect();
-        return false;
-      }
-      if (dropParty.some(m => m !== me && m.name === name)) {
-        showDropMsg("partyAddMsg", "이미 파티원으로 들어 있는 닉네임이에요! 먼저 그 파티원을 빼고 바꿔 주세요.", "warn");
-        renderPartyCharSelect();
-        return false;
-      }
-      applyCharToDropMember(me, ch);
-      me.isMe = true;
-      const idx = dropParty.indexOf(me);
-      if (idx > 0) {
-        dropParty.splice(idx, 1);
-        dropParty.unshift(me);
-      }
-      pendingDropMemberDelId = null;
-      syncSave();
+    // 캐릭터 목록/정보가 바뀔 때(등록·삭제·수정) 현재 드랍 장부를 그 캐릭 기준으로 다시 맞춘다
+    function syncDropAfterCharsChange() {
+      if (!dropStore || typeof dropStore !== "object") dropStore = {};
+      resolveDropPointers();
       renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      syncDropCalRow();
       updateDropCalc();
-      const lastCode = name.charCodeAt(name.length - 1);
-      const hasBatchim = lastCode >= 0xAC00 && lastCode <= 0xD7A3 && ((lastCode - 0xAC00) % 28) !== 0;
-      showDropMsg("partyAddMsg", `✅ 1번(내 캐릭) 자리를 <b>${escapeHtml(name)}</b>${hasBatchim ? "으로" : "로"} 바꿨어요!`, "ok");
-      renderPartyCharSelect();
-      return true;
     }
 
-    function ensureFirstCharInParty() {
+    // 🔄 1번(내 캐릭) 전환: 이 캐릭터의 파티 프리셋·파티원·최근 내역·미정산 현황으로 통째로 갈아탄다
+    function switchDropChar(charId) {
       const chars = loadChars();
-      if (!chars.length) return false;
-      const first = chars[0];
-      const firstName = String(first.name || "").trim();
-      if (!firstName) return false;
-      const meIdx = dropParty.findIndex(m => m.isMe);
-      if (meIdx >= 0) {
-        // 1번 슬롯(★ 내 캐릭)은 항상 맨 앞에
-        if (meIdx > 0) {
-          const me = dropParty.splice(meIdx, 1)[0];
-          dropParty.unshift(me);
-          pendingDropMemberDelId = null;
-          syncSave();
-          renderDropParty();
-          updateDropCalc();
-          return true;
-        }
-        return false;
-      }
-      const existingIdx = dropParty.findIndex(m => m.name === firstName);
-      if (existingIdx >= 0) {
-        // 파티에 같은 닉네임이 이미 있으면 그 자리를 1번(내 캐릭)으로 승격
-        const m = dropParty.splice(existingIdx, 1)[0];
-        dropParty.forEach(x => { x.isMe = false; });
-        applyCharToDropMember(m, first);
-        m.isMe = true;
-        dropParty.unshift(m);
-      } else {
-        dropParty.forEach(x => { x.isMe = false; });
-        dropParty.unshift({
-          id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-          name: firstName,
-          level: (first.level !== undefined && first.level !== null && first.level !== "") ? first.level : null,
-          job: first.job || "",
-          world: first.world || "",
-          image: first.image || "",
-          ocid: first.ocid || "",
-          charId: first.id || "",
-          balance: 0,
-          isMe: true,
-          include: true
-        });
-      }
+      const ch = chars.find(c => c.id === charId);
+      if (!ch) return;
+      if (getDropCharKey() === charId) return;
+      activeDropCharId = charId;
+      localStorage.setItem(ACTIVE_DROP_CHAR_KEY, charId);
       pendingDropMemberDelId = null;
+      pendingPartyDelId = null;
+      closeDropPartyForm();
+      hideDropCopyPreview();
+      hideUnsettledCopyPreview();
+      resolveDropPointers();
       syncSave();
       renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      syncDropCalRow();
       updateDropCalc();
-      return true;
+      showToast(`🔄 ${ch.name} 파티·미정산으로 전환했어요!`);
     }
 
     function renderPartyCharSelect() {
@@ -7331,38 +8116,193 @@
       const sel = document.getElementById("partyCharSelect");
       if (!row || !sel) return;
       const chars = loadChars();
-      const me = getDropMeMember();
-      const meName = me ? String(me.name || "").trim() : "";
-      const otherPartyNames = {};
-      dropParty.forEach(m => { if (!m.isMe) otherPartyNames[String(m.name || "").trim()] = true; });
-      // 1번(내 캐릭) 자리로 바꿔 끼울 수 있는 다른 등록 캐릭 목록
-      const candidates = chars.filter(ch => {
-        const nm = String(ch.name || "").trim();
-        if (!nm) return false;
-        if (nm === meName) return false;
-        if (otherPartyNames[nm]) return false;
-        return true;
-      });
-      if (!candidates.length) {
+      const curKey = getDropCharKey();
+      if (chars.length < 2) {
         row.classList.remove("show");
-        sel.innerHTML = `<option value="">1번(내 캐릭) 변경...</option>`;
+        sel.innerHTML = `<option value="">1번(내 캐릭) 전환...</option>`;
         sel.value = "";
         return;
       }
       row.classList.add("show");
-      const prev = sel.value;
-      let html = `<option value="">1번(내 캐릭) 변경...</option>`;
-      html += candidates.map(ch => {
+      let html = `<option value="">1번(내 캐릭) 전환...</option>`;
+      html += chars.map(ch => {
         const lvNum = Number(ch.level);
         const metaParts = [];
         if (lvNum >= 1) metaParts.push(`Lv.${Math.floor(lvNum)}`);
         if (ch.job) metaParts.push(ch.job);
         if (ch.world) metaParts.push(ch.world);
         const meta = metaParts.length ? ` (${metaParts.join(" · ")})` : "";
-        return `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)}${escapeHtml(meta)}</option>`;
+        const cur = ch.id === curKey ? " · 지금 보는 중" : "";
+        return `<option value="${escapeHtml(ch.id)}"${ch.id === curKey ? " disabled" : ""}>${escapeHtml(ch.name)}${escapeHtml(meta)}${cur}</option>`;
       }).join("");
       sel.innerHTML = html;
-      sel.value = candidates.some(ch => ch.id === prev) ? prev : "";
+      sel.value = "";
+    }
+
+    // ===== 📌 고정팟 프리셋 =====
+    function renderPartyPresets() {
+      const wrap = document.getElementById("dropPartyPresets");
+      const manageRow = document.getElementById("dropPartyManageRow");
+      if (!wrap) return;
+      const bucket = ensureDropBucket();
+      const active = bucket.parties.find(p => p.id === bucket.activePartyId) || bucket.parties[0];
+      let html = bucket.parties.map(p => {
+        const isActive = active && p.id === active.id;
+        const total = p.members.reduce((a, m) => a + Math.max(0, Math.round(Number(m.balance) || 0)), 0);
+        const dot = total > 0 ? ` <span class="pc-dot" aria-hidden="true">●</span>` : "";
+        return `<button type="button" class="drop-party-chip ${isActive ? "active" : ""}" data-partypreset="${escapeHtml(p.id)}" role="tab" aria-selected="${isActive ? "true" : "false"}" title="${escapeHtml(p.name)}${total > 0 ? " · 미정산 " + escapeHtml(fmtMeso(total)) : ""}">${escapeHtml(p.name)}${dot}</button>`;
+      }).join("");
+      html += `<button type="button" class="drop-party-chip add" data-partypreset-add="1" aria-label="새 고정팟 만들기">＋ 새 파티</button>`;
+      wrap.innerHTML = html;
+      if (manageRow) {
+        const show = !!(active && active.custom);
+        manageRow.classList.toggle("show", show);
+        const delBtn = document.getElementById("dropPartyDeleteBtn");
+        if (delBtn) {
+          const confirming = !!(active && pendingPartyDelId === active.id);
+          delBtn.classList.toggle("confirm", confirming);
+          delBtn.textContent = confirming ? "삭제하려면 한 번 더!" : "🗑 이 파티 삭제";
+        }
+      }
+    }
+
+    function switchDropParty(partyId) {
+      const bucket = ensureDropBucket();
+      const party = bucket.parties.find(p => p.id === partyId);
+      if (!party) return;
+      if (bucket.activePartyId === partyId) return;
+      bucket.activePartyId = partyId;
+      pendingDropMemberDelId = null;
+      pendingPartyDelId = null;
+      closeDropPartyForm();
+      hideDropCopyPreview();
+      resolveDropPointers();
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      syncDropCalRow();
+      updateDropCalc();
+      showToast(`📌 ${party.name} 파티로 전환했어요!`);
+    }
+
+    function openDropPartyForm(mode) {
+      const form = document.getElementById("dropPartyForm");
+      const input = document.getElementById("dropPartyNameInput");
+      const saveBtn = document.getElementById("dropPartyFormSave");
+      if (!form || !input || !saveBtn) return;
+      dropPartyFormMode = mode === "rename" ? "rename" : "new";
+      form.classList.add("show");
+      if (dropPartyFormMode === "rename") {
+        const active = getActiveDropParty();
+        input.value = active ? active.name : "";
+        input.placeholder = "파티 이름 바꾸기";
+        saveBtn.textContent = "적용";
+      } else {
+        input.value = "";
+        input.placeholder = "새 파티 이름 (예: 림보 3인팟)";
+        saveBtn.textContent = "만들기";
+      }
+      try { input.focus(); } catch (_) {}
+    }
+
+    function closeDropPartyForm() {
+      const form = document.getElementById("dropPartyForm");
+      const input = document.getElementById("dropPartyNameInput");
+      dropPartyFormMode = null;
+      if (form) form.classList.remove("show");
+      if (input) input.value = "";
+    }
+
+    function submitDropPartyForm() {
+      const input = document.getElementById("dropPartyNameInput");
+      if (!input) return;
+      const name = input.value.trim();
+      if (!name) {
+        showDropMsg("partyAddMsg", "파티 이름을 먼저 입력해 주세요!", "warn");
+        input.focus();
+        return;
+      }
+      const bucket = ensureDropBucket();
+      const renaming = dropPartyFormMode === "rename";
+      const active = bucket.parties.find(p => p.id === bucket.activePartyId);
+      if (bucket.parties.some(p => p.name === name && (!renaming || !active || p.id !== active.id))) {
+        showDropMsg("partyAddMsg", "이미 있는 파티 이름이에요! 다른 이름으로 지어 주세요.", "warn");
+        input.focus();
+        return;
+      }
+      if (renaming) {
+        if (!active || !active.custom) { closeDropPartyForm(); return; }
+        const oldName = active.name;
+        active.name = name;
+        bucket.dropLogs.forEach(l => { if (l && l.partyId === active.id) l.partyName = name; });
+        showDropMsg("partyAddMsg", `✏️ <b>${escapeHtml(oldName)}</b> 파티 이름을 <b>${escapeHtml(name)}</b>(으)로 바꿨어요!`, "ok");
+      } else {
+        const key = getDropCharKey();
+        const ch = key === "default" ? null : loadChars().find(c => c.id === key);
+        const members = [];
+        if (ch) {
+          members.push({
+            id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name: String(ch.name || "").trim(),
+            level: (ch.level !== undefined && ch.level !== null && ch.level !== "") ? ch.level : null,
+            job: ch.job || "",
+            world: ch.world || "",
+            image: ch.image || "",
+            ocid: ch.ocid || "",
+            charId: ch.id,
+            balance: 0,
+            isMe: true,
+            include: true
+          });
+        }
+        const party = {
+          id: "pt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name,
+          custom: true,
+          members,
+          createdAt: Date.now()
+        };
+        bucket.parties.push(party);
+        bucket.activePartyId = party.id;
+        resolveDropPointers();
+        showDropMsg("partyAddMsg", `📌 <b>${escapeHtml(name)}</b> 고정팟을 만들었어요! 이 파티원을 차례로 추가해 보세요.`, "ok");
+      }
+      closeDropPartyForm();
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      updateDropCalc();
+    }
+
+    function deleteActiveDropParty() {
+      const bucket = ensureDropBucket();
+      const active = bucket.parties.find(p => p.id === bucket.activePartyId);
+      if (!active || !active.custom) return;
+      if (pendingPartyDelId !== active.id) {
+        pendingPartyDelId = active.id;
+        renderPartyPresets();
+        setTimeout(() => {
+          if (pendingPartyDelId === active.id) {
+            pendingPartyDelId = null;
+            renderPartyPresets();
+          }
+        }, 3000);
+        return;
+      }
+      bucket.parties = bucket.parties.filter(p => p.id !== active.id);
+      bucket.activePartyId = bucket.parties[0].id;
+      pendingPartyDelId = null;
+      pendingDropMemberDelId = null;
+      resolveDropPointers();
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      renderDropCalOptions();
+      updateDropCalc();
+      showDropMsg("partyAddMsg", `🗑 <b>${escapeHtml(active.name)}</b> 파티를 삭제했어요!`, "ok");
+      showToast(`🗑 ${active.name} 파티를 삭제했어요!`);
     }
 
     function syncDropSettleBar() {
@@ -7442,24 +8382,40 @@
       }
     }
 
-    function settleDropMember(id) {
-      const m = dropParty.find(x => x.id === id);
-      if (!m) return;
+    // 한 멤버 정산 처리 (파티 id 지정). 정산 로그도 파티 정보와 함께 남긴다.
+    function settlePartyMember(partyId, memberId, silent) {
+      const bucket = ensureDropBucket();
+      const party = bucket.parties.find(p => p.id === partyId);
+      if (!party) return 0;
+      const m = party.members.find(x => x.id === memberId);
+      if (!m) return 0;
       const amount = Math.max(0, Math.round(Number(m.balance) || 0));
       if (amount <= 0) {
-        showToast("정산할 미정산 금액이 없어요!");
-        return;
+        if (!silent) showToast("정산할 미정산 금액이 없어요!");
+        return 0;
       }
       m.balance = 0;
-      dropLogs.unshift({
+      bucket.dropLogs.unshift({
         id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
         kind: "settle",
+        partyId: party.id,
+        partyName: party.name,
         memberId: m.id,
         memberName: m.name,
         amount,
         createdAt: Date.now()
       });
-      dropLogs = dropLogs.slice(0, 80);
+      if (bucket.dropLogs.length > 80) bucket.dropLogs.length = 80;
+      return amount;
+    }
+
+    function settleDropMember(id) {
+      const party = getActiveDropParty();
+      if (!party) return;
+      const m = party.members.find(x => x.id === id);
+      if (!m) return;
+      const amount = settlePartyMember(party.id, id);
+      if (amount <= 0) return;
       pendingDropMemberDelId = null;
       syncSave();
       renderDropParty();
@@ -7468,11 +8424,68 @@
       showToast(`✅ ${m.name} 정산 완료! ${fmtMeso(amount)}`);
     }
 
+    // 💰 파티별 미정산 현황 카드에서 멤버 1명만 정산 (다른 멤버 잔액은 그대로!)
+    function settleMemberFromSummary(partyId, memberId) {
+      const bucket = ensureDropBucket();
+      const party = bucket.parties.find(p => p.id === partyId);
+      const m = party && party.members.find(x => x.id === memberId);
+      if (!party || !m) return;
+      const amount = settlePartyMember(partyId, memberId);
+      if (amount <= 0) return;
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      updateDropCalc();
+      showToast(`✅ ${party.name} · ${m.name} 정산 완료! ${fmtMeso(amount)}`);
+    }
+
+    // 💰 파티 전체 정산 (미정산이 있는 멤버만 각각 정산 로그를 남긴다)
+    function settleAllInParty(partyId) {
+      const bucket = ensureDropBucket();
+      const party = bucket.parties.find(p => p.id === partyId);
+      if (!party) return;
+      const now = Date.now();
+      let total = 0;
+      let cnt = 0;
+      party.members.forEach(m => {
+        const amount = Math.max(0, Math.round(Number(m.balance) || 0));
+        if (amount <= 0) return;
+        m.balance = 0;
+        bucket.dropLogs.unshift({
+          id: "d" + now.toString(36) + Math.random().toString(36).slice(2, 5),
+          kind: "settle",
+          partyId: party.id,
+          partyName: party.name,
+          memberId: m.id,
+          memberName: m.name,
+          amount,
+          createdAt: now
+        });
+        total += amount;
+        cnt += 1;
+      });
+      if (!cnt) {
+        showToast("정산할 미정산 금액이 없어요!");
+        return;
+      }
+      if (bucket.dropLogs.length > 80) bucket.dropLogs.length = 80;
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      renderDropLogs();
+      updateDropCalc();
+      showToast(`✅ ${party.name} 전체 정산 완료! ${cnt}명 · ${fmtMeso(total)}`);
+    }
+
     function accrueDropSplit() {
       if (isDropEasterSelected()) {
         updateDropEasterLock(true);
         return;
       }
+      resolveDropPointers();
+      const party = getActiveDropParty();
+      const partyId = party.id;
+      const partyName = party.name;
       const priceMan = getDropPriceMan();
       const eokEl = document.getElementById("dropPriceEok");
       if (priceMan <= 0) {
@@ -7496,13 +8509,16 @@
         showDropMsg("dropCalcMsg", "드랍 아이템을 선택하거나 직접 입력해 주세요!", "warn");
         return;
       }
-      const wantCal = document.getElementById("dropCalCheck").checked;
+      // 내 몫 캘린더 자동 기록 (기본 ON · 내 캐릭 몫을 '닉네임 물욕'으로 기록)
+      let wantCal = document.getElementById("dropCalCheck").checked;
       let calShare = 0;
       let calName = "";
       let calMemberId = "";
       if (wantCal) {
         const selVal = document.getElementById("dropCalMember").value;
-        if (selVal === "custom") {
+        if (selVal === "none") {
+          wantCal = false;
+        } else if (selVal === "custom") {
           calShare = Math.round(Number(document.getElementById("dropCalCustom").value) || 0);
           calName = "내 몫";
           if (calShare <= 0) {
@@ -7521,8 +8537,15 @@
           calName = pm.name;
           calMemberId = pm.id;
         } else {
-          showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫을 선택해 주세요!", "warn");
-          return;
+          // 선택값이 없으면 내 캐릭이 참여 중일 때 자동으로 내 캐릭 몫 기록
+          const me = participants.find(m => m.isMe);
+          if (me) {
+            calShare = perPerson;
+            calName = me.name;
+            calMemberId = me.id;
+          } else {
+            wantCal = false;
+          }
         }
       }
       const now = Date.now();
@@ -7539,13 +8562,15 @@
           dropItem: itemName,
           dropMemberId: calMemberId,
           dropMemberName: calName,
+          dropPartyId: partyId,
+          dropPartyName: partyName,
           mesoMan: calShare,
           meso: 0,
           frag: 0,
           fragPrice: 0,
           extra: 0,
           hours: 0,
-          memo: `보스 드랍 분배${calName ? " · " + calName : ""}`,
+          memo: `물욕 · ${itemName}${calName ? " · " + calName : ""}`,
           createdAt: now
         };
         localStorage.setItem(PREFIX + entryId, JSON.stringify(entry));
@@ -7556,6 +8581,8 @@
       const log = {
         id: logId,
         kind: "split",
+        partyId,
+        partyName,
         item: itemName,
         priceMan,
         fee: dropFee,
@@ -7568,7 +8595,7 @@
         createdAt: now
       };
       dropLogs.unshift(log);
-      dropLogs = dropLogs.slice(0, 80);
+      if (dropLogs.length > 80) dropLogs.length = 80;
       syncSave();
       document.getElementById("dropPriceEok").value = "";
       document.getElementById("dropPriceMan").value = "";
@@ -7584,6 +8611,110 @@
       showToast(`💎 분배 완료! 1인당 ${fmtMeso(perPerson)} 적립!`);
       const btn = document.getElementById("dropAccrueBtn");
       if (typeof spawnMesoShower === "function") spawnMesoShower("boss", btn);
+      // 🎉 1인당 100억 돌파 잭팟 이스터에그!
+      if (perPerson >= DROP_JACKPOT_THRESHOLD) {
+        triggerDropJackpot(perPerson, itemName, partyName);
+      }
+    }
+
+    // 🎉 100억+ 잭팟: 왕관 샤워 + 중앙 축하 팝업
+    function triggerDropJackpot(perPerson, itemName, partyName) {
+      const subEl = document.getElementById("jackpotSub");
+      if (subEl) {
+        subEl.innerHTML = `1인당 <b style="color:#ffe08a;">${fmtMeso(perPerson)}</b>?! 오늘 치킨 쏘시는 거죠?ㅋ${itemName ? `<br><span style="font-size:11.5px; opacity:0.85;">${escapeHtml(partyName || "")}${partyName ? " · " : ""}${escapeHtml(itemName)}</span>` : ""}`;
+      }
+      openJackpotModal();
+      if (typeof spawnMesoShower === "function") {
+        spawnMesoShower("jackpot", document.getElementById("dropAccrueBtn"));
+        setTimeout(() => {
+          if (typeof spawnMesoShower === "function") spawnMesoShower("jackpot", { left: window.innerWidth / 2 - 20, top: window.innerHeight * 0.42, width: 40, height: 40 });
+        }, 260);
+      }
+    }
+
+    let jackpotLastFocus = null;
+    function openJackpotModal() {
+      const modal = document.getElementById("jackpotModal");
+      if (!modal) return;
+      if (!modal.hidden) return;
+      jackpotLastFocus = document.activeElement && typeof document.activeElement.focus === "function"
+        ? document.activeElement : null;
+      modal.hidden = false;
+      const closeBtn = document.getElementById("jackpotCloseBtn");
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+      }
+    }
+
+    function closeJackpotModal() {
+      const modal = document.getElementById("jackpotModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (jackpotLastFocus && document.contains(jackpotLastFocus)) {
+        try { jackpotLastFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      jackpotLastFocus = null;
+    }
+
+    // ===== 💰 파티별 미정산 현황 카드 =====
+    function hideUnsettledCopyPreview() {
+      const el = document.getElementById("unsettledCopyPreview");
+      if (!el) return;
+      el.classList.remove("show");
+      el.textContent = "";
+    }
+
+    function showUnsettledCopyPreview(text) {
+      const el = document.getElementById("unsettledCopyPreview");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add("show");
+      try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_) {}
+    }
+
+    function renderUnsettledSummary() {
+      const body = document.getElementById("unsettledBody");
+      const label = document.getElementById("unsettledCharLabel");
+      if (!body) return;
+      const bucket = ensureDropBucket();
+      const ch = getActiveDropChar();
+      if (label) {
+        if (ch) {
+          const lvTxt = Number(ch.level) >= 1 ? ` · Lv.${Math.floor(Number(ch.level))}` : "";
+          label.textContent = `${ch.name}${lvTxt}`;
+        } else {
+          label.textContent = "기본";
+        }
+      }
+      const groups = bucket.parties.map(p => {
+        const pending = p.members.filter(m => Math.round(Number(m.balance) || 0) > 0);
+        const total = pending.reduce((a, m) => a + Math.round(Number(m.balance) || 0), 0);
+        return { party: p, pending, total };
+      }).filter(g => g.total > 0);
+      if (!groups.length) {
+        body.innerHTML = `<div class="unsettled-empty">이 캐릭터의 미정산 금액이 없어요!<br><span style="font-size:11px; opacity:0.8;">분배 장부에 적립하면 파티별로 여기에 모여요.</span></div>`;
+        return;
+      }
+      body.innerHTML = groups.map(({ party, pending, total }) => `
+        <div class="unsettled-party" data-uparty="${escapeHtml(party.id)}">
+          <div class="unsettled-party-head">
+            <div class="unsettled-party-name">💠 ${escapeHtml(party.name)} <span class="up-count">${pending.length}명 미정산</span></div>
+            <div class="unsettled-party-total">총 <b>${fmtMeso(total)}</b></div>
+          </div>
+          <div class="unsettled-members">
+            ${pending.map(m => `
+              <div class="unsettled-member" data-umember="${escapeHtml(m.id)}">
+                ${dropAvatarHtml(m)}
+                <div class="dm-info"><div class="um-name">${escapeHtml(m.name)}${m.isMe ? ` <span class="drop-me-tag">내 캐릭</span>` : ""}</div></div>
+                <span class="um-amt">${fmtMeso(Math.round(Number(m.balance) || 0))}</span>
+                <button type="button" class="um-settle" data-usettle="${escapeHtml(m.id)}" data-uparty-id="${escapeHtml(party.id)}" aria-label="${escapeHtml(m.name)} 정산 완료">정산 완료</button>
+              </div>`).join("")}
+          </div>
+          <div class="unsettled-party-foot">
+            <button type="button" class="up-copy" data-ucopy="${escapeHtml(party.id)}">📋 복사</button>
+            <button type="button" class="up-all" data-uall="${escapeHtml(party.id)}">전체 정산</button>
+          </div>
+        </div>`).join("");
     }
 
     function renderDropLogs() {
@@ -7604,7 +8735,7 @@
           return `<div class="drop-log-row">
             <div class="drop-log-main">
               <div class="drop-log-title">✅ 정산 완료 · ${escapeHtml(log.memberName || "파티원")}</div>
-              <div class="drop-log-sub">${fmtMeso(Number(log.amount) || 0)} 정산 · ${fmtWhen(log.createdAt)}</div>
+              <div class="drop-log-sub">${fmtMeso(Number(log.amount) || 0)} 정산${log.partyName ? ` · ${escapeHtml(log.partyName)}` : ""} · ${fmtWhen(log.createdAt)}</div>
             </div>
             <button type="button" class="drop-log-undo" data-dropundo="${escapeHtml(log.id)}">↩ 되돌리기</button>
           </div>`;
@@ -7614,7 +8745,7 @@
         return `<div class="drop-log-row">
           <div class="drop-log-main">
             <div class="drop-log-title">💎 ${escapeHtml(log.item || "보스 드랍")} · 1인당 ${fmtMeso(Number(log.perPerson) || 0)}</div>
-            <div class="drop-log-sub">${cnt}명 분배 · 실수령 ${fmtMeso(Number(log.receivedMan) || 0)} (${feePct}%)${log.entryId ? " · 캘린더 기록" : ""} · ${fmtWhen(log.createdAt)}</div>
+            <div class="drop-log-sub">${cnt}명 분배${log.partyName ? ` · ${escapeHtml(log.partyName)}` : ""} · 실수령 ${fmtMeso(Number(log.receivedMan) || 0)} (${feePct}%)${log.entryId ? " · 캘린더 기록" : ""} · ${fmtWhen(log.createdAt)}</div>
           </div>
           <button type="button" class="drop-log-undo" data-dropundo="${escapeHtml(log.id)}">↩ 되돌리기</button>
         </div>`;
@@ -7622,20 +8753,26 @@
     }
 
     function undoDropLog(id) {
-      const idx = dropLogs.findIndex(l => l.id === id);
+      const bucket = ensureDropBucket();
+      const idx = bucket.dropLogs.findIndex(l => l.id === id);
       if (idx < 0) return;
-      const log = dropLogs[idx];
+      const log = bucket.dropLogs[idx];
+      const party = bucket.parties.find(p => p.id === log.partyId) || getActiveDropParty();
       if (log.kind === "settle") {
-        const m = dropParty.find(x => x.id === log.memberId) || dropParty.find(x => x.name === log.memberName);
-        if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0)) + Math.round(Number(log.amount) || 0);
+        if (party) {
+          const m = party.members.find(x => x.id === log.memberId) || party.members.find(x => x.name === log.memberName);
+          if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0)) + Math.round(Number(log.amount) || 0);
+        }
       } else if (log.kind === "split") {
-        (log.members || []).forEach(lm => {
-          const m = dropParty.find(x => x.id === lm.id) || dropParty.find(x => x.name === lm.name);
-          if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0) - Math.round(Number(lm.amount) || 0));
-        });
+        if (party) {
+          (log.members || []).forEach(lm => {
+            const m = party.members.find(x => x.id === lm.id) || party.members.find(x => x.name === lm.name);
+            if (m) m.balance = Math.max(0, Math.round(Number(m.balance) || 0) - Math.round(Number(lm.amount) || 0));
+          });
+        }
         if (log.entryId) localStorage.removeItem(PREFIX + log.entryId);
       }
-      dropLogs.splice(idx, 1);
+      bucket.dropLogs.splice(idx, 1);
       pendingDropMemberDelId = null;
       syncSave();
       renderDropParty();
@@ -7646,10 +8783,12 @@
     }
 
     function removeDropMember(id) {
-      dropParty = dropParty.filter(m => m.id !== id);
+      const idx = dropParty.findIndex(m => m.id === id);
+      if (idx >= 0) dropParty.splice(idx, 1);
       pendingDropMemberDelId = null;
       syncSave();
       renderDropParty();
+      renderDropLogs();
       updateDropCalc();
       showToast("🗑️ 파티원을 뺐어요!");
     }
@@ -7681,10 +8820,11 @@
       updateDropCalc();
     }
 
-    function buildDropSummaryText() {
-      const pending = dropParty.filter(m => Math.round(Number(m.balance) || 0) > 0);
+    function buildPartySummaryText(party, logs) {
+      if (!party) return "";
+      const pending = party.members.filter(m => Math.round(Number(m.balance) || 0) > 0);
       if (!pending.length) return "";
-      const lines = ["[💎 메진남 보스 분배 정산]"];
+      const lines = [`[💎 메진남 보스 분배 정산 · ${party.name}]`];
       let total = 0;
       pending.forEach(m => {
         const bal = Math.round(Number(m.balance) || 0);
@@ -7692,12 +8832,16 @@
         lines.push(`· ${m.name}: ${fmtMeso(bal)}`);
       });
       lines.push(`총 미정산: ${fmtMeso(total)}`);
-      const lastSplit = (dropLogs || []).find(l => l && l.kind === "split");
+      const lastSplit = (logs || []).find(l => l && l.kind === "split" && (!l.partyId || l.partyId === party.id));
       if (lastSplit) {
         const feeLabel = Number(lastSplit.fee) === 0.03 ? "MVP 3%" : "일반 5%";
         lines.push(`(최근: ${lastSplit.item || "보스 드랍"} ${fmtMeso(Number(lastSplit.priceMan) || 0)} · ${feeLabel})`);
       }
       return lines.join("\n");
+    }
+
+    function buildDropSummaryText() {
+      return buildPartySummaryText(getActiveDropParty(), dropLogs);
     }
 
     function fallbackCopyText(text) {
@@ -7767,6 +8911,32 @@
           return;
         }
         showDropCopyPreview(text);
+        showToast("복사 버튼이 막혀 있어요! 아래 내용을 길게 눌러 복사해 주세요!");
+      });
+    }
+
+    // 💰 파티별 미정산 현황 카드의 파티 단위 📋 복사
+    function copyPartySummary(partyId) {
+      const bucket = ensureDropBucket();
+      const party = bucket.parties.find(p => p.id === partyId);
+      if (!party) return;
+      const text = buildPartySummaryText(party, bucket.dropLogs);
+      if (!text) {
+        showToast("아직 쌓인 미정산 금액이 없어요!");
+        return;
+      }
+      let hasClipboardApi = false;
+      try {
+        hasClipboardApi = !!(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
+      } catch (_) { hasClipboardApi = false; }
+      copyTextToClipboard(text).then(ok => {
+        if (ok) {
+          if (hasClipboardApi) hideUnsettledCopyPreview();
+          else showUnsettledCopyPreview(text);
+          showToast(`${party.name} 미정산 내역을 클립보드에 복사했어요!`);
+          return;
+        }
+        showUnsettledCopyPreview(text);
         showToast("복사 버튼이 막혀 있어요! 아래 내용을 길게 눌러 복사해 주세요!");
       });
     }
@@ -7855,18 +9025,65 @@
     document.getElementById("partyCharSelect").addEventListener("change", e => {
       const id = e.target.value;
       if (!id) return;
-      replaceDropMeChar(id);
+      switchDropChar(id);
       e.target.value = "";
       renderPartyCharSelect();
+    });
+    const dropPartyPresetsEl = document.getElementById("dropPartyPresets");
+    if (dropPartyPresetsEl) {
+      dropPartyPresetsEl.addEventListener("click", e => {
+        const addBtn = e.target.closest("[data-partypreset-add]");
+        if (addBtn) { openDropPartyForm("new"); return; }
+        const chip = e.target.closest("[data-partypreset]");
+        if (!chip) return;
+        switchDropParty(chip.dataset.partypreset);
+      });
+    }
+    const dropPartyRenameBtn = document.getElementById("dropPartyRenameBtn");
+    if (dropPartyRenameBtn) dropPartyRenameBtn.addEventListener("click", () => openDropPartyForm("rename"));
+    const dropPartyDeleteBtn = document.getElementById("dropPartyDeleteBtn");
+    if (dropPartyDeleteBtn) dropPartyDeleteBtn.addEventListener("click", deleteActiveDropParty);
+    const dropPartyFormSave = document.getElementById("dropPartyFormSave");
+    if (dropPartyFormSave) dropPartyFormSave.addEventListener("click", submitDropPartyForm);
+    const dropPartyFormCancel = document.getElementById("dropPartyFormCancel");
+    if (dropPartyFormCancel) dropPartyFormCancel.addEventListener("click", closeDropPartyForm);
+    const dropPartyNameInput = document.getElementById("dropPartyNameInput");
+    if (dropPartyNameInput) dropPartyNameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); submitDropPartyForm(); }
+      else if (e.key === "Escape") { e.preventDefault(); closeDropPartyForm(); }
+    });
+    const unsettledBodyEl = document.getElementById("unsettledBody");
+    if (unsettledBodyEl) {
+      unsettledBodyEl.addEventListener("click", e => {
+        const settleBtn = e.target.closest("[data-usettle]");
+        if (settleBtn) { settleMemberFromSummary(settleBtn.dataset.upartyId, settleBtn.dataset.usettle); return; }
+        const copyBtn = e.target.closest("[data-ucopy]");
+        if (copyBtn) { copyPartySummary(copyBtn.dataset.ucopy); return; }
+        const allBtn = e.target.closest("[data-uall]");
+        if (allBtn) { settleAllInParty(allBtn.dataset.uall); return; }
+      });
+    }
+    const jackpotModalEl = document.getElementById("jackpotModal");
+    if (jackpotModalEl) {
+      jackpotModalEl.addEventListener("click", e => {
+        if (e.target === jackpotModalEl) closeJackpotModal();
+      });
+    }
+    const jackpotCloseBtn = document.getElementById("jackpotCloseBtn");
+    if (jackpotCloseBtn) jackpotCloseBtn.addEventListener("click", closeJackpotModal);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" || e.key === "Esc") closeJackpotModal();
     });
     document.getElementById("copyDropSummaryBtn").addEventListener("click", copyDropSummary);
     document.getElementById("partyNameInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); addDropPartyMember(false); }
     });
 
-    document.getElementById("dropCalCheck").addEventListener("change", () => {
+    document.getElementById("dropCalCheck").addEventListener("change", e => {
+      dropCalRecordDefault = !!e.target.checked;
       syncDropCalRow();
-      if (document.getElementById("dropCalCheck").checked) renderDropCalOptions();
+      if (e.target.checked) renderDropCalOptions();
+      syncSave();
     });
     document.getElementById("dropCalMember").addEventListener("change", e => {
       dropCalUsesCustom = e.target.value === "custom";
@@ -7924,6 +9141,7 @@
 
     updatePreview();
     render();
+    showQuickRepeatButton();
   </script>
 </body>
 </html>
