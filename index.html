@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <title>메진남의 재획장부</title>
+  <title>메진남의 메소장부</title>
   <style>
     :root {
       --bg: #0d111d;
@@ -770,6 +770,12 @@
       .thb-row { grid-template-columns: 18px 58px minmax(0, 1fr) auto; gap: 5px; padding: 4px 6px; font-size: 11px; }
       .thb-ico { --w: 17px; --h: 17px; }
       .mt-title-badge .sprite { --w: 15px; --h: 15px; }
+      .mt-main-char { gap: 6px; padding: 3px 10px 3px 4px; font-size: 11px; }
+      .mt-main-avatar { width: 38px; height: 38px; }
+      .mt-main-initial { font-size: 17px; }
+      .mt-main-name { font-size: 12px; max-width: 96px; }
+      .mt-main-meta { font-size: 10px; }
+      .mt-main-crown { font-size: 14px; }
       .thb-range { font-size: 10px; }
       .thb-next-top { font-size: 10.5px; }
       .thb-remain { font-size: 12px; }
@@ -3332,38 +3338,50 @@
     .mt-main-char {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 9px 2px 7px;
+      gap: 8px;
+      padding: 4px 13px 4px 5px;
       border-radius: 999px;
-      border: 1px solid rgba(246, 200, 102, 0.65);
-      background: linear-gradient(135deg, rgba(124, 92, 232, 0.55) 0%, rgba(45, 36, 92, 0.82) 100%);
+      border: 1px solid rgba(246, 200, 102, 0.78);
+      background: linear-gradient(135deg, rgba(124, 92, 232, 0.62) 0%, rgba(45, 36, 92, 0.86) 100%);
       color: #fff2c9;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       line-height: 1.2;
       min-width: 0;
       max-width: 100%;
       white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 4px rgba(0, 0, 0, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 8px rgba(0, 0, 0, 0.35);
     }
     .mt-main-avatar {
       position: relative;
-      width: 22px;
-      height: 22px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.22);
+      box-sizing: border-box;
+      background:
+        radial-gradient(circle at 50% 36%, rgba(255, 242, 198, 0.9) 0%, rgba(255, 212, 118, 0.45) 46%, rgba(66, 52, 128, 0.6) 100%);
+      border: 2px solid #ffd77a;
+      box-shadow: 0 0 0 2px rgba(22, 17, 48, 0.55), 0 0 12px rgba(255, 196, 92, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       flex: 0 0 auto;
     }
-    .mt-main-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .mt-main-initial { font-family: Jua, Pretendard, sans-serif; font-size: 12px; font-weight: 800; color: #ffe7a8; }
+    .mt-main-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 2px 2px rgba(16, 10, 40, 0.5));
+    }
+    .mt-main-initial { font-family: Jua, Pretendard, sans-serif; font-size: 22px; font-weight: 800; color: #5a3600; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
     .mt-main-avatar.no-img img { display: none; }
     .mt-main-avatar:not(.no-img) .mt-main-initial { display: none; }
-    .mt-main-name { font-weight: 900; color: #ffe7a8; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
-    .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; }
-    .mt-main-crown { font-size: 11px; line-height: 1; }
+    .mt-main-name { font-weight: 900; font-size: 13px; color: #ffe7a8; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+    .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+    .mt-main-crown { font-size: 17px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 
     .char-item { flex-direction: column; align-items: stretch; padding-bottom: 2px; }
     .char-main { padding: 8px 9px 4px; }
@@ -3735,7 +3753,7 @@
           <span class="sprite sp-shroom"></span>
         </div>
         <div class="mt-headtext">
-          <h1 class="hero-title">메진남의 재획장부</h1>
+          <h1 class="hero-title">메진남의 메소장부</h1>
           <div class="mt-meta-row">
             <span class="mt-title-badge" id="mejinTitleBadge" title="메진남 칭호"><span class="sprite sp-title-bronzecoin" aria-hidden="true"></span><span>재획비 첫 모금</span></span>
             <button type="button" class="mt-title-help" id="titleHelpBtn" aria-expanded="false" aria-controls="titleHelpBox" aria-label="메진남 칭호 기준표 보기" title="칭호 기준표">?</button>
