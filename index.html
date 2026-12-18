@@ -2976,6 +2976,18 @@
     }
     .drop-accrue-btn:hover { filter: brightness(1.04); }
     .drop-accrue-btn:active { transform: scale(0.99); }
+    .drop-money input:disabled {
+      color: var(--muted);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .drop-money input:disabled::placeholder { color: var(--muted); opacity: 0.85; }
+    .drop-accrue-btn:disabled {
+      cursor: not-allowed;
+      filter: grayscale(0.4) brightness(0.92);
+      opacity: 0.84;
+      transform: none;
+    }
     .drop-log-wrap {
       margin-top: 12px;
       border-top: 1px dashed var(--line);
@@ -6486,6 +6498,13 @@
         "full": "생명의 연마석",
         "cat": "etc",
         "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAXqSURBVFhHhZcBmbUsEEatYAUrWIEKVKACFahABSpQgQpUsIL/eUfw6u7995vd90HRyxxnBtClt9MU+hDH8S/Vj+rx/5r27drUyybIw9l6q/7SN5AV7UM6fjl6nOva1H39toZzaTja0I7cD6lvj4XrhftQBrR2nPczMWgd0rGAngATQv1+tL9h2vV0E0JOA47SUB5tROr3yKEdkAlxHOd5SjpG6rsdDW0o9uNsasf5G6QK5HpSOZDDgipqt7KpoowEFnJlwH42AUwbMNUi9QZRJPgf16/z+7oZgyrUCnvASWndxnsZqTu5dqCOBFUSwKWfPOTHzFE/K/2ukO4qXdFRFOxWteP8FbWFQVfkUEJVN2+re+lpBpXOIwFFVDqOzcOAOIDI9O+ArsBs9AUcKSVmase5+j+18gBR2HFzgYgIH6ZvUAIC5sDpgcOplqkp+j0gDihLH45epnOkfqXIYCaI5ykzkl9zGHhGwTyBnlDT5GNCKUqMVWkzIAmQ8oPhNvUDoMK2wr1A0hcQiuUJ8xNo3/2lzdugspk2RRaQSrRULx1HL9M5+hKRRGoSNZI+qTGQAfMEKkg3PbW7YFDTRnF3YBrT/AWjFulc0XDoO4gGkX2DkQTylOBuIIvQo44IXarAqE7GbMSpZo2mcEZ3wc4a2VEApCL7wQ3SL0W6pZ82ISaQ2g2YWUcGQxErKvo1ThUN3abjeyUWiLQhjwpSCVwgTIMbxNbPy9GEytZzmSCeUTKgAQNIV1RY/Q4iM7eDghSRUazFQBQVgWgKf0BYkaQIiOwJMaUAqpWpNXA9AJogbKBHAoSoVKZRIzQzPY/UAEIeV+SRpl1TOGXKuYGMDkXFhEOL7bDZX5HBCySwb8z0wAlIH0XLXZYWHatOrGBtO+eGDUURU+WNPntEA9GmMkFGiiSZ0jFK6rqmmuJptDtaiyYMqTmUmuvuax0hMoKxKWzLKwA7spTzg66c6lhrhIHwhDJzhvTkgklDdg0I3Re5X78xCWTMIu47SItSYr+gfUcEgBmRgAoglZyqsMwUlciAkZDLzCFKA0pmx+pXGgWj1EjA6GFkGi8fRwemjxpRsX4WNBxPbciTywhIUYFpAA1kIAyc5mLwD/s/GNLYgVHBZuTR573kAbJGYJBHGd1RcayciUF56DPPJ1dLJJQaS5n6hqbpWDBz1WUHOZiU9XqjOHa0cr5IRpM/2lAAqmi6AWMo3rMRcaNWpAyddrOnqd8iwNPPaEygxGDaAmQKMk5bYdNGnuM3yNA6wlVU3bQ9XQVljtQpE4OSmzlQqqYlppukAlXBCubqJ7xU/9wcAWDso6GEiEoDpN0gKhhVrx7cqhoQq3IiZIU2faqVDyW6cPEW1FlVzgCBxUgwnZEUJQMhPde41zTjNoY4fCEq6AXiNa/tLkytAPCnH71MMIq8YCoAlTxW8mjSysUPNTXmWnJFxI2I2PQn0kfh2LF+AvI9IgZDaxH5wXCbbjKQyJoNjInIPGULGyts5cttricqOzZkPh4aiO0XyAtGkaGVH3vNk56mc0XLh2S51+qpghLMwa7XhwxmgBjMWGV5XwKkAlId+gXyhAlARKTN1BxL85h+a0eXmZzY9j8kIOaqKTA//gIhMtcnBYPeYjLw9s38boeWfe0/+mzQi42ZILRCxqP3SIKksfa9zMC+SFYpd/QAqRfIN9t3t/Ii60LKTILKbMUzg5C3I9bafC0tNMQHRSSRiUU7S7j5a/0l60Qzk3Y+Io+y/wtkRRty67YF5wO/IpyCoHUx1j34usdQXYrNMy1CzT3yUpgojMyOMv/qLcPkVQCIllios+d4457lXyA7csgbTAiJd8lCm7d9T+u+pc3tefMuA5VdDMWDG/hgjaQ/MSlyw6kc30rlgkiCIPWZRbQs0l82o7IBsm+7I1veAaEouWVdrdU5QA4Y52MgdoEP9cjykVjLUEtsNyY5nwDs9heEovFnjTwNhwsgCyC0u50DsrCJma79oi2ahswA5dzEl8RDZcjOF2lC1LMu/wFYesrNvffsBQAAAABJRU5ErkJggg=="
+      },
+      {
+        "key": "faithgem",
+        "name": "신념의 연마석",
+        "full": "신념의 연마석",
+        "cat": "etc",
+        "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAhCAYAAAC803lsAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATSSURBVFhHtZYNlaQ6EEbbAhbaAhawEAuxgAUsxAIWsIAFLGCBvTckTOiZnpl9e16d8216IaQu9cc8/quty/GtqrXXlqr11D9bezjqUF/k7+vey94OiFP/A4jOJ7QU+dtr7R4lQI9CXtcCs/0DTHs40vG+7wf/HIe/y7VbZNATgHHb2LIeI3oK8RbkOI5vpTWH++aLANUKjJG5RaVEIu8FYkGhgnwJw1kq5VPv5rV8v3HwIwjOlWkZUd4JxI7zEXVvYdinjmc33PRiGQpHb1NTnFeIiExJNlccryiiC+ZmOnBzdj7xROJ09AYq4dQ3vxUrTi3KChFwfEFUw3GFMUUZ5mbsuUC2wA9hGqAW6rIzGrNQxfmZEgtyPaY2da15GYBp4UhUCIpx7wJJYTthRkDGBSDinrZLfR9OPcOZ/NPSdOwPBYQt6hv75jfz//n6zv2dfT+BnDD7scb92AHZ0JrQzClFG+qHmKEaS0CYe8NuLVwwrmjDudEYvgPJXdPCrHE7lnE7ZtI0AzLPH7IXlwJ1RuheRzgVxi7JgcPpjhaUUERvQW5RmSKJJj0JiCm9VB22bkQMLTNVaYSImjBNHQljivCXQUwJuc6/jUqPCgFGsWVx/wIZB9pAEA4fiYS2MB4dCo7Haf0AW7m+mDZryZpCFQZHFuQErymZGxmRs1grQCsfziABhxFxeD7wgigCRJgJKC2xb3L/MOeXaEAMv/VgBJYCZHo+UtMA1K9o55keYM5bkJGaiDNOkFDVBDFiC/GPIR1xSDxD/7bpOUGMAhwZTph6vWshAnI4uQqTQQIHVxAhqjTne03POAEY2TsigDdAHblNVIKRqK3uWiKTW7iC5AnpBlf/729nhCABB1pMJ8StTkparKNJGLQAsq6A4Kl2UXlzI/DXEbnSE8J0xPGMwglTIc70JLppojgrTC5a7m8Z5JwvODctGaZE4oJAX9dIUS7aMyojIIS8dM5PZtHmVl4ZGg1Mcapz03FBqBakBcryTA8YmJzOkIWDXQWamBszzmbG/Twx+IxInDNENV97J2jDB4hOdV6VIdRXEAMyPa65aE1NTa7xFaI13zzRXYJYsKZKSM1hNzzjWZ1n9wjgEPuIRjvIdFqcJ2pxc6Ueg19WO1UATYZkZHCUiEY1a2SkjsYMMzcgiEfrx5FjTIvz5PrgqU8QaPPT7QrIjHKHluagY4BBVpyzOwkEnVGKFiqeR6GA8RxZX0Byd7qiPN5fQYKR8GHN1VEAyFYhqt1gcDy9aOVhO8ZOyyA8YxsXkL+LCAAZooK9Wq4XlNjgYMviYpVRGIjKYM2wvw42H8Px72sEiPyFR/6xezMezo5CnHLIdWKvXP3CPS1HAhBzoSrMvO4PdbMGJMMAMCD/4I1A5CkGyAXjilZAZLlMJ8oUvPxNcsFUkOL6s7Uwy3x087yrnhgKYy36Pct+XSnSNIQQuq4beHzY1u3TpKtgr9J4psuOf2N9P3QhjgMTNU5pAWa3/izOLfBB4ayJbSNyvWkxoW+Mb9DCnh79CsZNTzR0z2fk7acx0cmULuv67AdAHukbfYJDQkcU0F+BuNnQhxMmTpFIsCZSUg/+Sjqr0mmVZ3mmL/j71GA1Kk9AeqJAtsLwNGdnbVRQ11fl5xp5VtUX9nj8AXY/wsoDhADsAAAAAElFTkSuQmCC"
       }
     ];
     const DROP_ITEM_BY_KEY = {};
@@ -6499,6 +6518,9 @@
     let dropFee = localStorage.getItem(DROP_FEE_KEY) === "0.03" ? 0.03 : 0.05;
     let pendingDropMemberDelId = null;
     let dropCalUsesCustom = false;
+    const DROP_EASTER_KEYS = ["devpen", "gaenring", "twalma"];
+    const DROP_EASTER_MSG = "이것도 분배하시게요?ㅋ";
+    const DROP_ACCRUE_HTML = `<span aria-hidden="true">💎</span><span>분배 장부에 적립</span>`;
 
     function loadDropParty() {
       try {
@@ -6545,6 +6567,7 @@
       renderDropTabs();
       renderDropChips();
       updateDropPicked();
+      updateDropEasterLock(false);
       syncDropFeeUI();
       renderDropParty();
       renderDropLogs();
@@ -6576,6 +6599,38 @@
       if (dropCustomName) return dropCustomName;
       const it = DROP_ITEM_BY_KEY[selectedDropKey] || DROP_ITEMS[0];
       return it.full || it.name;
+    }
+
+    function isDropEasterSelected() {
+      return !dropCustomName && DROP_EASTER_KEYS.includes(selectedDropKey);
+    }
+
+    function updateDropEasterLock(showJoke) {
+      const locked = isDropEasterSelected();
+      const eokEl = document.getElementById("dropPriceEok");
+      const manEl = document.getElementById("dropPriceMan");
+      const btn = document.getElementById("dropAccrueBtn");
+      [eokEl, manEl].forEach(el => {
+        if (!el) return;
+        if (locked) el.value = "";
+        el.disabled = locked;
+        el.placeholder = locked ? DROP_EASTER_MSG : "0";
+        if (locked) el.title = DROP_EASTER_MSG; else el.removeAttribute("title");
+      });
+      if (btn) {
+        btn.disabled = locked;
+        btn.innerHTML = locked
+          ? `<span aria-hidden="true">🤣</span><span>${DROP_EASTER_MSG}</span>`
+          : DROP_ACCRUE_HTML;
+      }
+      const msg = document.getElementById("dropCalcMsg");
+      if (locked) {
+        showDropMsg("dropCalcMsg", DROP_EASTER_MSG, "info");
+        if (showJoke) showToast(DROP_EASTER_MSG, 2600);
+      } else if (msg && msg.textContent.trim() === DROP_EASTER_MSG) {
+        showDropMsg("dropCalcMsg", "", "");
+      }
+      updateDropCalc();
     }
 
     function updateDropPicked() {
@@ -6936,6 +6991,10 @@
     }
 
     function accrueDropSplit() {
+      if (isDropEasterSelected()) {
+        updateDropEasterLock(true);
+        return;
+      }
       const priceMan = getDropPriceMan();
       const eokEl = document.getElementById("dropPriceEok");
       if (priceMan <= 0) {
@@ -7244,12 +7303,14 @@
       if (custom) custom.value = "";
       renderDropChips();
       updateDropPicked();
+      updateDropEasterLock(DROP_EASTER_KEYS.includes(selectedDropKey));
     });
 
     document.getElementById("dropCustomItem").addEventListener("input", e => {
       dropCustomName = e.target.value.trim();
       syncDropChipActive();
       updateDropPicked();
+      updateDropEasterLock(false);
     });
 
     ["dropPriceEok", "dropPriceMan"].forEach(id => {
