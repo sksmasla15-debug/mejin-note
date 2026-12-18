@@ -882,21 +882,82 @@
 
     /* Boss Crystal Card */
     #bossCard .card-head { margin-bottom: 12px; }
-    .boss-toggle {
+    .boss-acc-list { display: grid; gap: 9px; }
+    .boss-acc {
       border: 1px solid var(--line);
       background: var(--surface-2);
       border-radius: 14px;
+      overflow: hidden;
       transition: border-color 0.15s ease;
     }
-    .boss-toggle:hover { border-color: rgba(255, 190, 77, 0.55); }
-    #bossCard.open .boss-toggle { border-color: rgba(255, 190, 77, 0.55); }
-    #bossCard.open .boss-toggle .arrow { transform: rotate(180deg); }
-    .boss-body { display: none; }
-    #bossCard.open .boss-body {
+    .boss-acc.open { border-color: rgba(255, 190, 77, 0.55); }
+    .boss-acc.flash { animation: bossFlash 1.3s ease; }
+    @keyframes bossFlash {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 190, 77, 0); }
+      25%, 70% { box-shadow: 0 0 0 2px var(--gold); }
+    }
+    .boss-acc-toggle {
+      padding: 10px 12px;
+      border-radius: 14px;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+    }
+    .boss-acc-toggle:hover { background: rgba(255, 190, 77, 0.06); }
+    .boss-acc-toggle .arrow {
+      color: var(--muted);
+      font-size: 11px;
+      transition: transform 0.15s ease;
+    }
+    .boss-acc.open .boss-acc-toggle .arrow { transform: rotate(180deg); }
+    .boss-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .boss-acc .char-thumb-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+    .boss-acc .char-thumb-fallback { font-size: 16px; }
+    .boss-acc-title {
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px 5px;
+      text-align: left;
+    }
+    .boss-acc-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .boss-acc-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .boss-acc-right { gap: 6px; margin-left: auto; }
+    .boss-acc-summary {
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .boss-acc-summary.full { color: var(--red); }
+    .boss-acc-body { display: none; border-top: 1px dashed var(--line); }
+    .boss-acc.open .boss-acc-body {
       display: block;
-      margin-top: 12px;
       animation: bossReveal 0.2s ease;
     }
+    .boss-acc-inner { padding: 12px 12px 14px; }
     @keyframes bossReveal {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: none; }
@@ -1456,51 +1517,14 @@
           <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
           <span>주간 보스 결정석</span>
         </h2>
-        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 선택 필요</span>
+        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
       </div>
 
-      <button type="button" class="sub-toggle boss-toggle" id="bossToggle" aria-expanded="false" aria-controls="bossBody">
-        <span style="display:flex; align-items:center; gap:7px; min-width:0;">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-          <span>이번 주 보스 뭐 깼지?</span>
-        </span>
-        <span class="sub-toggle-right">
-          <span id="bossToggleSummary">펼쳐서 보스 체크하기</span>
-          <span class="arrow">▾</span>
-        </span>
-      </button>
-
-      <div id="bossBody" class="boss-body">
-        <div class="boss-body-inner">
-          <div id="bossNoCharWarn" class="boss-nochar">
-            캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
-          </div>
-          <div id="bossContent">
-            <div class="boss-summary-bar">
-              <div>
-                <div class="boss-count-badge" id="bossCountBadge">주간 0 / 12</div>
-                <div class="boss-total-text" id="bossTotalText">체크 0마리 · 총 0만</div>
-              </div>
-              <button type="button" id="bossResetBtn" class="boss-reset-btn">체크 초기화</button>
-            </div>
-
-            <div class="boss-list" id="bossList"></div>
-
-            <div class="boss-save-area">
-              <div class="field" style="margin-bottom:0;">
-                <label for="bossSellDate">판매 날짜</label>
-                <input type="date" id="bossSellDate" />
-              </div>
-              <div id="bossWarn" class="boss-warn"></div>
-              <button type="button" class="btn-primary" id="bossSaveBtn" style="display:flex; align-items:center; justify-content:center; gap:7px;">
-                <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
-                <span>결정석 캘린더에 야무지게 기록!</span>
-              </button>
-              <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
-            </div>
-          </div>
-        </div>
+      <div id="bossNoCharWarn" class="boss-nochar">
+        캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
       </div>
+
+      <div id="bossCharList" class="boss-acc-list"></div>
     </div>
     </div>
 
@@ -2419,7 +2443,7 @@
     }
 
     (function initSubCards() {
-      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"], ["bossCard", "bossToggle"]].forEach(([cardId, btnId]) => {
+      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"]].forEach(([cardId, btnId]) => {
         const card = document.getElementById(cardId);
         const btn = document.getElementById(btnId);
         if (!card || !btn) return;
@@ -2922,6 +2946,7 @@
       pendingCharDelId = null;
       renderChars();
       renderBoss();
+      focusBossAcc(id);
     }
 
     function addOrUpdateChar(data) {
@@ -3026,7 +3051,7 @@
       const item = e.target.closest("[data-char-id]");
       if (!item) return;
       if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
-      else { pendingCharDelId = null; renderChars(); }
+      else { pendingCharDelId = null; renderChars(); focusBossAcc(item.dataset.charId); }
     });
 
     function showCharMsg(html, kind) {
@@ -3148,9 +3173,13 @@
       if (ch) showCharMsg(`✨ <b>${escapeHtml(ch.name)}</b> 캐릭터를 추가하고 활성 캐릭터로 선택했어요!`, "ok");
     });
 
-    // ===== Weekly Boss Crystal Checklist =====
-    let bossResetConfirm = false;
-    let bossWarnTimer = null;
+    // ===== Weekly Boss Crystal Checklist (one collapsible bar per character) =====
+    const bossExpanded = new Set();   // charIds currently expanded; empty on load = all collapsed
+    const bossSellDates = {};         // charId -> chosen sell date (YYYY-MM-DD)
+    const bossWarnState = {};         // charId -> warning HTML currently shown
+    const bossWarnTimers = {};        // charId -> hide timer
+    let bossResetConfirmId = null;
+    let bossResetTimer = null;
 
     // MapleStory weekly reset is Thursday 00:00 KST
     function mapleWeekKey() {
@@ -3197,59 +3226,62 @@
       return out;
     }
 
-    function showBossWarn(html) {
-      const el = document.getElementById("bossWarn");
-      el.innerHTML = html;
-      el.classList.add("show");
-      if (bossWarnTimer) clearTimeout(bossWarnTimer);
-      bossWarnTimer = setTimeout(() => el.classList.remove("show"), 4000);
+    function bossAccItem(charId) {
+      const items = document.querySelectorAll("#bossCharList .boss-acc");
+      for (const el of items) if (el.dataset.bcharId === charId) return el;
+      return null;
     }
 
-    function clearBossWarn() {
-      const el = document.getElementById("bossWarn");
-      if (el) el.classList.remove("show");
-      if (bossWarnTimer) clearTimeout(bossWarnTimer);
+    function setBossWarnDom(charId, html, show) {
+      const item = bossAccItem(charId);
+      if (!item) return;
+      const el = item.querySelector(".boss-warn");
+      if (!el) return;
+      el.innerHTML = html || "";
+      el.classList.toggle("show", !!show);
     }
 
-    function renderBoss() {
-      const ch = getActiveChar();
-      const noCharEl = document.getElementById("bossNoCharWarn");
-      const contentEl = document.getElementById("bossContent");
-      const labelEl = document.getElementById("bossCharLabel");
-      const toggleSummaryEl = document.getElementById("bossToggleSummary");
-      if (!ch) {
-        labelEl.textContent = "캐릭터 선택 필요";
-        noCharEl.style.display = "block";
-        contentEl.style.display = "none";
-        if (toggleSummaryEl) {
-          toggleSummaryEl.textContent = "펼쳐서 보스 체크하기";
-          toggleSummaryEl.style.color = "";
-        }
-        return;
-      }
-      noCharEl.style.display = "none";
-      contentEl.style.display = "block";
-      const lvText = Number(ch.level) >= 1 ? ` · Lv.${escapeHtml(String(ch.level))}` : "";
-      labelEl.innerHTML = `<span style="color:var(--gold);">${escapeHtml(ch.name)}</span>${lvText}`;
+    function showBossWarn(charId, html) {
+      bossWarnState[charId] = html;
+      setBossWarnDom(charId, html, true);
+      if (bossWarnTimers[charId]) clearTimeout(bossWarnTimers[charId]);
+      bossWarnTimers[charId] = setTimeout(() => {
+        bossWarnState[charId] = "";
+        delete bossWarnTimers[charId];
+        setBossWarnDom(charId, "", false);
+      }, 4000);
+    }
 
+    function clearBossWarn(charId) {
+      bossWarnState[charId] = "";
+      if (bossWarnTimers[charId]) clearTimeout(bossWarnTimers[charId]);
+      delete bossWarnTimers[charId];
+      setBossWarnDom(charId, "", false);
+    }
+
+    function bossHeaderMeta(ch) {
+      const parts = [];
+      if (ch.world) parts.push(String(ch.world));
+      const lvNum = Number(ch.level);
+      if (Number.isFinite(lvNum) && lvNum >= 1) parts.push(`Lv.${Math.floor(lvNum)}`);
+      return parts.length ? `(${parts.join(" · ")})` : "";
+    }
+
+    function bossAccHtml(ch, today) {
       const st = loadBossState(ch.id);
       const checked = getCheckedBosses(st);
       const weeklyCount = checked.filter(x => !x.boss.monthly).length;
       const total = checked.reduce((s, x) => s + x.share, 0);
-
-      if (toggleSummaryEl) {
-        toggleSummaryEl.textContent = `주간 ${weeklyCount}/12 · 총 ${fmtMeso(total)}`;
-        toggleSummaryEl.style.color = weeklyCount >= 12 ? "var(--red)" : "";
-      }
-
-      const badgeEl = document.getElementById("bossCountBadge");
-      badgeEl.textContent = `주간 ${weeklyCount} / 12`;
-      badgeEl.style.color = weeklyCount >= 12 ? "var(--red)" : "";
-      document.getElementById("bossTotalText").textContent = `체크 ${checked.length}마리 · 총 ${fmtMeso(total)}`;
-
-      const dateEl = document.getElementById("bossSellDate");
-      if (!dateEl.value || dateEl.value > todayStr()) dateEl.value = todayStr();
-      dateEl.max = todayStr();
+      const full = weeklyCount >= 12;
+      const isOpen = bossExpanded.has(ch.id);
+      let dateVal = bossSellDates[ch.id] || today;
+      if (dateVal > today) dateVal = today;
+      bossSellDates[ch.id] = dateVal;
+      const warnHtml = bossWarnState[ch.id] || "";
+      const isConfirm = bossResetConfirmId === ch.id;
+      const meta = bossHeaderMeta(ch);
+      const panelId = `bossPanel_${ch.id}`;
+      const cid = escapeHtml(ch.id);
 
       const map = {};
       checked.forEach(x => { map[x.boss.id] = x; });
@@ -3281,126 +3313,251 @@
 
       const weeklyHtml = BOSSES.filter(b => !b.monthly).map(rowHtml).join("");
       const monthlyHtml = BOSSES.filter(b => b.monthly).map(rowHtml).join("");
-      document.getElementById("bossList").innerHTML = weeklyHtml +
-        (monthlyHtml ? `<div class="boss-monthly-sep">월간 보스 · 주간 12마리 제한 제외</div>${monthlyHtml}` : "");
+
+      return `
+        <div class="boss-acc ${isOpen ? "open" : ""}" data-bchar-id="${cid}">
+          <button type="button" class="sub-toggle boss-acc-toggle" data-bosstoggle="${cid}" aria-expanded="${isOpen}" aria-controls="${escapeHtml(panelId)}">
+            <span class="boss-acc-left">
+              ${charThumbHtml(ch)}
+              <span class="boss-acc-title">
+                <span class="boss-acc-name">${escapeHtml(ch.name)}</span>
+                ${meta ? `<span class="boss-acc-meta">${escapeHtml(meta)}</span>` : ""}
+              </span>
+            </span>
+            <span class="sub-toggle-right boss-acc-right">
+              <span class="boss-acc-summary ${full ? "full" : ""}">주간 ${weeklyCount}/12 · 총 ${fmtMeso(total)}</span>
+              <span class="arrow">▾</span>
+            </span>
+          </button>
+          <div class="boss-acc-body" id="${escapeHtml(panelId)}"${isOpen ? "" : " inert"}>
+            <div class="boss-acc-inner">
+              <div class="boss-summary-bar">
+                <div>
+                  <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>주간 ${weeklyCount} / 12</div>
+                  <div class="boss-total-text">체크 ${checked.length}마리 · 총 ${fmtMeso(total)}</div>
+                </div>
+                <button type="button" class="boss-reset-btn" data-bossreset="${cid}">${isConfirm ? "한 번 더 누르면 초기화" : "체크 초기화"}</button>
+              </div>
+
+              <div class="boss-list">
+                ${weeklyHtml}
+                ${monthlyHtml ? `<div class="boss-monthly-sep">월간 보스 · 주간 12마리 제한 제외</div>${monthlyHtml}` : ""}
+              </div>
+
+              <div class="boss-save-area">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="bossSellDate_${cid}">판매 날짜</label>
+                  <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
+                </div>
+                <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
+                <button type="button" class="btn-primary" data-bosssave="${cid}" style="display:flex; align-items:center; justify-content:center; gap:7px;">
+                  <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                  <span>결정석 캘린더에 야무지게 기록!</span>
+                </button>
+                <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
     }
 
-    document.getElementById("bossList").addEventListener("click", e => {
-      const btn = e.target.closest("[data-bossdiff]");
-      if (!btn) return;
-      const ch = getActiveChar();
-      if (!ch) return;
-      const bossId = btn.dataset.bossdiff;
-      const diffIndex = Number(btn.dataset.diff);
-      const boss = bossById(bossId);
-      if (!boss) return;
-      const st = loadBossState(ch.id);
-      const cur = st.checks[bossId];
-      if (cur && Number(cur.diff) === diffIndex) {
-        delete st.checks[bossId];
+    function renderBoss() {
+      const chars = loadChars();
+      const noCharEl = document.getElementById("bossNoCharWarn");
+      const listEl = document.getElementById("bossCharList");
+      const labelEl = document.getElementById("bossCharLabel");
+      const today = todayStr();
+
+      Array.from(bossExpanded).forEach(id => {
+        if (!chars.some(c => c.id === id)) bossExpanded.delete(id);
+      });
+
+      if (!chars.length) {
+        labelEl.textContent = "캐릭터 없음";
+        noCharEl.style.display = "block";
+        listEl.innerHTML = "";
+        return;
+      }
+      noCharEl.style.display = "none";
+      labelEl.textContent = `캐릭터 ${chars.length}명`;
+      listEl.innerHTML = chars.map(ch => bossAccHtml(ch, today)).join("");
+    }
+
+    function toggleBossAcc(charId) {
+      const item = bossAccItem(charId);
+      if (!item) return;
+      const open = !bossExpanded.has(charId);
+      if (open) bossExpanded.add(charId); else bossExpanded.delete(charId);
+      item.classList.toggle("open", open);
+      const btn = item.querySelector("[data-bosstoggle]");
+      if (btn) btn.setAttribute("aria-expanded", String(open));
+      const body = item.querySelector(".boss-acc-body");
+      if (body) {
+        if (open) body.removeAttribute("inert");
+        else body.setAttribute("inert", "");
+      }
+    }
+
+    function focusBossAcc(charId) {
+      const item = bossAccItem(charId);
+      if (!item) return;
+      try { item.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) { item.scrollIntoView(); }
+      item.classList.remove("flash");
+      void item.offsetWidth;
+      item.classList.add("flash");
+      setTimeout(() => item.classList.remove("flash"), 1400);
+    }
+
+    document.getElementById("bossCharList").addEventListener("click", e => {
+      const toggleBtn = e.target.closest("[data-bosstoggle]");
+      if (toggleBtn) {
+        toggleBossAcc(toggleBtn.dataset.bosstoggle);
+        return;
+      }
+
+      const diffBtn = e.target.closest("[data-bossdiff]");
+      if (diffBtn) {
+        const item = diffBtn.closest("[data-bchar-id]");
+        const charId = item ? item.dataset.bcharId : "";
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        const bossId = diffBtn.dataset.bossdiff;
+        const diffIndex = Number(diffBtn.dataset.diff);
+        const boss = bossById(bossId);
+        if (!boss) return;
+        const st = loadBossState(ch.id);
+        const cur = st.checks[bossId];
+        if (cur && Number(cur.diff) === diffIndex) {
+          delete st.checks[bossId];
+          saveBossState(ch.id, st);
+          clearBossWarn(ch.id);
+          renderBoss();
+          return;
+        }
+        if (!boss.monthly) {
+          const weeklyCount = getCheckedBosses(st).filter(x => !x.boss.monthly).length;
+          if (!cur && weeklyCount >= 12) {
+            showBossWarn(ch.id, "🔥 주간 보스는 캐릭터당 최대 <b>12마리</b>까지! 하나를 해제한 뒤 다시 체크해 주세요.");
+            showToast("🔥 주간 보스는 최대 12마리까지!", 2200);
+            return;
+          }
+        }
+        st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(6, Math.max(1, Number(cur.party) || 1)) : 1 };
         saveBossState(ch.id, st);
-        clearBossWarn();
+        clearBossWarn(ch.id);
         renderBoss();
         return;
       }
-      if (!boss.monthly) {
-        const weeklyCount = getCheckedBosses(st).filter(x => !x.boss.monthly).length;
-        if (!cur && weeklyCount >= 12) {
-          showBossWarn("🔥 주간 보스는 캐릭터당 최대 <b>12마리</b>까지! 하나를 해제한 뒤 다시 체크해 주세요.");
-          showToast("🔥 주간 보스는 최대 12마리까지!", 2200);
+
+      const resetBtn = e.target.closest("[data-bossreset]");
+      if (resetBtn) {
+        const charId = resetBtn.dataset.bossreset;
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        if (bossResetConfirmId !== charId) {
+          bossResetConfirmId = charId;
+          renderBoss();
+          if (bossResetTimer) clearTimeout(bossResetTimer);
+          bossResetTimer = setTimeout(() => {
+            if (bossResetConfirmId === charId) {
+              bossResetConfirmId = null;
+              renderBoss();
+            }
+          }, 3000);
           return;
         }
-      }
-      st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(6, Math.max(1, Number(cur.party) || 1)) : 1 };
-      saveBossState(ch.id, st);
-      clearBossWarn();
-      renderBoss();
-    });
-
-    document.getElementById("bossList").addEventListener("change", e => {
-      const sel = e.target.closest("[data-bossparty]");
-      if (!sel) return;
-      const ch = getActiveChar();
-      if (!ch) return;
-      const bossId = sel.dataset.bossparty;
-      const st = loadBossState(ch.id);
-      if (!st.checks[bossId]) return;
-      st.checks[bossId].party = Math.min(6, Math.max(1, Math.floor(Number(sel.value) || 1)));
-      saveBossState(ch.id, st);
-      renderBoss();
-    });
-
-    document.getElementById("bossResetBtn").addEventListener("click", () => {
-      const ch = getActiveChar();
-      if (!ch) return;
-      const btn = document.getElementById("bossResetBtn");
-      if (!bossResetConfirm) {
-        bossResetConfirm = true;
-        btn.textContent = "한 번 더 누르면 초기화";
-        setTimeout(() => {
-          bossResetConfirm = false;
-          const b = document.getElementById("bossResetBtn");
-          if (b) b.textContent = "체크 초기화";
-        }, 3000);
+        bossResetConfirmId = null;
+        if (bossResetTimer) clearTimeout(bossResetTimer);
+        saveBossState(ch.id, { week: mapleWeekKey(), checks: {} });
+        clearBossWarn(ch.id);
+        renderBoss();
+        showToast(`🧹 ${ch.name} 이번 주 보스 체크를 싹 비웠어요!`);
         return;
       }
-      bossResetConfirm = false;
-      btn.textContent = "체크 초기화";
-      saveBossState(ch.id, { week: mapleWeekKey(), checks: {} });
-      clearBossWarn();
-      renderBoss();
-      showToast("🧹 이번 주 보스 체크를 싹 비웠어요!");
-    });
 
-    document.getElementById("bossSellDate").addEventListener("change", e => {
-      const today = todayStr();
-      if (e.target.value > today) {
-        e.target.value = today;
-        showBossWarn("📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
-      }
-    });
-
-    document.getElementById("bossSaveBtn").addEventListener("click", () => {
-      const ch = getActiveChar();
-      if (!ch) return;
-      const dateEl = document.getElementById("bossSellDate");
-      let date = dateEl.value || todayStr();
-      if (date > todayStr()) {
-        dateEl.value = todayStr();
-        showBossWarn("📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+      const saveBtn = e.target.closest("[data-bosssave]");
+      if (saveBtn) {
+        const charId = saveBtn.dataset.bosssave;
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        const today = todayStr();
+        const date = bossSellDates[ch.id] || today;
+        if (date > today) {
+          bossSellDates[ch.id] = today;
+          const itemEl = bossAccItem(ch.id);
+          const inp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
+          if (inp) inp.value = today;
+          showBossWarn(ch.id, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+          return;
+        }
+        const st = loadBossState(ch.id);
+        const checked = getCheckedBosses(st);
+        if (!checked.length) {
+          showBossWarn(ch.id, "🧐 결정석을 판매할 보스를 먼저 체크해 주세요!");
+          return;
+        }
+        const total = checked.reduce((s, x) => s + x.share, 0);
+        const bossSummary = checked.map(x => `${x.boss.name} ${x.diff.n}(${x.party}인)`).join(" · ");
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+        const entry = {
+          id,
+          type: "boss",
+          date,
+          charId: ch.id,
+          charName: ch.name,
+          bossCount: checked.length,
+          mesoMan: total,
+          bossSummary,
+          bosses: checked.map(x => ({ id: x.boss.id, name: x.boss.name, diff: x.diff.n, party: x.party, price: x.diff.m, share: x.share })),
+          createdAt: Date.now()
+        };
+        localStorage.setItem(PREFIX + id, JSON.stringify(entry));
+        clearBossWarn(ch.id);
+        viewMode = "cal";
+        selectedDate = date;
+        const parts = date.split("-");
+        if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
+        pendingDeleteId = null;
+        bossSellDates[ch.id] = today;
+        const itemEl = bossAccItem(ch.id);
+        const inp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
+        if (inp) inp.value = today;
+        render();
+        showToast(`💎 ${ch.name} 결정석 수익이 캘린더에 야무지게 기록됐어요!`);
         return;
       }
-      const st = loadBossState(ch.id);
-      const checked = getCheckedBosses(st);
-      if (!checked.length) {
-        showBossWarn("🧐 결정석을 판매할 보스를 먼저 체크해 주세요!");
+    });
+
+    document.getElementById("bossCharList").addEventListener("change", e => {
+      const partySel = e.target.closest("[data-bossparty]");
+      if (partySel) {
+        const item = partySel.closest("[data-bchar-id]");
+        const charId = item ? item.dataset.bcharId : "";
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        const bossId = partySel.dataset.bossparty;
+        const st = loadBossState(ch.id);
+        if (!st.checks[bossId]) return;
+        st.checks[bossId].party = Math.min(6, Math.max(1, Math.floor(Number(partySel.value) || 1)));
+        saveBossState(ch.id, st);
+        renderBoss();
         return;
       }
-      const total = checked.reduce((s, x) => s + x.share, 0);
-      const bossSummary = checked.map(x => `${x.boss.name} ${x.diff.n}(${x.party}인)`).join(" · ");
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const entry = {
-        id,
-        type: "boss",
-        date,
-        charId: ch.id,
-        charName: ch.name,
-        bossCount: checked.length,
-        mesoMan: total,
-        bossSummary,
-        bosses: checked.map(x => ({ id: x.boss.id, name: x.boss.name, diff: x.diff.n, party: x.party, price: x.diff.m, share: x.share })),
-        createdAt: Date.now()
-      };
-      localStorage.setItem(PREFIX + id, JSON.stringify(entry));
-      clearBossWarn();
-      viewMode = "cal";
-      selectedDate = date;
-      const parts = date.split("-");
-      if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
-      pendingDeleteId = null;
-      dateEl.value = todayStr();
-      render();
-      showToast("💎 결정석 수익이 캘린더에 야무지게 기록됐어요!");
+
+      const dateInp = e.target.closest("[data-bosssell]");
+      if (dateInp) {
+        const charId = dateInp.dataset.bosssell;
+        const today = todayStr();
+        if (!dateInp.value) dateInp.value = today;
+        if (dateInp.value > today) {
+          dateInp.value = today;
+          bossSellDates[charId] = today;
+          showBossWarn(charId, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+        } else {
+          bossSellDates[charId] = dateInp.value;
+        }
+        return;
+      }
     });
 
     // Init characters & boss checklist
