@@ -7209,9 +7209,14 @@
         showToast("아직 쌓인 미정산 금액이 없어요!");
         return;
       }
+      let hasClipboardApi = false;
+      try {
+        hasClipboardApi = !!(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
+      } catch (_) { hasClipboardApi = false; }
       copyTextToClipboard(text).then(ok => {
         if (ok) {
-          hideDropCopyPreview();
+          if (hasClipboardApi) hideDropCopyPreview();
+          else showDropCopyPreview(text);
           showToast("정산 내역을 클립보드에 복사했어요!");
           return;
         }
