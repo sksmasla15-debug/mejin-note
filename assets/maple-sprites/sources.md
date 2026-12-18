@@ -14,3 +14,4 @@
 | `final_meso_bag.png` | 1억 메소 주머니 | 4001934 | 30×32 | |
 | `final_maple_leaf.png` | 단풍잎 (Maple Leaf) | 4001126 | 28×30 | |
 | `final_sol_erda.png` | 솔 에르다 조각 (Sol Erda Fragment) | 4009547 | 30×33 | |
+| `final_wealth_potion.png` | 재물 획득의 비약 (Wealth Acquisition Potion, 소비) | 2003551 | 32×32 | 청록빛 물약 + 황금빛 줄기·반짝임. maplestory.io KMS 380(이름 확인)·GMS 270 아이콘 픽셀 동일 |
