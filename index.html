@@ -1848,7 +1848,7 @@
       <div class="sub-card" id="mobCalcCard">
         <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false">
           <span style="display:flex; align-items:center; gap:7px;">
-            <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>
+            <span class="sprite sp-sym-gea" id="mobCalcRegionIcon" style="--w:18px; --h:18px; flex:none;" aria-hidden="true"></span>
             <span id="mobCalcTitle">여기서 메소 얼마나 벌릴까?</span>
           </span>
           <span class="sub-toggle-right">
@@ -2701,6 +2701,19 @@
       ]
     };
 
+    const REGION_SYM_CLASS = {
+      "세르니움": "sp-sym-cer",
+      "호텔 아르크스": "sp-sym-arc",
+      "오디움": "sp-sym-odi",
+      "도원경": "sp-sym-sha",
+      "아르테리아": "sp-sym-art",
+      "카르시온": "sp-sym-car",
+      "탈라하트": "sp-sym-tal",
+      "기어드락": "sp-sym-gea",
+      "울티마 폴리스": "sp-sym-ult",
+      "안타카": "sp-sym-ant"
+    };
+
     let selectedPlace = "기어드락";
     let selectedMobLv = 295;
     let selectedMobName = "순찰형 경비 로봇";
@@ -2726,6 +2739,8 @@
     function renderMobChips(region) {
       const list = REGION_MOBS[region] || REGION_MOBS["기어드락"];
       document.getElementById("mobCalcTitle").textContent = `${region}에서 얼마나 벌릴까?`;
+      const regionIcon = document.getElementById("mobCalcRegionIcon");
+      if (regionIcon) regionIcon.className = `sprite ${REGION_SYM_CLASS[region] || "sp-sym-gea"}`;
       const container = document.getElementById("mobChips");
       container.innerHTML = list.map((m, idx) =>
         `<button type="button" class="chip ${idx === 0 ? "active" : ""}" data-lv="${m.lv}" data-mob="${escapeHtml(m.mob)}">${escapeHtml(m.mob)} (${m.lv})</button>`
