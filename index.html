@@ -2038,7 +2038,7 @@
           <span class="thb-title">🏷️ 메진남 칭호 기준표</span>
           <button type="button" class="thb-close" id="titleHelpClose" aria-label="칭호 기준표 닫기">✕</button>
         </div>
-        <p class="thb-sub">누적 순수익(사냥 + 결정석) 기준이야. 지금 칭호는 금빛으로 빛나고 있어!</p>
+        <p class="thb-sub">순수 사냥(재획) 누적 순수익 기준이야. (보스 결정석 제외) 지금 칭호는 금빛으로 빛나고 있어!</p>
         <ul class="thb-list" id="titleHelpList"></ul>
         <div class="thb-next" id="titleHelpNext"></div>
       </div>
@@ -2555,6 +2555,12 @@
       return calcNet(e.meso, e.frag, e.extra, e.fragPrice);
     }
 
+    // 🏷️ 칭호는 순수 사냥(재획)으로 번 메소로만 올라간다 — 보스 결정석 수익은 빼고 센다
+    function getHuntNet(entries) {
+      const list = Array.isArray(entries) ? entries : loadEntries();
+      return list.filter(e => e && e.type !== "boss").reduce((acc, e) => acc + entryNet(e), 0);
+    }
+
     function updatePreview() {
       const meso = Number(document.getElementById("inMeso").value) || 0;
       const frag = Number(document.getElementById("inFrag").value) || 0;
@@ -2802,13 +2808,14 @@
         totalNet += net;
         totalHours += Number(e.hours) || 0;
       }
+      const huntNet = getHuntNet(entries);
 
       document.getElementById("sumTotal").textContent = fmtMeso(totalNet);
       document.getElementById("sumCount").textContent = `${new Set(entries.map(e => e.date).filter(Boolean)).size}일 기록`;
       document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
       document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
-      updateMefinTitle(totalNet, totalHours);
-      syncTitleHelp(totalNet);
+      updateMefinTitle(huntNet, totalHours);
+      syncTitleHelp(huntNet);
       updateSpiritBubble(entries);
       updateTodayRemainLine();
 
@@ -3984,7 +3991,7 @@
       el.innerHTML = `<strong style="color:#ffd77a; font-weight:800;">${escapeHtml(ch.name)}</strong>${escapeHtml(meta)} · 오늘도 야무지게 재획 한 판!`;
     }
 
-    // ===== 🏷️ 메진남 칭호 (누적 순수익 기준) =====
+    // ===== 🏷️ 메진남 칭호 (순수 사냥 누적 순수익 기준 · 보스 결정석 제외) =====
     const MEJIN_TITLES = [
       { min: 10000000, emoji: "🐉", label: "메이플 월드 큰손" }, // 1,000억
       { min: 3000000, emoji: "👑", label: "메소 재벌" },         // 300억
@@ -4013,8 +4020,8 @@
       badge.textContent = `${t.emoji} ${t.label}`;
       const next = idx > 0 ? MEJIN_TITLES[idx - 1] : null;
       badge.title = next
-        ? `누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${next.emoji} ${next.label}까지 ${fmtMeso(next.min - net)}`
-        : `누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${t.emoji} ${t.label} 최고 칭호!`;
+        ? `사냥 누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${next.emoji} ${next.label}까지 ${fmtMeso(next.min - net)}`
+        : `사냥 누적 ${fmtMeso(net)} · 총 ${jaefr}재획 · ${t.emoji} ${t.label} 최고 칭호!`;
       badge.setAttribute("aria-label", `메진남 칭호: ${t.label}`);
       if (mefinTitleIdx !== null && idx < mefinTitleIdx) {
         badge.classList.remove("is-up");
@@ -4032,7 +4039,7 @@
     }
 
     function titleHelpNet() {
-      return loadEntries().reduce((acc, e) => acc + entryNet(e), 0);
+      return getHuntNet();
     }
 
     function renderTitleHelp(netMan) {
@@ -4059,7 +4066,7 @@
       if (!next) {
         nextEl.className = "thb-next is-top";
         nextEl.innerHTML = `<div class="thb-next-top"><b>${cur.emoji} ${cur.label}</b> 최고 칭호 달성! 🎉</div>`
-          + `<div class="thb-next-sub">누적 ${fmtMeso(net)} · 더 오를 칭호가 없어. 이제 전설이야!</div>`;
+          + `<div class="thb-next-sub">사냥 누적 ${fmtMeso(net)} · 더 오를 칭호가 없어. 이제 전설이야!</div>`;
         return;
       }
       const span = next.min - cur.min;
@@ -4071,7 +4078,7 @@
         + `</div>`
         + `<div class="thb-bar" role="img" aria-label="다음 칭호까지 ${Math.round(pct)}%">`
         + `<span style="width:${pct.toFixed(1)}%"></span></div>`
-        + `<div class="thb-next-sub">지금 누적 ${fmtMeso(net)} · ${fmtMeso(next.min)}에서 ${next.label}</div>`;
+        + `<div class="thb-next-sub">지금 사냥 누적 ${fmtMeso(net)} · ${fmtMeso(next.min)}에서 ${next.label}</div>`;
     }
 
     function syncTitleHelp(netMan) {
