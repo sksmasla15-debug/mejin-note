@@ -1198,6 +1198,14 @@
       gap: 7px;
       margin-top: 12px;
     }
+    /* 주보 24마리는 스크롤 박스 안에서, 월보(검은 마법사) 한 줄은 그대로 노출 */
+    .boss-kind-block:not(.monthly) > .boss-list {
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px 4px 4px 2px;
+      align-content: start;
+      overscroll-behavior: contain;
+    }
     .boss-row {
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -1206,11 +1214,20 @@
       display: grid;
       gap: 7px;
       min-width: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     .boss-row.checked {
       background: var(--gold-bg);
-      border-color: rgba(217, 130, 24, 0.45);
+      border-color: var(--gold);
+      box-shadow: inset 3px 0 0 var(--gold), 0 4px 16px rgba(246, 200, 102, 0.14);
     }
+    /* 월보(검은 마법사) 체크 행은 보라빛 글로우·왼쪽 포인트 바 */
+    .boss-kind-block.monthly .boss-row.checked {
+      background: rgba(148, 120, 255, 0.16);
+      border-color: var(--violet);
+      box-shadow: inset 3px 0 0 var(--violet), 0 4px 16px rgba(148, 120, 255, 0.18);
+    }
+    .boss-kind-block.monthly .boss-row .boss-share { color: var(--violet); }
     .boss-head {
       display: flex;
       justify-content: space-between;
@@ -1256,15 +1273,83 @@
       font-family: inherit;
       white-space: nowrap;
       min-height: 32px;
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    }
+    /* 인게임 느낌 난이도별 컬러: 이지=민트, 노멀=하늘, 하드/카오스=루비, 익스트림=황금+보라 */
+    .boss-diff.diff-easy {
+      --diff: #38d399;
+      --diff-ink: #06694a;
+      --diff-bg: rgba(56, 211, 153, 0.10);
+      --diff-border: rgba(56, 211, 153, 0.45);
+      --diff-active-bg: rgba(56, 211, 153, 0.28);
+      --diff-active-ink: #04563a;
+      --diff-glow: rgba(56, 211, 153, 0.35);
+    }
+    .boss-diff.diff-normal {
+      --diff: #60a5fa;
+      --diff-ink: #1453b8;
+      --diff-bg: rgba(96, 165, 250, 0.12);
+      --diff-border: rgba(96, 165, 250, 0.45);
+      --diff-active-bg: rgba(96, 165, 250, 0.28);
+      --diff-active-ink: #0e4193;
+      --diff-glow: rgba(96, 165, 250, 0.35);
+    }
+    .boss-diff.diff-hard {
+      --diff: #fb7185;
+      --diff-ink: #ad2440;
+      --diff-bg: rgba(251, 113, 133, 0.10);
+      --diff-border: rgba(251, 113, 133, 0.45);
+      --diff-active-bg: rgba(251, 113, 133, 0.26);
+      --diff-active-ink: #86162f;
+      --diff-glow: rgba(251, 113, 133, 0.35);
+    }
+    .boss-diff.diff-chaos {
+      --diff: #fb7185;
+      --diff-ink: #9c1b35;
+      --diff-bg: rgba(251, 113, 133, 0.14);
+      --diff-border: rgba(251, 113, 133, 0.55);
+      --diff-active-bg: rgba(251, 113, 133, 0.30);
+      --diff-active-ink: #7c1029;
+      --diff-glow: rgba(251, 113, 133, 0.40);
+    }
+    .boss-diff.diff-extreme {
+      --diff: #f59e0b;
+      --diff-ink: #924500;
+      --diff-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(192, 132, 252, 0.16));
+      --diff-border: rgba(245, 158, 11, 0.55);
+      --diff-active-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.40), rgba(192, 132, 252, 0.40));
+      --diff-active-ink: #5f2c00;
+      --diff-glow: rgba(192, 132, 252, 0.40);
+    }
+    .boss-diff[class*="diff-"] {
+      background: var(--diff-bg);
+      border-color: var(--diff-border);
+      color: var(--diff-ink);
+      font-weight: 700;
+    }
+    .boss-diff[class*="diff-"]:not(.active):hover {
+      border-color: var(--diff);
+      box-shadow: 0 0 0 1px var(--diff-border) inset;
     }
     .boss-diff.active {
-      background: var(--gold-bg);
-      border-color: var(--gold);
-      color: var(--gold-ink);
+      background: var(--diff-active-bg, var(--gold-bg));
+      border-color: var(--diff, var(--gold));
+      color: var(--diff-active-ink, var(--gold-ink));
       font-weight: 800;
-      box-shadow: 0 0 0 1px var(--gold) inset;
+      box-shadow: 0 0 0 1px var(--diff, var(--gold)) inset, 0 4px 12px var(--diff-glow, rgba(246, 200, 102, 0.28));
+    }
+    .boss-diff.diff-extreme.active {
+      box-shadow: 0 0 0 1px #f59e0b inset, 0 0 0 1.5px rgba(192, 132, 252, 0.55), 0 4px 14px rgba(192, 132, 252, 0.45);
     }
     .boss-diff.active::before { content: "✓ "; }
+
+    @media (prefers-color-scheme: dark) {
+      .boss-diff.diff-easy { --diff-ink: #7ff0c6; --diff-bg: rgba(56, 211, 153, 0.15); --diff-border: rgba(56, 211, 153, 0.5); --diff-active-bg: rgba(56, 211, 153, 0.34); --diff-active-ink: #e6fff6; --diff-glow: rgba(56, 211, 153, 0.45); }
+      .boss-diff.diff-normal { --diff-ink: #9dcbff; --diff-bg: rgba(96, 165, 250, 0.16); --diff-border: rgba(96, 165, 250, 0.5); --diff-active-bg: rgba(96, 165, 250, 0.34); --diff-active-ink: #ecf6ff; --diff-glow: rgba(96, 165, 250, 0.45); }
+      .boss-diff.diff-hard { --diff-ink: #ffa4b1; --diff-bg: rgba(251, 113, 133, 0.14); --diff-border: rgba(251, 113, 133, 0.48); --diff-active-bg: rgba(251, 113, 133, 0.32); --diff-active-ink: #ffe9ec; --diff-glow: rgba(251, 113, 133, 0.45); }
+      .boss-diff.diff-chaos { --diff-ink: #ff9cab; --diff-bg: rgba(251, 113, 133, 0.18); --diff-border: rgba(251, 113, 133, 0.56); --diff-active-bg: rgba(251, 113, 133, 0.36); --diff-active-ink: #ffe9ec; --diff-glow: rgba(251, 113, 133, 0.5); }
+      .boss-diff.diff-extreme { --diff-ink: #ffd28a; --diff-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(192, 132, 252, 0.2)); --diff-border: rgba(245, 158, 11, 0.6); --diff-active-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.42), rgba(192, 132, 252, 0.42)); --diff-active-ink: #fff3d6; --diff-glow: rgba(192, 132, 252, 0.5); }
+    }
     .boss-party-line {
       display: flex;
       align-items: center;
@@ -3664,6 +3749,17 @@
       return parts.length ? `(${parts.join(" · ")})` : "";
     }
 
+    function bossDiffClass(name) {
+      switch (String(name || "").trim()) {
+        case "이지": return "diff-easy";
+        case "노멀": return "diff-normal";
+        case "하드": return "diff-hard";
+        case "카오스": return "diff-chaos";
+        case "익스트림": return "diff-extreme";
+        default: return "";
+      }
+    }
+
     function bossAccHtml(ch, today) {
       const st = loadBossState(ch.id);
       const weekly = getCheckedBosses(st, "weekly");
@@ -3688,7 +3784,7 @@
         const c = map[b.id];
         const activeDiff = c ? c.diffIndex : -1;
         const diffsHtml = b.diffs.map((d, i) =>
-          `<button type="button" class="boss-diff ${i === activeDiff ? "active" : ""}" data-bossdiff="${b.id}" data-diff="${i}">${escapeHtml(d.n)} ${fmtMeso(d.m)}</button>`
+          `<button type="button" class="boss-diff ${bossDiffClass(d.n)}${i === activeDiff ? " active" : ""}" data-bossdiff="${b.id}" data-diff="${i}">${escapeHtml(d.n)} ${fmtMeso(d.m)}</button>`
         ).join("");
         const maxParty = bossMaxParty(b, c ? c.diffIndex : 0);
         const partyHtml = c ? `
@@ -3697,7 +3793,7 @@
             <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티 인원">
               ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n}인</option>`).join("")}
             </select>
-            <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:var(--gold); font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
+            <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:${b.monthly ? "var(--violet)" : "var(--gold)"}; font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
           </div>` : "";
         return `
           <div class="boss-row ${c ? "checked" : ""}" data-bossrow="${b.id}">
