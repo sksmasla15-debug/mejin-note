@@ -7268,7 +7268,9 @@
       syncSave();
       renderDropParty();
       updateDropCalc();
-      showDropMsg("partyAddMsg", `✅ 1번(내 캐릭) 자리를 <b>${escapeHtml(name)}</b>(으)로 바꿨어요!`, "ok");
+      const lastCode = name.charCodeAt(name.length - 1);
+      const hasBatchim = lastCode >= 0xAC00 && lastCode <= 0xD7A3 && ((lastCode - 0xAC00) % 28) !== 0;
+      showDropMsg("partyAddMsg", `✅ 1번(내 캐릭) 자리를 <b>${escapeHtml(name)}</b>${hasBatchim ? "으로" : "로"} 바꿨어요!`, "ok");
       renderPartyCharSelect();
       return true;
     }
