@@ -3832,7 +3832,7 @@
         </div>
         <p class="dhb-sub">드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
         <ol class="dhb-steps">
-          <li class="dhb-step"><span class="dhb-num">1</span><span><b>파티원 등록</b> · 위 <span class="dhb-key">내 캐릭터</span> 1번 캐릭은 자동 포함! 다른 캐릭은 아래 드롭다운이나 닉네임 조회(API)·직접 추가로 넣기</span></li>
+          <li class="dhb-step"><span class="dhb-num">1</span><span><b>파티원 등록</b> · 위 <span class="dhb-key">내 캐릭터</span>의 1번 캐릭이 자동으로 들어가며, 드롭다운으로 1번(내 캐릭) 자리를 다른 등록 캐릭으로 바꿀 수 있어요. 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
           <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에도 기록</span> 체크 시 <span class="dhb-key">분배금</span>으로 달력에 반영)</span></li>
           <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · <span class="dhb-key">📋 정산 복사</span>로 톡방/디코에 공유, 실제 메소 넘긴 뒤 <span class="dhb-key">정산 완료</span>로 0원 처리 (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
@@ -3854,9 +3854,9 @@
           <span class="drop-hint">여러 명이면 차례로 추가!</span>
         </div>
         <div id="partyCharSelectRow" class="drop-char-select-row">
-          <div class="drop-char-load-label">＋ 등록된 캐릭터에서 파티원 선택</div>
-          <select id="partyCharSelect" class="drop-char-select" aria-label="등록된 캐릭터에서 파티원 선택">
-            <option value="">등록된 캐릭터에서 파티원 선택...</option>
+          <div class="drop-char-load-label">＋ 1번(내 캐릭) 변경</div>
+          <select id="partyCharSelect" class="drop-char-select" aria-label="1번(내 캐릭) 자리를 다른 등록 캐릭으로 변경">
+            <option value="">1번(내 캐릭) 변경...</option>
           </select>
         </div>
         <div id="partyAddMsg" class="drop-msg"></div>
@@ -6876,6 +6876,7 @@
           world: m.world || "",
           image: m.image || "",
           ocid: m.ocid || "",
+          charId: m.charId || "",
           balance: Math.max(0, Math.round(Number(m.balance) || 0)),
           isMe: !!m.isMe,
           include: m.include !== false
@@ -7195,6 +7196,7 @@
         world: data.world || "",
         image: data.image || "",
         ocid: data.ocid || "",
+        charId: data.charId || "",
         balance: 0,
         isMe,
         include: true
@@ -7207,34 +7209,68 @@
       return m;
     }
 
-    function addDropCharToParty(charId) {
+    function getDropMeMember() {
+      return dropParty.find(m => m.isMe) || null;
+    }
+
+    function applyCharToDropMember(m, ch) {
+      m.name = String(ch.name || "").trim();
+      m.level = (ch.level !== undefined && ch.level !== null && ch.level !== "") ? ch.level : null;
+      m.job = ch.job || "";
+      m.world = ch.world || "";
+      m.image = ch.image || "";
+      m.ocid = ch.ocid || "";
+      m.charId = ch.id || "";
+    }
+
+    // 드롭다운에서 고른 등록 캐릭으로 1번(★ 내 캐릭) 슬롯의 캐릭터 정보를 교체한다.
+    // 2번 이후 파티원은 그대로 두고, 슬롯의 미정산 잔액·참여 체크·id도 그대로 승계.
+    function replaceDropMeChar(charId) {
       const ch = loadChars().find(c => c.id === charId);
-      if (!ch) return;
+      if (!ch) return false;
       const name = String(ch.name || "").trim();
-      if (!name) return;
-      if (dropParty.some(m => m.name === name)) {
-        showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
+      if (!name) return false;
+      if (!dropParty.some(m => m.isMe)) ensureFirstCharInParty();
+      let me = getDropMeMember();
+      if (!me) {
+        me = {
+          id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: "",
+          level: null,
+          job: "",
+          world: "",
+          image: "",
+          ocid: "",
+          charId: "",
+          balance: 0,
+          isMe: true,
+          include: true
+        };
+        dropParty.unshift(me);
+      }
+      if (me.name === name) {
         renderPartyCharSelect();
-        return;
+        return false;
       }
-      const hasMe = dropParty.some(m => m.isMe);
-      const added = pushDropMember({
-        name,
-        level: (ch.level !== undefined && ch.level !== null && ch.level !== "") ? ch.level : null,
-        job: ch.job || "",
-        world: ch.world || "",
-        image: ch.image || "",
-        ocid: ch.ocid || "",
-        isMe: !hasMe
-      });
-      if (!added) {
-        showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
-        return;
+      if (dropParty.some(m => m !== me && m.name === name)) {
+        showDropMsg("partyAddMsg", "이미 파티원으로 들어 있는 닉네임이에요! 먼저 그 파티원을 빼고 바꿔 주세요.", "warn");
+        renderPartyCharSelect();
+        return false;
       }
-      const input = document.getElementById("partyNameInput");
-      if (input) input.value = "";
-      showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(name)}</b> 파티원으로 불러왔어요!`, "ok");
+      applyCharToDropMember(me, ch);
+      me.isMe = true;
+      const idx = dropParty.indexOf(me);
+      if (idx > 0) {
+        dropParty.splice(idx, 1);
+        dropParty.unshift(me);
+      }
+      pendingDropMemberDelId = null;
+      syncSave();
+      renderDropParty();
+      updateDropCalc();
+      showDropMsg("partyAddMsg", `✅ 1번(내 캐릭) 자리를 <b>${escapeHtml(name)}</b>(으)로 바꿨어요!`, "ok");
       renderPartyCharSelect();
+      return true;
     }
 
     function ensureFirstCharInParty() {
@@ -7243,21 +7279,44 @@
       const first = chars[0];
       const firstName = String(first.name || "").trim();
       if (!firstName) return false;
-      if (dropParty.some(m => m.name === firstName)) return false;
-      const m = {
-        id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        name: firstName,
-        level: (first.level !== undefined && first.level !== null && first.level !== "") ? first.level : null,
-        job: first.job || "",
-        world: first.world || "",
-        image: first.image || "",
-        ocid: first.ocid || "",
-        balance: 0,
-        isMe: true,
-        include: true
-      };
-      dropParty.forEach(x => { x.isMe = false; });
-      dropParty.unshift(m);
+      const meIdx = dropParty.findIndex(m => m.isMe);
+      if (meIdx >= 0) {
+        // 1번 슬롯(★ 내 캐릭)은 항상 맨 앞에
+        if (meIdx > 0) {
+          const me = dropParty.splice(meIdx, 1)[0];
+          dropParty.unshift(me);
+          pendingDropMemberDelId = null;
+          syncSave();
+          renderDropParty();
+          updateDropCalc();
+          return true;
+        }
+        return false;
+      }
+      const existingIdx = dropParty.findIndex(m => m.name === firstName);
+      if (existingIdx >= 0) {
+        // 파티에 같은 닉네임이 이미 있으면 그 자리를 1번(내 캐릭)으로 승격
+        const m = dropParty.splice(existingIdx, 1)[0];
+        dropParty.forEach(x => { x.isMe = false; });
+        applyCharToDropMember(m, first);
+        m.isMe = true;
+        dropParty.unshift(m);
+      } else {
+        dropParty.forEach(x => { x.isMe = false; });
+        dropParty.unshift({
+          id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          name: firstName,
+          level: (first.level !== undefined && first.level !== null && first.level !== "") ? first.level : null,
+          job: first.job || "",
+          world: first.world || "",
+          image: first.image || "",
+          ocid: first.ocid || "",
+          charId: first.id || "",
+          balance: 0,
+          isMe: true,
+          include: true
+        });
+      }
       pendingDropMemberDelId = null;
       syncSave();
       renderDropParty();
@@ -7270,19 +7329,28 @@
       const sel = document.getElementById("partyCharSelect");
       if (!row || !sel) return;
       const chars = loadChars();
-      const partyNames = {};
-      dropParty.forEach(m => { partyNames[m.name] = true; });
-      const remaining = chars.filter(ch => !partyNames[String(ch.name || "").trim()]);
-      if (!remaining.length) {
+      const me = getDropMeMember();
+      const meName = me ? String(me.name || "").trim() : "";
+      const otherPartyNames = {};
+      dropParty.forEach(m => { if (!m.isMe) otherPartyNames[String(m.name || "").trim()] = true; });
+      // 1번(내 캐릭) 자리로 바꿔 끼울 수 있는 다른 등록 캐릭 목록
+      const candidates = chars.filter(ch => {
+        const nm = String(ch.name || "").trim();
+        if (!nm) return false;
+        if (nm === meName) return false;
+        if (otherPartyNames[nm]) return false;
+        return true;
+      });
+      if (!candidates.length) {
         row.classList.remove("show");
-        sel.innerHTML = `<option value="">등록된 캐릭터에서 파티원 선택...</option>`;
+        sel.innerHTML = `<option value="">1번(내 캐릭) 변경...</option>`;
         sel.value = "";
         return;
       }
       row.classList.add("show");
       const prev = sel.value;
-      let html = `<option value="">등록된 캐릭터에서 파티원 선택...</option>`;
-      html += remaining.map(ch => {
+      let html = `<option value="">1번(내 캐릭) 변경...</option>`;
+      html += candidates.map(ch => {
         const lvNum = Number(ch.level);
         const metaParts = [];
         if (lvNum >= 1) metaParts.push(`Lv.${Math.floor(lvNum)}`);
@@ -7292,7 +7360,7 @@
         return `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)}${escapeHtml(meta)}</option>`;
       }).join("");
       sel.innerHTML = html;
-      sel.value = remaining.some(ch => ch.id === prev) ? prev : "";
+      sel.value = candidates.some(ch => ch.id === prev) ? prev : "";
     }
 
     function syncDropSettleBar() {
@@ -7589,6 +7657,14 @@
       if (!m) return;
       const next = !m.isMe;
       dropParty.forEach(x => { x.isMe = x.id === id ? next : false; });
+      if (next) {
+        // ★ 내 캐릭은 항상 1번 슬롯으로
+        const idx = dropParty.indexOf(m);
+        if (idx > 0) {
+          dropParty.splice(idx, 1);
+          dropParty.unshift(m);
+        }
+      }
       syncSave();
       renderDropParty();
       if (next) {
@@ -7777,8 +7853,9 @@
     document.getElementById("partyCharSelect").addEventListener("change", e => {
       const id = e.target.value;
       if (!id) return;
-      addDropCharToParty(id);
+      replaceDropMeChar(id);
       e.target.value = "";
+      renderPartyCharSelect();
     });
     document.getElementById("copyDropSummaryBtn").addEventListener("click", copyDropSummary);
     document.getElementById("partyNameInput").addEventListener("keydown", e => {
