@@ -2032,8 +2032,9 @@
       document.getElementById("tabList").classList.toggle("active", viewMode === "list");
 
       const listEl = document.getElementById("entryList");
+      // 전체 목록 탭에서도 이번 달 목표·결산이 바로 갱신되도록 항상 캘린더도 다시 그린다
+      renderCalendar(entries);
       if (viewMode === "cal") {
-        renderCalendar(entries);
         const dayEntries = entries.filter(e => e.date === selectedDate);
         listEl.innerHTML = renderEntryCards(dayEntries);
       } else {
