@@ -145,21 +145,37 @@
     }
 
     body {
+      padding-top: 8px;
       padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* 상단 툴바를 감싸는 스티키 레이어 (그리드 아이템은 그리드 영역 안에만 고정되므로 바깥에 둔다) */
+    .sticky-top {
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+      max-width: 820px;
+      margin: 0 auto 14px;
+      padding: 0 16px;
     }
 
     .wrap {
       max-width: 820px;
       margin: 0 auto;
-      padding: 16px 16px 24px;
+      padding: 0 16px 24px;
       display: grid;
       gap: 14px;
     }
 
     @media (min-width: 720px) {
+      .sticky-top {
+        max-width: 960px;
+        margin-bottom: 18px;
+        padding: 0 24px;
+      }
       .wrap {
         max-width: 960px;
-        padding: 24px 24px 32px;
+        padding: 0 24px 32px;
         grid-template-columns: 1.08fr 0.92fr;
         gap: 18px;
         align-items: start;
@@ -168,9 +184,14 @@
     }
 
     @media (min-width: 1140px) {
+      .sticky-top {
+        max-width: 1120px;
+        margin-bottom: 22px;
+        padding: 0 28px;
+      }
       .wrap {
         max-width: 1120px;
-        padding: 28px 28px 40px;
+        padding: 0 28px 40px;
         grid-template-columns: 1.12fr 0.88fr;
         gap: 22px;
       }
@@ -345,12 +366,47 @@
       background:
         radial-gradient(120% 180% at 6% 0%, rgba(255, 190, 77, 0.22) 0%, rgba(255, 190, 77, 0) 46%),
         linear-gradient(135deg, rgba(18, 23, 46, 0.97) 0%, rgba(29, 38, 74, 0.97) 52%, rgba(15, 20, 40, 0.97) 100%);
+      -webkit-backdrop-filter: blur(14px) saturate(1.18);
+      backdrop-filter: blur(14px) saturate(1.18);
       border: 1.5px solid rgba(246, 200, 102, 0.62);
       box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 240, 190, 0.18);
       color: #f5f7ff;
       padding: 9px 14px 9px 12px;
       gap: 10px;
       flex-wrap: wrap;
+    }
+    /* 스크롤해서 상단에 고정되면 한 줄 컴팩트 바로 접혀 화면을 가리지 않는다 */
+    .maple-toolbar.stuck {
+      padding: 6px 10px;
+      gap: 6px 10px;
+      border-color: rgba(246, 200, 102, 0.78);
+      background:
+        radial-gradient(120% 180% at 6% 0%, rgba(255, 190, 77, 0.20) 0%, rgba(255, 190, 77, 0) 46%),
+        linear-gradient(135deg, rgba(18, 23, 46, 0.88) 0%, rgba(29, 38, 74, 0.86) 52%, rgba(15, 20, 40, 0.88) 100%);
+      -webkit-backdrop-filter: blur(16px) saturate(1.22);
+      backdrop-filter: blur(16px) saturate(1.22);
+      box-shadow: 0 10px 26px rgba(4, 7, 20, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.2);
+    }
+    .maple-toolbar.stuck .mt-mascots,
+    .maple-toolbar.stuck .mt-spirit,
+    .maple-toolbar.stuck .title-help-box,
+    .maple-toolbar.stuck .mt-title-badge,
+    .maple-toolbar.stuck .mt-title-help,
+    .maple-toolbar.stuck .hero-sub { display: none; }
+    .maple-toolbar.stuck .hero-left { flex: 1 1 auto; gap: 6px; }
+    .maple-toolbar.stuck .mt-headtext { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .maple-toolbar.stuck .hero-title { font-size: 16px; white-space: nowrap; }
+    .maple-toolbar.stuck .mt-meta-row { margin-top: 0; margin-left: auto; flex-wrap: nowrap; }
+    .maple-toolbar.stuck .mt-main-char { padding: 2px 10px 2px 3px; gap: 5px; }
+    .maple-toolbar.stuck .mt-main-avatar { width: 30px; height: 30px; }
+    .maple-toolbar.stuck .mt-main-initial { font-size: 14px; }
+    .maple-toolbar.stuck .mt-main-name { font-size: 11.5px; max-width: 110px; }
+    .maple-toolbar.stuck .mt-main-meta { display: none; }
+    .maple-toolbar.stuck .mt-main-crown { font-size: 13px; }
+    .maple-toolbar.stuck .mt-nav { gap: 5px; }
+    .maple-toolbar.stuck .mt-btn { min-height: 36px; padding: 6px 10px; font-size: 11.5px; gap: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      .maple-toolbar.stuck { transition: none; }
     }
     .maple-toolbar::after {
       content: "";
@@ -747,6 +803,7 @@
     .mt-btn .sp-leaf { --w: 17px; --h: 19px; }
     .mt-btn .sp-meso { --w: 17px; --h: 19px; }
     .mt-btn .sp-crystal-w { --w: 17px; --h: 21px; }
+    .mt-btn .sp-bag { --w: 17px; --h: 19px; }
     .mt-btn .sp-wealth-potion { --w: 17px; --h: 17px; }
     .stat-label { display: flex; align-items: center; gap: 4px; }
     .stat-label .sp-meso { --w: 16px; --h: 17px; }
@@ -754,10 +811,19 @@
     @media (max-width: 640px) {
       .maple-toolbar { padding: 9px 11px; gap: 7px; }
       .maple-toolbar .hero-title { font-size: 19px; }
-      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .maple-toolbar.stuck { padding: 6px 8px; gap: 5px 8px; }
+      .maple-toolbar.stuck .mt-headtext { gap: 6px; }
+      .maple-toolbar.stuck .mt-main-avatar { width: 28px; height: 28px; }
+      .maple-toolbar.stuck .mt-main-name { max-width: 78px; font-size: 11px; }
+      .maple-toolbar.stuck .mt-btn { min-height: 34px; padding: 5px 2px; font-size: 10.5px; gap: 3px; }
+      .maple-toolbar.stuck .mt-btn .sp-leaf, .maple-toolbar.stuck .mt-btn .sp-meso { --w: 12px; --h: 14px; }
+      .maple-toolbar.stuck .mt-btn .sp-crystal-w { --w: 12px; --h: 16px; }
+      .maple-toolbar.stuck .mt-btn .sp-bag { --w: 12px; --h: 14px; }
       .mt-btn { padding: 8px 2px; font-size: 11px; gap: 3px; min-width: 0; }
       .mt-btn .sp-leaf, .mt-btn .sp-meso { --w: 14px; --h: 16px; }
       .mt-btn .sp-crystal-w { --w: 14px; --h: 18px; }
+      .mt-btn .sp-bag { --w: 14px; --h: 16px; }
       .mt-btn .sp-wealth-potion { --w: 14px; --h: 14px; }
       .mt-mascots .sp-rock { --w: 42px; --h: 45px; }
       .mt-mascots .sp-shroom { --w: 37px; --h: 40px; }
@@ -787,7 +853,49 @@
       45% { box-shadow: 0 0 0 5px rgba(246, 200, 102, 0.35), var(--shadow); }
       100% { box-shadow: 0 0 0 0 rgba(246, 200, 102, 0), var(--shadow); }
     }
-    #huntCard, #bossCard, #calendarCard { scroll-margin-top: 12px; }
+    #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 96px; }
+    @media (max-width: 640px) {
+      #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 104px; }
+    }
+    /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 45;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 200, 102, 0.85);
+      background:
+        radial-gradient(120% 120% at 50% 0%, rgba(255, 196, 92, 0.35) 0%, rgba(255, 196, 92, 0) 55%),
+        linear-gradient(180deg, #2a3566 0%, #141a36 100%);
+      color: #ffe7a8;
+      font-family: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(4, 7, 20, 0.5), inset 0 1px 0 rgba(255, 240, 190, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.86);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s, border-color 0.15s ease, box-shadow 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .scroll-top-btn svg { width: 22px; height: 22px; display: block; pointer-events: none; }
+    .scroll-top-btn.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .scroll-top-btn:hover {
+      border-color: #ffd77a;
+      box-shadow: 0 8px 22px rgba(4, 7, 20, 0.55), 0 0 14px rgba(246, 200, 102, 0.35), inset 0 1px 0 rgba(255, 240, 190, 0.3);
+    }
+    .scroll-top-btn:active { transform: translateY(0) scale(0.92); }
+    .scroll-top-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: opacity 0.12s linear; transform: none; }
+      .scroll-top-btn.show { transform: none; }
+    }
 
     .cfg-btn {
       border: 1px solid var(--line);
@@ -1607,6 +1715,12 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      /* 넥슨 300×300 원본 가운데 72×79 도트가 프레임을 꽉 채우도록 3배 도트 줌 */
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      transform: translate(3%, -12%) scale(3);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 1px 1px rgba(16, 10, 40, 0.35));
     }
     .char-thumb-fallback {
       display: none;
@@ -1899,6 +2013,9 @@
       gap: 8px;
       min-width: 0;
       transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      /* 화면 밖 보스 카드(일러스트 포함)는 그리지 않아 첫 페인트·모바일 스크롤을 가볍게 */
+      content-visibility: auto;
+      contain-intrinsic-size: auto 112px;
     }
     /* 이름 줄과 난이도 버튼 사이에 얼굴이 보일 12px 여백(1줄 버튼 기준 카드 높이 104px).
        버튼이 두 줄로 접히면 그만큼 카드가 자연스럽게 늘어난다 */
@@ -1925,6 +2042,8 @@
       z-index: 0;
       filter: saturate(1.05) contrast(1.02);
       transition: opacity 0.18s ease, transform 0.25s ease;
+      will-change: transform;
+      backface-visibility: hidden;
     }
     .boss-row::after {
       content: "";
@@ -1975,7 +2094,9 @@
       position: relative;
       z-index: 1;
     }
-    .boss-row:hover .boss-bg-illus { opacity: 0.98; transform: scale(1.03); }
+    @media (hover: hover) and (pointer: fine) {
+      .boss-row:hover .boss-bg-illus { opacity: 0.98; transform: scale(1.03); }
+    }
     .boss-row.checked .boss-bg-illus { opacity: 0.98; }
     .boss-kind-block.monthly .boss-row.checked .boss-bg-illus { opacity: 0.98; }
     /* 일러스트 위 글자·컨트롤은 라이트/다크 모드 모두 밝은 잉크로 통일 */
@@ -2660,7 +2781,18 @@
       background: rgba(255, 255, 255, 0.32);
       flex: 0 0 auto;
     }
-    .dm-avatar { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .dm-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      /* 상단 대표 캐릭과 같은 3배 도트 줌 프레이밍 */
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      transform: translate(3%, -12%) scale(3);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 1px 1px rgba(16, 10, 40, 0.35));
+    }
     .dm-avatar-fallback {
       display: none;
       font-family: Jua, Pretendard, sans-serif;
@@ -3745,9 +3877,9 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="sticky-top" id="stickyToolbar">
     <!-- Cute Maple Mini Toolbar -->
-    <div class="hero maple-toolbar span-2" id="mapleToolbar">
+    <div class="hero maple-toolbar" id="mapleToolbar">
       <div class="hero-left">
         <div class="mt-mascots" aria-hidden="true">
           <span class="sprite sp-rock"></span>
@@ -3765,14 +3897,17 @@
         </div>
       </div>
       <nav class="mt-nav" aria-label="빠른 이동">
-        <button type="button" class="mt-btn" data-jump="hunt">
-          <span class="sprite sp-wealth-potion" aria-hidden="true"></span><span>사냥 기록</span>
+        <button type="button" class="mt-btn" data-jump="hunt" title="사냥 기록 카드로 이동">
+          <span class="sprite sp-wealth-potion" aria-hidden="true"></span><span>사냥</span>
         </button>
-        <button type="button" class="mt-btn" data-jump="boss">
-          <span class="sprite sp-crystal-w" aria-hidden="true"></span><span>보스 결정석</span>
+        <button type="button" class="mt-btn" data-jump="boss" title="보스 결정석 카드로 이동">
+          <span class="sprite sp-crystal-w" aria-hidden="true"></span><span>보스</span>
         </button>
-        <button type="button" class="mt-btn" data-jump="cal">
+        <button type="button" class="mt-btn" data-jump="cal" title="사냥 기록 캘린더로 이동">
           <span class="sprite sp-meso" aria-hidden="true"></span><span>캘린더</span>
+        </button>
+        <button type="button" class="mt-btn" data-jump="drop" title="보스 드랍 분배 장부로 이동">
+          <span class="sprite sp-bag" aria-hidden="true"></span><span>분배</span>
         </button>
       </nav>
       <div class="title-help-box" id="titleHelpBox" role="region" aria-label="메진남 칭호 기준표">
@@ -3785,7 +3920,9 @@
         <div class="thb-next" id="titleHelpNext"></div>
       </div>
     </div>
+  </div>
 
+  <div class="wrap">
     <!-- Summary -->
     <div class="summary-grid span-2">
       <div class="stat">
@@ -4410,6 +4547,10 @@
     </div>
 
   <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
+
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="맨 위로 이동" title="맨 위로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 
   <script>
     const PREFIX = "ml_entry_";
@@ -5842,9 +5983,23 @@
         }
         const target = key === "hunt" ? document.getElementById("huntCard")
           : key === "boss" ? document.getElementById("bossCard")
+          : key === "drop" ? document.getElementById("dropCard")
+          : key === "unsettled" ? document.getElementById("unsettledCard")
           : document.getElementById("calendarCard");
         if (!target) return;
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const toolbar = document.getElementById("mapleToolbar");
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // 먼 곳으로 점프하면 툴바가 컴팩트(stuck) 상태로 착지하므로 먼저 상태를 맞춘 뒤 측정
+        const estDest = window.scrollY + target.getBoundingClientRect().top - 80;
+        if (toolbar) toolbar.classList.toggle("stuck", estDest > 60);
+        const targetDocTop = window.scrollY + target.getBoundingClientRect().top;
+        const toolbarH = toolbar ? toolbar.getBoundingClientRect().height : 0;
+        const dest = Math.max(0, Math.round(targetDocTop - (8 + toolbarH + 12)));
+        if (reduceMotion) window.scrollTo(0, dest);
+        else {
+          try { window.scrollTo({ top: dest, behavior: "smooth" }); }
+          catch (_) { window.scrollTo(0, dest); }
+        }
         target.classList.remove("jump-flash");
         void target.offsetWidth;
         target.classList.add("jump-flash");
@@ -5852,6 +6007,41 @@
         target._jumpTimer = setTimeout(() => target.classList.remove("jump-flash"), 1150);
       });
     });
+
+    // Sticky toolbar compact state + floating back-to-top button
+    (function initScrollTopUX() {
+      const topBtn = document.getElementById("scrollTopBtn");
+      const toolbar = document.getElementById("mapleToolbar");
+      let ticking = false;
+      function applyScrollState() {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (topBtn) topBtn.classList.toggle("show", y > 280);
+        if (toolbar) {
+          if (y > 60) toolbar.classList.add("stuck");
+          else if (y < 24) toolbar.classList.remove("stuck");
+        }
+      }
+      function requestApply() {
+        if (ticking) return;
+        ticking = true;
+        if (window.requestAnimationFrame) window.requestAnimationFrame(applyScrollState);
+        else setTimeout(applyScrollState, 60);
+      }
+      window.addEventListener("scroll", requestApply, { passive: true });
+      window.addEventListener("resize", requestApply, { passive: true });
+      applyScrollState();
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduceMotion) window.scrollTo(0, 0);
+          else {
+            try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+            catch (_) { window.scrollTo(0, 0); }
+          }
+        });
+      }
+    })();
     let warnTimer = null;
     function showFutureDateWarning() {
       const t = new Date();
@@ -6970,7 +7160,7 @@
             <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:${b.monthly ? "#dccbff" : "#ffe08a"}; font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
           </div>` : "";
         const bgIllus = BOSS_ILLUS[b.id]
-          ? `<img class="boss-bg-illus" src="${BOSS_ILLUS[b.id]}" alt="" aria-hidden="true" draggable="false" decoding="async">`
+          ? `<img class="boss-bg-illus" src="${BOSS_ILLUS[b.id]}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">`
           : "";
         return `
           <div class="boss-row ${c ? "checked" : ""}" data-bossrow="${b.id}" style="--il-pos:${BOSS_ILLUS_POS[b.id] || "4%"}">
