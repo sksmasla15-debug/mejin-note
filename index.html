@@ -2416,6 +2416,98 @@
     .drop-msg.ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(78, 224, 138, 0.3); }
     .drop-msg.info { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid rgba(255, 190, 77, 0.35); }
     .drop-party-list { display: grid; gap: 7px; margin-top: 9px; }
+    .drop-settle-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .drop-settle-bar.show { display: flex; }
+    .drop-settle-total {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .drop-settle-total b {
+      color: var(--gold);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      margin-left: 4px;
+    }
+    .drop-copy-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .drop-copy-btn:hover { filter: brightness(1.04); }
+    .drop-copy-btn:active { transform: scale(0.97); }
+    .drop-char-load-row {
+      display: none;
+      margin-top: 7px;
+      min-width: 0;
+    }
+    .drop-char-load-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-ink);
+      margin-bottom: 5px;
+    }
+    .drop-char-load-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .drop-char-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      border: 1px solid rgba(255, 190, 77, 0.55);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 999px;
+      padding: 4px 9px 4px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 0;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .drop-char-chip:hover { filter: brightness(1.05); }
+    .drop-char-chip:active { transform: scale(0.97); }
+    .drop-char-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .drop-char-chip .dcc-img { width: 18px; height: 18px; flex: 0 0 auto; object-fit: contain; }
+    .drop-char-chip .dcc-lv {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+    .drop-char-load-empty {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .drop-empty {
       border: 1px dashed var(--line);
       border-radius: 10px;
@@ -3439,8 +3531,13 @@
           <button type="button" id="partyManualAddBtn" class="drop-link-btn">＋ API 없이 직접 추가</button>
           <span class="drop-hint">여러 명이면 차례로 추가!</span>
         </div>
+        <div id="partyCharChips" class="drop-char-load-row"></div>
         <div id="partyAddMsg" class="drop-msg"></div>
         <div id="partyList" class="drop-party-list"></div>
+        <div id="dropSettleBar" class="drop-settle-bar">
+          <span class="drop-settle-total">총 미정산 <b id="dropTotalBalance">0만</b></span>
+          <button type="button" id="copyDropSummaryBtn" class="drop-copy-btn">📋 정산 복사</button>
+        </div>
       </div>
 
       <!-- Drop item -->
@@ -5405,6 +5502,7 @@
       const listEl = document.getElementById("charList");
       document.getElementById("charCountLabel").textContent = `${chars.length}명`;
       updateToolbarGreeting();
+      if (typeof renderPartyCharChips === "function") renderPartyCharChips();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
         return;
@@ -6514,6 +6612,8 @@
       const countEl = document.getElementById("dropPartyCount");
       if (!listEl) return;
       if (countEl) countEl.textContent = `파티 ${dropParty.length}명`;
+      renderPartyCharChips();
+      syncDropSettleBar();
       if (!dropParty.length) {
         listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
         renderDropParticipants();
@@ -6633,6 +6733,8 @@
       const name = String(data.name || "").trim();
       if (!name) return null;
       if (dropParty.some(m => m.name === name)) return null;
+      const isMe = !!data.isMe;
+      if (isMe) dropParty.forEach(x => { x.isMe = false; });
       const m = {
         id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         name,
@@ -6642,7 +6744,7 @@
         image: data.image || "",
         ocid: data.ocid || "",
         balance: 0,
-        isMe: false,
+        isMe,
         include: true
       };
       dropParty.push(m);
@@ -6651,6 +6753,72 @@
       renderDropParty();
       updateDropCalc();
       return m;
+    }
+
+    function addDropCharToParty(charId) {
+      const ch = loadChars().find(c => c.id === charId);
+      if (!ch) return;
+      const name = String(ch.name || "").trim();
+      if (!name) return;
+      if (dropParty.some(m => m.name === name)) {
+        showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
+        renderPartyCharChips();
+        return;
+      }
+      const added = pushDropMember({
+        name,
+        level: (ch.level !== undefined && ch.level !== null && ch.level !== "") ? ch.level : null,
+        job: ch.job || "",
+        world: ch.world || "",
+        image: ch.image || "",
+        ocid: ch.ocid || "",
+        isMe: true
+      });
+      if (!added) {
+        showDropMsg("partyAddMsg", "이미 파티에 있는 닉네임이에요!", "warn");
+        return;
+      }
+      const input = document.getElementById("partyNameInput");
+      if (input) input.value = "";
+      showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(name)}</b> 내 캐릭을 파티에 불러왔어요!`, "ok");
+      renderPartyCharChips();
+    }
+
+    function renderPartyCharChips() {
+      const el = document.getElementById("partyCharChips");
+      if (!el) return;
+      const chars = loadChars();
+      if (!chars.length) {
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+      const partyNames = {};
+      dropParty.forEach(m => { partyNames[m.name] = true; });
+      const remaining = chars.filter(ch => !partyNames[String(ch.name || "").trim()]);
+      el.style.display = "block";
+      if (!remaining.length) {
+        el.innerHTML = `<span class="drop-char-load-empty">등록된 내 캐릭 모두 파티에 있어요</span>`;
+        return;
+      }
+      el.innerHTML = `<div class="drop-char-load-label">＋ 내 캐릭 불러오기</div>
+        <div class="drop-char-load-chips">${remaining.map(ch => {
+          const lvNum = Number(ch.level);
+          const lv = lvNum >= 1 ? `Lv.${escapeHtml(String(Math.floor(lvNum)))}` : "";
+          const img = ch.image ? `<img class="dcc-img" src="${charImgSrc(ch.image)}" alt="" onerror="this.style.display='none'">` : "";
+          return `<button type="button" class="drop-char-chip" data-dropaddchar="${escapeHtml(ch.id)}" title="${escapeHtml(ch.name)}${lv ? " · " + lv : ""} · 바로 파티에 추가">${img}<span>${escapeHtml(ch.name)}</span>${lv ? `<span class="dcc-lv">${lv}</span>` : ""}</button>`;
+        }).join("")}</div>`;
+    }
+
+    function syncDropSettleBar() {
+      const bar = document.getElementById("dropSettleBar");
+      const totalEl = document.getElementById("dropTotalBalance");
+      if (!bar) return;
+      bar.classList.toggle("show", dropParty.length > 0);
+      if (totalEl) {
+        const total = dropParty.reduce((acc, m) => acc + Math.max(0, Math.round(Number(m.balance) || 0)), 0);
+        totalEl.textContent = fmtMeso(total);
+      }
     }
 
     async function addDropPartyMember(manual) {
@@ -6946,6 +7114,71 @@
       updateDropCalc();
     }
 
+    function buildDropSummaryText() {
+      const pending = dropParty.filter(m => Math.round(Number(m.balance) || 0) > 0);
+      if (!pending.length) return "";
+      const lines = ["[💎 메진남 보스 분배 정산]"];
+      let total = 0;
+      pending.forEach(m => {
+        const bal = Math.round(Number(m.balance) || 0);
+        total += bal;
+        lines.push(`· ${m.name}: ${fmtMeso(bal)}`);
+      });
+      lines.push(`총 미정산: ${fmtMeso(total)}`);
+      const lastSplit = (dropLogs || []).find(l => l && l.kind === "split");
+      if (lastSplit) {
+        const feeLabel = Number(lastSplit.fee) === 0.03 ? "MVP 3%" : "일반 5%";
+        lines.push(`(최근: ${lastSplit.item || "보스 드랍"} ${fmtMeso(Number(lastSplit.priceMan) || 0)} · ${feeLabel})`);
+      }
+      return lines.join("\n");
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        if (ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function copyTextToClipboard(text) {
+      let p = null;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          p = navigator.clipboard.writeText(text);
+        }
+      } catch (_) { p = null; }
+      if (p && typeof p.then === "function") {
+        return p.then(() => true).catch(() => fallbackCopyText(text));
+      }
+      return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function copyDropSummary() {
+      const text = buildDropSummaryText();
+      if (!text) {
+        showToast("아직 쌓인 미정산 금액이 없어요!");
+        return;
+      }
+      copyTextToClipboard(text).then(ok => {
+        if (ok) showToast("정산 내역을 클립보드에 복사했어요!");
+        else showToast("복사에 실패했어요. 다시 한 번 눌러봐요!");
+      });
+    }
+
     // Event wiring
     document.getElementById("dropTabs").addEventListener("click", e => {
       const btn = e.target.closest("[data-dropcat]");
@@ -7013,6 +7246,11 @@
 
     document.getElementById("partyAddBtn").addEventListener("click", () => addDropPartyMember(false));
     document.getElementById("partyManualAddBtn").addEventListener("click", () => addDropPartyMember(true));
+    document.getElementById("partyCharChips").addEventListener("click", e => {
+      const btn = e.target.closest("[data-dropaddchar]");
+      if (btn) addDropCharToParty(btn.dataset.dropaddchar);
+    });
+    document.getElementById("copyDropSummaryBtn").addEventListener("click", copyDropSummary);
     document.getElementById("partyNameInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); addDropPartyMember(false); }
     });
