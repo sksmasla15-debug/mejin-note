@@ -1,17 +1,30 @@
 # 메이플스토리 인게임 도트 스프라이트 출처
 
 `메진남의 재획장부`에 인라인 base64(data URI)로 넣은 실제 메이플스토리 인게임 아이콘 원본입니다.
-모두 maplestory.io (GMS 270)의 오리지널 투명 PNG이며, UI에는 `image-rendering: pixelated`로 표시합니다.
+모두 투명 PNG 원본이며, UI에는 `image-rendering: pixelated`로 표시합니다.
+아이템·스킬 아이콘은 maplestory.io, 그랜드 어센틱심볼 아이콘은 넥슨 오픈 API 정적 아이콘(공식 CDN)에서 받았습니다.
 
-| 파일 | 게임 오브젝트 | maplestory.io ID | 원본 | 비고 |
+| 파일 | 게임 오브젝트 | 출처 / ID | 원본 | 비고 |
 | --- | --- | --- | --- | --- |
-| `final_rock.png` | 돌의 정령 (Rock Spirit, NPC) | 9062507 | 115×96 | 투명 여백 크롭 후 1/2 (50×46) 최단축 보정 |
-| `final_mushroom_med.png` | 주황버섯 (Orange Mushroom, 몬스터) | 1210102 | 63×58 | 45×42로 축소 |
-| `final_mushroom_half.png` | 주황버섯 (Orange Mushroom, 몬스터) | 1210102 | 63×58 | 1/2 (32×29) |
-| `final_crystal_weekly.png` | 강렬한 힘의 결정 (주간) | 4001928 | 31×38 | 주보 결정석 |
-| `final_crystal_monthly.png` | 강렬한 힘의 결정 (월간) | 4001929 | 32×38 | 월보 결정석 |
-| `final_meso.png` | 메소 | 4036313 | 26×28 | |
-| `final_meso_bag.png` | 1억 메소 주머니 | 4001934 | 30×32 | |
-| `final_maple_leaf.png` | 단풍잎 (Maple Leaf) | 4001126 | 28×30 | |
-| `final_sol_erda.png` | 솔 에르다 조각 (Sol Erda Fragment) | 4009547 | 30×33 | |
-| `final_wealth_potion.png` | 재물 획득의 비약 (Wealth Acquisition Potion, 소비) | 2003551 | 32×32 | 청록빛 물약 + 황금빛 줄기·반짝임. maplestory.io KMS 380(이름 확인)·GMS 270 아이콘 픽셀 동일 |
+| `final_rock.png` | 돌의 정령 (Rock Spirit, NPC) | maplestory.io 9062507 | 115×96 | 투명 여백 크롭 후 1/2 (50×46) 최단축 보정 |
+| `final_mushroom_med.png` | 주황버섯 (Orange Mushroom, 몬스터) | maplestory.io 1210102 | 63×58 | 45×42로 축소 |
+| `final_mushroom_half.png` | 주황버섯 (Orange Mushroom, 몬스터) | maplestory.io 1210102 | 63×58 | 1/2 (32×29) |
+| `final_crystal_weekly.png` | 강렬한 힘의 결정 (주간) | maplestory.io 4001928 | 31×38 | 주보 결정석 |
+| `final_crystal_monthly.png` | 강렬한 힘의 결정 (월간) | maplestory.io 4001929 | 32×38 | 월보 결정석 |
+| `final_meso.png` | 메소 | maplestory.io 4036313 | 26×28 | |
+| `final_meso_bag.png` | 1억 메소 주머니 | maplestory.io 4001934 | 30×32 | |
+| `final_maple_leaf.png` | 단풍잎 (Maple Leaf) | maplestory.io 4001126 | 28×30 | |
+| `final_sol_erda.png` | 솔 에르다 조각 (Sol Erda Fragment) | maplestory.io 4009547 | 30×33 | |
+| `final_wealth_potion.png` | 재물 획득의 비약 (Wealth Acquisition Potion, 소비) | maplestory.io 2003551 | 32×32 | 청록빛 물약 + 황금빛 줄기·반짝임. maplestory.io KMS 380(이름 확인)·GMS 270 아이콘 픽셀 동일 |
+| `final_yubu.png` | 유니온의 부 1단계 (소비, 메소 획득량 +50%) | maplestory.io KMS 389 2023664 | 32×32 | 2·3단계(2023665/2023666)와 아이콘 동일. 16px 표시 |
+| `final_ability_circulator.png` | 미라클 서큘레이터 (어빌리티 재설정 캐시) | maplestory.io KMS 389 5062800 | 33×33 | 어빌리티 칸 아이콘. 16px 표시 |
+| `final_union_coin.png` | 유니온 코인 (유니온 아티팩트 재화) | maplestory.io KMS 389 4310229 | 30×30 | 아티팩트 칸 아이콘. 16px 표시 |
+| `final_phantom_mask.png` | 탤런트 오브 팬텀시프 IV (팬텀 4차 스킬) | maplestory.io KMS 389 24121001 | 32×32 | 보랏빛 팬텀 모자·가면. 팬텀 칸 아이콘, 16px 표시 |
+| `final_greed.png` | 그리드 (섀도어 3차 패시브, 4210012) | maplestory.io KMS 389 job/421 skillbook | 32×32 | 금화 + 상승 화살표. 그리드 칩 아이콘, 16px 표시 |
+| `final_sym_tallahart.png` | 그랜드 어센틱심볼 : 탈라하트 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOB` | 40×41 | 보랏빛 보석 + 금빛 월계관. 20px 표시 |
+| `final_sym_geardrak.png` | 그랜드 어센틱심볼 : 기어드락 | 넥슨 오픈 API 정적 아이콘 `KEIDPHOA` | 39×39 | 초록·금빛 보석 + 금빛 월계관. 20px 표시 |
+
+## 참고
+
+- maplestory.io에는 KMS 389까지만 데이터가 있어 그랜드 어센틱심볼(탈라하트·기어드락, 2024-09 추가)이 없습니다. 두 심볼 아이콘은 넥슨 공식 오픈 API 아이콘 주소(`https://open.api.nexon.com/static/maplestory/item/icon/{code}`)에서 직접 받았습니다.
+- 그리드 스킬 아이콘은 `https://maplestory.io/api/KMS/389/job/421/skillbook`의 4210012 항목 base64 아이콘입니다.
