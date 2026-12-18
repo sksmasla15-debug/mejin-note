@@ -36,6 +36,8 @@
 | `final_title_treasure.png` | 금은보화 — 메진남 칭호 100억+ | maplestory.io KMS 380 4031223 | 33×28 | 흥부의 박에서 나온 보석 가득한 보물상자. 18px 표시 |
 | `final_title_ingots.png` | 금괴 더미 — 메진남 칭호 300억+ | maplestory.io KMS 380 4011006 (금괴) 조합 | 50×45 | 게임에 '쌓인 금괴' 단일 아이콘이 없어, 인게임 금괴 도트 3개(아래 2 + 위 1)를 픽셀 그대로 쌓아 만든 합성 스프라이트. AI 생성 아님. 18px 표시 |
 | `final_title_trophy.png` | 이벤트 트로피 — 메진남 칭호 1,000억+ | maplestory.io KMS 380 4000038 | 29×30 | 황금 트로피. 18px 표시 |
+| `final_title_bronzecoin_spin.png` | 동색 메소 드랍 4프레임 회전 — 메진남 칭호 0만 | maplestory.io KMS 380 `Item/Special/0900.img/09000000/iconRaw/0~3` | 4프레임 25×24 = 100×24 | 인게임 드랍 메소 스핀 원본. 프레임별 폭(23/25/23/5px)을 25×24 칸 가운데로 정렬한 가로 시트. 0번 프레임은 `final_title_bronzecoin.png`와 픽셀 동일. CSS `steps(4)` 회전 |
+| `final_title_goldcoin_spin.png` | 금색 메소 드랍 4프레임 회전 — 메진남 칭호 1억+ | maplestory.io KMS 380 `Item/Special/0900.img/09000001/iconRaw/0~3` | 4프레임 25×24 = 100×24 | 인게임 금화 드랍 스핀 원본. 09000000과 같은 크기·구도에 금빛 팔레트. 칭호 뱃지·기준표 전용 `.sp-title-goldcoin` (일반 라벨의 정적 `--sp-meso`는 유지) |
 
 ## 참고
 
@@ -44,3 +46,4 @@
 - `final_sym_*.png`(탈라하트·기어드락·프라임)는 원본의 발광 테두리가 18~20px에서 뭉개져 보여 알파 230 초과 영역만 잘라냈고, 어센틱심볼 6종도 같은 기준으로 크롭해 크기를 맞췄습니다.
 - 메진남 칭호는 2026-12-18에 '1안: 메소 진화' 7단계(동색 메소 → 메소 → 금화 주머니 → 메소 주머니 → 금은보화 → 금괴 더미 → 황금 트로피)로 통일했습니다. 이전에 쓰던 `final_title_snail.png`(파란 달팽이)·`final_title_crown.png`(골드 드래곤 크라운)·`final_title_medal.png`(메이플 월드의 구원자)는 화면에서 빠졌지만 파일은 남겨 둡니다.
 - 그리드 스킬 아이콘은 `https://maplestory.io/api/KMS/389/job/421/skillbook`의 4210012 항목 base64 아이콘입니다.
+- 칭호 동전 회전 시트는 maplestory.io WZ API(`/api/wz/KMS/380/Item/Special/0900.img/09000000/iconRaw/0~3`)의 `iconRaw` 캔버스 프레임을 받아 각 프레임을 25×24 칸에 가로 중앙 정렬해 합친 것입니다. 2026-12-18에 칭호 뱃지·기준표 아이콘에 적용했고, 10억~50억 단계에는 황금빛 펄스, 100억 이상 단계에는 금빛 글림과 픽셀 반짝임(`::before`/`::after`)을 붙였습니다(`prefers-reduced-motion: reduce`에서는 정지).
