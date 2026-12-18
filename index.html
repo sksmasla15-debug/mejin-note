@@ -3083,6 +3083,191 @@
       .drop-tab { font-size: 11.5px; padding: 7px 2px; }
     }
 
+    /* ===== 🍄 '이것도 분배하시게요?ㅋ' 이스터에그 팝업 ===== */
+    .easter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+      background: rgba(5, 8, 20, 0.66);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      animation: easterBackdropIn 0.18s ease both;
+    }
+    .easter-modal[hidden] { display: none; }
+    .easter-card {
+      position: relative;
+      width: min(336px, 100%);
+      padding: 20px 20px 18px;
+      border: 2px solid #f6c866;
+      border-radius: 22px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 214, 120, 0.16), transparent 55%),
+        linear-gradient(180deg, #1a2446 0%, #101830 58%, #0c1226 100%);
+      box-shadow:
+        0 0 0 4px rgba(246, 200, 102, 0.12),
+        0 22px 60px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #f6f2e4;
+      text-align: center;
+      animation: easterCardPop 0.34s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .easter-card::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -6px;
+      background: #1a2446;
+      border: 2px solid #f6c866;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px rgba(246, 200, 102, 0.55);
+    }
+    .easter-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 2px auto 12px;
+      padding: 8px 10px 0;
+      min-height: 104px;
+      max-width: 100%;
+    }
+    .easter-glow {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 170px;
+      height: 120px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(255, 205, 100, 0.34), rgba(255, 205, 100, 0));
+      pointer-events: none;
+    }
+    .easter-react {
+      position: relative;
+      display: block;
+      height: 96px;
+      width: auto;
+      max-width: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+      animation: easterShake 0.5s ease 0.08s both;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+    .easter-item-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: -12px;
+      margin-bottom: 5px;
+      padding: 4px 9px 4px 6px;
+      max-width: 138px;
+      border: 1px solid rgba(246, 200, 102, 0.65);
+      border-radius: 999px;
+      background: rgba(10, 15, 32, 0.94);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #ffe099;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .easter-item-badge img {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+    }
+    .easter-item-badge span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .easter-headline {
+      margin: 0 0 7px;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #ffd978;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 0 rgba(112, 66, 0, 0.9), 0 0 18px rgba(255, 196, 84, 0.32);
+      word-break: keep-all;
+    }
+    .easter-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: #b9c4e6;
+      word-break: keep-all;
+    }
+    .easter-close-btn {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 13px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #ffe08a 0%, #f6c866 40%, #dd8f23 100%);
+      color: #2a1a00;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9d5c08, 0 10px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+    .easter-close-btn:hover { filter: brightness(1.05); }
+    .easter-close-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #9d5c08, 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    .easter-close-btn:focus-visible {
+      outline: 2px solid #fff3c4;
+      outline-offset: 2px;
+    }
+    @keyframes easterBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes easterCardPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.86); }
+      60% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes easterShake {
+      0% { transform: rotate(0deg) translateX(0); }
+      20% { transform: rotate(-5deg) translateX(-2px); }
+      40% { transform: rotate(4deg) translateX(2px); }
+      60% { transform: rotate(-3deg) translateX(-1px); }
+      80% { transform: rotate(2deg) translateX(1px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+    @media (max-width: 360px) {
+      .easter-card { padding: 18px 14px 14px; }
+      .easter-headline { font-size: 20px; }
+      .easter-react { height: 84px; }
+      .easter-item-badge { max-width: 112px; font-size: 10.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .easter-modal, .easter-card, .easter-react { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -3665,6 +3850,22 @@
 
     <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
 
+  </div>
+
+  <div id="easterModal" class="easter-modal" role="dialog" aria-modal="true" aria-labelledby="easterHeadline" aria-describedby="easterSub" hidden>
+    <div class="easter-card">
+      <div class="easter-stage">
+        <span class="easter-glow" aria-hidden="true"></span>
+        <img class="easter-react" src="data:image/png;base64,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" alt="어이없어하는 주황버섯" draggable="false" />
+        <div class="easter-item-badge">
+          <img id="easterItemIcon" alt="" draggable="false" />
+          <span id="easterItemName"></span>
+        </div>
+      </div>
+      <h2 class="easter-headline" id="easterHeadline">이것도 분배하시게요?ㅋ</h2>
+      <p class="easter-sub" id="easterSub">경매장 수수료 떼면 물약값도 안 나와요...</p>
+      <button type="button" id="easterCloseBtn" class="easter-close-btn">머쓱;; (닫기)</button>
+    </div>
   </div>
 
   <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
@@ -6658,11 +6859,45 @@
       const msg = document.getElementById("dropCalcMsg");
       if (locked) {
         showDropMsg("dropCalcMsg", DROP_EASTER_MSG, "info");
-        if (showJoke) showToast(DROP_EASTER_MSG, 2600);
-      } else if (msg && msg.textContent.trim() === DROP_EASTER_MSG) {
-        showDropMsg("dropCalcMsg", "", "");
+        if (showJoke) openDropEasterModal();
+      } else {
+        closeDropEasterModal();
+        if (msg && msg.textContent.trim() === DROP_EASTER_MSG) {
+          showDropMsg("dropCalcMsg", "", "");
+        }
       }
       updateDropCalc();
+    }
+
+    let dropEasterLastFocus = null;
+    function openDropEasterModal() {
+      const modal = document.getElementById("easterModal");
+      if (!modal) return;
+      const it = DROP_ITEM_BY_KEY[selectedDropKey];
+      const iconEl = document.getElementById("easterItemIcon");
+      const nameEl = document.getElementById("easterItemName");
+      if (it && iconEl && nameEl) {
+        iconEl.src = it.icon;
+        nameEl.textContent = it.name;
+      }
+      if (!modal.hidden) return;
+      dropEasterLastFocus = document.activeElement && typeof document.activeElement.focus === "function"
+        ? document.activeElement : null;
+      modal.hidden = false;
+      const closeBtn = document.getElementById("easterCloseBtn");
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
+      }
+    }
+
+    function closeDropEasterModal() {
+      const modal = document.getElementById("easterModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (dropEasterLastFocus && document.contains(dropEasterLastFocus)) {
+        try { dropEasterLastFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      dropEasterLastFocus = null;
     }
 
     function updateDropPicked() {
@@ -7343,6 +7578,18 @@
       syncDropChipActive();
       updateDropPicked();
       updateDropEasterLock(false);
+    });
+
+    const dropEasterModal = document.getElementById("easterModal");
+    if (dropEasterModal) {
+      dropEasterModal.addEventListener("click", e => {
+        if (e.target === dropEasterModal) closeDropEasterModal();
+      });
+    }
+    const dropEasterCloseBtn = document.getElementById("easterCloseBtn");
+    if (dropEasterCloseBtn) dropEasterCloseBtn.addEventListener("click", closeDropEasterModal);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" || e.key === "Esc") closeDropEasterModal();
     });
 
     ["dropPriceEok", "dropPriceMan"].forEach(id => {
