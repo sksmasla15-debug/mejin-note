@@ -3016,33 +3016,6 @@
       accent-color: var(--gold);
       flex: 0 0 auto;
     }
-    .drop-cal-share {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      margin-top: 5px;
-    }
-    .drop-cal-share.show { display: flex; }
-    .drop-cal-share label {
-      flex: 0 0 auto;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .drop-cal-share select,
-    .drop-cal-share input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--ink);
-      border-radius: 9px;
-      padding: 7px 8px;
-      font-size: 11.5px;
-      font-family: inherit;
-    }
-    .drop-cal-share input { flex: 0 0 82px; }
     .drop-accrue-btn {
       width: 100%;
       margin-top: 10px;
@@ -4237,7 +4210,7 @@
         <ol class="dhb-steps">
           <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
-          <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에도 기록</span> 체크 시 <span class="dhb-key">분배금</span>으로 달력에 반영)</span></li>
+          <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에 자동 기록</span> 체크 시 <span class="dhb-key">내 캐릭 몫</span>이 <span class="dhb-key">'닉네임 물욕'</span>으로 달력에 반영)</span></li>
           <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · 아래 <span class="dhb-key">💰 파티별 미정산 현황</span>에서 파티별 총액을 한눈에 보고, 멤버별 <span class="dhb-key">정산 완료</span>·파티 <span class="dhb-key">📋 복사</span>·<span class="dhb-key">전체 정산</span>까지 한 번에! (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
         </ol>
       </div>
@@ -4349,11 +4322,6 @@
           <input type="checkbox" id="dropCalCheck" checked />
           <span>내 몫 캘린더에 자동 기록 <span class="drop-hint">(내 캐릭 몫을 '닉네임 물욕'으로 기록 · 칭호 제외)</span></span>
         </label>
-        <div class="drop-cal-share" id="dropCalShareRow">
-          <label for="dropCalMember">기록할 내 몫</label>
-          <select id="dropCalMember"></select>
-          <input type="number" id="dropCalCustom" min="0" step="1" inputmode="numeric" placeholder="내 몫(만)" aria-label="캘린더에 기록할 내 몫 (만)" />
-        </div>
         <button type="button" id="dropAccrueBtn" class="drop-accrue-btn">
           <span aria-hidden="true">💎</span><span>분배 장부에 적립</span>
         </button>
@@ -7551,7 +7519,6 @@
     let pendingDropMemberDelId = null;
     let pendingPartyDelId = null;
     let dropPartyFormMode = null; // "new" | "rename" | null
-    let dropCalUsesCustom = false;
     let dropCalRecordDefault = localStorage.getItem(DROP_CAL_RECORD_KEY) !== "0";
     const DROP_EASTER_KEYS = ["devpen", "gaenring", "twalma", "estella"];
     const DROP_EASTER_MSG = "이것도 분배하시게요?ㅋ";
@@ -7802,10 +7769,8 @@
       updateDropPicked();
       updateDropEasterLock(false);
       syncDropFeeUI();
-      syncDropCalRow();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
       updateDropCalc();
     }
     window.syncSave = syncSave;
@@ -7964,7 +7929,6 @@
       if (!dropParty.length) {
         listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
         renderDropParticipants();
-        renderDropCalOptions();
         updateDropCalc();
         renderUnsettledSummary();
         return;
@@ -8002,7 +7966,6 @@
           </div>`;
       }).join("");
       renderDropParticipants();
-      renderDropCalOptions();
       updateDropCalc();
       renderUnsettledSummary();
     }
@@ -8026,40 +7989,6 @@
           <span class="drop-part-bal">${fmtMeso(m.balance)}</span>
         </label>`;
       }).join("");
-    }
-
-    function renderDropCalOptions() {
-      const sel = document.getElementById("dropCalMember");
-      const customInp = document.getElementById("dropCalCustom");
-      if (!sel || !customInp) return;
-      const participants = dropParty.filter(m => m.include !== false);
-      const me = participants.find(m => m.isMe) || null;
-      const prev = sel.value;
-      const prevValid = !!prev && (
-        prev === "custom"
-          ? customInp.value.trim() !== ""
-          : (prev === "none" ? !me : participants.some(m => "member:" + m.id === prev))
-      );
-      let html = participants.map(m => `<option value="member:${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.isMe ? " (내 캐릭 · 자동)" : ""}</option>`).join("");
-      html += `<option value="custom">직접 입력</option>`;
-      if (!me) html += `<option value="none">기록 안 함 (내 캐릭 미참여)</option>`;
-      sel.innerHTML = html;
-      let desired = prevValid ? prev : "";
-      if (!desired) {
-        // 기본값: 내 캐릭 몫 자동 선택! (내 캐릭이 참여하지 않았으면 기록 안 함)
-        desired = me ? "member:" + me.id : "none";
-      }
-      sel.value = desired;
-      if (!sel.value) { sel.value = "none"; }
-      dropCalUsesCustom = sel.value === "custom";
-      customInp.style.display = dropCalUsesCustom ? "block" : "none";
-    }
-
-    function syncDropCalRow() {
-      const checked = document.getElementById("dropCalCheck");
-      const row = document.getElementById("dropCalShareRow");
-      if (!checked || !row) return;
-      row.classList.toggle("show", checked.checked);
     }
 
     function syncDropFeeUI() {
@@ -8135,8 +8064,6 @@
       resolveDropPointers();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
-      syncDropCalRow();
       updateDropCalc();
     }
 
@@ -8157,8 +8084,6 @@
       syncSave();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
-      syncDropCalRow();
       updateDropCalc();
       showToast(`🔄 ${ch.name} 파티·미정산으로 전환했어요!`);
     }
@@ -8236,8 +8161,6 @@
       syncSave();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
-      syncDropCalRow();
       updateDropCalc();
       showToast(`📌 ${party.name} 파티로 전환했어요!`);
     }
@@ -8328,7 +8251,6 @@
       syncSave();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
       updateDropCalc();
     }
 
@@ -8359,7 +8281,6 @@
       syncSave();
       renderDropParty();
       renderDropLogs();
-      renderDropCalOptions();
       updateDropCalc();
       showDropMsg("partyAddMsg", `🗑 <b>${escapeHtml(active.name)}</b> 파티를 삭제했어요!`, "ok");
       showToast(`🗑 ${active.name} 파티를 삭제했어요!`);
@@ -8575,37 +8496,13 @@
       let calName = "";
       let calMemberId = "";
       if (wantCal) {
-        const selVal = document.getElementById("dropCalMember").value;
-        if (selVal === "none") {
-          wantCal = false;
-        } else if (selVal === "custom") {
-          calShare = Math.round(Number(document.getElementById("dropCalCustom").value) || 0);
-          calName = "내 몫";
-          if (calShare <= 0) {
-            showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫(만)을 입력해 주세요!", "warn");
-            document.getElementById("dropCalCustom").focus();
-            return;
-          }
-        } else if (selVal && selVal.indexOf("member:") === 0) {
-          const mid = selVal.slice(7);
-          const pm = participants.find(x => x.id === mid);
-          if (!pm) {
-            showDropMsg("dropCalcMsg", "캘린더에 기록할 내 몫을 다시 선택해 주세요!", "warn");
-            return;
-          }
+        const me = participants.find(m => m.isMe);
+        if (me) {
           calShare = perPerson;
-          calName = pm.name;
-          calMemberId = pm.id;
+          calName = me.name;
+          calMemberId = me.id;
         } else {
-          // 선택값이 없으면 내 캐릭이 참여 중일 때 자동으로 내 캐릭 몫 기록
-          const me = participants.find(m => m.isMe);
-          if (me) {
-            calShare = perPerson;
-            calName = me.name;
-            calMemberId = me.id;
-          } else {
-            wantCal = false;
-          }
+          wantCal = false;
         }
       }
       const now = Date.now();
@@ -8868,15 +8765,6 @@
       }
       syncSave();
       renderDropParty();
-      if (next) {
-        const sel = document.getElementById("dropCalMember");
-        const val = "member:" + id;
-        if (sel && Array.from(sel.options).some(o => o.value === val)) {
-          sel.value = val;
-          dropCalUsesCustom = false;
-          document.getElementById("dropCalCustom").style.display = "none";
-        }
-      }
       updateDropCalc();
     }
 
@@ -9062,7 +8950,6 @@
       m.include = !!cb.checked;
       syncSave();
       renderDropParticipants();
-      renderDropCalOptions();
       updateDropCalc();
     });
 
@@ -9141,14 +9028,7 @@
 
     document.getElementById("dropCalCheck").addEventListener("change", e => {
       dropCalRecordDefault = !!e.target.checked;
-      syncDropCalRow();
-      if (e.target.checked) renderDropCalOptions();
       syncSave();
-    });
-    document.getElementById("dropCalMember").addEventListener("change", e => {
-      dropCalUsesCustom = e.target.value === "custom";
-      document.getElementById("dropCalCustom").style.display = dropCalUsesCustom ? "block" : "none";
-      if (dropCalUsesCustom) document.getElementById("dropCalCustom").focus();
     });
 
     document.getElementById("dropAccrueBtn").addEventListener("click", accrueDropSplit);
