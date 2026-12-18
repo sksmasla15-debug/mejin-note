@@ -3952,7 +3952,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span>${monthDropMan > 0 ? `<span>드랍 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span>` : ""}<span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>분배금 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -6817,11 +6817,12 @@
       const partyNames = {};
       dropParty.forEach(m => { partyNames[m.name] = true; });
       const remaining = chars.filter(ch => !partyNames[String(ch.name || "").trim()]);
-      el.style.display = "block";
       if (!remaining.length) {
-        el.innerHTML = `<span class="drop-char-load-empty">등록된 내 캐릭 모두 파티에 있어요</span>`;
+        el.style.display = "none";
+        el.innerHTML = "";
         return;
       }
+      el.style.display = "block";
       el.innerHTML = `<div class="drop-char-load-label">＋ 내 캐릭 불러오기</div>
         <div class="drop-char-load-chips">${remaining.map(ch => {
           const lvNum = Number(ch.level);
