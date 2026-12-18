@@ -2459,6 +2459,25 @@
     }
     .drop-copy-btn:hover { filter: brightness(1.04); }
     .drop-copy-btn:active { transform: scale(0.97); }
+    .drop-copy-preview {
+      display: none;
+      margin: 8px 0 0;
+      padding: 9px 10px;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      font-family: Pretendard, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.5;
+      font-weight: 700;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+    }
+    .drop-copy-preview.show { display: block; }
     .drop-char-load-row {
       display: none;
       margin-top: 7px;
@@ -3538,6 +3557,7 @@
           <span class="drop-settle-total">총 미정산 <b id="dropTotalBalance">0만</b></span>
           <button type="button" id="copyDropSummaryBtn" class="drop-copy-btn">📋 정산 복사</button>
         </div>
+        <pre id="dropCopyPreview" class="drop-copy-preview" aria-live="polite"></pre>
       </div>
 
       <!-- Drop item -->
@@ -6614,6 +6634,7 @@
       if (countEl) countEl.textContent = `파티 ${dropParty.length}명`;
       renderPartyCharChips();
       syncDropSettleBar();
+      hideDropCopyPreview();
       if (!dropParty.length) {
         listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
         renderDropParticipants();
@@ -7167,6 +7188,21 @@
       return Promise.resolve(fallbackCopyText(text));
     }
 
+    function hideDropCopyPreview() {
+      const el = document.getElementById("dropCopyPreview");
+      if (!el) return;
+      el.classList.remove("show");
+      el.textContent = "";
+    }
+
+    function showDropCopyPreview(text) {
+      const el = document.getElementById("dropCopyPreview");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add("show");
+      try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_) {}
+    }
+
     function copyDropSummary() {
       const text = buildDropSummaryText();
       if (!text) {
@@ -7174,8 +7210,13 @@
         return;
       }
       copyTextToClipboard(text).then(ok => {
-        if (ok) showToast("정산 내역을 클립보드에 복사했어요!");
-        else showToast("복사에 실패했어요. 다시 한 번 눌러봐요!");
+        if (ok) {
+          hideDropCopyPreview();
+          showToast("정산 내역을 클립보드에 복사했어요!");
+          return;
+        }
+        showDropCopyPreview(text);
+        showToast("복사 버튼이 막혀 있어요! 아래 내용을 길게 눌러 복사해 주세요!");
       });
     }
 
