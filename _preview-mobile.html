@@ -22,7 +22,8 @@
       var t = d.querySelector('.boss-acc-toggle');
       if (t && !d.querySelector('.boss-acc.open')) t.click();
       setTimeout(function(){
-        var ls = q.get('ls');
+        if (q.get('full')) { var bl0 = d.querySelector('.boss-kind-block:not(.monthly) > .boss-list'); if (bl0) { bl0.style.maxHeight = 'none'; bl0.style.overflow = 'visible'; } }
+      var ls = q.get('ls');
         if (ls !== null) { var bl = d.querySelector('.boss-kind-block:not(.monthly) > .boss-list'); if (bl) bl.scrollTop = +ls; }
         var y = q.get('y');
         if (y !== null) { w.scrollTo(0, +y); return; }
