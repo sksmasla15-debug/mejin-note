@@ -1063,10 +1063,22 @@
     }
     .boss-daterow input[type="date"] {
       width: auto;
-      flex: 1;
-      min-width: 130px;
-      padding: 7px 10px;
+      flex: 1 1 150px;
+      min-width: 138px;
+      padding: 8px 10px;
       font-size: 13px;
+      font-weight: 700;
+      color-scheme: light dark;
+      background: var(--surface);
+      border: 1px solid rgba(255, 190, 77, 0.45);
+      cursor: pointer;
+    }
+    .boss-daterow input[type="date"]:focus {
+      border-color: var(--gold);
+    }
+    .boss-daterow input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.95;
     }
     .boss-daterow-hint {
       font-size: 11px;
@@ -1074,6 +1086,19 @@
       color: var(--muted);
       white-space: nowrap;
     }
+    .boss-date-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+    .date-chip {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .date-chip.hidden { display: none; }
     .boss-note {
       margin-top: 10px;
       font-size: 11.5px;
@@ -2040,6 +2065,8 @@
       } else {
         listEl.innerHTML = renderEntryCards(entries);
       }
+      // 캘린더에서 과거 날짜를 찍으면 결정석 판매 날짜 칩도 바로 따라오게
+      syncBossDateUI();
     }
 
     function escapeHtml(s) {
@@ -3433,6 +3460,90 @@
       return null;
     }
 
+    // ===== 결정석 판매 날짜: 과거 날짜도 한 번에 고르는 빠른 버튼 =====
+    // 날짜 문자열(YYYY-MM-DD)을 일 단위로 옮긴다 (과거 날짜 빠른 선택용)
+    function dayShiftStr(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + Number(offset || 0));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function bossQuickDates() {
+      return { today: todayStr(), yesterday: dayShiftStr(-1), dayBefore: dayShiftStr(-2) };
+    }
+
+    function isDateStr(s) {
+      return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+    }
+
+    // 지금 고른 판매 날짜(dateVal)와 캘린더 선택일(selectedDate)로 칩 상태를 계산한다.
+    // renderBoss()의 HTML 만들 때와 syncBossDateUI()의 DOM 갱신이 같은 계산을 쓰도록 한 곳에 둔다.
+    function bossDateChipState(dateVal, today) {
+      const q = bossQuickDates();
+      let val = isDateStr(dateVal) ? dateVal : q.today;
+      if (val > today) val = today;
+      // 캘린더에서 과거 날짜를 찍었으면 그 날짜를 1탭 칩으로 띄운다(오늘은 '오늘' 칩이 있으니 뺀다)
+      const calShown = isDateStr(selectedDate) && selectedDate <= today && selectedDate !== today;
+      return {
+        quick: q,
+        val,
+        chips: [
+          { kind: "today", label: "오늘", active: val === q.today },
+          { kind: "yesterday", label: "어제", active: val === q.yesterday },
+          { kind: "daybefore", label: "그저께", active: val === q.dayBefore }
+        ],
+        cal: calShown ? { date: selectedDate, label: `캘린더(${selectedDate.slice(5)})`, active: val === selectedDate } : null
+      };
+    }
+
+    function bossDateChipsHtml(charId, dateVal, today) {
+      const st = bossDateChipState(dateVal, today);
+      const quickHtml = st.chips.map(c =>
+        `<button type="button" class="chip date-chip${c.active ? " active" : ""}" data-bossquick="${c.kind}" data-bchar="${charId}" aria-pressed="${c.active}">${c.label}</button>`
+      ).join("");
+      const cal = st.cal;
+      const calHtml = `<button type="button" class="chip date-chip${cal ? "" : " hidden"}${cal && cal.active ? " active" : ""}" data-bossquick="cal" data-bchar="${charId}" data-bcaldate="${cal ? escapeHtml(cal.date) : ""}" aria-pressed="${!!(cal && cal.active)}">${cal ? escapeHtml(cal.label) : "캘린더"}</button>`;
+      return `<div class="boss-date-chips" data-bossdatechips="${charId}">${quickHtml}${calHtml}</div>`;
+    }
+
+    // HTML을 다시 그리지 않고(날짜 피커가 닫히지 않도록) 칩의 글자·활성 상태만 맞춘다
+    function syncBossDateUI(charId) {
+      const today = todayStr();
+      const items = charId
+        ? [bossAccItem(charId)].filter(Boolean)
+        : Array.from(document.querySelectorAll("#bossCharList .boss-acc"));
+      items.forEach(item => {
+        const id = item.dataset.bcharId;
+        const wrap = item.querySelector("[data-bossdatechips]");
+        if (!wrap) return;
+        const inp = item.querySelector("[data-bosssell]");
+        const shown = (inp && isDateStr(inp.value)) ? inp.value : (bossSellDates[id] || today);
+        const st = bossDateChipState(shown, today);
+        wrap.querySelectorAll("[data-bossquick]").forEach(btn => {
+          const kind = btn.dataset.bossquick;
+          if (kind === "cal") {
+            btn.dataset.bcaldate = st.cal ? st.cal.date : "";
+            btn.textContent = st.cal ? st.cal.label : "캘린더";
+            btn.classList.toggle("hidden", !st.cal);
+            btn.classList.toggle("active", !!(st.cal && st.cal.active));
+            btn.setAttribute("aria-pressed", String(!!(st.cal && st.cal.active)));
+            return;
+          }
+          const c = st.chips.find(x => x.kind === kind);
+          btn.classList.toggle("active", !!(c && c.active));
+          btn.setAttribute("aria-pressed", String(!!(c && c.active)));
+        });
+      });
+    }
+
+    function bossDateLabel(date) {
+      const q = bossQuickDates();
+      if (date === q.today) return "오늘";
+      if (date === q.yesterday) return "어제";
+      if (date === q.dayBefore) return "그저께";
+      return isDateStr(date) ? `${Number(date.slice(5, 7))}월 ${Number(date.slice(8, 10))}일` : "오늘";
+    }
+
     function setBossWarnDom(charId, html, show) {
       const item = bossAccItem(charId);
       if (!item) return;
@@ -3541,6 +3652,7 @@
                 <label for="bossSellDate_${cid}">판매 날짜</label>
                 <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
                 <span class="boss-daterow-hint">주보·월보 공통</span>
+                ${bossDateChipsHtml(cid, dateVal, today)}
               </div>
 
               <div class="boss-kind-block">
@@ -3634,6 +3746,30 @@
         return;
       }
 
+      const quickBtn = e.target.closest("[data-bossquick]");
+      if (quickBtn) {
+        const item = quickBtn.closest("[data-bchar-id]");
+        const charId = (item && item.dataset.bcharId) || quickBtn.dataset.bchar || "";
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        const q = bossQuickDates();
+        const kind = quickBtn.dataset.bossquick;
+        let date = "";
+        if (kind === "today") date = q.today;
+        else if (kind === "yesterday") date = q.yesterday;
+        else if (kind === "daybefore") date = q.dayBefore;
+        else date = quickBtn.dataset.bcaldate || selectedDate || q.today;   // 캘린더 칩
+        if (!isDateStr(date)) date = q.today;
+        if (date > q.today) date = q.today;   // 미래는 막는다
+        bossSellDates[ch.id] = date;
+        const inp = item ? item.querySelector("[data-bosssell]") : null;
+        if (inp) inp.value = date;
+        clearBossWarn(ch.id);
+        syncBossDateUI(ch.id);
+        showToast(`📅 ${ch.name} 결정석 판매 날짜를 ${bossDateLabel(date)}로 잡았어요!`, 1600);
+        return;
+      }
+
       const diffBtn = e.target.closest("[data-bossdiff]");
       if (diffBtn) {
         const item = diffBtn.closest("[data-bchar-id]");
@@ -3706,15 +3842,19 @@
         const ch = loadChars().find(c => c.id === charId);
         if (!ch) return;
         const today = todayStr();
-        const date = bossSellDates[ch.id] || today;
+        const itemEl = bossAccItem(ch.id);
+        const dateInp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
+        // 날짜 input의 실제 값을 먼저 읽는다 (WebView에서 change가 늦게 와도 고른 과거 날짜를 놓치지 않게)
+        let date = (dateInp && dateInp.value) || bossSellDates[ch.id] || today;
+        if (!isDateStr(date)) date = today;
         if (date > today) {
           bossSellDates[ch.id] = today;
-          const itemEl = bossAccItem(ch.id);
-          const inp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
-          if (inp) inp.value = today;
+          if (dateInp) dateInp.value = today;
+          syncBossDateUI(ch.id);
           showBossWarn(ch.id, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
           return;
         }
+        bossSellDates[ch.id] = date;
         const st = loadBossState(ch.id);
         const checked = getCheckedBosses(st, kind);
         if (!checked.length) {
@@ -3746,9 +3886,7 @@
         const parts = date.split("-");
         if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
         pendingDeleteId = null;
-        const itemEl = bossAccItem(ch.id);
-        const inp = itemEl ? itemEl.querySelector("[data-bosssell]") : null;
-        if (inp) inp.value = date;
+        if (dateInp) dateInp.value = date;
         render();
         showToast(kind === "monthly"
           ? `🌑 ${ch.name} 월보 결정석 수익이 캘린더에 야무지게 기록됐어요!`
@@ -3788,8 +3926,47 @@
         } else {
           bossSellDates[charId] = dateInp.value;
         }
+        syncBossDateUI(charId);
         return;
       }
+    });
+
+    // 판매 날짜 input: change(피커 닫힘·포커스 아웃)와 input(타이핑·스크롤 선택) 둘 다 받는다.
+    // input 중에는 값을 되돌리지 않고(타이핑 방해 금지) 유효한 날짜만 기억해 둔다.
+    function handleBossSellDateInput(inp, fromChange) {
+      const charId = inp.dataset.bosssell;
+      if (!charId) return;
+      const today = todayStr();
+      const val = inp.value;
+      if (!val) {
+        if (fromChange) {
+          // 날짜를 통째로 지우고 나갔다 → 오늘로 되돌린다
+          inp.value = today;
+          bossSellDates[charId] = today;
+          syncBossDateUI(charId);
+        }
+        return;
+      }
+      if (!isDateStr(val)) return;
+      if (val > today) {
+        if (fromChange) {
+          inp.value = today;
+          bossSellDates[charId] = today;
+          syncBossDateUI(charId);
+          showBossWarn(charId, "📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+        }
+        return;
+      }
+      bossSellDates[charId] = val;
+      syncBossDateUI(charId);
+    }
+
+    ["input", "change"].forEach(evtName => {
+      document.getElementById("bossCharList").addEventListener(evtName, e => {
+        const inp = e.target && e.target.closest ? e.target.closest("[data-bosssell]") : null;
+        if (!inp) return;
+        handleBossSellDateInput(inp, evtName === "change");
+      });
     });
 
     // Init characters & boss checklist
