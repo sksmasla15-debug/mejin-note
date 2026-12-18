@@ -3829,13 +3829,6 @@
           </button>
           <div class="boss-acc-body" id="${escapeHtml(panelId)}"${isOpen ? "" : " inert"}>
             <div class="boss-acc-inner">
-              <div class="boss-daterow">
-                <label for="bossSellDate_${cid}">판매 날짜</label>
-                <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
-                <span class="boss-daterow-hint">주보·월보 공통</span>
-                ${bossDateChipsHtml(cid, dateVal, today)}
-              </div>
-
               <div class="boss-kind-block">
                 <div class="boss-summary-bar">
                   <div>
@@ -3845,6 +3838,12 @@
                   <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
                 </div>
                 <div class="boss-list">${weeklyHtml}</div>
+                <div class="boss-daterow">
+                  <label for="bossSellDate_${cid}">판매 날짜</label>
+                  <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
+                  <span class="boss-daterow-hint">주보·월보 공통</span>
+                  ${bossDateChipsHtml(cid, dateVal, today)}
+                </div>
                 <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
                   <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
                   <span>주보 캘린더에 야무지게 기록!</span>
