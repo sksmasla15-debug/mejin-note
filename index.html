@@ -3480,6 +3480,7 @@
     .drop-party-manage-row { display: none; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
     .drop-party-manage-row.show { display: flex; }
     .drop-link-btn.danger { color: var(--red); }
+    .drop-link-btn:disabled { opacity: 0.45; cursor: default; text-decoration: none; }
     .drop-link-btn.danger.confirm { background: var(--red-bg); border-radius: 6px; padding: 4px 7px; }
     .drop-party-form { display: none; align-items: stretch; gap: 6px; margin-top: 7px; min-width: 0; }
     .drop-party-form.show { display: flex; flex-wrap: wrap; }
@@ -7539,7 +7540,7 @@
       if (!p || typeof p !== "object") return null;
       const rawId = p.id ? String(p.id) : (idx === 0 ? DROP_DEFAULT_PARTY_ID : "pt" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
       const isDefault = rawId === DROP_DEFAULT_PARTY_ID;
-      const name = isDefault ? DROP_DEFAULT_PARTY_NAME : (String(p.name || "").trim() || `파티 ${idx + 1}`);
+      const name = String(p.name || "").trim() || (isDefault ? DROP_DEFAULT_PARTY_NAME : `파티 ${idx + 1}`);
       const seen = {};
       const members = (Array.isArray(p.members) ? p.members : []).map(normalizeDropMember).filter(m => {
         if (!m || seen[m.id]) return false;
@@ -7568,12 +7569,9 @@
       }
       const defIdx = parties.findIndex(p => p.id === DROP_DEFAULT_PARTY_ID);
       if (defIdx > 0) {
+        // 기본 파티는 프리셋 맨 앞에 (이름은 사용자가 바꿨으면 그대로 유지)
         const def = parties.splice(defIdx, 1)[0];
-        def.custom = false;
-        def.name = DROP_DEFAULT_PARTY_NAME;
         parties.unshift(def);
-      } else if (defIdx === -1) {
-        parties.unshift({ id: DROP_DEFAULT_PARTY_ID, name: DROP_DEFAULT_PARTY_NAME, custom: false, members: [], createdAt: Date.now() });
       }
       const seenIds = {};
       parties.forEach(p => {
@@ -8155,13 +8153,17 @@
       html += `<button type="button" class="drop-party-chip add" data-partypreset-add="1" aria-label="새 고정팟 만들기">＋ 새 파티</button>`;
       wrap.innerHTML = html;
       if (manageRow) {
-        const show = !!(active && active.custom);
-        manageRow.classList.toggle("show", show);
+        manageRow.classList.toggle("show", !!active);
         const delBtn = document.getElementById("dropPartyDeleteBtn");
         if (delBtn) {
           const confirming = !!(active && pendingPartyDelId === active.id);
+          const lastOne = bucket.parties.length <= 1;
+          delBtn.disabled = lastOne;
           delBtn.classList.toggle("confirm", confirming);
-          delBtn.textContent = confirming ? "삭제하려면 한 번 더!" : "🗑 이 파티 삭제";
+          delBtn.title = lastOne ? "마지막 남은 파티는 삭제할 수 없어요" : "";
+          delBtn.textContent = lastOne
+            ? "🗑 마지막 파티는 삭제 불가"
+            : (confirming ? "삭제하려면 한 번 더!" : "🗑 이 파티 삭제");
         }
       }
     }
@@ -8232,7 +8234,7 @@
         return;
       }
       if (renaming) {
-        if (!active || !active.custom) { closeDropPartyForm(); return; }
+        if (!active) { closeDropPartyForm(); return; }
         const oldName = active.name;
         active.name = name;
         bucket.dropLogs.forEach(l => { if (l && l.partyId === active.id) l.partyName = name; });
@@ -8279,7 +8281,11 @@
     function deleteActiveDropParty() {
       const bucket = ensureDropBucket();
       const active = bucket.parties.find(p => p.id === bucket.activePartyId);
-      if (!active || !active.custom) return;
+      if (!active) return;
+      if (bucket.parties.length <= 1) {
+        showToast("마지막 남은 파티는 삭제할 수 없어요!");
+        return;
+      }
       if (pendingPartyDelId !== active.id) {
         pendingPartyDelId = active.id;
         renderPartyPresets();
