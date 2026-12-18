@@ -3586,6 +3586,30 @@
       .mt-main-name { max-width: 92px; }
     }
 
+    /* ===== 🔢 실시간 한글 단위 도우미 (= 3억 2,000만) ===== */
+    .unit-hint {
+      display: none;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 130, 24, 0.45);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .unit-hint.show { display: inline-flex; }
+    .unit-hint::before { content: "💰"; margin-right: 4px; font-size: 11px; }
+
     /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
     .jackpot-modal {
       position: fixed;
@@ -4048,6 +4072,7 @@
       <div class="field">
         <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>순메소 (만 단위)</label>
         <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (=1.2억)" />
+        <div id="inMesoUnitHint" class="unit-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></div>
         <div id="todayRemainLine" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
       </div>
 
@@ -4059,6 +4084,7 @@
         <div class="field">
           <label for="inFragPrice">솔 에르다 조각 가격 (만 메소)</label>
           <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
+          <div id="inFragPriceUnitHint" class="unit-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></div>
         </div>
       </div>
 
@@ -4498,6 +4524,32 @@
       const frag = Number(document.getElementById("inFrag").value) || 0;
       const net = calcNet(meso, frag, 0);
       document.getElementById("previewNet").textContent = `${fmtMeso(net)} 메소`;
+      if (typeof updateUnitHints === "function") updateUnitHints();
+    }
+
+    // 🔢 입력한 숫자를 한글 단위(= 3억 2,000만)로 바로 읽어 주는 도우미
+    function fmtUnitHintNumber(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return "";
+      return `= ${fmtMeso(Math.round(n))}`;
+    }
+
+    function updateUnitHints() {
+      const mesoInp = document.getElementById("inMeso");
+      const mesoEl = document.getElementById("inMesoUnitHint");
+      if (mesoInp && mesoEl) {
+        const txt = fmtUnitHintNumber(mesoInp.value);
+        if (mesoEl.textContent !== txt) mesoEl.textContent = txt;
+        mesoEl.classList.toggle("show", !!txt);
+      }
+      const priceInp = document.getElementById("inFragPrice");
+      const priceEl = document.getElementById("inFragPriceUnitHint");
+      if (priceInp && priceEl) {
+        const txt = fmtUnitHintNumber(priceInp.value);
+        const full = txt ? `${txt} 메소` : "";
+        if (priceEl.textContent !== full) priceEl.textContent = full;
+        priceEl.classList.toggle("show", !!txt);
+      }
     }
 
     function fmtShortMeso(man) {
@@ -4843,6 +4895,7 @@
       const val = Math.max(0, Number(e.target.value) || 0);
       localStorage.setItem(CFG_FRAG, String(val));
       updatePreview();
+      updateUnitHints();
     });
 
     const REGION_MOBS = {
@@ -5049,6 +5102,7 @@
       document.getElementById(id).addEventListener("input", () => {
         if (id === "inMeso") isAutoMeso = false;
         updatePreview();
+        if (id === "inMeso") updateUnitHints();
       });
     });
 
