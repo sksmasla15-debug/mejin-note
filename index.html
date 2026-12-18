@@ -728,13 +728,15 @@
       font-size: 13px;
       font-weight: 700;
       padding: 10px 18px;
-      border-radius: 999px;
+      border-radius: 18px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
       z-index: 99;
-      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      line-height: 1.4;
     }
     .save-toast.show {
       opacity: 1;
@@ -756,6 +758,296 @@
       color: var(--muted);
       line-height: 1;
       white-space: nowrap;
+    }
+
+    /* Character Card */
+    .char-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .char-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 13px;
+      padding: 8px 26px 8px 9px;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .char-item:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .char-item.active {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+      box-shadow: 0 0 0 1.5px rgba(255, 190, 77, 0.25);
+    }
+    .char-thumb-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .char-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .char-thumb-fallback {
+      display: none;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold-ink);
+    }
+    .char-thumb-wrap.no-img .char-thumb-fallback { display: block; }
+    .char-info { min-width: 0; flex: 1; }
+    .char-name {
+      font-weight: 800;
+      font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-lv {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .char-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 5px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .char-del.confirm {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+    .char-msg {
+      display: none;
+      margin-top: 9px;
+      font-size: 12px;
+      line-height: 1.5;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+    .char-msg.warn { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255, 122, 107, 0.3); }
+    .char-msg.ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(78, 224, 138, 0.3); }
+    .char-msg.info { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid rgba(255, 190, 77, 0.35); }
+
+    /* Boss Crystal Card */
+    .boss-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .boss-count-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .boss-total-text {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .boss-reset-btn {
+      border: 1px solid rgba(255, 190, 77, 0.45);
+      background: var(--surface);
+      color: var(--gold-ink);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .boss-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .boss-row {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+    .boss-row.checked {
+      background: var(--gold-bg);
+      border-color: rgba(217, 130, 24, 0.45);
+    }
+    .boss-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .boss-name {
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .boss-badge {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(148, 174, 255, 0.18);
+      color: var(--muted);
+      vertical-align: 1px;
+    }
+    .boss-share {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .boss-diffs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .boss-diff {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      min-height: 32px;
+    }
+    .boss-diff.active {
+      background: var(--gold-bg);
+      border-color: var(--gold);
+      color: var(--gold-ink);
+      font-weight: 800;
+      box-shadow: 0 0 0 1px var(--gold) inset;
+    }
+    .boss-diff.active::before { content: "✓ "; }
+    .boss-party-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .boss-party-select {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      min-height: 32px;
+    }
+    .boss-monthly-sep {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .boss-monthly-sep::before,
+    .boss-monthly-sep::after {
+      content: "";
+      height: 1px;
+      background: var(--line);
+      flex: 1;
+    }
+    .boss-save-area {
+      margin-top: 14px;
+      padding-top: 13px;
+      border-top: 1px dashed var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    .boss-warn {
+      display: none;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--red-bg);
+      border: 1px solid rgba(255, 122, 107, 0.3);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .boss-warn.show { display: block; }
+    .boss-nochar {
+      display: none;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--gold-bg);
+      border: 1px solid rgba(255, 190, 77, 0.35);
+      color: var(--gold-ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .footer-credit {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.9;
+      padding: 2px 0 4px;
+      line-height: 1.5;
     }
 
     /* Footer ask link */
@@ -807,6 +1099,51 @@
       </div>
     </div>
 
+    <!-- Character Card -->
+    <div class="card span-2" id="charCard">
+      <div class="card-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <span>내 캐릭터</span>
+        </h2>
+        <span id="charCountLabel" style="font-size:12px; color:var(--muted); font-weight:700;">0명</span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:stretch;">
+        <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
+        <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
+      </div>
+      <div id="charSearchMsg" class="char-msg"></div>
+      <div id="charList" class="char-list" style="margin-top:12px;"></div>
+      <div style="margin-top:10px; border-top:1px dashed var(--line); padding-top:6px;">
+        <button type="button" id="charManualToggle" aria-expanded="false" style="border:none; background:transparent; color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; padding:6px 0; font-family:inherit;">＋ API 키 없이 캐릭터 직접 추가 ▾</button>
+        <div id="charManualBox" style="display:none; margin-top:6px;">
+          <div class="row-2" style="gap:8px;">
+            <div>
+              <label for="mcName" class="sub-label" style="display:block;">닉네임 *</label>
+              <input type="text" id="mcName" maxlength="20" placeholder="예: 바싹" />
+            </div>
+            <div>
+              <label for="mcLv" class="sub-label" style="display:block;">레벨</label>
+              <input type="number" id="mcLv" inputmode="numeric" min="1" max="350" placeholder="예: 295" />
+            </div>
+          </div>
+          <div class="row-2" style="gap:8px; margin-top:8px;">
+            <div>
+              <label for="mcJob" class="sub-label" style="display:block;">직업</label>
+              <input type="text" id="mcJob" maxlength="24" placeholder="예: 호영" />
+            </div>
+            <div>
+              <label for="mcWorld" class="sub-label" style="display:block;">서버</label>
+              <input type="text" id="mcWorld" maxlength="20" placeholder="예: 스카니아" />
+            </div>
+          </div>
+          <button type="button" id="charManualAddBtn" class="cfg-btn" style="width:100%; margin-top:10px; text-align:center; background:var(--surface-2); padding:11px 14px; font-size:13.5px; font-weight:800;">직접 추가하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left Column: Hunting Form + Boss Crystals -->
+    <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <!-- Add Entry Form -->
     <div class="card">
       <div class="card-head">
@@ -1080,6 +1417,47 @@
       </div>
     </div>
 
+    <!-- Boss Crystal Card -->
+    <div class="card" id="bossCard">
+      <div class="card-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+          <span>주간 보스 결정석</span>
+        </h2>
+        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 선택 필요</span>
+      </div>
+
+      <div id="bossNoCharWarn" class="boss-nochar">
+        캐릭터를 먼저 등록해 주세요! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나, <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석 체크리스트를 바로 쓸 수 있어요.
+      </div>
+
+      <div id="bossBody" style="display:none;">
+        <div class="boss-summary-bar">
+          <div>
+            <div class="boss-count-badge" id="bossCountBadge">주간 0 / 12</div>
+            <div class="boss-total-text" id="bossTotalText">체크 0마리 · 총 0만</div>
+          </div>
+          <button type="button" id="bossResetBtn" class="boss-reset-btn">체크 초기화</button>
+        </div>
+
+        <div class="boss-list" id="bossList"></div>
+
+        <div class="boss-save-area">
+          <div class="field" style="margin-bottom:0;">
+            <label for="bossSellDate">판매 날짜</label>
+            <input type="date" id="bossSellDate" />
+          </div>
+          <div id="bossWarn" class="boss-warn"></div>
+          <button type="button" class="btn-primary" id="bossSaveBtn" style="display:flex; align-items:center; justify-content:center; gap:7px;">
+            <svg class="ico ico-btn" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+            <span>결정석 캘린더에 야무지게 기록!</span>
+          </button>
+          <div class="boss-note">체크한 보스는 캐릭터별 주간 기록으로 저장되고, 매주 목요일에 새 주차가 시작돼요. 보스 결정석 수익은 일일 사냥 메소 상한과는 따로 놀아서 캘린더에는 야무지게 합산됩니다!</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
     <!-- Right Column: History + Monthly Goal -->
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <div class="card">
@@ -1143,6 +1521,8 @@
       </div>
     </div>
     </div>
+
+    <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
 
   </div>
 
@@ -1230,6 +1610,12 @@
       return (meso || 0) + (frag || 0) * fp + (extra || 0);
     }
 
+    // Boss crystal entries carry their income in mesoMan; hunting entries use meso + frag * fragPrice
+    function entryNet(e) {
+      if (e && e.type === "boss") return Number(e.mesoMan) || 0;
+      return calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+    }
+
     function updatePreview() {
       const meso = Number(document.getElementById("inMeso").value) || 0;
       const frag = Number(document.getElementById("inFrag").value) || 0;
@@ -1260,7 +1646,39 @@
           : `<div class="empty">아직 기록이 없어요.<br>오늘 첫 재획 돌린 뒤에 바로 남겨보세요!</div>`;
       }
       return list.map(e => {
-        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        if (e.type === "boss") {
+          const net = Number(e.mesoMan) || 0;
+          const count = Number(e.bossCount) || 0;
+          const summaryTags = e.bossSummary
+            ? String(e.bossSummary).split(" · ").map(s => `<span class="tag">${escapeHtml(s)}</span>`).join("")
+            : "";
+          const isConfirmBoss = pendingDeleteId === e.id;
+          return `
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-place" style="display:flex; align-items:center; gap:6px;">
+                    <svg class="ico" style="width:14px; height:14px;" viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/><path d="M9 3l3 6 3-6"/></svg>
+                    <span>${escapeHtml(e.charName || "캐릭터")} · 보스 결정석 ${count}마리</span>
+                  </div>
+                  <div class="entry-date">${escapeHtml(e.date)} · 결정석 판매</div>
+                </div>
+                <div class="entry-net">
+                  <div class="entry-meso">${fmtMeso(net)}</div>
+                  <div class="entry-hourly">결정석 수익</div>
+                </div>
+              </div>
+              ${summaryTags ? `<div class="entry-tags">${summaryTags}</div>` : ""}
+              <div class="entry-foot">
+                <div class="entry-memo"></div>
+                <button type="button" class="del-btn ${isConfirmBoss ? "confirm" : ""}" data-del="${e.id}">
+                  ${isConfirmBoss ? "한 번 더 누르면 삭제" : "삭제"}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        const net = entryNet(e);
         const h = Number(e.hours) || 1;
         const hourly = net / h;
         const tags = [];
@@ -1302,23 +1720,28 @@
       let monthSum = 0;
       let monthHours = 0;
       let monthMesoMan = 0;
+      let monthBossMan = 0;
       let monthFragCount = 0;
       let monthFragMan = 0;
       for (const e of entries) {
         if (!e.date) continue;
-        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        const net = entryNet(e);
         const h = Number(e.hours) || 0;
         dailySum[e.date] = (dailySum[e.date] || 0) + net;
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
         if (e.date.startsWith(ym)) {
           monthSum += net;
           monthHours += h;
-          const m = Number(e.meso) || 0;
-          const f = Number(e.frag) || 0;
-          const fp = (e.fragPrice !== undefined && e.fragPrice !== null) ? Number(e.fragPrice) : getFragPrice();
-          monthMesoMan += m;
-          monthFragCount += f;
-          monthFragMan += f * fp;
+          if (e.type === "boss") {
+            monthBossMan += net;
+          } else {
+            const m = Number(e.meso) || 0;
+            const f = Number(e.frag) || 0;
+            const fp = (e.fragPrice !== undefined && e.fragPrice !== null) ? Number(e.fragPrice) : getFragPrice();
+            monthMesoMan += m;
+            monthFragCount += f;
+            monthFragMan += f * fp;
+          }
         }
       }
       const monthJae = Number((monthHours / 2).toFixed(1));
@@ -1338,7 +1761,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>이번 달 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>결정석 <b style="color:var(--gold);">${fmtMeso(monthBossMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -1368,7 +1791,7 @@
       }
       document.getElementById("calGrid").innerHTML = html;
       const selEntries = entries.filter(e => e.date === selectedDate);
-      const selNet = selEntries.reduce((acc, e) => acc + calcNet(e.meso, e.frag, e.extra, e.fragPrice), 0);
+      const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
       document.getElementById("selectedDateLabel").innerHTML = selEntries.length
         ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selJae > 0 ? ` (${selJae}재획)` : ""}`
@@ -1381,7 +1804,7 @@
       let totalHours = 0;
 
       for (const e of entries) {
-        const net = calcNet(e.meso, e.frag, e.extra, e.fragPrice);
+        const net = entryNet(e);
         totalNet += net;
         totalHours += Number(e.hours) || 0;
       }
@@ -2150,8 +2573,9 @@
     });
 
     function getDayMesoSavedMan(dateStr) {
+      // Boss crystal sales do NOT count toward the daily hunting meso cap
       return loadEntries()
-        .filter(e => e.date === dateStr)
+        .filter(e => e.date === dateStr && e.type !== "boss")
         .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
     }
 
@@ -2216,11 +2640,7 @@
       pendingDeleteId = null;
       updatePreview();
       render();
-      const toastEl = document.getElementById("saveToast");
-      if (toastEl) {
-        toastEl.classList.add("show");
-        setTimeout(() => toastEl.classList.remove("show"), 1800);
-      }
+      showToast("🪙 창고에 야무지게 저장됐어요!");
     });
 
     document.getElementById("tabCal").addEventListener("click", () => {
@@ -2367,6 +2787,575 @@
       }
       render();
     });
+
+    // ===== Toast =====
+    let toastTimer = null;
+    function showToast(msg, ms) {
+      const el = document.getElementById("saveToast");
+      if (!el) return;
+      el.textContent = msg || "🪙 창고에 야무지게 저장됐어요!";
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), ms || 2000);
+    }
+
+    // ===== Characters (NEXON Open API lookup + manual add) =====
+    const CHARS_KEY = "ml_chars";
+    const ACTIVE_CHAR_KEY = "ml_active_char";
+    const BOSS_STATE_PREFIX = "ml_boss_";
+
+    const BOSSES = [
+      { id: "baldrix", name: "발드릭스", diffs: [{ n: "익스트림", m: 960000 }, { n: "하드", m: 307800 }, { n: "노멀", m: 132000 }] },
+      { id: "limbo", name: "림보", diffs: [{ n: "익스트림", m: 750000 }, { n: "하드", m: 238500 }, { n: "노멀", m: 99500 }] },
+      { id: "upiter", name: "유피테르", diffs: [{ n: "하드", m: 538700 }, { n: "노멀", m: 156000 }] },
+      { id: "kaling", name: "카링", diffs: [{ n: "익스트림", m: 484500 }, { n: "하드", m: 156000 }, { n: "노멀", m: 59300 }, { n: "이지", m: 32000 }] },
+      { id: "firstadversary", name: "최초의 대적자", diffs: [{ n: "익스트림", m: 471200 }, { n: "하드", m: 139000 }, { n: "노멀", m: 53200 }, { n: "이지", m: 26100 }] },
+      { id: "kalos", name: "감시자 칼로스", diffs: [{ n: "익스트림", m: 410400 }, { n: "카오스", m: 123000 }, { n: "노멀", m: 47900 }, { n: "이지", m: 23800 }] },
+      { id: "belona", name: "벨로나", diffs: [{ n: "하드", m: 295000 }, { n: "노멀", m: 82400 }, { n: "이지", m: 39600 }] },
+      { id: "hyeongseong", name: "찬란한 흉성", diffs: [{ n: "하드", m: 267800 }, { n: "노멀", m: 57600 }] },
+      { id: "seren", name: "선택받은 세렌", diffs: [{ n: "익스트림", m: 184000 }, { n: "하드", m: 30200 }, { n: "노멀", m: 16700 }] },
+      { id: "wu", name: "스우", diffs: [{ n: "익스트림", m: 54500 }, { n: "하드", m: 4890 }, { n: "노멀", m: 835 }] },
+      { id: "jinhilla", name: "진 힐라", diffs: [{ n: "하드", m: 10000 }, { n: "노멀", m: 6760 }] },
+      { id: "dunkel", name: "듄켈", diffs: [{ n: "하드", m: 8960 }, { n: "노멀", m: 2370 }] },
+      { id: "will", name: "윌", diffs: [{ n: "하드", m: 7320 }, { n: "노멀", m: 2050 }, { n: "이지", m: 1610 }] },
+      { id: "slime", name: "가디언 엔젤 슬라임", diffs: [{ n: "카오스", m: 7130 }, { n: "노멀", m: 1270 }] },
+      { id: "dusk", name: "더스크", diffs: [{ n: "카오스", m: 6630 }, { n: "노멀", m: 2200 }] },
+      { id: "lucid", name: "루시드", diffs: [{ n: "하드", m: 5970 }, { n: "노멀", m: 1780 }, { n: "이지", m: 1490 }] },
+      { id: "damian", name: "데미안", diffs: [{ n: "하드", m: 4640 }, { n: "노멀", m: 875 }] },
+      { id: "papulatus", name: "파풀라투스", diffs: [{ n: "카오스", m: 655 }] },
+      { id: "vellum", name: "벨룸", diffs: [{ n: "카오스", m: 464 }] },
+      { id: "magnus", name: "매그너스", diffs: [{ n: "하드", m: 428 }] },
+      { id: "pierre", name: "피에르", diffs: [{ n: "카오스", m: 408 }] },
+      { id: "vonbon", name: "반반", diffs: [{ n: "카오스", m: 407 }] },
+      { id: "bloodyqueen", name: "블러디퀸", diffs: [{ n: "카오스", m: 407 }] },
+      { id: "zakum", name: "자쿰", diffs: [{ n: "카오스", m: 404 }] },
+      { id: "blackmage", name: "검은 마법사", monthly: true, diffs: [{ n: "익스트림", m: 568000 }, { n: "하드", m: 46500 }] }
+    ];
+
+    function loadChars() {
+      try {
+        const raw = localStorage.getItem(CHARS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(c => c && c.id && c.name) : [];
+      } catch (_) { return []; }
+    }
+
+    function saveChars(arr) {
+      localStorage.setItem(CHARS_KEY, JSON.stringify(arr));
+    }
+
+    function getActiveCharId() {
+      const chars = loadChars();
+      if (!chars.length) return null;
+      const id = localStorage.getItem(ACTIVE_CHAR_KEY);
+      return chars.some(c => c.id === id) ? id : chars[0].id;
+    }
+
+    function getActiveChar() {
+      const id = getActiveCharId();
+      return loadChars().find(c => c.id === id) || null;
+    }
+
+    function syncLevelFromChar(ch) {
+      const lvNum = Number(ch && ch.level);
+      if (!Number.isFinite(lvNum) || lvNum < 1 || lvNum > 350) return;
+      const lv = String(Math.floor(lvNum));
+      const lvInput = document.getElementById("inCharLv");
+      if (!lvInput) return;
+      lvInput.value = lv;
+      localStorage.setItem(CFG_CHAR_LV, lv);
+      document.querySelectorAll("#lvGridDrawer .chip").forEach(b => b.classList.toggle("active", b.dataset.clv === lv));
+      updateLimitUI();
+    }
+
+    function setActiveChar(id) {
+      if (!id) return;
+      localStorage.setItem(ACTIVE_CHAR_KEY, id);
+      const ch = loadChars().find(c => c.id === id);
+      if (ch) syncLevelFromChar(ch);
+      pendingCharDelId = null;
+      renderChars();
+      renderBoss();
+    }
+
+    function addOrUpdateChar(data) {
+      const chars = loadChars();
+      const name = String(data.name || "").trim();
+      if (!name) return null;
+      let ch = chars.find(c => c.name === name);
+      if (!ch) {
+        ch = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name };
+        chars.push(ch);
+      }
+      ch.name = name;
+      ["level", "job", "world", "image", "ocid"].forEach(k => {
+        const v = data[k];
+        if (v !== undefined && v !== null && v !== "") ch[k] = v;
+      });
+      ch.manual = !!data.manual;
+      saveChars(chars);
+      localStorage.setItem(ACTIVE_CHAR_KEY, ch.id);
+      pendingCharDelId = null;
+      syncLevelFromChar(ch);
+      renderChars();
+      renderBoss();
+      return ch;
+    }
+
+    function charImgSrc(image) {
+      if (!image) return "";
+      const marker = "/static/maplestory/character/";
+      const idx = image.indexOf(marker);
+      // Keep only the path part so the proxied URL stays short
+      const ref = idx >= 0 ? image.slice(idx + marker.length) : image;
+      const cleaned = ref.replace(/\?wmotion=W00$/, "");
+      return "api/maple?img=" + encodeURIComponent(cleaned);
+    }
+
+    let pendingCharDelId = null;
+
+    function charThumbHtml(ch) {
+      const initial = escapeHtml(String(ch.name || "?").slice(0, 1));
+      if (ch.image) {
+        return `<div class="char-thumb-wrap"><img class="char-thumb" src="${charImgSrc(ch.image)}" alt="${escapeHtml(ch.name)} 캐릭터 사진" onerror="this.style.display='none';this.parentElement.classList.add('no-img');"><span class="char-thumb-fallback">${initial}</span></div>`;
+      }
+      return `<div class="char-thumb-wrap no-img"><span class="char-thumb-fallback">${initial}</span></div>`;
+    }
+
+    function renderChars() {
+      const chars = loadChars();
+      const activeId = getActiveCharId();
+      const listEl = document.getElementById("charList");
+      document.getElementById("charCountLabel").textContent = `${chars.length}명`;
+      if (!chars.length) {
+        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
+        return;
+      }
+      listEl.innerHTML = chars.map(ch => {
+        const active = ch.id === activeId;
+        const isConfirm = pendingCharDelId === ch.id;
+        const lv = Number(ch.level) >= 1 ? `<span class="char-lv">Lv.${escapeHtml(String(ch.level))}</span>` : "";
+        const metaParts = [];
+        if (ch.world) metaParts.push(ch.world);
+        if (ch.job) metaParts.push(ch.job);
+        const meta = metaParts.length ? metaParts.join(" · ") : (ch.manual ? "직접 입력 캐릭터" : "");
+        return `
+          <div class="char-item ${active ? "active" : ""}" data-char-id="${escapeHtml(ch.id)}" role="button" tabindex="0" aria-pressed="${active}">
+            ${charThumbHtml(ch)}
+            <div class="char-info">
+              <div class="char-name">${escapeHtml(ch.name)} ${lv}</div>
+              <div class="char-meta">${escapeHtml(meta)}</div>
+            </div>
+            <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
+          </div>`;
+      }).join("");
+    }
+
+    document.getElementById("charList").addEventListener("click", e => {
+      const delBtn = e.target.closest("[data-delchar]");
+      if (delBtn) {
+        e.stopPropagation();
+        const id = delBtn.dataset.delchar;
+        if (pendingCharDelId === id) {
+          const chars = loadChars().filter(c => c.id !== id);
+          saveChars(chars);
+          localStorage.removeItem(BOSS_STATE_PREFIX + id);
+          if (localStorage.getItem(ACTIVE_CHAR_KEY) === id) {
+            localStorage.setItem(ACTIVE_CHAR_KEY, chars.length ? chars[0].id : "");
+          }
+          pendingCharDelId = null;
+          const next = getActiveChar();
+          if (next) syncLevelFromChar(next);
+          renderChars();
+          renderBoss();
+          showToast("🗑️ 캐릭터를 삭제했어요!");
+        } else {
+          pendingCharDelId = id;
+          renderChars();
+        }
+        return;
+      }
+      const item = e.target.closest("[data-char-id]");
+      if (!item) return;
+      if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
+      else { pendingCharDelId = null; renderChars(); }
+    });
+
+    document.getElementById("charList").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const item = e.target.closest("[data-char-id]");
+      if (!item || e.target.closest("[data-delchar]")) return;
+      e.preventDefault();
+      if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
+    });
+
+    function showCharMsg(html, kind) {
+      const el = document.getElementById("charSearchMsg");
+      if (!html) {
+        el.textContent = "";
+        el.className = "char-msg";
+        el.style.display = "none";
+        return;
+      }
+      el.className = "char-msg " + (kind || "warn");
+      el.innerHTML = html;
+      el.style.display = "block";
+    }
+
+    function openManualBox(prefillName) {
+      const box = document.getElementById("charManualBox");
+      box.style.display = "block";
+      document.getElementById("charManualToggle").setAttribute("aria-expanded", "true");
+      if (prefillName) document.getElementById("mcName").value = prefillName;
+      document.getElementById("mcName").focus();
+    }
+
+    async function searchCharacter() {
+      const input = document.getElementById("charSearchInput");
+      const btn = document.getElementById("charSearchBtn");
+      const name = input.value.trim();
+      if (!name) {
+        showCharMsg("캐릭터 닉네임을 입력해 주세요!", "warn");
+        input.focus();
+        return;
+      }
+      const oldLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "조회 중…";
+      showCharMsg("", "");
+      try {
+        const res = await fetch("api/maple?name=" + encodeURIComponent(name));
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data) {
+          showCharMsg(`⚠️ 캐릭터 조회에 실패했어요 (HTTP ${res.status}). 아래 <b>직접 추가</b>로도 보스 결정석은 바로 기록할 수 있어요!`, "warn");
+          return;
+        }
+        if (data.ok === false) {
+          if (data.error === "NEXON_API_KEY_NOT_SET") {
+            showCharMsg("🔑 아직 넥슨 오픈API 키(<b>NEXON_API_KEY</b>)가 설정되지 않았어요!<br>Vercel 프로젝트 환경변수에 키를 넣고 다시 배포하면 닉네임 자동 조회가 켜져요.<br>지금은 아래 <b>직접 추가</b>로 캐릭터를 넣어두면 보스 결정석 체크리스트를 바로 쓸 수 있어요!", "info");
+            openManualBox(name);
+          } else if (data.error === "CHARACTER_NOT_FOUND") {
+            showCharMsg(`🔍 <b>${escapeHtml(name)}</b> 닉네임의 캐릭터를 찾을 수 없어요. 닉네임을 다시 확인해 주세요!`, "warn");
+          } else if (data.error === "INVALID_API_KEY") {
+            showCharMsg("🔑 NEXON_API_KEY가 올바르지 않아요. Vercel 환경변수의 메이플스토리(개발 단계) API 키를 다시 확인해 주세요!", "warn");
+          } else if (data.error === "RATE_LIMITED") {
+            showCharMsg("⏳ 넥슨 API 호출 한도를 초과했어요. 잠시 후 다시 시도해 주세요!", "warn");
+          } else {
+            showCharMsg(`⚠️ 캐릭터를 불러오지 못했어요 (${escapeHtml(String(data.error || "UNKNOWN"))}). 아래에서 직접 추가할 수 있어요!`, "warn");
+          }
+          return;
+        }
+        const c = data.character || {};
+        if (!c.name) {
+          showCharMsg("⚠️ 캐릭터 정보를 받지 못했어요. 아래에서 직접 추가해 주세요.", "warn");
+          return;
+        }
+        addOrUpdateChar({
+          name: c.name,
+          level: c.level,
+          job: c.job,
+          world: c.world,
+          image: c.image || "",
+          ocid: c.ocid || "",
+          manual: false
+        });
+        input.value = "";
+        const lvText = c.level !== null && c.level !== undefined && c.level !== ""
+          ? ` <span style="font-family:'JetBrains Mono', monospace; font-weight:700;">Lv.${escapeHtml(String(c.level))}</span>`
+          : "";
+        const meta = [c.world, c.job].filter(Boolean).join(" · ");
+        showCharMsg(`✨ <b>${escapeHtml(c.name)}</b> 캐릭터를 불러왔어요!${lvText}${meta ? " · " + escapeHtml(meta) : ""}`, "ok");
+      } catch (err) {
+        showCharMsg("⚠️ 캐릭터 조회 서버에 연결하지 못했어요. (오프라인으로 열었거나 파일을 직접 연 경우)<br>아래 <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석을 바로 쓸 수 있어요!", "warn");
+        openManualBox(name);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+      }
+    }
+
+    document.getElementById("charSearchBtn").addEventListener("click", searchCharacter);
+    document.getElementById("charSearchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); searchCharacter(); }
+    });
+    document.getElementById("charManualToggle").addEventListener("click", () => {
+      const box = document.getElementById("charManualBox");
+      const open = box.style.display === "none";
+      box.style.display = open ? "block" : "none";
+      document.getElementById("charManualToggle").setAttribute("aria-expanded", String(open));
+      if (open) document.getElementById("mcName").focus();
+    });
+    document.getElementById("charManualAddBtn").addEventListener("click", () => {
+      const name = document.getElementById("mcName").value.trim();
+      if (!name) {
+        showCharMsg("캐릭터 닉네임을 입력해 주세요!", "warn");
+        document.getElementById("mcName").focus();
+        return;
+      }
+      const rawLv = document.getElementById("mcLv").value;
+      let lv = null;
+      if (rawLv !== "") {
+        const n = Number(rawLv);
+        if (Number.isFinite(n) && n >= 1 && n <= 350) lv = Math.floor(n);
+      }
+      const job = document.getElementById("mcJob").value.trim();
+      const world = document.getElementById("mcWorld").value.trim();
+      const ch = addOrUpdateChar({ name, level: lv, job, world, image: "", ocid: "", manual: true });
+      ["mcName", "mcLv", "mcJob", "mcWorld"].forEach(id => { document.getElementById(id).value = ""; });
+      document.getElementById("charManualBox").style.display = "none";
+      document.getElementById("charManualToggle").setAttribute("aria-expanded", "false");
+      if (ch) showCharMsg(`✨ <b>${escapeHtml(ch.name)}</b> 캐릭터를 추가하고 활성 캐릭터로 선택했어요!`, "ok");
+    });
+
+    // ===== Weekly Boss Crystal Checklist =====
+    let bossResetConfirm = false;
+    let bossWarnTimer = null;
+
+    // MapleStory weekly reset is Thursday 00:00 KST
+    function mapleWeekKey() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+      const day = kst.getUTCDay(); // 0 Sun ... 4 Thu
+      const sinceThu = (day - 4 + 7) % 7;
+      const th = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate() - sinceThu));
+      return th.toISOString().slice(0, 10);
+    }
+
+    function loadBossState(charId) {
+      const wk = mapleWeekKey();
+      if (!charId) return { week: wk, checks: {} };
+      let st = null;
+      try { st = JSON.parse(localStorage.getItem(BOSS_STATE_PREFIX + charId) || "null"); } catch (_) {}
+      if (!st || typeof st !== "object" || !st.checks || typeof st.checks !== "object" || st.week !== wk) {
+        return { week: wk, checks: {} };
+      }
+      return st;
+    }
+
+    function saveBossState(charId, st) {
+      if (!charId) return;
+      localStorage.setItem(BOSS_STATE_PREFIX + charId, JSON.stringify(st));
+    }
+
+    function bossById(id) {
+      return BOSSES.find(b => b.id === id) || null;
+    }
+
+    function getCheckedBosses(st) {
+      const out = [];
+      if (!st || !st.checks) return out;
+      BOSSES.forEach(b => {
+        const c = st.checks[b.id];
+        if (!c) return;
+        const di = Number(c.diff);
+        if (!(di >= 0 && di < b.diffs.length)) return;
+        const party = Math.min(6, Math.max(1, Math.floor(Number(c.party) || 1)));
+        const d = b.diffs[di];
+        out.push({ boss: b, diffIndex: di, diff: d, party, share: Math.floor(d.m / party) });
+      });
+      return out;
+    }
+
+    function showBossWarn(html) {
+      const el = document.getElementById("bossWarn");
+      el.innerHTML = html;
+      el.classList.add("show");
+      if (bossWarnTimer) clearTimeout(bossWarnTimer);
+      bossWarnTimer = setTimeout(() => el.classList.remove("show"), 4000);
+    }
+
+    function clearBossWarn() {
+      const el = document.getElementById("bossWarn");
+      if (el) el.classList.remove("show");
+      if (bossWarnTimer) clearTimeout(bossWarnTimer);
+    }
+
+    function renderBoss() {
+      const ch = getActiveChar();
+      const noCharEl = document.getElementById("bossNoCharWarn");
+      const bodyEl = document.getElementById("bossBody");
+      const labelEl = document.getElementById("bossCharLabel");
+      if (!ch) {
+        labelEl.textContent = "캐릭터 선택 필요";
+        noCharEl.style.display = "block";
+        bodyEl.style.display = "none";
+        return;
+      }
+      noCharEl.style.display = "none";
+      bodyEl.style.display = "block";
+      const lvText = Number(ch.level) >= 1 ? ` · Lv.${escapeHtml(String(ch.level))}` : "";
+      labelEl.innerHTML = `<span style="color:var(--gold);">${escapeHtml(ch.name)}</span>${lvText}`;
+
+      const st = loadBossState(ch.id);
+      const checked = getCheckedBosses(st);
+      const weeklyCount = checked.filter(x => !x.boss.monthly).length;
+      const total = checked.reduce((s, x) => s + x.share, 0);
+
+      const badgeEl = document.getElementById("bossCountBadge");
+      badgeEl.textContent = `주간 ${weeklyCount} / 12`;
+      badgeEl.style.color = weeklyCount >= 12 ? "var(--red)" : "";
+      document.getElementById("bossTotalText").textContent = `체크 ${checked.length}마리 · 총 ${fmtMeso(total)}`;
+
+      const dateEl = document.getElementById("bossSellDate");
+      if (!dateEl.value || dateEl.value > todayStr()) dateEl.value = todayStr();
+      dateEl.max = todayStr();
+
+      const map = {};
+      checked.forEach(x => { map[x.boss.id] = x; });
+
+      const rowHtml = (b) => {
+        const c = map[b.id];
+        const activeDiff = c ? c.diffIndex : -1;
+        const diffsHtml = b.diffs.map((d, i) =>
+          `<button type="button" class="boss-diff ${i === activeDiff ? "active" : ""}" data-bossdiff="${b.id}" data-diff="${i}">${escapeHtml(d.n)} ${fmtMeso(d.m)}</button>`
+        ).join("");
+        const partyHtml = c ? `
+          <div class="boss-party-line">
+            <span>파티 인원</span>
+            <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티 인원">
+              ${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n}인</option>`).join("")}
+            </select>
+            <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:var(--gold); font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
+          </div>` : "";
+        return `
+          <div class="boss-row ${c ? "checked" : ""}" data-bossrow="${b.id}">
+            <div class="boss-head">
+              <span class="boss-name">${escapeHtml(b.name)}${b.monthly ? `<span class="boss-badge">월간</span>` : ""}</span>
+              ${c ? `<span class="boss-share">✓ ${fmtMeso(c.share)}</span>` : ""}
+            </div>
+            <div class="boss-diffs">${diffsHtml}</div>
+            ${partyHtml}
+          </div>`;
+      };
+
+      const weeklyHtml = BOSSES.filter(b => !b.monthly).map(rowHtml).join("");
+      const monthlyHtml = BOSSES.filter(b => b.monthly).map(rowHtml).join("");
+      document.getElementById("bossList").innerHTML = weeklyHtml +
+        (monthlyHtml ? `<div class="boss-monthly-sep">월간 보스 · 주간 12마리 제한 제외</div>${monthlyHtml}` : "");
+    }
+
+    document.getElementById("bossList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-bossdiff]");
+      if (!btn) return;
+      const ch = getActiveChar();
+      if (!ch) return;
+      const bossId = btn.dataset.bossdiff;
+      const diffIndex = Number(btn.dataset.diff);
+      const boss = bossById(bossId);
+      if (!boss) return;
+      const st = loadBossState(ch.id);
+      const cur = st.checks[bossId];
+      if (cur && Number(cur.diff) === diffIndex) {
+        delete st.checks[bossId];
+        saveBossState(ch.id, st);
+        clearBossWarn();
+        renderBoss();
+        return;
+      }
+      if (!boss.monthly) {
+        const weeklyCount = getCheckedBosses(st).filter(x => !x.boss.monthly).length;
+        if (!cur && weeklyCount >= 12) {
+          showBossWarn("🔥 주간 보스는 캐릭터당 최대 <b>12마리</b>까지! 하나를 해제한 뒤 다시 체크해 주세요.");
+          showToast("🔥 주간 보스는 최대 12마리까지!", 2200);
+          return;
+        }
+      }
+      st.checks[bossId] = { diff: diffIndex, party: cur ? Math.min(6, Math.max(1, Number(cur.party) || 1)) : 1 };
+      saveBossState(ch.id, st);
+      clearBossWarn();
+      renderBoss();
+    });
+
+    document.getElementById("bossList").addEventListener("change", e => {
+      const sel = e.target.closest("[data-bossparty]");
+      if (!sel) return;
+      const ch = getActiveChar();
+      if (!ch) return;
+      const bossId = sel.dataset.bossparty;
+      const st = loadBossState(ch.id);
+      if (!st.checks[bossId]) return;
+      st.checks[bossId].party = Math.min(6, Math.max(1, Math.floor(Number(sel.value) || 1)));
+      saveBossState(ch.id, st);
+      renderBoss();
+    });
+
+    document.getElementById("bossResetBtn").addEventListener("click", () => {
+      const ch = getActiveChar();
+      if (!ch) return;
+      const btn = document.getElementById("bossResetBtn");
+      if (!bossResetConfirm) {
+        bossResetConfirm = true;
+        btn.textContent = "한 번 더 누르면 초기화";
+        setTimeout(() => {
+          bossResetConfirm = false;
+          const b = document.getElementById("bossResetBtn");
+          if (b) b.textContent = "체크 초기화";
+        }, 3000);
+        return;
+      }
+      bossResetConfirm = false;
+      btn.textContent = "체크 초기화";
+      saveBossState(ch.id, { week: mapleWeekKey(), checks: {} });
+      clearBossWarn();
+      renderBoss();
+      showToast("🧹 이번 주 보스 체크를 싹 비웠어요!");
+    });
+
+    document.getElementById("bossSellDate").addEventListener("change", e => {
+      const today = todayStr();
+      if (e.target.value > today) {
+        e.target.value = today;
+        showBossWarn("📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+      }
+    });
+
+    document.getElementById("bossSaveBtn").addEventListener("click", () => {
+      const ch = getActiveChar();
+      if (!ch) return;
+      const dateEl = document.getElementById("bossSellDate");
+      let date = dateEl.value || todayStr();
+      if (date > todayStr()) {
+        dateEl.value = todayStr();
+        showBossWarn("📅 미래 날짜는 판매 날짜로 고를 수 없어요! 오늘로 돌아왔어요.");
+        return;
+      }
+      const st = loadBossState(ch.id);
+      const checked = getCheckedBosses(st);
+      if (!checked.length) {
+        showBossWarn("🧐 결정석을 판매할 보스를 먼저 체크해 주세요!");
+        return;
+      }
+      const total = checked.reduce((s, x) => s + x.share, 0);
+      const bossSummary = checked.map(x => `${x.boss.name} ${x.diff.n}(${x.party}인)`).join(" · ");
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const entry = {
+        id,
+        type: "boss",
+        date,
+        charId: ch.id,
+        charName: ch.name,
+        bossCount: checked.length,
+        mesoMan: total,
+        bossSummary,
+        bosses: checked.map(x => ({ id: x.boss.id, name: x.boss.name, diff: x.diff.n, party: x.party, price: x.diff.m, share: x.share })),
+        createdAt: Date.now()
+      };
+      localStorage.setItem(PREFIX + id, JSON.stringify(entry));
+      clearBossWarn();
+      viewMode = "cal";
+      selectedDate = date;
+      const parts = date.split("-");
+      if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
+      pendingDeleteId = null;
+      dateEl.value = todayStr();
+      render();
+      showToast("💎 결정석 수익이 캘린더에 야무지게 기록됐어요!");
+    });
+
+    // Init characters & boss checklist
+    renderChars();
+    renderBoss();
 
     updatePreview();
     render();
