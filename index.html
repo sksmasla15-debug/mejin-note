@@ -7962,7 +7962,9 @@
 
     // Region mob & meso rate calculator
     function calcExpectedMesoMan() {
-      const hours = Number(document.getElementById("inHours").value) || 0;
+      const rawHours = Number(document.getElementById("inHours").value) || 0;
+      // 메소를 아직 입력하지 않아 사냥 시간이 비어 있으면 기본 1재획(2시간) 기준으로 보여 준다
+      const hours = rawHours > 0 ? rawHours : 2;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
       const basePerMob = selectedMobLv * 7.5;
@@ -7985,7 +7987,7 @@
       const expectedMan = calcExpectedMesoMan();
       const minPerMob = Math.round(selectedMobLv * 6);
       const maxPerMob = Math.round(selectedMobLv * 9);
-      document.getElementById("expectedHoursLabel").textContent = fmtDurationWithJae(0, curMins);
+      document.getElementById("expectedHoursLabel").textContent = curMins > 0 ? fmtDurationWithJae(0, curMins) : "2시간 (1재획)";
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
       document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 메소를 계산해 봐요!`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
