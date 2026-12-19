@@ -5053,62 +5053,391 @@
       border-radius: 1px;
     }
 
-    /* ① 사냥터 선택 드롭다운: 지역 심볼 도트 + 금테 <select> */
+    /* ① 사냥터 선택: 지역 심볼 박스 + 2×5 심볼 타일 팝오버(지역 테마 컬러 동기화) */
     .region-select-wrap {
       position: relative;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .region-select-btn {
       display: flex;
       align-items: center;
       gap: 10px;
       width: 100%;
       min-height: 52px;
-      margin-bottom: 10px;
-      padding: 0 38px 0 12px;
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(255, 190, 77, 0.16), var(--surface-2));
-      box-shadow: 0 2px 10px rgba(255, 190, 77, 0.10);
-      cursor: pointer;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .region-select-wrap:focus-within {
-      box-shadow: 0 0 0 3px rgba(255, 190, 77, 0.24), 0 2px 10px rgba(255, 190, 77, 0.12);
-    }
-    .region-select-icon {
-      --w: 26px;
-      --h: 26px;
-      flex: none;
-      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
-    }
-    .region-select-wrap select {
-      flex: 1 1 auto;
-      min-width: 0;
-      width: 100%;
       margin: 0;
-      padding: 12px 0;
-      border: 0;
-      background: transparent;
+      padding: 0 38px 0 12px;
+      border: 1.5px solid var(--rc, var(--gold));
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--rc-soft, rgba(255, 190, 77, 0.16)), var(--surface-2));
+      box-shadow: 0 2px 12px var(--rc-glow, rgba(255, 190, 77, 0.12));
       color: var(--ink);
       font-family: inherit;
       font-size: 16px;
       font-weight: 800;
       line-height: 1.3;
       letter-spacing: -0.2px;
+      text-align: left;
       cursor: pointer;
-      outline: none;
       -webkit-appearance: none;
       appearance: none;
-      text-overflow: ellipsis;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
     }
-    .region-select-wrap select::-ms-expand { display: none; }
+    .region-select-btn:focus-visible,
+    .region-select-wrap.open .region-select-btn {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--rc-glow, rgba(255, 190, 77, 0.28)), 0 2px 14px var(--rc-glow, rgba(255, 190, 77, 0.16));
+    }
+    .region-select-btn:active { transform: scale(0.992); }
+    .region-select-icon {
+      --w: 26px;
+      --h: 26px;
+      flex: none;
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+    }
+    .region-select-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .region-select-arrow {
       position: absolute;
       right: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--gold);
+      color: var(--rc, var(--gold));
       font-size: 13px;
       line-height: 1;
       pointer-events: none;
+      transition: transform 0.2s ease, color 0.25s ease;
+    }
+    .region-select-wrap.open .region-select-arrow {
+      transform: translateY(-50%) rotate(180deg);
+    }
+    /* 기존 <select>는 값 동기화용으로 DOM에 숨겨 둔다 */
+    .region-select-wrap select#placeSelect {
+      position: absolute;
+      left: 12px;
+      bottom: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+      clip-path: inset(50%);
+    }
+
+    /* 지역별 테마 컬러: 닫힌 박스 테두리·글로우와 선택 타일에 반영 */
+    .rc-cer { --rc: #f59e0b; --rc-soft: rgba(245, 158, 11, 0.20); --rc-glow: rgba(245, 158, 11, 0.34); }
+    .rc-arc { --rc: #38bdf8; --rc-soft: rgba(56, 189, 248, 0.20); --rc-glow: rgba(56, 189, 248, 0.34); }
+    .rc-odi { --rc: #2dd4bf; --rc-soft: rgba(45, 212, 191, 0.20); --rc-glow: rgba(45, 212, 191, 0.34); }
+    .rc-sha { --rc: #f472b6; --rc-soft: rgba(244, 114, 182, 0.20); --rc-glow: rgba(244, 114, 182, 0.34); }
+    .rc-art { --rc: #fb7185; --rc-soft: rgba(251, 113, 133, 0.20); --rc-glow: rgba(251, 113, 133, 0.34); }
+    .rc-car { --rc: #34d399; --rc-soft: rgba(52, 211, 153, 0.20); --rc-glow: rgba(52, 211, 153, 0.34); }
+    .rc-tal { --rc: #a78bfa; --rc-soft: rgba(167, 139, 250, 0.20); --rc-glow: rgba(167, 139, 250, 0.34); }
+    .rc-gea { --rc: #facc15; --rc-soft: rgba(250, 204, 21, 0.20); --rc-glow: rgba(250, 204, 21, 0.34); }
+    .rc-ult { --rc: #60a5fa; --rc-soft: rgba(96, 165, 250, 0.20); --rc-glow: rgba(96, 165, 250, 0.34); }
+    .rc-ant { --rc: #94a3b8; --rc-soft: rgba(148, 163, 184, 0.20); --rc-glow: rgba(148, 163, 184, 0.34); }
+    :root[data-theme="light"] .rc-cer { --rc: #d97706; --rc-soft: rgba(245, 158, 11, 0.18); --rc-glow: rgba(217, 119, 6, 0.26); }
+    :root[data-theme="light"] .rc-arc { --rc: #0284c7; --rc-soft: rgba(56, 189, 248, 0.18); --rc-glow: rgba(2, 132, 199, 0.24); }
+    :root[data-theme="light"] .rc-odi { --rc: #0d9488; --rc-soft: rgba(45, 212, 191, 0.18); --rc-glow: rgba(13, 148, 136, 0.24); }
+    :root[data-theme="light"] .rc-sha { --rc: #db2777; --rc-soft: rgba(244, 114, 182, 0.18); --rc-glow: rgba(219, 39, 119, 0.24); }
+    :root[data-theme="light"] .rc-art { --rc: #e11d48; --rc-soft: rgba(251, 113, 133, 0.18); --rc-glow: rgba(225, 29, 72, 0.24); }
+    :root[data-theme="light"] .rc-car { --rc: #059669; --rc-soft: rgba(52, 211, 153, 0.18); --rc-glow: rgba(5, 150, 105, 0.24); }
+    :root[data-theme="light"] .rc-tal { --rc: #7c3aed; --rc-soft: rgba(167, 139, 250, 0.18); --rc-glow: rgba(124, 58, 237, 0.24); }
+    :root[data-theme="light"] .rc-gea { --rc: #ca8a04; --rc-soft: rgba(250, 204, 21, 0.20); --rc-glow: rgba(202, 138, 4, 0.26); }
+    :root[data-theme="light"] .rc-ult { --rc: #2563eb; --rc-soft: rgba(96, 165, 250, 0.18); --rc-glow: rgba(37, 99, 235, 0.24); }
+    :root[data-theme="light"] .rc-ant { --rc: #475569; --rc-soft: rgba(148, 163, 184, 0.20); --rc-glow: rgba(71, 85, 105, 0.24); }
+
+    /* 2×5 심볼 타일 팝오버 (스크롤 없이 10개 지역이 한눈에) */
+    .region-select-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 60;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 7px;
+      border: 1.5px solid var(--rc, var(--gold));
+      border-radius: 14px;
+      background: linear-gradient(180deg, #1c2446 0%, #10162c 100%);
+      box-shadow: 0 16px 36px rgba(2, 5, 16, 0.72), 0 0 24px -10px var(--rc-glow, rgba(255, 190, 77, 0.34)), inset 0 1px 0 rgba(255, 236, 180, 0.12);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px) scaleY(0.97);
+      transform-origin: top center;
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(.2, .8, .2, 1), visibility 0s linear 0.18s, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .region-select-wrap.open .region-select-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scaleY(1);
+      transition: opacity 0.16s ease, transform 0.18s cubic-bezier(.2, .8, .2, 1), visibility 0s, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    #huntCard.dropdown-open { z-index: 20; }
+    .region-select-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      min-height: 58px;
+      margin: 0;
+      padding: 7px 8px;
+      border: 1px solid rgba(148, 174, 255, 0.16);
+      border-radius: 11px;
+      background: linear-gradient(160deg, var(--rc-soft, rgba(255, 190, 77, 0.16)), rgba(13, 18, 38, 0.55) 74%);
+      color: #e9eeff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+      text-align: left;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .region-opt-ico-wrap {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .region-opt-icon {
+      --w: 30px;
+      --h: 30px;
+      flex: none;
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+    }
+    .region-opt-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .region-opt-name {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .region-opt-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .region-opt-lv {
+      flex: none;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #9fadd8;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .region-opt-rec {
+      display: none;
+      align-items: center;
+      flex: none;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #fff0b8 0%, #ffbe4d 55%, #e09a24 100%);
+      color: #3a2400;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      box-shadow: 0 0 8px rgba(255, 190, 77, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      animation: recGlow 1.8s ease-in-out infinite;
+    }
+    .region-select-option.recommended .region-opt-rec { display: inline-flex; }
+    @keyframes recGlow {
+      0%, 100% { box-shadow: 0 0 6px rgba(255, 190, 77, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+      50% { box-shadow: 0 0 14px rgba(255, 190, 77, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+    }
+    .region-opt-check {
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      display: grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(160deg, #fff0b8 0%, #ffbe4d 60%, #e09a24 100%);
+      color: #2a1a02;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 0 0 1.5px rgba(13, 17, 29, 0.85);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.18s ease, transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .region-select-option:hover {
+        border-color: var(--rc, var(--gold));
+        box-shadow: 0 0 10px -2px var(--rc-glow, rgba(255, 190, 77, 0.34)), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+    }
+    .region-select-option.kbd {
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    }
+    .region-select-option.active {
+      border-color: var(--rc, var(--gold));
+      background: linear-gradient(160deg, var(--rc-soft, rgba(255, 190, 77, 0.2)), rgba(13, 18, 38, 0.72) 74%);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px var(--rc, var(--gold)), 0 0 16px -2px var(--rc-glow, rgba(255, 190, 77, 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .region-select-option.active .region-opt-lv { color: #ffffff; }
+    .region-select-option.active .region-opt-check { opacity: 1; transform: scale(1); }
+    .region-select-option.active.kbd { box-shadow: 0 0 0 1px var(--rc, var(--gold)), 0 0 0 3px var(--rc-glow, rgba(255, 190, 77, 0.4)); }
+    .region-select-option:focus-visible { outline: none; }
+    /* 라이트 모드: 밝은 카드 위에서도 또렷한 타일 팝오버 */
+    :root[data-theme="light"] .region-select-menu {
+      background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
+      box-shadow: 0 16px 34px rgba(30, 42, 86, 0.22), 0 0 20px -10px var(--rc-glow, rgba(217, 130, 24, 0.26)), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    :root[data-theme="light"] .region-select-option {
+      color: #1b2340;
+      background: linear-gradient(160deg, var(--rc-soft, rgba(217, 130, 24, 0.12)), rgba(255, 255, 255, 0.92) 74%);
+      border-color: rgba(120, 140, 210, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    :root[data-theme="light"] .region-opt-lv { color: #5b6688; }
+    :root[data-theme="light"] .region-select-option:hover {
+      border-color: var(--rc, var(--gold));
+      box-shadow: 0 0 10px -2px var(--rc-glow, rgba(217, 130, 24, 0.26));
+    }
+    :root[data-theme="light"] .region-select-option.kbd {
+      border-color: rgba(90, 110, 180, 0.55);
+      box-shadow: 0 0 0 2px rgba(90, 110, 180, 0.16);
+    }
+    :root[data-theme="light"] .region-select-option.active {
+      border-color: var(--rc, var(--gold));
+      background: linear-gradient(160deg, var(--rc-soft, rgba(217, 130, 24, 0.16)), rgba(255, 255, 255, 0.98) 74%);
+      color: #111730;
+      box-shadow: 0 0 0 1px var(--rc, var(--gold)), 0 0 14px -2px var(--rc-glow, rgba(217, 130, 24, 0.3)), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    :root[data-theme="light"] .region-select-option.active .region-opt-lv { color: #111730; }
+    :root[data-theme="light"] .region-select-option.active.kbd {
+      box-shadow: 0 0 0 1px var(--rc, var(--gold)), 0 0 0 3px var(--rc-glow, rgba(217, 130, 24, 0.26));
+    }
+    :root[data-theme="light"] .region-opt-check { box-shadow: 0 0 0 1.5px #ffffff; }
+    @media (prefers-reduced-motion: reduce) {
+      .region-select-btn, .region-select-arrow, .region-select-menu, .region-select-option { transition: none; }
+      .region-opt-rec { animation: none; }
+    }
+
+    /* 계산기 접이식 머리줄: 금테 + 호버 글로우 + 금빛 [메획 설정 ▾]/[닫기 ▴] 알약 */
+    #mobCalcCard {
+      border: 1px solid rgba(255, 190, 77, 0.40);
+      background: linear-gradient(180deg, rgba(255, 190, 77, 0.07), var(--surface-2) 70%);
+      box-shadow: 0 2px 12px rgba(255, 190, 77, 0.08);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #mobCalcCard:hover {
+      border-color: rgba(255, 190, 77, 0.70);
+      box-shadow: 0 0 0 2px rgba(255, 190, 77, 0.14), 0 6px 18px rgba(255, 190, 77, 0.14);
+    }
+    #mobCalcCard.open {
+      border-color: rgba(255, 190, 77, 0.78);
+      box-shadow: 0 0 0 2px rgba(255, 190, 77, 0.12), 0 4px 16px rgba(255, 190, 77, 0.10);
+    }
+    #mobCalcCard .sub-toggle {
+      padding: 12px 12px 12px 14px;
+      border-radius: 13px;
+      transition: background-color 0.18s ease;
+    }
+    #mobCalcToggle:hover { background: rgba(255, 190, 77, 0.09); }
+    #mobCalcToggle:active { background: rgba(255, 190, 77, 0.14); }
+    #mobCalcToggle:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px rgba(255, 190, 77, 0.65);
+    }
+    #mobCalcCard .sub-toggle-right { flex-wrap: wrap; justify-content: flex-end; gap: 5px 8px; }
+    #mobCalcSummary { white-space: nowrap; }
+    .calc-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 190, 77, 0.55);
+      border-radius: 999px;
+      background: linear-gradient(160deg, rgba(255, 190, 77, 0.26), rgba(255, 190, 77, 0.10));
+      color: var(--gold-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.20);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+    .calc-pill-open { display: none; }
+    .sub-card.open .calc-pill-closed { display: none; }
+    .sub-card.open .calc-pill-open { display: inline; }
+    #mobCalcToggle:hover .calc-pill,
+    #mobCalcToggle:focus-visible .calc-pill {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(255, 190, 77, 0.20), inset 0 1px 0 rgba(255, 240, 190, 0.28);
+    }
+    #mobCalcToggle:active .calc-pill { transform: scale(0.94); }
+    :root[data-theme="light"] #mobCalcCard {
+      border-color: rgba(217, 130, 24, 0.40);
+      background: linear-gradient(180deg, rgba(255, 240, 214, 0.72), var(--surface-2) 70%);
+      box-shadow: 0 2px 10px rgba(217, 130, 24, 0.10);
+    }
+    :root[data-theme="light"] #mobCalcCard:hover {
+      border-color: rgba(217, 130, 24, 0.75);
+      box-shadow: 0 0 0 2px rgba(217, 130, 24, 0.12), 0 6px 18px rgba(217, 130, 24, 0.14);
+    }
+    :root[data-theme="light"] #mobCalcCard.open {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(217, 130, 24, 0.12), 0 4px 16px rgba(217, 130, 24, 0.10);
+    }
+    :root[data-theme="light"] #mobCalcToggle:hover { background: rgba(217, 130, 24, 0.07); }
+    :root[data-theme="light"] #mobCalcToggle:active { background: rgba(217, 130, 24, 0.12); }
+    :root[data-theme="light"] #mobCalcToggle:focus-visible { box-shadow: inset 0 0 0 2px rgba(217, 130, 24, 0.6); }
+    :root[data-theme="light"] .calc-pill {
+      border-color: rgba(217, 130, 24, 0.55);
+      background: linear-gradient(160deg, #fff3dc 0%, #ffe4b8 100%);
+      color: #7a4300;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    :root[data-theme="light"] #mobCalcToggle:hover .calc-pill,
+    :root[data-theme="light"] #mobCalcToggle:focus-visible .calc-pill {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(217, 130, 24, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mobCalcCard, .calc-pill, #mobCalcCard .sub-toggle { transition: none; }
     }
     .hunt-zone-1 .sub-card { margin-bottom: 0; }
 
@@ -5177,9 +5506,15 @@
     .today-cap-note[hidden] { display: none; }
 
     @media (max-width: 400px) {
-      .region-select-wrap { min-height: 48px; padding: 0 34px 0 10px; gap: 8px; margin-bottom: 9px; }
-      .region-select-wrap select { font-size: 15px; padding: 11px 0; }
+      .region-select-wrap { margin-bottom: 9px; }
+      .region-select-btn { min-height: 48px; padding: 0 34px 0 10px; gap: 8px; font-size: 15px; }
       .region-select-icon { --w: 24px; --h: 24px; }
+      .region-select-menu { gap: 5px; padding: 6px; }
+      .region-select-option { min-height: 54px; padding: 6px 6px; gap: 6px; }
+      .region-opt-icon { --w: 26px; --h: 26px; }
+      .region-opt-name { font-size: 12px; letter-spacing: -0.35px; }
+      .region-opt-lv { font-size: 10px; }
+      .region-opt-rec { font-size: 9px; padding: 1px 4px; }
       .hunt-zone-label { font-size: 13px; gap: 6px; }
       .hz-num { width: 20px; height: 20px; font-size: 12.5px; }
       .hunt-zone-label-row > span:first-child { gap: 6px; }
@@ -5192,9 +5527,11 @@
       .quick-record-grid .full-meso-btn .fm-sub,
       .quick-record-grid .quick-repeat-btn .qr-sub { font-size: 10px; letter-spacing: -0.25px; }
       /* 좁은 폰: 계산기 머리줄 제목이 글자 하나씩 세로로 꺾이지 않게 요약을 아랫줄 오른쪽으로 내린다 */
-      #mobCalcCard .sub-toggle { flex-wrap: wrap; gap: 4px 8px; padding: 11px 12px; }
+      #mobCalcCard .sub-toggle { flex-wrap: wrap; gap: 5px 8px; padding: 10px 11px; }
       #mobCalcCard .sub-toggle > span:first-child { flex: 1 1 auto; min-width: 0; }
-      #mobCalcCard .sub-toggle-right { margin-left: auto; }
+      #mobCalcCard .sub-toggle-right { margin-left: auto; gap: 4px 6px; }
+      #mobCalcSummary { font-size: 11.5px; }
+      .calc-pill { font-size: 11px; padding: 3px 8px; }
     }
     @media (max-width: 339px) {
       .quick-record-grid { grid-template-columns: 1fr; }
@@ -5794,9 +6131,13 @@
       <!-- ① 사냥터 & 예상 수익 -->
       <div class="hunt-zone hunt-zone-1">
         <div class="hunt-zone-label"><span class="hz-num">1</span><span>사냥터 &amp; 예상 수익</span></div>
-        <div class="region-select-wrap">
-          <span class="sprite sp-sym-gea region-select-icon" id="placeRegionIcon" aria-hidden="true"></span>
-          <select id="placeSelect" aria-label="사냥터 선택 (레벨순)">
+        <div class="region-select-wrap rc-gea" id="regionSelectWrap">
+          <button type="button" class="region-select-btn" id="placeSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="placeSelectMenu" aria-label="사냥터 선택 (레벨순)">
+            <span class="sprite sp-sym-gea region-select-icon" id="placeRegionIcon" aria-hidden="true"></span>
+            <span class="region-select-label" id="placeSelectLabel">기어드락 (295)</span>
+            <span class="region-select-arrow" aria-hidden="true">▼</span>
+          </button>
+          <select id="placeSelect" aria-label="사냥터 선택 (레벨순)" tabindex="-1" aria-hidden="true">
             <option value="세르니움">세르니움 (260)</option>
             <option value="호텔 아르크스">호텔 아르크스 (265)</option>
             <option value="오디움">오디움 (270)</option>
@@ -5808,22 +6149,63 @@
             <option value="울티마 폴리스">울티마 폴리스 (300)</option>
             <option value="안타카">안타카 (305)</option>
           </select>
-          <span class="region-select-arrow" aria-hidden="true">▼</span>
+          <div class="region-select-menu" id="placeSelectMenu" role="listbox" aria-label="사냥터 목록">
+            <button type="button" class="region-select-option rc-cer" role="option" id="placeOpt-0" data-place="세르니움" data-lv="260" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-cer region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">세르니움</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.260</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-arc" role="option" id="placeOpt-1" data-place="호텔 아르크스" data-lv="265" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-arc region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">호텔 아르크스</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.265</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-odi" role="option" id="placeOpt-2" data-place="오디움" data-lv="270" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-odi region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">오디움</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.270</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-sha" role="option" id="placeOpt-3" data-place="도원경" data-lv="275" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-sha region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">도원경</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.275</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-art" role="option" id="placeOpt-4" data-place="아르테리아" data-lv="280" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-art region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">아르테리아</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.280</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-car" role="option" id="placeOpt-5" data-place="카르시온" data-lv="285" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-car region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">카르시온</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.285</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-tal" role="option" id="placeOpt-6" data-place="탈라하트" data-lv="290" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-tal region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">탈라하트</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.290</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-gea active" role="option" id="placeOpt-7" data-place="기어드락" data-lv="295" aria-selected="true" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-gea region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">기어드락</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.295</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-ult" role="option" id="placeOpt-8" data-place="울티마 폴리스" data-lv="300" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-ult region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">울티마 폴리스</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.300</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+            <button type="button" class="region-select-option rc-ant" role="option" id="placeOpt-9" data-place="안타카" data-lv="305" aria-selected="false" tabindex="-1">
+              <span class="region-opt-ico-wrap"><span class="sprite sp-sym-ant region-opt-icon" aria-hidden="true"></span><span class="region-opt-check" aria-hidden="true">✓</span></span>
+              <span class="region-opt-text"><span class="region-opt-name">안타카</span><span class="region-opt-meta"><span class="region-opt-lv">Lv.305</span><span class="region-opt-rec" aria-hidden="true">추천!</span></span></span>
+            </button>
+          </div>
         </div>
 
       <!-- Region Monster & Meso Drop Calculator (Collapsible) -->
       <div class="sub-card" id="mobCalcCard">
-        <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false">
-          <span style="display:flex; align-items:center; gap:7px;">
+        <button type="button" class="sub-toggle" id="mobCalcToggle" aria-expanded="false" aria-controls="mobCalcBody">
+          <span style="display:flex; align-items:center; gap:7px; min-width:0;">
             <span class="sprite sp-sym-gea" id="mobCalcRegionIcon" style="--w:22px; --h:22px; flex:none;" aria-hidden="true"></span>
             <span id="mobCalcTitle">여기서 메소 얼마나 벌릴까?</span>
           </span>
           <span class="sub-toggle-right">
             <span id="mobCalcSummary">예상 0만</span>
-            <span class="arrow">▾</span>
+            <span class="calc-pill" aria-hidden="true"><span class="calc-pill-closed">메획 설정 ▾</span><span class="calc-pill-open">닫기 ▴</span></span>
           </span>
         </button>
-        <div class="sub-body">
+        <div class="sub-body" id="mobCalcBody">
           <div class="sub-sec" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
             <span class="sub-label" style="margin-bottom:0;">등장 몬스터</span>
             <span style="display:flex; align-items:center; gap:5px;">
@@ -7171,19 +7553,188 @@
 
     const placeSelectEl = document.getElementById("placeSelect");
     const placeRegionIconEl = document.getElementById("placeRegionIcon");
+    const regionSelectWrapEl = document.getElementById("regionSelectWrap");
+    const placeSelectBtnEl = document.getElementById("placeSelectBtn");
+    const placeSelectLabelEl = document.getElementById("placeSelectLabel");
+    const placeSelectMenuEl = document.getElementById("placeSelectMenu");
+    const placeSelectOptionEls = placeSelectMenuEl ? Array.from(placeSelectMenuEl.querySelectorAll(".region-select-option")) : [];
+    const REGION_ACCENT_CLASSES = ["rc-cer", "rc-arc", "rc-odi", "rc-sha", "rc-art", "rc-car", "rc-tal", "rc-gea", "rc-ult", "rc-ant"];
+    let regionMenuOpen = false;
+    let regionMenuKbdIdx = -1;
+    let regionMenuKeyHandledAt = 0;
 
-    // 사냥터 선택: <select>·지역 심볼 아이콘·계산기(#mobCalcRegionIcon)·풀메제 버튼을 한 번에 동기화
+    // 숨겨 둔 <select>의 option 텍스트("기어드락 (295)")를 닫힌 박스 라벨로 그대로 쓴다
+    function getRegionOptionLabel(name) {
+      if (placeSelectEl) {
+        for (let i = 0; i < placeSelectEl.options.length; i++) {
+          if (placeSelectEl.options[i].value === name) return placeSelectEl.options[i].textContent;
+        }
+      }
+      return name;
+    }
+
+    // 선택 지역에 맞춰 닫힌 박스 테두리·글로우 색(rc-*)과 타일 하이라이트·체크를 동기화
+    function syncRegionMenuSelection(name) {
+      if (placeSelectLabelEl) placeSelectLabelEl.textContent = getRegionOptionLabel(name);
+      if (regionSelectWrapEl) {
+        REGION_ACCENT_CLASSES.forEach(cls => regionSelectWrapEl.classList.remove(cls));
+        const activeOpt = placeSelectOptionEls.find(opt => opt.dataset.place === name);
+        const accentCls = activeOpt ? REGION_ACCENT_CLASSES.find(cls => activeOpt.classList.contains(cls)) : "";
+        regionSelectWrapEl.classList.add(accentCls || "rc-gea");
+      }
+      placeSelectOptionEls.forEach(opt => {
+        const on = opt.dataset.place === name;
+        opt.classList.toggle("active", on);
+        opt.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+
+    // 캐릭터 레벨(활성 → 대표 → 등록 순)에 딱 맞는 '추천!' 배지: 레벨 이하 지역 중 가장 높은 곳
+    function updateRegionRecommendBadge() {
+      let charLv = 295;
+      try { if (typeof getLimitCharLv === "function") charLv = getLimitCharLv(); } catch (_) {}
+      let recPlace = null;
+      let recLv = -1;
+      placeSelectOptionEls.forEach(opt => {
+        const lv = Number(opt.dataset.lv) || 0;
+        if (lv > 0 && charLv >= lv && lv > recLv) { recLv = lv; recPlace = opt.dataset.place; }
+      });
+      placeSelectOptionEls.forEach(opt => {
+        const on = !!recPlace && opt.dataset.place === recPlace;
+        opt.classList.toggle("recommended", on);
+        if (on) opt.title = `Lv.${charLv} 캐릭터에게 딱 맞는 추천 사냥터!`;
+        else opt.removeAttribute("title");
+      });
+    }
+
+    function setRegionMenuKbd(idx, shouldScroll) {
+      if (!placeSelectOptionEls.length) return;
+      const total = placeSelectOptionEls.length;
+      const next = ((idx % total) + total) % total;
+      regionMenuKbdIdx = next;
+      placeSelectOptionEls.forEach((opt, i) => opt.classList.toggle("kbd", i === next));
+      const cur = placeSelectOptionEls[next];
+      if (!cur) return;
+      if (shouldScroll !== false && placeSelectMenuEl) {
+        const top = cur.offsetTop;
+        const bottom = top + cur.offsetHeight;
+        if (top < placeSelectMenuEl.scrollTop) placeSelectMenuEl.scrollTop = Math.max(0, top - 6);
+        else if (bottom > placeSelectMenuEl.scrollTop + placeSelectMenuEl.clientHeight) placeSelectMenuEl.scrollTop = bottom - placeSelectMenuEl.clientHeight + 6;
+      }
+      if (placeSelectBtnEl) placeSelectBtnEl.setAttribute("aria-activedescendant", cur.id);
+    }
+
+    function openRegionMenu(startIdx) {
+      if (!regionSelectWrapEl || !placeSelectMenuEl || regionMenuOpen) return;
+      regionMenuOpen = true;
+      regionSelectWrapEl.classList.add("open");
+      const huntCardEl = document.getElementById("huntCard");
+      if (huntCardEl) huntCardEl.classList.add("dropdown-open");
+      if (placeSelectBtnEl) placeSelectBtnEl.setAttribute("aria-expanded", "true");
+      const curIdx = placeSelectOptionEls.findIndex(opt => opt.dataset.place === selectedPlace);
+      const idx = typeof startIdx === "number" ? startIdx : (curIdx >= 0 ? curIdx : 0);
+      setRegionMenuKbd(idx);
+    }
+
+    function closeRegionMenu(returnFocus) {
+      if (!regionMenuOpen) return;
+      regionMenuOpen = false;
+      if (regionSelectWrapEl) regionSelectWrapEl.classList.remove("open");
+      const huntCardEl = document.getElementById("huntCard");
+      if (huntCardEl) huntCardEl.classList.remove("dropdown-open");
+      if (placeSelectBtnEl) {
+        placeSelectBtnEl.setAttribute("aria-expanded", "false");
+        placeSelectBtnEl.removeAttribute("aria-activedescendant");
+      }
+      placeSelectOptionEls.forEach(opt => opt.classList.remove("kbd"));
+      regionMenuKbdIdx = -1;
+      if (returnFocus && placeSelectBtnEl) {
+        try { placeSelectBtnEl.focus({ preventScroll: true }); } catch (_) { placeSelectBtnEl.focus(); }
+      }
+    }
+
+    // 사냥터 선택: <select>·지역 심볼 아이콘·계산기(#mobCalcRegionIcon)·풀메제 버튼·타일 팝오버를 한 번에 동기화
     function selectRegion(place, opts) {
       const name = (place && (REGION_MOBS[place] || REGION_SYM_CLASS[place])) ? place : "기어드락";
       selectedPlace = name;
       if (placeSelectEl && placeSelectEl.value !== name) placeSelectEl.value = name;
       if (placeRegionIconEl) placeRegionIconEl.className = `sprite ${REGION_SYM_CLASS[name] || "sp-sym-gea"} region-select-icon`;
+      syncRegionMenuSelection(name);
       renderMobChips(name);
       updateFullMesoBtn();
+      if (opts && opts.closeMenu) closeRegionMenu(!!opts.returnFocus);
     }
 
     if (placeSelectEl) {
       placeSelectEl.addEventListener("change", () => selectRegion(placeSelectEl.value));
+    }
+
+    if (regionSelectWrapEl && placeSelectBtnEl && placeSelectMenuEl) {
+      placeSelectBtnEl.addEventListener("click", (e) => {
+        // 키보드 Enter/Space 로 선택을 처리한 직후 따라오는 기본 click 은 무시
+        if (e.detail === 0 && Date.now() - regionMenuKeyHandledAt < 400) return;
+        if (regionMenuOpen) closeRegionMenu(false);
+        else openRegionMenu();
+      });
+
+      // 타일 클릭 → 기존 selectRegion 그대로 실행하고 팝오버를 부드럽게 닫는다
+      placeSelectMenuEl.addEventListener("click", (e) => {
+        const opt = e.target.closest(".region-select-option");
+        if (!opt || !placeSelectMenuEl.contains(opt)) return;
+        selectRegion(opt.dataset.place, { closeMenu: true, returnFocus: true });
+      });
+
+      // 마우스 호버 시에도 키보드 하이라이트가 같이 따라오게
+      placeSelectMenuEl.addEventListener("pointermove", (e) => {
+        const opt = e.target.closest(".region-select-option");
+        if (!opt) return;
+        const idx = placeSelectOptionEls.indexOf(opt);
+        if (idx >= 0 && idx !== regionMenuKbdIdx) setRegionMenuKbd(idx, false);
+      });
+
+      regionSelectWrapEl.addEventListener("keydown", (e) => {
+        const key = e.key;
+        if (key === "Escape") {
+          if (regionMenuOpen) { e.preventDefault(); e.stopPropagation(); closeRegionMenu(true); }
+          return;
+        }
+        if (!regionMenuOpen) {
+          if (key === "ArrowDown" || key === "ArrowUp" || key === "ArrowLeft" || key === "ArrowRight") {
+            e.preventDefault();
+            const curIdx = Math.max(0, placeSelectOptionEls.findIndex(opt => opt.dataset.place === selectedPlace));
+            const back = key === "ArrowUp" || key === "ArrowLeft";
+            openRegionMenu(back ? (curIdx <= 0 ? placeSelectOptionEls.length - 1 : curIdx - 1) : curIdx);
+          }
+          return;
+        }
+        const step = (key === "ArrowDown" || key === "ArrowRight") ? 1 : ((key === "ArrowUp" || key === "ArrowLeft") ? -1 : 0);
+        if (step) { e.preventDefault(); setRegionMenuKbd(regionMenuKbdIdx + step); }
+        else if (key === "Home") { e.preventDefault(); setRegionMenuKbd(0); }
+        else if (key === "End") { e.preventDefault(); setRegionMenuKbd(placeSelectOptionEls.length - 1); }
+        else if (key === "Enter" || key === " ") {
+          e.preventDefault();
+          e.stopPropagation();
+          regionMenuKeyHandledAt = Date.now();
+          const opt = placeSelectOptionEls[regionMenuKbdIdx];
+          if (opt && opt.dataset.place) selectRegion(opt.dataset.place, { closeMenu: true, returnFocus: true });
+        } else if (key === "Tab") {
+          closeRegionMenu(false);
+        }
+      });
+
+      // 바깥 클릭하면 닫기
+      document.addEventListener("click", (e) => {
+        if (!regionMenuOpen) return;
+        if (regionSelectWrapEl.contains(e.target)) return;
+        closeRegionMenu(false);
+      });
+      // 포커스가 밖에 있어도 Esc 로 닫기
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && regionMenuOpen) {
+          e.preventDefault();
+          closeRegionMenu(true);
+        }
+      });
     }
 
     let isAutoMeso = false;
@@ -7703,6 +8254,7 @@
     });
 
     selectRegion(selectedPlace);
+    updateRegionRecommendBadge();
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
       isAutoMeso = false;
@@ -9136,6 +9688,7 @@
       document.getElementById("charCountLabel").textContent = `${chars.length}명`;
       updateToolbarGreeting();
       updateMainCharHeader();
+      if (typeof updateRegionRecommendBadge === "function") updateRegionRecommendBadge();
       if (typeof syncDropAfterCharsChange === "function") syncDropAfterCharsChange();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">용사님, 아직 등록된 캐릭터가 없어요.<br>위에 닉네임을 입력해서 불러와 보세요!</div>`;
