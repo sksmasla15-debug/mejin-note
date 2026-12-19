@@ -8113,12 +8113,6 @@
                   <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
                 </div>
                 <div class="boss-list">${weeklyHtml}</div>
-                <div class="boss-daterow">
-                  <label for="bossSellDate_${cid}">결정석 판 날</label>
-                  <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
-                  <span class="boss-daterow-hint">주보·월보 한 번에!</span>
-                  ${bossDateChipsHtml(cid, dateVal, today)}
-                </div>
                 <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
                   <span class="btn-item"><span class="sprite sp-crystal-w" aria-hidden="true"></span></span>
                   <span>주보 결정석 야무지게 환전!</span>
@@ -8138,6 +8132,12 @@
                   <span class="btn-item"><span class="sprite sp-crystal-m" aria-hidden="true"></span></span>
                   <span>월보 결정석 야무지게 환전!</span>
                 </button>
+                <div class="boss-daterow">
+                  <label for="bossSellDate_${cid}">결정석 판 날</label>
+                  <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
+                  <span class="boss-daterow-hint">주보·월보 한 번에!</span>
+                  ${bossDateChipsHtml(cid, dateVal, today)}
+                </div>
               </div>
 
               <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
