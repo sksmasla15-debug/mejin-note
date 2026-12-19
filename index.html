@@ -4669,6 +4669,44 @@
       min-width: 0;
     }
 
+    /* ===== 🍁 풀메제 1탭 저장: 오늘 남은 상한 + 예상 사냥 시간 자동 기록 ===== */
+    .full-meso-btn {
+      display: flex;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 7px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px 8px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(246, 200, 102, 0.7);
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.2), var(--surface-2));
+      color: var(--gold-ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      text-align: left;
+      cursor: pointer;
+    }
+    .full-meso-btn .fm-head { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+    .full-meso-btn .fm-sub {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .full-meso-btn.done {
+      border-color: rgba(76, 178, 118, 0.55);
+      background: linear-gradient(135deg, rgba(76, 178, 118, 0.16), var(--surface-2));
+    }
+    .full-meso-btn.done .fm-sub { color: var(--green); }
+
     /* ===== 📌 고정팟 프리셋 / 파티 관리 ===== */
     .drop-party-presets-wrap { margin-top: 9px; min-width: 0; }
     .drop-party-presets { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
@@ -5045,14 +5083,14 @@
     /* 🍯 젤리 버튼·칩: 톡 튀는 바운시 트랜지션 */
     .btn, .btn-gold, .jump-pill, .btn-primary, .mt-btn, .cfg-btn, .chip, .drop-chip, .boss-diff,
     .drop-tab, .view-tab, .drop-seg-btn, .drop-add-btn, .drop-copy-btn, .drop-accrue-btn,
-    .drop-party-chip, .quick-repeat-btn {
+    .drop-party-chip, .quick-repeat-btn, .full-meso-btn {
       transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.2s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
     }
     @media (hover: hover) and (pointer: fine) {
       .btn:hover, .btn-gold:hover, .jump-pill:hover, .btn-primary:hover, .mt-btn:hover, .cfg-btn:hover,
       .chip:hover, .drop-chip:hover, .boss-diff:hover, .drop-tab:hover, .view-tab:hover,
       .drop-seg-btn:hover, .drop-add-btn:hover, .drop-copy-btn:hover, .drop-accrue-btn:hover,
-      .drop-party-chip:hover, .quick-repeat-btn:hover {
+      .drop-party-chip:hover, .quick-repeat-btn:hover, .full-meso-btn:hover {
         transform: translateY(-1.5px) scale(1.03);
       }
     }
@@ -5060,7 +5098,7 @@
     .chip:active, .chip.active:active, .drop-chip:active, .drop-chip.active:active, .boss-diff:active,
     .boss-diff.active:active, .drop-tab:active, .drop-tab.active:active, .view-tab:active, .view-tab.active:active,
     .drop-seg-btn:active, .drop-seg-btn.active:active, .drop-add-btn:active, .drop-copy-btn:active,
-    .drop-accrue-btn:active, .drop-party-chip:active, .drop-party-chip.active:active, .quick-repeat-btn:active {
+    .drop-accrue-btn:active, .drop-party-chip:active, .drop-party-chip.active:active, .quick-repeat-btn:active, .full-meso-btn:active {
       transform: scale(0.93);
       transition-duration: 0.08s;
     }
@@ -5068,14 +5106,14 @@
       .sp-slime, .sp-pinkbean, .sp-yeti { animation: none; background-position: 0 0; }
       .btn, .btn-gold, .jump-pill, .btn-primary, .mt-btn, .cfg-btn, .chip, .drop-chip, .boss-diff,
       .drop-tab, .view-tab, .drop-seg-btn, .drop-add-btn, .drop-copy-btn, .drop-accrue-btn,
-      .drop-party-chip, .quick-repeat-btn { transition: none; }
+      .drop-party-chip, .quick-repeat-btn, .full-meso-btn { transition: none; }
       .btn:hover, .btn:active, .btn-gold:hover, .btn-gold:active, .jump-pill:hover, .jump-pill:active,
       .btn-primary:hover, .btn-primary:active, .mt-btn:hover, .mt-btn:active, .cfg-btn:hover, .cfg-btn:active,
       .chip:hover, .chip:active, .drop-chip:hover, .drop-chip:active, .boss-diff:hover, .boss-diff:active,
       .drop-tab:hover, .drop-tab:active, .view-tab:hover, .view-tab:active, .drop-seg-btn:hover, .drop-seg-btn:active,
       .drop-add-btn:hover, .drop-add-btn:active, .drop-copy-btn:hover, .drop-copy-btn:active,
       .drop-accrue-btn:hover, .drop-accrue-btn:active, .drop-party-chip:hover, .drop-party-chip:active,
-      .quick-repeat-btn:hover, .quick-repeat-btn:active { transform: none; }
+      .quick-repeat-btn:hover, .quick-repeat-btn:active, .full-meso-btn:hover, .full-meso-btn:active { transform: none; }
     }
   </style>
 </head>
@@ -5337,6 +5375,13 @@
           <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></span>
         </div>
         <div id="todayRemainLine" style="font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:5px;"></div>
+        <button type="button" id="fullMesoBtn" class="full-meso-btn" aria-label="오늘 남은 상한까지 풀메제 1탭 저장">
+          <span class="fm-head">
+            <span class="sprite sp-leaf" style="--w:16px; --h:17px;" aria-hidden="true"></span>
+            <span>풀메제 1탭 저장</span>
+          </span>
+          <span class="fm-sub" id="fullMesoSub">남은 한도 계산 중…</span>
+        </button>
       </div>
 
       <div class="row-2">
@@ -6830,6 +6875,45 @@
       } else {
         el.innerHTML = `오늘 남은 한도: <b style="color:var(--ink);">${fmtMeso(remainMan)}</b> <span style="opacity:0.75;">(상한 ${fmtMeso(limitMan)} · Lv.${lv})</span>`;
       }
+      updateFullMesoBtn(remainMan);
+    }
+
+    // 🍁 풀메제 1탭 저장: 지금 고른 사냥터·몬스터·메획·마릿수 기준 시간당 예상 순메소(만)
+    function expectedMesoPerHourMan() {
+      const rate = Number(document.getElementById("inMesoRate").value) || 0;
+      const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
+      return kills * (selectedMobLv * 7.5) * (1 + rate / 100) / 10000;
+    }
+
+    // 남은 상한을 채우는 데 걸리는 예상 사냥 시간 (사냥 시간 단위인 30분=0.5시간에 맞춰 반올림, 최소 30분·최대 12시간)
+    function calcFullMesoHours(remMan) {
+      const perHour = expectedMesoPerHourMan();
+      if (!(perHour > 0) || !(remMan > 0)) return 0.5;
+      return Math.max(0.5, Math.min(12, Math.round((remMan / perHour) * 2) / 2));
+    }
+
+    function fmtFullMesoHours(h) {
+      const v = Math.round((Number(h) || 0) * 2) / 2;
+      if (v <= 0) return "0시간";
+      if (v === 0.5) return "30분";
+      return Number.isInteger(v) ? `${v}시간` : `${Math.floor(v)}시간 30분`;
+    }
+
+    function updateFullMesoBtn(remainManArg) {
+      const btn = document.getElementById("fullMesoBtn");
+      const sub = document.getElementById("fullMesoSub");
+      if (!btn || !sub) return;
+      const remainMan = (remainManArg !== undefined)
+        ? remainManArg
+        : Math.max(0, getActualMesoLimitMan() - getDayMesoSavedMan(todayStr()));
+      const done = remainMan <= 0;
+      btn.classList.toggle("done", done);
+      const hours = done ? 0 : calcFullMesoHours(remainMan);
+      const txt = done ? "오늘 풀메제 완료! 🎉" : `남은 ${fmtMeso(remainMan)} · 약 ${fmtFullMesoHours(hours)}`;
+      if (sub.textContent !== txt) sub.textContent = txt;
+      btn.setAttribute("aria-label", done
+        ? "오늘은 이미 풀메제 완료예요!"
+        : `오늘 남은 상한 ${fmtMeso(remainMan)}을 약 ${fmtFullMesoHours(hours)} 사냥으로 1탭 저장`);
     }
 
     function updateLimitUI() {
@@ -7202,6 +7286,44 @@
       showToast("🪙 창고에 야무지게 저장됐어요!");
       spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
+
+    // 🍁 풀메제 1탭 저장: 오늘 남은 일일 메소 상한 전부 + 그만큼 사냥할 예상 시간(현재 사냥터·메획 기준)을
+    //    자동 계산해 캘린더에 바로 기록한다. 이미 오늘 기록한 사냥이 있으면 남은 상한만큼만 더해 중복 계산이 없다.
+    function saveFullMesoOneTap() {
+      const btn = document.getElementById("fullMesoBtn");
+      const date = todayStr(); // 사냥 기록 폼은 항상 오늘 날짜로 저장된다
+      const limitMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(date);
+      const remainMan = Math.max(0, limitMan - alreadyMan);
+      if (remainMan <= 0) {
+        showToast("용사님, 오늘은 이미 풀메제 완료예요! 🎉", 2200);
+        return;
+      }
+      const hours = calcFullMesoHours(remainMan);
+      const place = selectedPlace || "기어드락";
+      const frag = Number(document.getElementById("inFrag").value) || 0;
+      const fragPrice = getFragPrice();
+
+      // 입력칸에도 계산된 순메소·사냥 시간을 그대로 채운 뒤 저장한다 (조각 개수·가격은 입력된 값 유지, 비어 있으면 0)
+      isAutoMeso = false;
+      setHuntingHours(hours);
+      document.getElementById("inMeso").value = String(remainMan);
+      updatePreview();
+
+      const res = saveHuntSession({
+        date, hours, place, meso: remainMan, frag, fragPrice,
+        mob: selectedMobName, mobLv: selectedMobLv
+      });
+      if (!res) return;
+      document.getElementById("inMeso").value = "";
+      document.getElementById("inFrag").value = "";
+      updatePreview();
+      const fragTxt = frag > 0 ? ` + 조각 ${frag}개` : "";
+      showToast(`🍁 풀메제 완료! ${fmtMeso(remainMan)} · ${fmtFullMesoHours(hours)}${fragTxt} 자동 기록, 캘린더에 콕!`, 3200);
+      if (btn) spawnMesoShower("hunt", btn);
+    }
+
+    document.getElementById("fullMesoBtn").addEventListener("click", saveFullMesoOneTap);
 
     document.getElementById("quickRepeatBtn").addEventListener("click", oneClickRepeatHunt);
 
