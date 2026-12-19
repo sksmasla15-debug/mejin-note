@@ -5287,7 +5287,6 @@
               <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
             </div>
             <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
-            <button type="button" class="cfg-btn" id="applyExpectedMesoBtn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;"><span class="sprite sp-bag" style="--w:19px; --h:20px;" aria-hidden="true"></span>저장고로 이동 !</button>
           </div>
         </div>
       </div>
@@ -6918,13 +6917,6 @@
       const isOpen = box.style.display === "none";
       box.style.display = isOpen ? "block" : "none";
       btn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    document.getElementById("applyExpectedMesoBtn").addEventListener("click", () => {
-      const expectedMan = calcExpectedMesoMan();
-      document.getElementById("inMeso").value = expectedMan;
-      updatePreview();
-      clampMesoToRemaining(true);
     });
 
     renderMobChips(selectedPlace);
