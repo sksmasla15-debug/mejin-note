@@ -7086,11 +7086,18 @@
       const remainMan = Math.max(0, limitMan - alreadyMan);
       if (remainMan <= 0) return clearMesoIfCapReached(showWarn);
       const val = Number(inp.value);
-      if (!Number.isFinite(val) || val <= remainMan) return false;
+      const warnEl = document.getElementById("mesoLimitBlockWarn");
+      if (!Number.isFinite(val) || val <= remainMan) {
+        // 레벨·메획이 다시 올라가 더 이상 상한을 넘지 않게 되면 이전에 띄운 '까지만 입력돼요' 안내만 걷어 낸다
+        if (warnEl && warnEl.style.display !== "none" && warnEl.textContent.indexOf("까지만 입력돼요!") !== -1) {
+          warnEl.style.display = "none";
+          warnEl.innerHTML = "";
+        }
+        return false;
+      }
       inp.value = String(remainMan);
       updatePreview();
       if (showWarn !== false) {
-        const warnEl = document.getElementById("mesoLimitBlockWarn");
         warnEl.innerHTML = `<div>⚠️ 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`;
         warnEl.style.display = "block";
       }
