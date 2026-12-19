@@ -4639,6 +4639,13 @@
       text-align: right;
     }
     .unit-inline-hint.show { display: block; }
+    @media (max-width: 430px) {
+      .unit-inline-hint {
+        right: 9px;
+        font-size: 11px;
+        letter-spacing: -0.3px;
+      }
+    }
 
     /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
     .jackpot-modal {
@@ -5702,7 +5709,9 @@
         if (priceEl.textContent !== txt) priceEl.textContent = txt;
         priceEl.classList.toggle("show", !!txt);
         // 적은 숫자가 오른쪽 단위 글자에 겹치지 않게 입력칸 오른쪽 여백을 글자 너비에 맞춰 비워 둔다
-        priceInp.style.paddingRight = txt ? `${Math.ceil(priceEl.offsetWidth + 11 + 9)}px` : "";
+        const hs = window.getComputedStyle(priceEl);
+        const inset = parseFloat(hs.right) || 11;
+        priceInp.style.paddingRight = txt ? `${Math.ceil(priceEl.offsetWidth + inset + 8)}px` : "";
       }
     }
 
