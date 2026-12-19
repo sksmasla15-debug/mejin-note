@@ -5655,6 +5655,10 @@
     }
     .today-cap-note[hidden] { display: none; }
 
+    /* 메소 상한 경고: 3.5초 뒤 부드럽게 사라져요 */
+    #mesoLimitBlockWarn { transition: opacity 0.28s ease, transform 0.28s ease; opacity: 1; }
+    #mesoLimitBlockWarn.is-hiding { opacity: 0; transform: translateY(-3px); }
+
     @media (max-width: 400px) {
       .region-select-wrap { margin-bottom: 9px; }
       .region-select-btn { min-height: 48px; padding: 0 34px 0 10px; gap: 8px; font-size: 15px; }
@@ -8349,6 +8353,12 @@
       });
     })();
 
+    // 메소 상한 경고 자동 숨김 설정 (초기 updateLimitUI()에서도 안전하게 쓰이도록 먼저 선언)
+    const MESO_WARN_AUTO_HIDE_MS = 3500;
+    const MESO_WARN_FADE_MS = 280;
+    let mesoWarnHideTimer = null;
+    let mesoWarnFadeTimer = null;
+
     updateLimitUI();
 
     function syncKillsChips() {
@@ -8581,7 +8591,7 @@
     document.getElementById("resetFormBtn").addEventListener("click", () => {
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
-      document.getElementById("mesoLimitBlockWarn").style.display = "none";
+      hideMesoLimitBlockWarn({ clear: true });
       resetHuntTimeAuto();
       updateMobCalcUI({ skipLimit: true });
       updatePreview();
@@ -8593,6 +8603,45 @@
       return loadEntries()
         .filter(e => e.date === dateStr && e.type !== "boss" && e.type !== "drop")
         .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
+    }
+
+    // ===== 메소 상한 경고(#mesoLimitBlockWarn) 표시·자동 숨김 =====
+    // 3.5초 뒤 부드럽게 사라지고, 다시 띄워질 때마다 이전 타이머는 취소된다.
+    function resetMesoLimitBlockWarnTimers() {
+      if (mesoWarnHideTimer) { clearTimeout(mesoWarnHideTimer); mesoWarnHideTimer = null; }
+      if (mesoWarnFadeTimer) { clearTimeout(mesoWarnFadeTimer); mesoWarnFadeTimer = null; }
+    }
+
+    function showMesoLimitBlockWarn(html, opts) {
+      const warnEl = document.getElementById("mesoLimitBlockWarn");
+      if (!warnEl) return;
+      resetMesoLimitBlockWarnTimers();
+      warnEl.innerHTML = html;
+      warnEl.classList.remove("is-hiding");
+      warnEl.style.display = "block";
+      // 버튼이 들어간 경고는 사용자가 누를 때까지 남겨 두고, 나머지는 3.5초 뒤 자동으로 사라진다.
+      if (opts && opts.persist) return;
+      mesoWarnHideTimer = setTimeout(() => {
+        mesoWarnHideTimer = null;
+        warnEl.classList.add("is-hiding");
+        mesoWarnFadeTimer = setTimeout(() => {
+          mesoWarnFadeTimer = null;
+          warnEl.style.display = "none";
+          warnEl.classList.remove("is-hiding");
+          warnEl.innerHTML = "";
+          if (typeof updateTodayRemainLine === "function") updateTodayRemainLine();
+        }, MESO_WARN_FADE_MS);
+      }, MESO_WARN_AUTO_HIDE_MS);
+    }
+
+    function hideMesoLimitBlockWarn(opts) {
+      resetMesoLimitBlockWarnTimers();
+      const warnEl = document.getElementById("mesoLimitBlockWarn");
+      if (!warnEl) return;
+      warnEl.classList.remove("is-hiding");
+      warnEl.style.display = "none";
+      if (opts && opts.clear) warnEl.innerHTML = "";
+      if (opts && opts.restoreNote && typeof updateTodayRemainLine === "function") updateTodayRemainLine();
     }
 
     // 오늘 일일 메소 상한이 이미 꽉 찼을 때(남은 상한 ≤ 0) 순메소 칸에 값이 들어오면
@@ -8607,9 +8656,7 @@
       inp.value = "";
       updatePreview();
       if (showWarn !== false) {
-        const warnEl = document.getElementById("mesoLimitBlockWarn");
-        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`;
-        warnEl.style.display = "block";
+        showMesoLimitBlockWarn(`<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`);
         const capNote = document.getElementById("todayCapNote");
         if (capNote) capNote.hidden = true;
       }
@@ -8630,16 +8677,14 @@
       if (!Number.isFinite(val) || val <= remainMan) {
         // 레벨·메획이 다시 올라가 더 이상 상한을 넘지 않게 되면 이전에 띄운 '까지만 입력돼요' 안내만 걷어 낸다
         if (warnEl && warnEl.style.display !== "none" && warnEl.textContent.indexOf("까지만 입력돼요!") !== -1) {
-          warnEl.style.display = "none";
-          warnEl.innerHTML = "";
+          hideMesoLimitBlockWarn({ clear: true });
         }
         return false;
       }
       inp.value = String(remainMan);
       updatePreview();
       if (showWarn !== false) {
-        warnEl.innerHTML = `<div>⚠️ 용사님, 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`;
-        warnEl.style.display = "block";
+        showMesoLimitBlockWarn(`<div>⚠️ 용사님, 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`);
       }
       return true;
     }
@@ -8648,7 +8693,7 @@
       const capBlocked = clearMesoIfCapReached(true);   // 상한 도달 시 자동 비움 + 안내 유지
       if (!capBlocked) {
         const clamped = clampMesoToRemaining(true);     // 남은 상한을 넘으면 남은 상한까지만 잘라서 입력
-        if (!clamped) document.getElementById("mesoLimitBlockWarn").style.display = "none";
+        if (!clamped) hideMesoLimitBlockWarn({ clear: true });
       }
       // ⏱️ 메소 입력 → 사냥 시간 자동 환산 + 계산기 예상 메소 갱신 (상한 안내는 위에서 처리했으니 다시 건드리지 않음)
       updateMobCalcUI({ skipLimit: true });
@@ -8681,18 +8726,16 @@
       const warnEl = document.getElementById("mesoLimitBlockWarn");
 
       if (meso <= 0 && frag <= 0) {
-        warnEl.innerHTML = alreadyMan >= limitMan
+        showMesoLimitBlockWarn(alreadyMan >= limitMan
           ? `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채웠고, 솔 에르다 조각도 입력되지 않아 기록할 수 없어요!</div>`
-          : `<div>⚠️ 메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`;
-        warnEl.style.display = "block";
+          : `<div>⚠️ 메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`);
         try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
         return null;
       }
 
       if (meso > 0 && alreadyMan >= limitMan) {
-        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`;
-        warnEl.style.display = "block";
-        // 버튼 없이 순메소 칸을 바로 비워 준다 (경고문은 그대로 유지)
+        showMesoLimitBlockWarn(`<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`);
+        // 버튼 없이 순메소 칸을 바로 비워 준다 (경고문은 잠시 뒤 자동으로 사라진다)
         const inp = document.getElementById("inMeso");
         if (inp && inp.value !== "") { inp.value = ""; updatePreview(); }
         try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
@@ -8700,18 +8743,17 @@
       }
 
       if (meso > 0 && meso > remainMan) {
-        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 남은 메소 상한은 <b>${fmtMeso(remainMan)}</b>이에요! (일일 상한 ${fmtMeso(limitMan)} 중 ${fmtMeso(alreadyMan)} 기록됨)</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">남은 상한(${fmtMeso(remainMan)})으로 맞추기</button>`;
-        warnEl.style.display = "block";
+        showMesoLimitBlockWarn(`<div>⚠️ ${dayLabel} 남은 메소 상한은 <b>${fmtMeso(remainMan)}</b>이에요! (일일 상한 ${fmtMeso(limitMan)} 중 ${fmtMeso(alreadyMan)} 기록됨)</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">남은 상한(${fmtMeso(remainMan)})으로 맞추기</button>`, { persist: true });
         document.getElementById("capFixBtn").addEventListener("click", () => {
           document.getElementById("inMeso").value = remainMan;
-          warnEl.style.display = "none";
+          hideMesoLimitBlockWarn({ clear: true, restoreNote: true });
           updatePreview();
         });
         try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
         return null;
       }
 
-      warnEl.style.display = "none";
+      hideMesoLimitBlockWarn({ clear: true });
 
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       const entry = { id, date, hours, mins, place, meso, frag, fragPrice, extra: 0, memo: "", createdAt: Date.now() };
