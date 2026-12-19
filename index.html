@@ -918,9 +918,9 @@
       45% { box-shadow: 0 0 0 5px rgba(246, 200, 102, 0.35), var(--shadow); }
       100% { box-shadow: 0 0 0 0 rgba(246, 200, 102, 0), var(--shadow); }
     }
-    #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 96px; }
+    #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard, .boss-acc { scroll-margin-top: 96px; }
     @media (max-width: 640px) {
-      #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 104px; }
+      #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard, .boss-acc { scroll-margin-top: 104px; }
     }
     /* ===== ✨ 메진남의 세계로 (가상 아이디·비번 클라우드 동기화) ===== */
     .mt-sync-btn {
@@ -2357,6 +2357,24 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    /* 캐릭터 카드를 누르면 보스 결정석으로 이동한다는 짧은 안내 */
+    .char-jump-hint {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: rgba(255, 190, 77, 0.12);
+      border: 1px solid rgba(217, 130, 24, 0.24);
+      color: var(--gold-ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.1px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
     .char-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
@@ -2365,6 +2383,7 @@
     }
     .char-item {
       position: relative;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2608,6 +2627,7 @@
     }
     @media (max-width: 430px) {
       #charCard .card-head.char-head { margin-bottom: 10px; }
+      .char-jump-hint { font-size: 11px; padding: 6px 9px; }
       .char-list { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
       .char-item { padding: 10px 7px 9px; border-radius: 16px; }
       .char-portrait-wrap { width: 96px; height: 96px; border-radius: 14px; }
@@ -4828,33 +4848,8 @@
         <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
         <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
       </div>
+      <div class="char-jump-hint" id="charJumpHint">💡 캐릭터를 누르면 보스 결정석으로 바로 이동해요!</div>
       <div id="charList" class="char-list" style="margin-top:12px;"></div>
-      <div style="margin-top:10px; border-top:1px dashed var(--line); padding-top:6px;">
-        <button type="button" id="charManualToggle" aria-expanded="false" style="border:none; background:transparent; color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; padding:6px 0; font-family:inherit;">＋ API 키 없이 캐릭터 직접 추가 ▾</button>
-        <div id="charManualBox" style="display:none; margin-top:6px;">
-          <div class="row-2" style="gap:8px;">
-            <div>
-              <label for="mcName" class="sub-label" style="display:block;">닉네임 *</label>
-              <input type="text" id="mcName" maxlength="20" placeholder="예: 바싹" />
-            </div>
-            <div>
-              <label for="mcLv" class="sub-label" style="display:block;">레벨</label>
-              <input type="number" id="mcLv" inputmode="numeric" min="1" max="350" placeholder="예: 295" />
-            </div>
-          </div>
-          <div class="row-2" style="gap:8px; margin-top:8px;">
-            <div>
-              <label for="mcJob" class="sub-label" style="display:block;">직업</label>
-              <input type="text" id="mcJob" maxlength="24" placeholder="예: 호영" />
-            </div>
-            <div>
-              <label for="mcWorld" class="sub-label" style="display:block;">서버</label>
-              <input type="text" id="mcWorld" maxlength="20" placeholder="예: 스카니아" />
-            </div>
-          </div>
-          <button type="button" id="charManualAddBtn" class="cfg-btn" style="width:100%; margin-top:10px; text-align:center; background:var(--surface-2); padding:11px 14px; font-size:13.5px; font-weight:800;">직접 추가하기</button>
-        </div>
-      </div>
     </div>
 
     <!-- Left Column: Hunting Form + Boss Crystals -->
@@ -5152,7 +5147,7 @@
       </div>
 
       <div id="bossNoCharWarn" class="boss-nochar">
-        어라, 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 불러오거나 <b>직접 추가</b>로 한 마리 넣어주면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
+        어라, 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 캐릭터를 불러오면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
       </div>
 
       <div id="bossCharList" class="boss-acc-list"></div>
@@ -7270,7 +7265,7 @@
       }, Math.round(endAt * 1000) + 150);
     }
 
-    // ===== Characters (NEXON Open API lookup + manual add) =====
+    // ===== Characters (NEXON Open API lookup) =====
     const CHARS_KEY = "ml_chars";
     const ACTIVE_CHAR_KEY = "ml_active_char";
     const MAIN_CHAR_KEY = "ml_main_char_v1"; // 👑 대표 캐릭터 (기본: chars[0].id)
@@ -7709,7 +7704,7 @@
       updateMainCharHeader();
       if (typeof syncDropAfterCharsChange === "function") syncDropAfterCharsChange();
       if (!chars.length) {
-        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>닉네임으로 불러오거나, 아래에서 직접 추가해 보세요!</div>`;
+        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>위에 닉네임을 입력해서 불러와 보세요!</div>`;
         return;
       }
       listEl.innerHTML = chars.map(ch => {
@@ -7722,8 +7717,8 @@
         if (ch.job) metaParts.push(ch.job);
         const meta = metaParts.length ? metaParts.join(" · ") : (ch.manual ? "직접 입력 캐릭터" : "");
         return `
-          <div class="char-item ${active ? "active" : ""}">
-            <button type="button" class="char-main" data-char-id="${escapeHtml(ch.id)}" aria-pressed="${active}" title="${escapeHtml(ch.name)} 캐릭터 선택">
+          <div class="char-item ${active ? "active" : ""}" data-char-card-id="${escapeHtml(ch.id)}">
+            <button type="button" class="char-main" data-char-id="${escapeHtml(ch.id)}" aria-pressed="${active}" title="${escapeHtml(ch.name)} 캐릭터 선택 · 보스 결정석으로 이동">
               ${charThumbHtml(ch, true)}
               <span class="char-info">
                 <span class="char-name"><span class="char-name-text">${escapeHtml(ch.name)}</span>${lv}</span>
@@ -7772,10 +7767,14 @@
         }
         return;
       }
-      const item = e.target.closest("[data-char-id]");
-      if (!item) return;
-      if (item.dataset.charId !== getActiveCharId()) setActiveChar(item.dataset.charId);
-      else { pendingCharDelId = null; renderChars(); focusBossAcc(item.dataset.charId); }
+      // 카드 어디를 눌러도(대표·삭제 버튼 제외) 그 캐릭터를 활성으로 바꾸고
+      // 보스 결정석 체크리스트를 펼친 뒤 부드럽게 그 위치로 이동해요.
+      const card = e.target.closest(".char-item");
+      if (!card) return;
+      const charId = card.dataset.charCardId || "";
+      if (!charId) return;
+      if (charId !== getActiveCharId()) setActiveChar(charId);
+      else { pendingCharDelId = null; renderChars(); focusBossAcc(charId); }
     });
 
     let charMsgTimer = null;
@@ -7827,14 +7826,6 @@
       }, 340);
     });
 
-    function openManualBox(prefillName) {
-      const box = document.getElementById("charManualBox");
-      box.style.display = "block";
-      document.getElementById("charManualToggle").setAttribute("aria-expanded", "true");
-      if (prefillName) document.getElementById("mcName").value = prefillName;
-      document.getElementById("mcName").focus();
-    }
-
     async function searchCharacter() {
       const input = document.getElementById("charSearchInput");
       const btn = document.getElementById("charSearchBtn");
@@ -7853,13 +7844,12 @@
         let data = null;
         try { data = await res.json(); } catch (_) {}
         if (!res.ok || !data) {
-          showCharMsg(`⚠️ 캐릭터 조회에 실패했어요 (HTTP ${res.status}). 아래 <b>직접 추가</b>로도 보스 결정석은 바로 기록할 수 있어요!`, "warn");
+          showCharMsg(`⚠️ 캐릭터 조회에 실패했어요 (HTTP ${res.status}). 잠시 후 다시 시도해 주세요!`, "warn");
           return;
         }
         if (data.ok === false) {
           if (data.error === "NEXON_API_KEY_NOT_SET") {
-            showCharMsg("🔑 아직 넥슨 오픈API 키(<b>NEXON_API_KEY</b>)가 설정되지 않았어요!<br>Vercel 프로젝트 환경변수에 키를 넣고 다시 배포하면 닉네임 자동 조회가 켜져요.<br>지금은 아래 <b>직접 추가</b>로 캐릭터를 넣어두면 보스 결정석 체크리스트를 바로 쓸 수 있어요!", "info");
-            openManualBox(name);
+            showCharMsg("🔑 넥슨 오픈API 키(<b>NEXON_API_KEY</b>)가 아직 설정되지 않았어요!<br>Vercel 프로젝트 환경변수에 키를 넣고 다시 배포하면 닉네임 자동 조회가 켜져요.", "info");
           } else if (data.error === "CHARACTER_NOT_FOUND") {
             showCharMsg(`🔍 <b>${escapeHtml(name)}</b> 닉네임의 캐릭터를 찾을 수 없어요. 닉네임을 다시 확인해 주세요!`, "warn");
           } else if (data.error === "INVALID_API_KEY") {
@@ -7867,13 +7857,13 @@
           } else if (data.error === "RATE_LIMITED") {
             showCharMsg("⏳ 넥슨 API 호출 한도를 초과했어요. 잠시 후 다시 시도해 주세요!", "warn");
           } else {
-            showCharMsg(`⚠️ 캐릭터를 불러오지 못했어요 (${escapeHtml(String(data.error || "UNKNOWN"))}). 아래에서 직접 추가할 수 있어요!`, "warn");
+            showCharMsg(`⚠️ 캐릭터를 불러오지 못했어요 (${escapeHtml(String(data.error || "UNKNOWN"))}). 잠시 후 다시 시도해 주세요!`, "warn");
           }
           return;
         }
         const c = data.character || {};
         if (!c.name) {
-          showCharMsg("⚠️ 캐릭터 정보를 받지 못했어요. 아래에서 직접 추가해 주세요.", "warn");
+          showCharMsg("⚠️ 캐릭터 정보를 받지 못했어요. 잠시 후 다시 시도해 주세요.", "warn");
           return;
         }
         addOrUpdateChar({
@@ -7893,8 +7883,7 @@
         const extra = `${lvText}${meta ? " · " + escapeHtml(meta) : ""}`;
         showCharMsg(`✨ <b>${escapeHtml(c.name)}</b> 캐릭터를 불러왔어요!${extra ? `<span class="char-msg-extra">${extra}</span>` : ""}`, "ok");
       } catch (err) {
-        showCharMsg("⚠️ 캐릭터 조회 서버에 연결하지 못했어요. (오프라인으로 열었거나 파일을 직접 연 경우)<br>아래 <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석을 바로 쓸 수 있어요!", "warn");
-        openManualBox(name);
+        showCharMsg("⚠️ 캐릭터 조회 서버에 연결하지 못했어요. (오프라인으로 열었거나 파일을 직접 연 경우)<br>인터넷 연결을 확인하고 다시 시도해 주세요!", "warn");
       } finally {
         btn.disabled = false;
         btn.textContent = oldLabel;
@@ -7905,35 +7894,6 @@
     document.getElementById("charSearchInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); searchCharacter(); }
     });
-    document.getElementById("charManualToggle").addEventListener("click", () => {
-      const box = document.getElementById("charManualBox");
-      const open = box.style.display === "none";
-      box.style.display = open ? "block" : "none";
-      document.getElementById("charManualToggle").setAttribute("aria-expanded", String(open));
-      if (open) document.getElementById("mcName").focus();
-    });
-    document.getElementById("charManualAddBtn").addEventListener("click", () => {
-      const name = document.getElementById("mcName").value.trim();
-      if (!name) {
-        showCharMsg("캐릭터 닉네임을 입력해 주세요!", "warn");
-        document.getElementById("mcName").focus();
-        return;
-      }
-      const rawLv = document.getElementById("mcLv").value;
-      let lv = null;
-      if (rawLv !== "") {
-        const n = Number(rawLv);
-        if (Number.isFinite(n) && n >= 1 && n <= 350) lv = Math.floor(n);
-      }
-      const job = document.getElementById("mcJob").value.trim();
-      const world = document.getElementById("mcWorld").value.trim();
-      const ch = addOrUpdateChar({ name, level: lv, job, world, image: "", ocid: "", manual: true });
-      ["mcName", "mcLv", "mcJob", "mcWorld"].forEach(id => { document.getElementById(id).value = ""; });
-      document.getElementById("charManualBox").style.display = "none";
-      document.getElementById("charManualToggle").setAttribute("aria-expanded", "false");
-      if (ch) showCharMsg(`✨ <b>${escapeHtml(ch.name)}</b> 캐릭터를 추가했어요!<span class="char-msg-extra"> 활성 캐릭터로 선택됐어요</span>`, "ok");
-    });
-
     // ===== Weekly Boss Crystal Checklist (one collapsible bar per character) =====
     const bossExpanded = new Set();   // charIds currently expanded; empty on load = all collapsed
     const bossSellDates = {};         // charId -> chosen sell date (YYYY-MM-DD)
@@ -8471,10 +8431,19 @@
       }
     }
 
+    // 캐릭터 카드를 누르면 그 캐릭터의 보스 결정석 접이식을 펼치고 부드럽게 이동해요
     function focusBossAcc(charId) {
       const item = bossAccItem(charId);
       if (!item) return;
-      try { item.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) { item.scrollIntoView(); }
+      if (!bossExpanded.has(charId)) {
+        bossExpanded.add(charId);
+        item.classList.add("open");
+        const btn = item.querySelector("[data-bosstoggle]");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        const body = item.querySelector(".boss-acc-body");
+        if (body) body.removeAttribute("inert");
+      }
+      try { item.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { item.scrollIntoView(); }
       item.classList.remove("flash");
       void item.offsetWidth;
       item.classList.add("flash");
