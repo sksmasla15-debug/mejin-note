@@ -1174,6 +1174,7 @@
       text-align: center;
       animation: easterCardPop 0.36s cubic-bezier(0.2, 1.35, 0.32, 1) both;
     }
+    .welcome-card:focus { outline: none; }
     .welcome-card::before {
       content: "";
       position: absolute;
@@ -5173,7 +5174,7 @@
   </div>
 
   <div id="welcomeModal" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeSub" hidden>
-    <div class="welcome-card">
+    <div class="welcome-card" tabindex="-1">
       <button type="button" class="welcome-close" id="welcomeCloseBtn" aria-label="환영 팝업 닫기">✕</button>
       <div class="welcome-stage" aria-hidden="true">
         <span class="welcome-glow"></span>
@@ -10521,8 +10522,8 @@
       if (!modal || !modal.hidden) return;
       modal.classList.remove("is-closing");
       modal.hidden = false;
-      const cta = document.getElementById("welcomeCreateBtn");
-      if (cta) setTimeout(() => { try { cta.focus({ preventScroll: true }); } catch (_) {} }, 90);
+      const card = modal.querySelector(".welcome-card");
+      if (card) setTimeout(() => { try { card.focus({ preventScroll: true }); } catch (_) {} }, 90);
     }
 
     function welcomeStartCreate() {
