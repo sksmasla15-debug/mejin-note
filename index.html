@@ -7895,7 +7895,7 @@
         sub.textContent = "조각 시세를 적으면 가치를 바로 더해 드려요";
         sub.classList.add("is-hint");
       } else if (isRepeat && baseMeso > 0) {
-        sub.textContent = `순메소 ${fmtMeso(baseMeso)}만 저장돼요 · 조각 개수를 적으면 가치를 더해 드려요`;
+        sub.textContent = `순메소 ${fmtMeso(baseMeso)} 저장돼요 · 조각 개수를 적으면 가치를 더해 드려요`;
         sub.classList.add("is-hint");
       } else {
         sub.textContent = "조각 개수를 적으면 가치를 바로 더해 드려요";
@@ -8495,7 +8495,7 @@
 
           if (p.y >= p.floorY && p.vy > 0) {
             p.y = p.floorY;
-            if (p.bounces < 2 && -p.vy > 2.4) {
+            if (p.bounces < 2 && p.vy > 2.4) {
               p.bounces++;
               p.vy = -p.vy * BOUNCE;      // 한두 번 바닥을 튕긴다
               p.vx *= FRICTION;           // 수평 마찰로 잦아들고
