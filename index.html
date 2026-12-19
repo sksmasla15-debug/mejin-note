@@ -897,6 +897,185 @@
     @media (max-width: 640px) {
       #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 104px; }
     }
+    /* ===== ☁️ 가상 아이디·비번 클라우드 동기화 ===== */
+    .mt-sync-btn {
+      border-radius: 999px;
+      border-color: rgba(126, 232, 178, 0.52);
+      color: #d9ffe9;
+      background: linear-gradient(180deg, rgba(78, 224, 138, 0.14), rgba(30, 135, 75, 0.05));
+    }
+    .mt-sync-btn:hover {
+      border-color: #8ef0bd;
+      background: linear-gradient(180deg, rgba(78, 224, 138, 0.26), rgba(30, 135, 75, 0.1));
+      box-shadow: 0 0 12px rgba(78, 224, 138, 0.22);
+    }
+    .mt-sync-btn .sync-cloud { font-size: 13px; line-height: 1; }
+    .mt-sync-btn .sync-pill-label {
+      display: inline-block;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: bottom;
+    }
+    .mt-sync-btn.is-on {
+      border-color: rgba(110, 231, 165, 0.78);
+      background: linear-gradient(180deg, rgba(78, 224, 138, 0.24), rgba(30, 135, 75, 0.12));
+    }
+    .sync-on-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ee08a;
+      box-shadow: 0 0 6px rgba(78, 224, 138, 0.95);
+      flex: none;
+    }
+    .sync-on-dot[hidden] { display: none; }
+    .sync-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 205;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+      background: rgba(5, 8, 20, 0.68);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      animation: easterBackdropIn 0.18s ease both;
+    }
+    .sync-modal[hidden] { display: none; }
+    .sync-card {
+      position: relative;
+      width: min(392px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 18px 18px 16px;
+      border: 2px solid #f6c866;
+      border-radius: 22px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 214, 120, 0.16), transparent 55%),
+        linear-gradient(180deg, #1a2446 0%, #101830 58%, #0c1226 100%);
+      box-shadow:
+        0 0 0 4px rgba(246, 200, 102, 0.12),
+        0 22px 60px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      color: #f6f2e4;
+      animation: easterCardPop 0.3s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .sync-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .sync-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 19px;
+      letter-spacing: -0.2px;
+      color: #ffe9b0;
+    }
+    .sync-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 200, 102, 0.42);
+      background: rgba(255, 224, 138, 0.1);
+      color: #ffe9b0;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: none;
+    }
+    .sync-close:hover { border-color: #ffd77a; background: rgba(255, 224, 138, 0.22); }
+    .sync-lead { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #d7defa; }
+    .sync-label { display: block; margin: 8px 0 4px; font-size: 12px; font-weight: 800; color: #ffe9b0; }
+    .sync-card input[type="text"],
+    .sync-card input[type="password"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(160, 180, 240, 0.42);
+      background: rgba(8, 12, 28, 0.72);
+      color: #f6f8ff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .sync-card input::placeholder { color: #7f8cb5; }
+    .sync-card input:focus { border-color: #ffd77a; box-shadow: 0 0 0 3px rgba(246, 200, 102, 0.2); }
+    .sync-btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .sync-btn-row .sync-btn { flex: 1 1 0; min-width: 0; }
+    .sync-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 42px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(246, 200, 102, 0.45);
+      background: linear-gradient(180deg, rgba(255, 224, 138, 0.14), rgba(255, 190, 77, 0.05));
+      color: #ffe9b0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .sync-btn:hover { border-color: #ffd77a; background: linear-gradient(180deg, rgba(255, 224, 138, 0.26), rgba(255, 190, 77, 0.1)); }
+    .sync-btn:active { transform: scale(0.97); }
+    .sync-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .sync-btn.primary {
+      border-color: #ffd77a;
+      background: linear-gradient(180deg, #ffe08a 0%, #f6c866 46%, #e09a2b 100%);
+      color: #3a2404;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .sync-btn.primary:hover { background: linear-gradient(180deg, #fff0b8 0%, #ffd77a 46%, #f0a938 100%); }
+    .sync-btn.ghost { width: 100%; margin-top: 8px; border-color: rgba(160, 180, 240, 0.32); background: transparent; color: #c7d2f5; }
+    .sync-btn.ghost:hover { border-color: rgba(255, 122, 107, 0.6); color: #ffb3a8; }
+    .sync-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px dashed rgba(246, 200, 102, 0.5);
+      background: rgba(255, 224, 138, 0.08);
+      color: #ffe9b0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .sync-note[hidden] { display: none; }
+    .sync-confirm { border-style: solid; border-color: rgba(255, 122, 107, 0.55); background: rgba(62, 26, 28, 0.55); color: #ffd9d2; }
+    .sync-msg { min-height: 18px; margin-top: 8px; font-size: 12px; font-weight: 700; line-height: 1.45; color: #ffe9b0; }
+    .sync-msg.err { color: #ff9d90; }
+    .sync-msg.ok { color: #8ef0bd; }
+    .sync-status-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 8px 0 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(110, 231, 165, 0.42);
+      background: rgba(30, 135, 75, 0.16);
+      font-size: 14px;
+      color: #d9ffe9;
+    }
+    .sync-status-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sync-meta { font-size: 12px; color: #b9c4ea; line-height: 1.65; }
+    .sync-meta b { color: #ffe9b0; }
+    .sync-tip { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #97a4cf; }
+    @media (max-width: 640px) {
+      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .mt-sync-btn .sync-pill-label { max-width: 40px; }
+      .maple-toolbar.stuck .mt-btn .sync-cloud { font-size: 11px; }
+      .sync-card { padding: 16px 14px 14px; }
+      .sync-btn { font-size: 12px; padding: 9px 6px; }
+    }
+
     /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
     .scroll-top-btn {
       position: fixed;
@@ -4030,6 +4209,9 @@
         <button type="button" class="mt-btn" data-jump="drop" title="보스 드랍 분배 장부로 이동">
           <span class="sprite sp-bag" aria-hidden="true"></span><span>분배</span>
         </button>
+        <button type="button" class="mt-btn mt-sync-btn" id="syncPillBtn" title="☁️ 가상 아이디로 PC·폰 장부 동기화">
+          <span class="sync-cloud" aria-hidden="true">☁️</span><span class="sync-pill-label" id="syncPillLabel">동기화</span><span class="sync-on-dot" id="syncPillDot" aria-hidden="true" hidden></span>
+        </button>
       </nav>
       <div class="title-help-box" id="titleHelpBox" role="region" aria-label="메진남 칭호 기준표">
         <div class="thb-head">
@@ -4635,6 +4817,47 @@
 
     <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
 
+  </div>
+
+  <div id="syncModal" class="sync-modal" role="dialog" aria-modal="true" aria-labelledby="syncHeadTitle" hidden>
+    <div class="sync-card">
+      <div class="sync-head">
+        <div class="sync-title" id="syncHeadTitle">☁️ 가상 아이디 동기화</div>
+        <button type="button" class="sync-close" id="syncCloseBtn" aria-label="동기화 창 닫기">✕</button>
+      </div>
+      <p class="sync-lead">이메일·인증 없음! PC·폰 어디서든 아이디·비번만 치면 장부랑 대표 캐릭 그대로 불러와요.</p>
+      <div id="syncUnavailable" class="sync-note" hidden>웹사이트(<b>mejin-note.vercel.app</b>)에서 사용할 수 있어요!</div>
+      <div id="syncLoggedOut">
+        <label for="syncIdInput" class="sync-label">가상 아이디</label>
+        <input type="text" id="syncIdInput" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: babssak123 (2~32자)" />
+        <label for="syncPwInput" class="sync-label">비밀번호</label>
+        <input type="password" id="syncPwInput" maxlength="64" autocomplete="current-password" placeholder="4자 이상 아무거나!" />
+        <div id="syncMsg" class="sync-msg" role="status" aria-live="polite"></div>
+        <div class="sync-btn-row">
+          <button type="button" id="syncRegisterBtn" class="sync-btn primary">새 아이디 만들기</button>
+          <button type="button" id="syncLoginBtn" class="sync-btn">로그인 / 불러오기</button>
+        </div>
+        <div id="syncLocalConfirm" class="sync-note sync-confirm" hidden>
+          <div>이 브라우저에 이미 장부 기록이 있어요. 불러오면 지금 기록은 클라우드 장부로 바뀌어요! (혹시 몰라 한 번 살짝 백업해 둘게요)</div>
+          <div class="sync-btn-row" style="margin-top:8px;">
+            <button type="button" id="syncLoginConfirmBtn" class="sync-btn primary">불러오기</button>
+            <button type="button" id="syncLoginCancelBtn" class="sync-btn">취소</button>
+          </div>
+        </div>
+        <p class="sync-tip">한 번 로그인하면 이 기기에선 다음부터 안 물어봐요. 친구는 로그인 없이 그냥 링크로 쓰면 돼요!</p>
+      </div>
+      <div id="syncLoggedIn" hidden>
+        <div class="sync-status-row"><span class="sync-on-dot" aria-hidden="true"></span><b id="syncWho"></b></div>
+        <div class="sync-meta" id="syncMeta"></div>
+        <div class="sync-meta" id="syncAutoState"></div>
+        <div id="syncMsgIn" class="sync-msg" role="status" aria-live="polite"></div>
+        <div class="sync-btn-row">
+          <button type="button" id="syncSaveNowBtn" class="sync-btn primary">지금 저장</button>
+          <button type="button" id="syncPullNowBtn" class="sync-btn">다시 불러오기</button>
+        </div>
+        <button type="button" id="syncLogoutBtn" class="sync-btn ghost">로그아웃</button>
+      </div>
+    </div>
   </div>
 
   <div id="easterModal" class="easter-modal" role="dialog" aria-modal="true" aria-labelledby="easterHeadline" aria-describedby="easterSub" hidden>
@@ -9422,6 +9645,564 @@
     updatePreview();
     render();
     showQuickRepeatButton();
+
+    // ===== ☁️ 가상 아이디·비번 클라우드 동기화 (Vercel /api/sync + Upstash Redis) =====
+    const SYNC_TOKEN_KEY = "ml_sync_token";
+    const SYNC_ID_KEY = "ml_sync_id";
+    const SYNC_UPDATED_KEY = "ml_sync_updated_at";
+    const SYNC_BACKUP_KEY = "mlsync_backup_v1";
+    const SYNC_FLASH_KEY = "ml_sync_flash";
+    const SYNC_API_URL = "/api/sync";
+    const SYNC_DEBOUNCE_MS = 1500;
+
+    let syncApiState = "unknown"; // unknown | ok | unconfigured | unavailable
+    let syncApplying = false;
+    let syncReady = false;
+    let syncDirty = false;
+    let syncTimer = null;
+    let syncRetryTimer = null;
+    let syncBusy = false;
+    let syncSaving = false;
+
+    function syncIsKey(k) {
+      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_");
+    }
+
+    // 장부 상태(기록·캐릭터·대표 캐릭·보스 체크·분배 장부·설정·목표)를 통째로 모은다.
+    // ml_ 로 시작하는 모든 키를 그대로 담으니 새 설정이 생겨도 자동으로 같이 동기화된다.
+    function collectSyncData() {
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!syncIsKey(k)) continue;
+          const v = localStorage.getItem(k);
+          if (typeof v === "string") data[k] = v;
+        }
+      } catch (_) {}
+      return data;
+    }
+
+    function hasLocalLedgerData() {
+      const d = collectSyncData();
+      const keys = Object.keys(d);
+      if (keys.some(k => k.startsWith(PREFIX))) return true;
+      try {
+        const chars = JSON.parse(d[CHARS_KEY] || "[]");
+        if (Array.isArray(chars) && chars.length) return true;
+      } catch (_) {}
+      return false;
+    }
+
+    // 클라우드 장부를 이 브라우저에 통째로 덮어쓴다. 덮어쓰기 직전 기록은 한 번 백업해 둔다.
+    function applySyncData(data) {
+      if (!data || typeof data !== "object") return false;
+      syncApplying = true;
+      try {
+        const backup = collectSyncData();
+        if (Object.keys(backup).length) {
+          localStorage.setItem(SYNC_BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: backup }));
+        }
+        const victims = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (syncIsKey(k)) victims.push(k);
+        }
+        victims.forEach(k => localStorage.removeItem(k));
+        Object.keys(data).forEach(k => {
+          if (!syncIsKey(k)) return;
+          if (typeof data[k] === "string") localStorage.setItem(k, data[k]);
+        });
+      } catch (_) {
+        syncApplying = false;
+        return false;
+      }
+      syncApplying = false;
+      return true;
+    }
+
+    function syncReloadWithFlash(msg) {
+      try { sessionStorage.setItem(SYNC_FLASH_KEY, msg); } catch (_) {}
+      try { location.reload(); } catch (_) {}
+    }
+
+    async function syncApiCall(payload) {
+      let res;
+      try {
+        res = payload
+          ? await fetch(SYNC_API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          : await fetch(SYNC_API_URL, { method: "GET", cache: "no-store" });
+      } catch (_) {
+        const e = new Error("UNAVAILABLE");
+        e.code = "UNAVAILABLE";
+        throw e;
+      }
+      let json = null;
+      try { json = await res.json(); } catch (_) { json = null; }
+      if (!json || typeof json.ok !== "boolean") {
+        const e = new Error("UNAVAILABLE");
+        e.code = "UNAVAILABLE";
+        throw e;
+      }
+      if (json.ok === false && json.error === "NOT_CONFIGURED") {
+        const e = new Error("NOT_CONFIGURED");
+        e.code = "NOT_CONFIGURED";
+        throw e;
+      }
+      return json;
+    }
+
+    function syncErrMsg(code) {
+      switch (code) {
+        case "INVALID_ID": return "아이디는 2~32자 (한글·영문·숫자·_·-)로 적어 주세요!";
+        case "INVALID_PW": return "비밀번호는 4자 이상으로 정해 주세요!";
+        case "ID_TAKEN": return "이미 쓰고 있는 아이디예요! 다른 아이디를 적거나 로그인해 주세요.";
+        case "LOGIN_FAILED": return "아이디나 비번이 맞지 않아요. 다시 확인해 주세요!";
+        case "SESSION_EXPIRED": return "로그인이 만료됐어요. 다시 로그인해 주세요.";
+        case "PAYLOAD_TOO_LARGE": return "장부가 너무 커서 저장할 수 없어요. (512KB 초과)";
+        case "NOT_CONFIGURED": return "지금은 동기화 서버를 준비 중이에요!";
+        case "UNAVAILABLE": return "지금은 동기화 서버에 연결할 수 없어요. 잠시 후 다시 눌러 주세요!";
+        default: return "앗, 뭔가 꼬였어요! 잠시 후 다시 시도해 주세요.";
+      }
+    }
+
+    function syncFmtTime(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      const now = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+      if (sameDay) return `오늘 ${hh}:${mm}`;
+      return `${d.getMonth() + 1}월 ${d.getDate()}일 ${hh}:${mm}`;
+    }
+
+    function syncSetMsg(text, kind, which) {
+      const el = document.getElementById(which === "in" ? "syncMsgIn" : "syncMsg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.className = "sync-msg" + (kind ? " " + kind : "");
+    }
+
+    function syncRenderPill() {
+      const btn = document.getElementById("syncPillBtn");
+      if (!btn) return;
+      const token = localStorage.getItem(SYNC_TOKEN_KEY);
+      const id = localStorage.getItem(SYNC_ID_KEY) || "";
+      const on = !!(token && id);
+      btn.classList.toggle("is-on", on);
+      const label = document.getElementById("syncPillLabel");
+      const dot = document.getElementById("syncPillDot");
+      if (label) label.textContent = on ? id : "동기화";
+      if (dot) dot.hidden = !on;
+      btn.title = on ? `☁️ 클라우드 동기화 켜짐 (${id}) — 누르면 동기화 설정` : "☁️ 가상 아이디로 PC·폰 장부 동기화";
+      btn.setAttribute("aria-label", on ? `클라우드 동기화 켜짐, 아이디 ${id}` : "가상 아이디 동기화");
+    }
+
+    function syncRenderModal() {
+      const modal = document.getElementById("syncModal");
+      if (!modal) return;
+      const token = localStorage.getItem(SYNC_TOKEN_KEY);
+      const id = localStorage.getItem(SYNC_ID_KEY) || "";
+      const loggedIn = !!(token && id);
+      const outBox = document.getElementById("syncLoggedOut");
+      const inBox = document.getElementById("syncLoggedIn");
+      const note = document.getElementById("syncUnavailable");
+      if (outBox) outBox.hidden = loggedIn;
+      if (inBox) inBox.hidden = !loggedIn;
+      if (note) {
+        if (loggedIn) note.hidden = true;
+        else if (syncApiState === "unavailable") { note.hidden = false; note.innerHTML = "웹사이트(<b>mejin-note.vercel.app</b>)에서 사용할 수 있어요!"; }
+        else if (syncApiState === "unconfigured") { note.hidden = false; note.innerHTML = "지금은 동기화 서버를 준비 중이에요! 곧 열릴 거예요."; }
+        else note.hidden = true;
+      }
+      ["syncRegisterBtn", "syncLoginBtn", "syncLoginConfirmBtn"].forEach(k => {
+        const b = document.getElementById(k);
+        if (b) b.disabled = syncApiState !== "ok" || syncBusy;
+      });
+      if (loggedIn) {
+        const who = document.getElementById("syncWho");
+        if (who) who.textContent = id;
+        const meta = document.getElementById("syncMeta");
+        if (meta) {
+          const at = localStorage.getItem(SYNC_UPDATED_KEY) || "";
+          meta.innerHTML = at ? `마지막 저장: <b>${escapeHtml(syncFmtTime(at))}</b>` : "아직 저장 기록이 없어요 — '지금 저장'을 눌러 볼까요?";
+        }
+        const auto = document.getElementById("syncAutoState");
+        if (auto) {
+          auto.innerHTML = syncDirty
+            ? "⏳ 클라우드에 저장 대기 중..."
+            : "🟢 자동 저장 켜짐 · 바뀐 내용은 잠깐 뒤 자동으로 올라가요";
+        }
+        ["syncSaveNowBtn", "syncPullNowBtn", "syncLogoutBtn"].forEach(k => {
+          const b = document.getElementById(k);
+          if (b) b.disabled = syncBusy;
+        });
+      }
+    }
+
+    async function cloudCheckAvailable() {
+      try {
+        const r = await syncApiCall();
+        syncApiState = r.configured ? "ok" : "unconfigured";
+      } catch (e) {
+        syncApiState = e && e.code === "NOT_CONFIGURED" ? "unconfigured" : "unavailable";
+      }
+      syncRenderModal();
+      return syncApiState;
+    }
+
+    function syncClearSession() {
+      try {
+        localStorage.removeItem(SYNC_TOKEN_KEY);
+        localStorage.removeItem(SYNC_ID_KEY);
+        localStorage.removeItem(SYNC_UPDATED_KEY);
+      } catch (_) {}
+    }
+
+    function syncHandleExpired() {
+      syncClearSession();
+      syncDirty = false;
+      if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+      syncSetMsg("로그인이 만료됐어요. 다시 로그인해 주세요!", "err", "out");
+      syncRenderPill();
+      syncRenderModal();
+    }
+
+    // 로컬 장부가 바뀌면 1.5초 뒤 클라우드로 자동 저장
+    function cloudSyncOnLocalChange(key) {
+      if (syncApplying || !syncReady) return;
+      if (!syncIsKey(key)) return;
+      if (!localStorage.getItem(SYNC_TOKEN_KEY)) return;
+      syncDirty = true;
+      if (syncTimer) clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        syncTimer = null;
+        syncPush({});
+      }, SYNC_DEBOUNCE_MS);
+      syncRenderModal();
+    }
+
+    async function syncPush(opts) {
+      const options = opts || {};
+      const token = localStorage.getItem(SYNC_TOKEN_KEY);
+      if (!token) return false;
+      if (syncSaving) { syncDirty = true; return false; }
+      syncSaving = true;
+      syncDirty = false;
+      try {
+        const data = collectSyncData();
+        const r = await syncApiCall({ action: "save", token, data });
+        if (r.ok) {
+          try { localStorage.setItem(SYNC_UPDATED_KEY, r.updatedAt || new Date().toISOString()); } catch (_) {}
+          syncSaving = false;
+          syncRenderPill();
+          syncRenderModal();
+          if (options.msg) syncSetMsg(`☁️ 저장 완료! (${syncFmtTime(r.updatedAt)})`, "ok", "in");
+          if (options.toast) showToast(`☁️ 클라우드에 저장했어요! (${syncFmtTime(r.updatedAt)})`);
+          return true;
+        }
+        syncSaving = false;
+        if (r.error === "SESSION_EXPIRED") { syncHandleExpired(); return false; }
+        syncDirty = true;
+        syncSetMsg(syncErrMsg(r.error), "err", "in");
+        syncRenderModal();
+        return false;
+      } catch (e) {
+        syncSaving = false;
+        syncDirty = true;
+        const code = e && e.code ? e.code : "SERVER_ERROR";
+        syncSetMsg(syncErrMsg(code), "err", "in");
+        syncRenderModal();
+        if (localStorage.getItem(SYNC_TOKEN_KEY)) {
+          if (syncTimer) clearTimeout(syncTimer);
+          syncTimer = setTimeout(() => { syncTimer = null; if (syncDirty) syncPush({}); }, 6000);
+        }
+        return false;
+      }
+    }
+
+    // 클라우드 장부를 이 브라우저로 불러오고 새로고침
+    function syncApplyCloudAndReload(r, flash) {
+      const ok = applySyncData(r.data || {});
+      if (!ok) return false;
+      syncApplying = true;
+      try {
+        if (r.updatedAt) localStorage.setItem(SYNC_UPDATED_KEY, r.updatedAt);
+        if (r.id) localStorage.setItem(SYNC_ID_KEY, r.id);
+      } catch (_) {}
+      syncApplying = false;
+      syncReloadWithFlash(flash || "☁️ 클라우드 장부를 불러왔어요!");
+      return true;
+    }
+
+    async function cloudSyncRegister() {
+      if (syncBusy) return;
+      const idEl = document.getElementById("syncIdInput");
+      const pwEl = document.getElementById("syncPwInput");
+      const id = (idEl ? idEl.value : "").trim();
+      const pw = pwEl ? pwEl.value : "";
+      syncSetMsg("", "", "out");
+      const cf = document.getElementById("syncLocalConfirm");
+      if (cf) cf.hidden = true;
+      if (!/^[a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ_-]{2,32}$/.test(id.toLowerCase())) { syncSetMsg(syncErrMsg("INVALID_ID"), "err", "out"); return; }
+      if (pw.length < 4 || pw.length > 64) { syncSetMsg(syncErrMsg("INVALID_PW"), "err", "out"); return; }
+      syncBusy = true;
+      syncRenderModal();
+      try {
+        const r = await syncApiCall({ action: "register", id, pw, data: collectSyncData() });
+        syncBusy = false;
+        if (r.ok) {
+          try {
+            localStorage.setItem(SYNC_TOKEN_KEY, r.token);
+            localStorage.setItem(SYNC_ID_KEY, r.id || id);
+            if (r.updatedAt) localStorage.setItem(SYNC_UPDATED_KEY, r.updatedAt);
+          } catch (_) {}
+          syncDirty = false;
+          syncReady = true;
+          if (pwEl) pwEl.value = "";
+          syncSetMsg(`☁️ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 불러올 수 있어요.`, "ok", "in");
+          syncRenderPill();
+          syncRenderModal();
+        } else {
+          syncSetMsg(syncErrMsg(r.error), "err", "out");
+          syncRenderModal();
+        }
+      } catch (e) {
+        syncBusy = false;
+        const code = e && e.code ? e.code : "SERVER_ERROR";
+        if (code === "NOT_CONFIGURED" || code === "UNAVAILABLE") syncApiState = code === "NOT_CONFIGURED" ? "unconfigured" : "unavailable";
+        syncSetMsg(syncErrMsg(code), "err", "out");
+        syncRenderModal();
+      }
+    }
+
+    async function cloudSyncLogin(confirmed) {
+      if (syncBusy) return;
+      const idEl = document.getElementById("syncIdInput");
+      const pwEl = document.getElementById("syncPwInput");
+      const id = (idEl ? idEl.value : "").trim();
+      const pw = pwEl ? pwEl.value : "";
+      const cf = document.getElementById("syncLocalConfirm");
+      if (!confirmed) {
+        syncSetMsg("", "", "out");
+        if (cf) cf.hidden = true;
+      }
+      if (!id || !pw) { syncSetMsg("가상 아이디랑 비밀번호를 둘 다 적어 주세요!", "err", "out"); return; }
+      if (!confirmed && hasLocalLedgerData()) {
+        if (cf) cf.hidden = false;
+        syncSetMsg("이 브라우저에 이미 장부 기록이 있어요. 아래에서 한 번 더 확인해 주세요!", "", "out");
+        return;
+      }
+      syncBusy = true;
+      syncRenderModal();
+      try {
+        const r = await syncApiCall({ action: "login", id, pw });
+        syncBusy = false;
+        if (r.ok) {
+          try {
+            localStorage.setItem(SYNC_TOKEN_KEY, r.token);
+            localStorage.setItem(SYNC_ID_KEY, r.id || id);
+          } catch (_) {}
+          syncDirty = false;
+          syncReady = true;
+          if (pwEl) pwEl.value = "";
+          syncApplyCloudAndReload(r, `☁️ ${r.id || id} 장부를 불러왔어요!`);
+        } else {
+          syncSetMsg(syncErrMsg(r.error), "err", "out");
+          syncRenderModal();
+        }
+      } catch (e) {
+        syncBusy = false;
+        const code = e && e.code ? e.code : "SERVER_ERROR";
+        if (code === "NOT_CONFIGURED" || code === "UNAVAILABLE") syncApiState = code === "NOT_CONFIGURED" ? "unconfigured" : "unavailable";
+        syncSetMsg(syncErrMsg(code), "err", "out");
+        syncRenderModal();
+      }
+    }
+
+    async function cloudSyncPullNow() {
+      if (syncBusy) return;
+      const token = localStorage.getItem(SYNC_TOKEN_KEY);
+      if (!token) return;
+      if (syncDirty || syncSaving || syncTimer) {
+        syncSetMsg("아직 클라우드에 저장 중인 변경이 있어요! 잠깐 기다렸다가 다시 눌러 주세요.", "", "in");
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+        syncPush({ msg: true });
+        return;
+      }
+      syncBusy = true;
+      syncRenderModal();
+      try {
+        const r = await syncApiCall({ action: "pull", token });
+        syncBusy = false;
+        if (!r.ok) {
+          if (r.error === "SESSION_EXPIRED") { syncHandleExpired(); return; }
+          syncSetMsg(syncErrMsg(r.error), "err", "in");
+          syncRenderModal();
+          return;
+        }
+        syncApplyCloudAndReload(r, "☁️ 클라우드 장부를 다시 불러왔어요!");
+      } catch (e) {
+        syncBusy = false;
+        const code = e && e.code ? e.code : "SERVER_ERROR";
+        syncSetMsg(syncErrMsg(code), "err", "in");
+        syncRenderModal();
+      }
+    }
+
+    async function cloudSyncLogout() {
+      if (syncBusy) return;
+      const token = localStorage.getItem(SYNC_TOKEN_KEY);
+      syncBusy = true;
+      syncRenderModal();
+      try {
+        if (token) await syncApiCall({ action: "logout", token });
+      } catch (_) {}
+      syncBusy = false;
+      syncDirty = false;
+      if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+      syncClearSession();
+      syncSetMsg("로그아웃했어요. 장부는 이 브라우저에 그대로 남아 있어요!", "", "out");
+      syncRenderPill();
+      syncRenderModal();
+      if (syncApiState === "unknown") cloudCheckAvailable();
+    }
+
+    function openSyncModal() {
+      const modal = document.getElementById("syncModal");
+      if (!modal) return;
+      modal.hidden = false;
+      syncRenderModal();
+      if (syncApiState === "unknown") cloudCheckAvailable();
+      const loggedIn = !!(localStorage.getItem(SYNC_TOKEN_KEY) && localStorage.getItem(SYNC_ID_KEY));
+      const focusEl = document.getElementById(loggedIn ? "syncSaveNowBtn" : "syncIdInput");
+      if (focusEl) setTimeout(() => { try { focusEl.focus({ preventScroll: true }); } catch (_) {} }, 60);
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById("syncModal");
+      if (modal) modal.hidden = true;
+      const cf = document.getElementById("syncLocalConfirm");
+      if (cf) cf.hidden = true;
+    }
+
+    (function initCloudSync() {
+      // localStorage가 바뀔 때마다(추가·삭제 모두) 자동 저장 예약
+      try {
+        const proto = Storage.prototype;
+        if (!proto.__mlSyncWrapped) {
+          const origSet = proto.setItem;
+          const origRemove = proto.removeItem;
+          proto.setItem = function (k, v) {
+            origSet.call(this, k, v);
+            if (this === window.localStorage) cloudSyncOnLocalChange(k);
+          };
+          proto.removeItem = function (k) {
+            origRemove.call(this, k);
+            if (this === window.localStorage) cloudSyncOnLocalChange(k);
+          };
+          proto.__mlSyncWrapped = true;
+        }
+      } catch (_) {}
+
+      const pill = document.getElementById("syncPillBtn");
+      if (pill) pill.addEventListener("click", openSyncModal);
+
+      const modal = document.getElementById("syncModal");
+      if (modal) {
+        modal.addEventListener("click", e => { if (e.target === modal) closeSyncModal(); });
+      }
+      const closeBtn = document.getElementById("syncCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeSyncModal);
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape" && e.key !== "Esc") return;
+        if (modal && !modal.hidden) closeSyncModal();
+      });
+
+      const regBtn = document.getElementById("syncRegisterBtn");
+      if (regBtn) regBtn.addEventListener("click", cloudSyncRegister);
+      const loginBtn = document.getElementById("syncLoginBtn");
+      if (loginBtn) loginBtn.addEventListener("click", () => cloudSyncLogin(false));
+      const loginConfirmBtn = document.getElementById("syncLoginConfirmBtn");
+      if (loginConfirmBtn) loginConfirmBtn.addEventListener("click", () => cloudSyncLogin(true));
+      const loginCancelBtn = document.getElementById("syncLoginCancelBtn");
+      if (loginCancelBtn) loginCancelBtn.addEventListener("click", () => {
+        const cf = document.getElementById("syncLocalConfirm");
+        if (cf) cf.hidden = true;
+        syncSetMsg("", "", "out");
+      });
+      const saveNowBtn = document.getElementById("syncSaveNowBtn");
+      if (saveNowBtn) saveNowBtn.addEventListener("click", async () => {
+        if (syncBusy) return;
+        if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+        syncSetMsg("☁️ 클라우드에 저장하는 중...", "", "in");
+        await syncPush({ msg: true });
+      });
+      const pullNowBtn = document.getElementById("syncPullNowBtn");
+      if (pullNowBtn) pullNowBtn.addEventListener("click", cloudSyncPullNow);
+      const logoutBtn = document.getElementById("syncLogoutBtn");
+      if (logoutBtn) logoutBtn.addEventListener("click", cloudSyncLogout);
+
+      const idInput = document.getElementById("syncIdInput");
+      const pwInput = document.getElementById("syncPwInput");
+      if (idInput) idInput.addEventListener("keydown", e => { if (e.key === "Enter" && pwInput) pwInput.focus(); });
+      if (pwInput) pwInput.addEventListener("keydown", e => { if (e.key === "Enter") cloudSyncLogin(false); });
+
+      // 불러오기 후 새로고침된 화면에서 알려 주는 반짝 토스트
+      try {
+        const flash = sessionStorage.getItem(SYNC_FLASH_KEY);
+        if (flash) {
+          sessionStorage.removeItem(SYNC_FLASH_KEY);
+          setTimeout(() => showToast(flash, 2600), 500);
+        }
+      } catch (_) {}
+
+      syncRenderPill();
+      syncRenderModal();
+
+      // 로그인돼 있으면 페이지를 열 때 조용히 최신 클라우드 장부를 확인한다
+      (async function cloudSyncBoot() {
+        const token = localStorage.getItem(SYNC_TOKEN_KEY);
+        if (!token) { syncReady = true; return; }
+        try {
+          const r = await syncApiCall({ action: "pull", token });
+          if (r.ok) {
+            const localAt = localStorage.getItem(SYNC_UPDATED_KEY) || "";
+            const cloudAt = r.updatedAt || "";
+            const cloudHasData = r.data && typeof r.data === "object" && Object.keys(r.data).length > 0;
+            const cloudNewer = cloudAt && (!localAt || cloudAt > localAt);
+            const sameTimeButLocalEmpty = cloudAt && cloudAt === localAt && !hasLocalLedgerData() && cloudHasData;
+            if (cloudNewer || sameTimeButLocalEmpty) {
+              const ok = applySyncData(r.data || {});
+              if (ok) {
+                syncApplying = true;
+                try {
+                  localStorage.setItem(SYNC_UPDATED_KEY, cloudAt);
+                  if (r.id) localStorage.setItem(SYNC_ID_KEY, r.id);
+                } catch (_) {}
+                syncApplying = false;
+                syncReloadWithFlash("☁️ 클라우드에서 최신 장부를 불러왔어요!");
+                return;
+              }
+            }
+            if (r.id && !localStorage.getItem(SYNC_ID_KEY)) {
+              try { localStorage.setItem(SYNC_ID_KEY, r.id); } catch (_) {}
+            }
+            syncRenderPill();
+            syncRenderModal();
+          } else if (r.error === "SESSION_EXPIRED") {
+            syncClearSession();
+            syncRenderPill();
+            syncRenderModal();
+          }
+        } catch (_) {
+          // 오프라인이거나 미니앱 안이라 서버가 없어도 조용히 로컬 모드로 계속 동작
+        }
+        syncReady = true;
+      })();
+    })();
   </script>
 </body>
 </html>
