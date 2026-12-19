@@ -15,6 +15,31 @@ const DAY_TTL_SEC = 14 * 24 * 60 * 60; // 14일
 const TOTAL_KEY = "mejin:visit:total";
 const VID_RE = /^[a-z0-9]{8,64}$/i;
 
+// 운영 도메인에서 온 진짜 브라우저 방문만 집계한다.
+// Vercel 배포 스크린샷 봇·프리뷰 URL(mejin-note-*.vercel.app)·헤드리스/스크립트 요청은 수치를 올리지 않는다.
+const ALLOWED_HOST = "mejin-note.vercel.app";
+const BOT_UA_RE = /HeadlessChrome|Vercel|bot|crawler|spider|Lighthouse|Playwright|Puppeteer|curl|node|python|go-http/i;
+
+function hostOf(value) {
+  try {
+    return new URL(String(value)).hostname.toLowerCase();
+  } catch (_) {
+    return "";
+  }
+}
+
+function shouldSkipCount(req) {
+  const headers = (req && req.headers) || {};
+  const ua = String(headers["user-agent"] || "").trim();
+  if (!ua) return true;                 // UA 없는 요청은 사람 브라우저가 아니다
+  if (BOT_UA_RE.test(ua)) return true;
+  const origin = headers.origin ? String(headers.origin) : "";
+  if (origin && hostOf(origin) !== ALLOWED_HOST) return true;
+  const referer = headers.referer ? String(headers.referer) : "";
+  if (referer && hostOf(referer) !== ALLOWED_HOST) return true;
+  return false;
+}
+
 // 한국 표준시(KST)는 서머타임이 없으므로 UTC+9 고정 오프셋으로 YYYY-MM-DD 를 계산한다.
 function kstToday() {
   return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -93,6 +118,12 @@ module.exports = async function handler(req, res) {
       const vid = String(body.vid == null ? "" : body.vid).trim();
       if (!VID_RE.test(vid)) {
         return res.status(200).json({ ok: false, error: "INVALID_VID" });
+      }
+
+      if (shouldSkipCount(req)) {
+        // 봇·프리뷰·스크립트 요청은 집계하지 않고 현재 수치만 돌려준다
+        const [today, total] = await Promise.all([redis("SCARD", dKey), redis("GET", TOTAL_KEY)]);
+        return res.status(200).json({ ok: true, configured: true, skipped: true, today: toCount(today), total: toCount(total) });
       }
 
       // 하루 1회: 같은 vid 가 오늘 세트에 처음 들어온 순간에만 누적을 +1 하고 TTL을 건다.

@@ -11431,13 +11431,16 @@
         syncReady = true;
       })();
 
-      // 🍄 상단 방문자 수 카운터: 최상위 웹페이지(http/https)에서만 익명 ID로 하루 1회 집계한다.
-      // 미니앱 iframe·로컬 파일·/api/visit 이 없는 곳에서는 조용히 숨김 상태를 유지한다.
+      // 🍄 상단 방문자 수 카운터: 운영 도메인의 최상위 웹페이지에서만 익명 ID로 하루 1회 집계한다.
+      // 미니앱 iframe·로컬 파일·프리뷰 URL·봇/헤드리스 브라우저에서는 POST /api/visit 을 보내지 않고 조용히 숨김 상태를 유지한다.
       (function visitCounterBoot() {
         const pill = document.getElementById("mtVisitPill");
         if (!pill) return;
         if (!welcomeEnvAllows()) return;
         if (typeof fetch !== "function") return;
+        if (location.hostname !== "mejin-note.vercel.app") return;   // Vercel 프리뷰(mejin-note-*.vercel.app)·localhost 에서는 집계 안 함
+        try { if (navigator.webdriver === true) return; } catch (_) {}
+        if (/HeadlessChrome|Vercel|bot|crawler|spider|Lighthouse|Playwright|Puppeteer/i.test(String(navigator.userAgent || ""))) return;
 
         const VID_RE = /^[a-f0-9]{8,64}$/i;
 
