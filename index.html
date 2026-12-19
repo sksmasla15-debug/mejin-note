@@ -2788,6 +2788,8 @@
       padding: 2px 4px 4px 2px;
       align-content: start;
       overscroll-behavior: contain;
+      /* 다시 그린 뒤 스크롤 위치를 직접 되돌리므로 브라우저 스크롤 앵커링은 끈다 */
+      overflow-anchor: none;
     }
     .boss-row {
       position: relative;
