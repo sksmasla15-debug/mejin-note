@@ -8067,10 +8067,11 @@
       }
       closeFullMesoFragPopup();
       const fragValue = Math.round(fragCount * fragPrice);
-      const fragTxt = fragCount > 0
-        ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`)
-        : "";
-      showToast(`⚡ ${preset.region} ${fmtPresetHours(preset.hours)} 사냥 기록 완료! 🪙 ${fmtMeso(res.netMan)}${fragTxt}`, 2800);
+      // 순메소 없이 조각만 저장한 경우엔 같은 금액이 두 번 찍히지 않게 조각 문구 하나로만 알린다
+      const toastBody = saveMeso > 0
+        ? `🪙 ${fmtMeso(res.netMan)}${fragCount > 0 ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`) : ""}`
+        : `🪙 조각 ${fragCount}개${fragValue > 0 ? ` (+${fmtMeso(fragValue)})` : ""}`;
+      showToast(`⚡ ${preset.region} ${fmtPresetHours(preset.hours)} 사냥 기록 완료! ${toastBody}`, 2800);
       const btn = document.getElementById("quickRepeatBtn");
       if (btn) spawnMesoShower("hunt", btn);
     }
