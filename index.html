@@ -125,12 +125,14 @@
     }
     /* Inner scroll boxes keep a slimmer bar without leaf buttons */
     .hours-drawer::-webkit-scrollbar,
-    .boss-list::-webkit-scrollbar {
+    .boss-list::-webkit-scrollbar,
+    .cal-day-list::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
     .hours-drawer::-webkit-scrollbar-button,
-    .boss-list::-webkit-scrollbar-button {
+    .boss-list::-webkit-scrollbar-button,
+    .cal-day-list::-webkit-scrollbar-button {
       display: none;
       width: 0;
       height: 0;
@@ -173,6 +175,9 @@
       max-width: 820px;
       margin: 0 auto 14px;
       padding: 0 16px;
+      /* 전용 합성 레이어로 올려 스크롤 시 툴바 주변 재래스터 깜빡임을 막는다 */
+      will-change: transform;
+      transform: translateZ(0);
     }
 
     .wrap {
@@ -185,14 +190,15 @@
 
     @media (min-width: 720px) {
       .sticky-top {
-        max-width: 960px;
+        max-width: 1000px;
         margin-bottom: 18px;
         padding: 0 24px;
       }
       .wrap {
-        max-width: 960px;
+        max-width: 1000px;
         padding: 0 24px 32px;
-        grid-template-columns: 1.08fr 0.92fr;
+        /* 캘린더(오른쪽)가 숨 쉴 공간을 더 주고 왼쪽은 균형 있게 유지 */
+        grid-template-columns: 1fr 1fr;
         gap: 18px;
         align-items: start;
       }
@@ -201,14 +207,15 @@
 
     @media (min-width: 1140px) {
       .sticky-top {
-        max-width: 1120px;
+        max-width: 1180px;
         margin-bottom: 22px;
         padding: 0 28px;
       }
       .wrap {
-        max-width: 1120px;
+        max-width: 1180px;
         padding: 0 28px 40px;
-        grid-template-columns: 1.12fr 0.88fr;
+        /* 넓은 데스크톱: 오른쪽 캘린더가 기존보다 약 18% 넓어짐 (왼쪽은 4% 정도만 양보) */
+        grid-template-columns: 1.02fr 0.98fr;
         gap: 22px;
       }
     }
@@ -439,8 +446,7 @@
       background:
         radial-gradient(120% 180% at 6% 0%, rgba(255, 190, 77, 0.20) 0%, rgba(255, 190, 77, 0) 46%),
         linear-gradient(135deg, rgba(18, 23, 46, 0.88) 0%, rgba(29, 38, 74, 0.86) 52%, rgba(15, 20, 40, 0.88) 100%);
-      -webkit-backdrop-filter: blur(16px) saturate(1.22);
-      backdrop-filter: blur(16px) saturate(1.22);
+      /* backdrop-filter 값은 일반 상태와 똑같이 둔다 — 스크롤 경계를 지날 때 블러 레이어를 다시 굽지 않게 */
       box-shadow: 0 10px 26px rgba(4, 7, 20, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.2);
     }
     .maple-toolbar.stuck .mt-mascots,
@@ -1909,6 +1915,20 @@
       display: grid;
       gap: 10px;
     }
+    /* 캘린더 탭의 선택한 날짜 기록: 카드 한 장 높이의 스크롤 박스 (전체 목록 탭은 전체 펼침 유지) */
+    .list.cal-day-list {
+      max-height: 168px;
+      overflow-y: auto;
+      padding-right: 4px;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #f2bf58 rgba(13, 17, 29, 0.55);
+      -webkit-overflow-scrolling: touch;
+    }
+    .list.cal-day-list::-webkit-scrollbar-track {
+      background: rgba(13, 17, 29, 0.45);
+      border-color: rgba(246, 200, 102, 0.16);
+    }
 
     .entry {
       border: 1px solid var(--line);
@@ -2010,11 +2030,29 @@
       padding: 4px 6px;
       border-radius: 6px;
     }
+    .del-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
     .del-btn.confirm {
       background: var(--red-bg);
       color: var(--red);
       font-weight: 700;
+      padding: 4px 9px;
+      white-space: nowrap;
     }
+    .del-btn.confirm:active { transform: scale(0.97); }
+    .del-btn.cancel {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      padding: 4px 9px;
+    }
+    .del-btn.cancel:active { transform: scale(0.97); }
 
     .empty {
       text-align: center;
@@ -2247,21 +2285,34 @@
     .cal-line.drop .k { color: var(--cal-drop); }
     .cal-line.drop .v { color: var(--cal-drop); }
 
-    /* 📅 날짜 칸 미니 도트 스탬프 (기록 있는 날 = 메이플 도장판) */
+    /* 📅 날짜 칸 미니 도트 스탬프 (기록 있는 날 = 메이플 도장판)
+       칸 폭(container query)에 비례해 커지고 넓은 데스크톱에서는 20~21px까지 또렷하게,
+       스탬프가 4종류인 날(.many)은 한 줄에 나란히 들어가도록 살짝 조인다 */
     .cal-stamps {
+      --st-h: 14px;
+      --st-h: clamp(12px, 30cqw, 21px);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 1px;
+      gap: 2px 2px;
       width: 100%;
-      min-height: 13px;
+      min-height: var(--st-h);
       line-height: 0;
     }
-    .cal-stamps .cal-stamp { --h: 13px; }
-    .cal-stamps .sp-potion { --w: 13px; }
-    .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: 11px; }
-    .cal-stamps .sp-title-treasure { --w: 13px; --h: 12px; }
+    .cal-stamps.many {
+      --st-h: clamp(11px, 24.5cqw, 17px);
+      gap: 1px;
+    }
+    .cal-stamps .cal-stamp {
+      --h: var(--st-h);
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+    }
+    .cal-stamps .sp-potion { --w: var(--st-h); }
+    .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: calc(var(--st-h) * 0.82); }
+    .cal-stamps .sp-title-treasure { --w: var(--st-h); --h: calc(var(--st-h) * 0.9); }
     .cal-cell.has-data .cal-stamps { filter: drop-shadow(0 1px 1px rgba(120, 80, 0, 0.18)); }
 
     /* 좁은 폰 화면: 주보(닉네임) 라벨까지 칸 안에 들어오도록 여백과 글자를 조금 조인다 */
@@ -2279,21 +2330,11 @@
       .cal-day { font-size: 13px; }
       .cal-lines { gap: 3px; }
       .cal-line { font-size: 11px; font-size: clamp(11px, 22cqw, 12px); line-height: 1.18; }
-      .cal-stamps { min-height: 15px; }
-      .cal-stamps .cal-stamp { --h: 15px; }
-      .cal-stamps .sp-potion { --w: 15px; }
-      .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: 13px; }
-      .cal-stamps .sp-title-treasure { --w: 15px; --h: 14px; }
     }
     @media (min-width: 1140px) {
       .cal-cell { min-height: 84px; }
       .cal-day { font-size: 13.5px; }
       .cal-line { font-size: 12px; }
-      .cal-stamps { min-height: 16px; }
-      .cal-stamps .cal-stamp { --h: 16px; }
-      .cal-stamps .sp-potion { --w: 16px; }
-      .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: 14px; }
-      .cal-stamps .sp-title-treasure { --w: 16px; --h: 15px; }
     }
 
     /* Character Card — 대형 세로형 포트레이트 카드 */
@@ -2804,9 +2845,6 @@
       gap: 8px;
       min-width: 0;
       transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-      /* 화면 밖 보스 카드(일러스트 포함)는 그리지 않아 첫 페인트·모바일 스크롤을 가볍게 */
-      content-visibility: auto;
-      contain-intrinsic-size: auto 112px;
     }
     /* 이름 줄과 난이도 버튼 사이에 얼굴이 보일 12px 여백(1줄 버튼 기준 카드 높이 104px).
        버튼이 두 줄로 접히면 그만큼 카드가 자연스럽게 늘어난다 */
@@ -5613,6 +5651,16 @@
     let calMonth = nowDate.getMonth(); // 0-indexed
     let selectedDate = todayStr();
 
+    // 삭제 확인 중이면 빨간 [삭제 확인] 옆에 [취소]를 나란히 둔다
+    function delActionsHtml(id, isConfirm) {
+      return `<div class="del-actions">
+                ${isConfirm ? `<button type="button" class="del-btn cancel" data-delcancel="${id}">취소</button>` : ""}
+                <button type="button" class="del-btn ${isConfirm ? "confirm" : ""}" data-del="${id}">
+                  ${isConfirm ? "삭제 확인" : "삭제"}
+                </button>
+              </div>`;
+    }
+
     function renderEntryCards(list) {
       if (list.length === 0) {
         return viewMode === "cal"
@@ -5648,9 +5696,7 @@
               ${summaryTags ? `<div class="entry-tags">${summaryTags}</div>` : ""}
               <div class="entry-foot">
                 <div class="entry-memo"></div>
-                <button type="button" class="del-btn ${isConfirmBoss ? "confirm" : ""}" data-del="${e.id}">
-                  ${isConfirmBoss ? "한 번 더 누르면 삭제" : "삭제"}
-                </button>
+                ${delActionsHtml(e.id, isConfirmBoss)}
               </div>
             </div>
           `;
@@ -5677,9 +5723,7 @@
               </div>
               <div class="entry-foot">
                 <div class="entry-memo">${e.memo ? escapeHtml(e.memo) : ""}</div>
-                <button type="button" class="del-btn ${isConfirmDrop ? "confirm" : ""}" data-del="${e.id}">
-                  ${isConfirmDrop ? "한 번 더 누르면 삭제" : "삭제"}
-                </button>
+                ${delActionsHtml(e.id, isConfirmDrop)}
               </div>
             </div>
           `;
@@ -5708,9 +5752,7 @@
             ${tags.length ? `<div class="entry-tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>` : ""}
             <div class="entry-foot">
               <div class="entry-memo">${e.memo ? escapeHtml(e.memo) : ""}</div>
-              <button type="button" class="del-btn ${isConfirm ? "confirm" : ""}" data-del="${e.id}">
-                ${isConfirm ? "한 번 더 누르면 삭제" : "삭제"}
-              </button>
+              ${delActionsHtml(e.id, isConfirm)}
             </div>
           </div>
         `;
@@ -5723,7 +5765,9 @@
 
       const dayHunt = {};      // 재획(사냥) 순수익
       const dayDrop = {};      // 날짜별 물욕(보스 드랍 분배) 수익: Map<닉네임, 금액(만)>
+      const dayDropCount = {}; // 날짜별 물욕 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
       const dayBoss = {};      // 날짜별 주보·월보 결정석을 (종류, 캐릭터)로 묶어서 저장
+      const dayBossCount = {}; // 날짜별 주보·월보 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
       const dailyHours = {};
       const addBossGroup = (date, kind, charName, amt) => {
         if (!dayBoss[date]) dayBoss[date] = { weekly: new Map(), monthly: new Map() };
@@ -5745,11 +5789,15 @@
         const h = Number(e.hours) || 0;
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
         if (e.type === "boss") {
-          addBossGroup(e.date, entryBossKind(e), e.charName, net);
+          const bk = entryBossKind(e);
+          addBossGroup(e.date, bk, e.charName, net);
+          if (!dayBossCount[e.date]) dayBossCount[e.date] = { weekly: 0, monthly: 0 };
+          dayBossCount[e.date][bk === "monthly" ? "monthly" : "weekly"] += 1;
         } else if (e.type === "drop") {
           if (!dayDrop[e.date]) dayDrop[e.date] = new Map();
           const dropNm = e.dropMemberName ? String(e.dropMemberName) : "";
           dayDrop[e.date].set(dropNm, (dayDrop[e.date].get(dropNm) || 0) + net);
+          dayDropCount[e.date] = (dayDropCount[e.date] || 0) + 1;
         } else {
           dayHunt[e.date] = (dayHunt[e.date] || 0) + net;
         }
@@ -5804,28 +5852,44 @@
         const ds = `${ym}-${String(day).padStart(2, "0")}`;
         const hunt = dayHunt[ds];
         const dropMap = dayDrop[ds];
+        const dropCount = dayDropCount[ds] || 0;
         const bossBucket = dayBoss[ds];
+        const bossCount = dayBossCount[ds] || { weekly: 0, monthly: 0 };
         const hasData = hunt !== undefined || !!dropMap || !!bossBucket;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
-        // 줄 순서는 언제나 재획 → 물욕(닉네임별) → 주보(캐릭터별) → 월보(캐릭터별)
+        const sumMap = (m) => { let s = 0; m.forEach(v => { s += v; }); return s; };
+        // 줄 순서는 언제나 재획 → 물욕 → 주보 → 월보.
+        // 같은 종류가 1건이면 닉네임 라벨(주보(광뿌)), 2건 이상이면 "주보 2건 64.6억"처럼 한 줄로 합친다.
         const lines = [];
         if (hunt !== undefined) lines.push(`<span class="cal-line hunt"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
         if (dropMap) {
-          dropMap.forEach((amt, name) => {
-            const label = name ? `${escapeHtml(name)} 물욕` : "물욕";
-            lines.push(`<span class="cal-line drop"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
-          });
+          if (dropCount >= 2) {
+            lines.push(`<span class="cal-line drop"><b class="k">물욕 ${dropCount}건</b><i class="v">${fmtCalMeso(sumMap(dropMap))}</i></span>`);
+          } else {
+            dropMap.forEach((amt, name) => {
+              const label = name ? `${escapeHtml(name)} 물욕` : "물욕";
+              lines.push(`<span class="cal-line drop"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+            });
+          }
         }
         if (bossBucket) {
-          bossBucket.weekly.forEach((amt, name) => {
-            const label = name ? `주보(${escapeHtml(name)})` : "주보";
-            lines.push(`<span class="cal-line week"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
-          });
-          bossBucket.monthly.forEach((amt, name) => {
-            const label = name ? `월보(${escapeHtml(name)})` : "월보";
-            lines.push(`<span class="cal-line month"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
-          });
+          if (bossCount.weekly >= 2) {
+            lines.push(`<span class="cal-line week"><b class="k">주보 ${bossCount.weekly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.weekly))}</i></span>`);
+          } else {
+            bossBucket.weekly.forEach((amt, name) => {
+              const label = name ? `주보(${escapeHtml(name)})` : "주보";
+              lines.push(`<span class="cal-line week"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+            });
+          }
+          if (bossCount.monthly >= 2) {
+            lines.push(`<span class="cal-line month"><b class="k">월보 ${bossCount.monthly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.monthly))}</i></span>`);
+          } else {
+            bossBucket.monthly.forEach((amt, name) => {
+              const label = name ? `월보(${escapeHtml(name)})` : "월보";
+              lines.push(`<span class="cal-line month"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+            });
+          }
         }
         // 📅 기록 종류별 미니 도트 스탬프: 재획=물약 · 주보=주간 결정 · 월보=월간 결정 · 물욕=보물상자
         const stamps = [];
@@ -5836,7 +5900,7 @@
         html += `
           <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-calday="${ds}" aria-label="${ds}${hasData ? " 기록" : ""}">
             <span class="cal-day">${day}</span>
-            ${stamps.length ? `<span class="cal-stamps">${stamps.join("")}</span>` : ""}
+            ${stamps.length ? `<span class="cal-stamps${stamps.length >= 4 ? " many" : ""}">${stamps.join("")}</span>` : ""}
             <span class="cal-lines">${lines.join("")}</span>
           </button>
         `;
@@ -5903,6 +5967,8 @@
       document.getElementById("tabList").classList.toggle("active", viewMode === "list");
 
       const listEl = document.getElementById("entryList");
+      // 캘린더 탭에서는 선택한 날짜 목록만 카드 한 장 높이의 스크롤 박스로 (전체 목록 탭은 전체 펼침)
+      listEl.classList.toggle("cal-day-list", viewMode === "cal");
       // 전체 목록 탭에서도 이번 달 목표·결산이 바로 갱신되도록 항상 캘린더도 다시 그린다
       renderCalendar(entries);
       if (viewMode === "cal") {
@@ -7080,6 +7146,12 @@
     });
 
     document.getElementById("entryList").addEventListener("click", e => {
+      const cancelBtn = e.target.closest("[data-delcancel]");
+      if (cancelBtn) {
+        pendingDeleteId = null;
+        render();
+        return;
+      }
       const btn = e.target.closest("[data-del]");
       if (!btn) return;
       const id = btn.dataset.del;
@@ -8077,6 +8149,20 @@
       }
     }
 
+    // 체크된 보스의 파티원 수 선택 + 분배 금액 줄 (HTML 문자열과 제자리 DOM 갱신이 같은 모양을 쓴다)
+    function bossPartyLineHtml(b, c) {
+      if (!c) return "";
+      const maxParty = bossMaxParty(b, c.diffIndex);
+      return `
+          <div class="boss-party-line">
+            <span>파티원</span>
+            <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티원 수">
+              ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n === 1 ? "솔플(1인)" : `${n}인`}</option>`).join("")}
+            </select>
+            <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:${b.monthly ? "#dccbff" : "#ffe08a"}; font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
+          </div>`;
+    }
+
     function bossAccHtml(ch, today) {
       const st = loadBossState(ch.id);
       const weekly = getCheckedBosses(st, "weekly");
@@ -8103,17 +8189,10 @@
         const diffsHtml = b.diffs.map((d, i) =>
           `<button type="button" class="boss-diff ${bossDiffClass(d.n)}${i === activeDiff ? " active" : ""}" data-bossdiff="${b.id}" data-diff="${i}" aria-pressed="${i === activeDiff}" aria-label="${escapeHtml(d.n)} ${fmtMeso(d.m)}" title="${escapeHtml(d.n)} · ${fmtMeso(d.m)}"><span class="diff-badge" aria-hidden="true"></span><span class="diff-meso">${fmtMeso(d.m)}</span></button>`
         ).join("");
-        const maxParty = bossMaxParty(b, c ? c.diffIndex : 0);
-        const partyHtml = c ? `
-          <div class="boss-party-line">
-            <span>파티원</span>
-            <select class="boss-party-select" data-bossparty="${b.id}" aria-label="${escapeHtml(b.name)} 파티원 수">
-              ${Array.from({ length: maxParty }, (_, i) => i + 1).map(n => `<option value="${n}" ${n === c.party ? "selected" : ""}>${n === 1 ? "솔플(1인)" : `${n}인`}</option>`).join("")}
-            </select>
-            <span>${c.party > 1 ? `${fmtMeso(c.diff.m)} ÷ ${c.party} =` : ""} <b style="color:${b.monthly ? "#dccbff" : "#ffe08a"}; font-family:'JetBrains Mono', monospace;">${fmtMeso(c.share)}</b></span>
-          </div>` : "";
+        const partyHtml = bossPartyLineHtml(b, c);
+        // 인라인 data URI 일러스트: lazy/async 디코드를 매기면 다시 그릴 때 빈칸이 한 프레임 깜빡인다
         const bgIllus = BOSS_ILLUS[b.id]
-          ? `<img class="boss-bg-illus" src="${BOSS_ILLUS[b.id]}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async">`
+          ? `<img class="boss-bg-illus" src="${BOSS_ILLUS[b.id]}" alt="" aria-hidden="true" draggable="false">`
           : "";
         return `
           <div class="boss-row ${c ? "checked" : ""}" data-bossrow="${b.id}" style="--il-pos:${BOSS_ILLUS_POS[b.id] || "4%"}">
@@ -8192,6 +8271,109 @@
             </div>
           </div>
         </div>`;
+    }
+
+    // 보스 체크·난이도·파티원 수·초기화 버튼을 바꿀 때 #bossCharList 전체 innerHTML를 가리고
+    // 다시 만들면 인라인 일러스트 <img>가 새로 생성되며 깜빡인다.
+    // 해당 캐릭터의 보스 줄·요약·버튼 글자만 제자리에서 갱신해 클릭이 즉시 반영되게 한다.
+    function syncBossAccDom(charId) {
+      const item = bossAccItem(charId);
+      if (!item) return;
+      const ch = loadChars().find(c => c.id === charId);
+      if (!ch) return;
+      const st = loadBossState(ch.id);
+      const weekly = getCheckedBosses(st, "weekly");
+      const monthly = getCheckedBosses(st, "monthly");
+      const weeklyCount = weekly.length;
+      const weeklyTotal = weekly.reduce((s, x) => s + x.share, 0);
+      const monthlyTotal = monthly.reduce((s, x) => s + x.share, 0);
+      const full = weeklyCount >= 12;
+      const map = {};
+      weekly.concat(monthly).forEach(x => { map[x.boss.id] = x; });
+
+      // 접힌 헤더의 요약 줄
+      const right = item.querySelector(".boss-acc-right");
+      if (right) {
+        const weekSum = right.querySelector(".boss-acc-summary:not(.month)");
+        if (weekSum) {
+          weekSum.textContent = `주보 ${weeklyCount}/12마리${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}`;
+          weekSum.classList.toggle("full", full);
+        }
+        let monthSum = right.querySelector(".boss-acc-summary.month");
+        if (monthly.length) {
+          if (!monthSum) {
+            monthSum = document.createElement("span");
+            monthSum.className = "boss-acc-summary month";
+            const arrow = right.querySelector(".arrow");
+            if (arrow) right.insertBefore(monthSum, arrow); else right.appendChild(monthSum);
+          }
+          monthSum.textContent = `월보 ${monthly.length}마리 · ${fmtShortMeso(monthlyTotal)}`;
+        } else if (monthSum) {
+          monthSum.remove();
+        }
+      }
+
+      // 보스 줄: 체크 테두리·난이도 활성 버튼·✓ 금액·파티원 줄만 바꾸고 <img>는 건드리지 않는다
+      item.querySelectorAll(".boss-row[data-bossrow]").forEach(row => {
+        const bossId = row.dataset.bossrow;
+        const boss = bossById(bossId);
+        if (!boss) return;
+        const c = map[bossId] || null;
+        row.classList.toggle("checked", !!c);
+        const activeDiff = c ? c.diffIndex : -1;
+        row.querySelectorAll("[data-bossdiff]").forEach(btn => {
+          const on = Number(btn.dataset.diff) === activeDiff;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+        const head = row.querySelector(".boss-head");
+        let shareEl = head ? head.querySelector(".boss-share") : null;
+        if (c) {
+          if (!shareEl && head) {
+            shareEl = document.createElement("span");
+            shareEl.className = "boss-share";
+            head.appendChild(shareEl);
+          }
+          if (shareEl) shareEl.textContent = `✓ ${fmtMeso(c.share)}`;
+        } else if (shareEl) {
+          shareEl.remove();
+        }
+        const prevParty = row.querySelector(".boss-party-line");
+        if (c) {
+          const holder = document.createElement("div");
+          holder.innerHTML = bossPartyLineHtml(boss, c).trim();
+          const nextParty = holder.firstElementChild;
+          if (nextParty) {
+            if (prevParty) prevParty.replaceWith(nextParty);
+            else row.appendChild(nextParty);
+          }
+        } else if (prevParty) {
+          prevParty.remove();
+        }
+      });
+
+      // 주보·월보 블록의 요약 숫자와 초기화 버튼 글자
+      const weekBlock = item.querySelector(".boss-kind-block:not(.monthly)");
+      if (weekBlock) {
+        const badge = weekBlock.querySelector(".boss-count-badge");
+        if (badge) {
+          badge.textContent = `이번 주 주보 ${weeklyCount}/12마리${full ? " · 만석!" : ""}`;
+          badge.style.color = full ? "var(--red)" : "";
+        }
+        const totalEl = weekBlock.querySelector(".boss-total-text");
+        if (totalEl) totalEl.textContent = `주보 총액 ${fmtMeso(weeklyTotal)}`;
+        const resetBtn = weekBlock.querySelector("[data-bossreset]");
+        if (resetBtn) resetBtn.textContent = bossResetConfirmKey === `${ch.id}:weekly` ? "한 번 더 누르면 싹 비워요!" : "주보 싹 비우기";
+      }
+      const monthBlock = item.querySelector(".boss-kind-block.monthly");
+      if (monthBlock) {
+        const badge = monthBlock.querySelector(".boss-count-badge");
+        if (badge) badge.textContent = `이번 달 월보 ${monthly.length}마리`;
+        const totalEl = monthBlock.querySelector(".boss-total-text");
+        if (totalEl) totalEl.textContent = `월보 총액 ${fmtMeso(monthlyTotal)}`;
+        const resetBtn = monthBlock.querySelector("[data-bossreset]");
+        if (resetBtn) resetBtn.textContent = bossResetConfirmKey === `${ch.id}:monthly` ? "한 번 더 누르면 싹 비워요!" : "월보 싹 비우기";
+      }
     }
 
     // 주보 스크롤 박스 위치를 캐릭터별로 기억했다가 다시 그린 직후(화면 그리기 전) 되돌린다
@@ -8316,7 +8498,7 @@
           delete store[bossId];
           saveBossState(ch.id, st);
           clearBossWarn(ch.id);
-          renderBoss();
+          syncBossAccDom(ch.id);
           return;
         }
         if (!boss.monthly) {
@@ -8330,7 +8512,7 @@
         store[bossId] = { diff: diffIndex, party: cur ? Math.min(bossMaxParty(boss, diffIndex), Math.max(1, Math.floor(Number(cur.party) || 1))) : 1 };
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
-        renderBoss();
+        syncBossAccDom(ch.id);
         return;
       }
 
@@ -8343,12 +8525,12 @@
         if (!ch) return;
         if (bossResetConfirmKey !== confirmKey) {
           bossResetConfirmKey = confirmKey;
-          renderBoss();
+          syncBossAccDom(ch.id);
           if (bossResetTimer) clearTimeout(bossResetTimer);
           bossResetTimer = setTimeout(() => {
             if (bossResetConfirmKey === confirmKey) {
               bossResetConfirmKey = null;
-              renderBoss();
+              syncBossAccDom(charId);
             }
           }, 3000);
           return;
@@ -8359,7 +8541,7 @@
         if (kind === "monthly") st.monthlyChecks = {}; else st.checks = {};
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
-        renderBoss();
+        syncBossAccDom(ch.id);
         showToast(kind === "monthly" ? `🧹 ${ch.name} 이번 달 월보 체크 싹 비움! 다음 달도 야무지게!` : `🧹 ${ch.name} 이번 주 주보 체크 싹 비움! 다음 주도 야무지게!`);
         return;
       }
@@ -8442,7 +8624,7 @@
         const maxParty = boss ? bossMaxParty(boss, store[bossId].diff) : 6;
         store[bossId].party = Math.min(maxParty, Math.max(1, Math.floor(Number(partySel.value) || 1)));
         saveBossState(ch.id, st);
-        renderBoss();
+        syncBossAccDom(ch.id);
         return;
       }
 
