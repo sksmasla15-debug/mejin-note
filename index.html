@@ -897,32 +897,76 @@
     @media (max-width: 640px) {
       #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 104px; }
     }
-    /* ===== ☁️ 가상 아이디·비번 클라우드 동기화 ===== */
+    /* ===== ✨ 메진남의 세계로 (가상 아이디·비번 클라우드 동기화) ===== */
     .mt-sync-btn {
+      position: relative;
+      overflow: hidden;
       border-radius: 999px;
-      border-color: rgba(126, 232, 178, 0.52);
-      color: #d9ffe9;
-      background: linear-gradient(180deg, rgba(78, 224, 138, 0.14), rgba(30, 135, 75, 0.05));
+      border: 1.5px solid rgba(255, 214, 110, 0.92);
+      background:
+        radial-gradient(120% 140% at 50% 0%, rgba(255, 224, 138, 0.34) 0%, rgba(255, 224, 138, 0) 55%),
+        linear-gradient(135deg, #5233b8 0%, #7c4fe6 42%, #b06cf2 62%, #5a3ac0 100%);
+      color: #fff6d8;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 12px rgba(255, 200, 90, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: portalGlow 2.4s ease-in-out infinite;
     }
     .mt-sync-btn:hover {
-      border-color: #8ef0bd;
-      background: linear-gradient(180deg, rgba(78, 224, 138, 0.26), rgba(30, 135, 75, 0.1));
-      box-shadow: 0 0 12px rgba(78, 224, 138, 0.22);
+      border-color: #fff0b8;
+      background:
+        radial-gradient(120% 140% at 50% 0%, rgba(255, 232, 160, 0.46) 0%, rgba(255, 224, 138, 0) 58%),
+        linear-gradient(135deg, #5c3bcb 0%, #8d5cf2 42%, #c27bf8 62%, #6442cf 100%);
+      box-shadow: 0 0 18px rgba(255, 210, 100, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
-    .mt-sync-btn .sync-cloud { font-size: 13px; line-height: 1; }
+    /* 반짝하고 지나가는 쇠끓 빛줄기 */
+    .mt-sync-btn::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -55%;
+      width: 42%;
+      background: linear-gradient(100deg, rgba(255, 240, 190, 0) 0%, rgba(255, 240, 190, 0.62) 50%, rgba(255, 240, 190, 0) 100%);
+      transform: skewX(-18deg);
+      animation: portalSweep 2.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes portalSweep {
+      0%, 18% { left: -55%; }
+      62%, 100% { left: 125%; }
+    }
+    @keyframes portalGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 110, 0), 0 0 10px rgba(255, 200, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+      50% { box-shadow: 0 0 0 4px rgba(255, 214, 110, 0.18), 0 0 17px rgba(255, 200, 90, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+    }
+    .mt-sync-btn .sync-cloud { font-size: 13px; line-height: 1; position: relative; z-index: 1; }
     .mt-sync-btn .sync-pill-label {
+      position: relative;
+      z-index: 1;
       display: inline-block;
-      max-width: 96px;
+      max-width: 150px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       vertical-align: bottom;
     }
     .mt-sync-btn.is-on {
+      animation: none;
       border-color: rgba(110, 231, 165, 0.78);
       background: linear-gradient(180deg, rgba(78, 224, 138, 0.24), rgba(30, 135, 75, 0.12));
+      color: #d9ffe9;
+      text-shadow: none;
+      box-shadow: 0 0 10px rgba(78, 224, 138, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
+    .mt-sync-btn.is-on:hover {
+      border-color: #8ef0bd;
+      background: linear-gradient(180deg, rgba(78, 224, 138, 0.34), rgba(30, 135, 75, 0.16));
+      box-shadow: 0 0 14px rgba(78, 224, 138, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .mt-sync-btn.is-on::before { display: none; }
     .sync-on-dot {
+      position: relative;
+      z-index: 1;
       display: inline-block;
       width: 7px;
       height: 7px;
@@ -932,6 +976,10 @@
       flex: none;
     }
     .sync-on-dot[hidden] { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .mt-sync-btn { animation: none; }
+      .mt-sync-btn::before { display: none; }
+    }
     .sync-modal {
       position: fixed;
       inset: 0;
@@ -976,6 +1024,13 @@
       font-size: 19px;
       letter-spacing: -0.2px;
       color: #ffe9b0;
+    }
+    .sync-subtitle {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #c9b8ff;
+      letter-spacing: -0.1px;
     }
     .sync-close {
       width: 30px;
@@ -1068,9 +1123,13 @@
     .sync-meta { font-size: 12px; color: #b9c4ea; line-height: 1.65; }
     .sync-meta b { color: #ffe9b0; }
     .sync-tip { margin: 10px 0 0; font-size: 11.5px; line-height: 1.5; color: #97a4cf; }
+    .sync-btn-help { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #9aa7d4; }
+    .sync-btn-help b { color: #ffe9b0; }
     @media (max-width: 640px) {
-      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .mt-sync-btn .sync-pill-label { max-width: 40px; }
+      .mt-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
+      .mt-sync-btn .sync-pill-label { max-width: 100%; }
+      .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
       .maple-toolbar.stuck .mt-btn .sync-cloud { font-size: 11px; }
       .sync-card { padding: 16px 14px 14px; }
       .sync-btn { font-size: 12px; padding: 9px 6px; }
@@ -4209,8 +4268,8 @@
         <button type="button" class="mt-btn" data-jump="drop" title="보스 드랍 분배 장부로 이동">
           <span class="sprite sp-bag" aria-hidden="true"></span><span>분배</span>
         </button>
-        <button type="button" class="mt-btn mt-sync-btn" id="syncPillBtn" title="☁️ 가상 아이디로 PC·폰 장부 동기화">
-          <span class="sync-cloud" aria-hidden="true">☁️</span><span class="sync-pill-label" id="syncPillLabel">동기화</span><span class="sync-on-dot" id="syncPillDot" aria-hidden="true" hidden></span>
+        <button type="button" class="mt-btn mt-sync-btn" id="syncPillBtn" title="✨ 메진남의 세계로 입장 — 가상 아이디로 PC·폰 장부 동기화">
+          <span class="sync-cloud" aria-hidden="true" id="syncPillIcon">✨</span><span class="sync-pill-label" id="syncPillLabel">메진남의 세계로</span><span class="sync-on-dot" id="syncPillDot" aria-hidden="true" hidden></span>
         </button>
       </nav>
       <div class="title-help-box" id="titleHelpBox" role="region" aria-label="메진남 칭호 기준표">
@@ -4822,11 +4881,12 @@
   <div id="syncModal" class="sync-modal" role="dialog" aria-modal="true" aria-labelledby="syncHeadTitle" hidden>
     <div class="sync-card">
       <div class="sync-head">
-        <div class="sync-title" id="syncHeadTitle">☁️ 가상 아이디 동기화</div>
-        <button type="button" class="sync-close" id="syncCloseBtn" aria-label="동기화 창 닫기">✕</button>
+        <div class="sync-title" id="syncHeadTitle">✨ 메진남의 세계</div>
+        <button type="button" class="sync-close" id="syncCloseBtn" aria-label="메진남의 세계 창 닫기">✕</button>
       </div>
-      <p class="sync-lead">이메일·인증 없음! PC·폰 어디서든 아이디·비번만 치면 장부랑 대표 캐릭 그대로 불러와요.</p>
-      <div id="syncUnavailable" class="sync-note" hidden>웹사이트(<b>mejin-note.vercel.app</b>)에서 사용할 수 있어요!</div>
+      <p class="sync-subtitle">PC·폰 어디서든 같은 장부로 이어지는 비밀 포털</p>
+      <p class="sync-lead">이메일·인증 없음! 가상 아이디·비번만 치면 메진남의 세계가 열려요. 장부랑 대표 캐릭터 그대로 PC·폰 어디서든 이어져요!</p>
+      <div id="syncUnavailable" class="sync-note" hidden>웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요!</div>
       <div id="syncLoggedOut">
         <label for="syncIdInput" class="sync-label">가상 아이디</label>
         <input type="text" id="syncIdInput" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: babssak123 (2~32자)" />
@@ -4837,14 +4897,15 @@
           <button type="button" id="syncRegisterBtn" class="sync-btn primary">새 아이디 만들기</button>
           <button type="button" id="syncLoginBtn" class="sync-btn">로그인 / 불러오기</button>
         </div>
+        <p class="sync-btn-help"><b>새 아이디 만들기</b> = 지금 이 장부를 메진남의 세계에 저장 · <b>로그인 / 불러오기</b> = 저장해 둔 장부를 이 브라우저로 불러오기</p>
         <div id="syncLocalConfirm" class="sync-note sync-confirm" hidden>
-          <div>이 브라우저에 이미 장부 기록이 있어요. 불러오면 지금 기록은 클라우드 장부로 바뀌어요! (혹시 몰라 한 번 살짝 백업해 둘게요)</div>
+          <div>이 브라우저에 이미 장부 기록이 있어요. 불러오면 지금 기록은 메진남의 세계 장부로 바뀌어요! (혹시 몰라 한 번 살짝 백업해 둘게요)</div>
           <div class="sync-btn-row" style="margin-top:8px;">
             <button type="button" id="syncLoginConfirmBtn" class="sync-btn primary">불러오기</button>
             <button type="button" id="syncLoginCancelBtn" class="sync-btn">취소</button>
           </div>
         </div>
-        <p class="sync-tip">한 번 로그인하면 이 기기에선 다음부터 안 물어봐요. 친구는 로그인 없이 그냥 링크로 쓰면 돼요!</p>
+        <p class="sync-tip">한 번 입장하면 이 기기에선 다음부터 안 물어봐요. 친구는 로그인 없이 그냥 링크로 메진남의 세계를 구경할 수 있어요!</p>
       </div>
       <div id="syncLoggedIn" hidden>
         <div class="sync-status-row"><span class="sync-on-dot" aria-hidden="true"></span><b id="syncWho"></b></div>
@@ -9646,7 +9707,7 @@
     render();
     showQuickRepeatButton();
 
-    // ===== ☁️ 가상 아이디·비번 클라우드 동기화 (Vercel /api/sync + Upstash Redis) =====
+    // ===== ✨ 메진남의 세계로 — 가상 아이디·비번 클라우드 동기화 (Vercel /api/sync + Upstash Redis) =====
     const SYNC_TOKEN_KEY = "ml_sync_token";
     const SYNC_ID_KEY = "ml_sync_id";
     const SYNC_UPDATED_KEY = "ml_sync_updated_at";
@@ -9760,8 +9821,8 @@
         case "LOGIN_FAILED": return "아이디나 비번이 맞지 않아요. 다시 확인해 주세요!";
         case "SESSION_EXPIRED": return "로그인이 만료됐어요. 다시 로그인해 주세요.";
         case "PAYLOAD_TOO_LARGE": return "장부가 너무 커서 저장할 수 없어요. (512KB 초과)";
-        case "NOT_CONFIGURED": return "지금은 동기화 서버를 준비 중이에요!";
-        case "UNAVAILABLE": return "지금은 동기화 서버에 연결할 수 없어요. 잠시 후 다시 눌러 주세요!";
+        case "NOT_CONFIGURED": return "지금은 메진남의 세계 문을 여는 중이에요!";
+        case "UNAVAILABLE": return "지금은 메진남의 세계와 연결할 수 없어요. 잠시 후 다시 눌러 주세요!";
         default: return "앗, 뭔가 꼬였어요! 잠시 후 다시 시도해 주세요.";
       }
     }
@@ -9792,12 +9853,14 @@
       const id = localStorage.getItem(SYNC_ID_KEY) || "";
       const on = !!(token && id);
       btn.classList.toggle("is-on", on);
+      const icon = document.getElementById("syncPillIcon");
       const label = document.getElementById("syncPillLabel");
       const dot = document.getElementById("syncPillDot");
-      if (label) label.textContent = on ? id : "동기화";
+      if (icon) icon.textContent = on ? "☁️" : "✨";
+      if (label) label.textContent = on ? id : "메진남의 세계로";
       if (dot) dot.hidden = !on;
-      btn.title = on ? `☁️ 클라우드 동기화 켜짐 (${id}) — 누르면 동기화 설정` : "☁️ 가상 아이디로 PC·폰 장부 동기화";
-      btn.setAttribute("aria-label", on ? `클라우드 동기화 켜짐, 아이디 ${id}` : "가상 아이디 동기화");
+      btn.title = on ? `☁️ 메진남의 세계 입장 중 (${id}) — 누르면 저장·불러오기 설정` : "✨ 메진남의 세계로 입장 — 가상 아이디로 PC·폰 장부 동기화";
+      btn.setAttribute("aria-label", on ? `메진남의 세계 입장 중, 아이디 ${id}` : "메진남의 세계로 입장 — 가상 아이디 동기화");
     }
 
     function syncRenderModal() {
@@ -9813,8 +9876,8 @@
       if (inBox) inBox.hidden = !loggedIn;
       if (note) {
         if (loggedIn) note.hidden = true;
-        else if (syncApiState === "unavailable") { note.hidden = false; note.innerHTML = "웹사이트(<b>mejin-note.vercel.app</b>)에서 사용할 수 있어요!"; }
-        else if (syncApiState === "unconfigured") { note.hidden = false; note.innerHTML = "지금은 동기화 서버를 준비 중이에요! 곧 열릴 거예요."; }
+        else if (syncApiState === "unavailable") { note.hidden = false; note.innerHTML = "웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요!"; }
+        else if (syncApiState === "unconfigured") { note.hidden = false; note.innerHTML = "지금은 메진남의 세계 문을 여는 중이에요! 곧 열릴 거예요."; }
         else note.hidden = true;
       }
       ["syncRegisterBtn", "syncLoginBtn", "syncLoginConfirmBtn"].forEach(k => {
@@ -9832,8 +9895,8 @@
         const auto = document.getElementById("syncAutoState");
         if (auto) {
           auto.innerHTML = syncDirty
-            ? "⏳ 클라우드에 저장 대기 중..."
-            : "🟢 자동 저장 켜짐 · 바뀐 내용은 잠깐 뒤 자동으로 올라가요";
+            ? "⏳ 메진남의 세계에 저장 대기 중..."
+            : "🟢 자동 저장 켜짐 · 바뀐 내용은 잠깐 뒤 메진남의 세계에 자동으로 올라가요";
         }
         ["syncSaveNowBtn", "syncPullNowBtn", "syncLogoutBtn"].forEach(k => {
           const b = document.getElementById(k);
@@ -9899,8 +9962,8 @@
           syncSaving = false;
           syncRenderPill();
           syncRenderModal();
-          if (options.msg) syncSetMsg(`☁️ 저장 완료! (${syncFmtTime(r.updatedAt)})`, "ok", "in");
-          if (options.toast) showToast(`☁️ 클라우드에 저장했어요! (${syncFmtTime(r.updatedAt)})`);
+          if (options.msg) syncSetMsg(`☁️ 메진남의 세계에 저장 완료! (${syncFmtTime(r.updatedAt)})`, "ok", "in");
+          if (options.toast) showToast(`☁️ 메진남의 세계에 저장했어요! (${syncFmtTime(r.updatedAt)})`);
           return true;
         }
         syncSaving = false;
@@ -9933,7 +9996,7 @@
         if (r.id) localStorage.setItem(SYNC_ID_KEY, r.id);
       } catch (_) {}
       syncApplying = false;
-      syncReloadWithFlash(flash || "☁️ 클라우드 장부를 불러왔어요!");
+      syncReloadWithFlash(flash || "☁️ 메진남의 세계에서 장부를 불러왔어요!");
       return true;
     }
 
@@ -9962,7 +10025,7 @@
           syncDirty = false;
           syncReady = true;
           if (pwEl) pwEl.value = "";
-          syncSetMsg(`☁️ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 불러올 수 있어요.`, "ok", "in");
+          syncSetMsg(`✨ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 메진남의 세계에 입장할 수 있어요.`, "ok", "in");
           syncRenderPill();
           syncRenderModal();
         } else {
@@ -10008,7 +10071,7 @@
           syncDirty = false;
           syncReady = true;
           if (pwEl) pwEl.value = "";
-          syncApplyCloudAndReload(r, `☁️ ${r.id || id} 장부를 불러왔어요!`);
+          syncApplyCloudAndReload(r, `☁️ ${r.id || id} — 메진남의 세계 장부를 불러왔어요!`);
         } else {
           syncSetMsg(syncErrMsg(r.error), "err", "out");
           syncRenderModal();
@@ -10027,7 +10090,7 @@
       const token = localStorage.getItem(SYNC_TOKEN_KEY);
       if (!token) return;
       if (syncDirty || syncSaving || syncTimer) {
-        syncSetMsg("아직 클라우드에 저장 중인 변경이 있어요! 잠깐 기다렸다가 다시 눌러 주세요.", "", "in");
+        syncSetMsg("아직 메진남의 세계에 저장 중인 변경이 있어요! 잠깐 기다렸다가 다시 눌러 주세요.", "", "in");
         if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
         syncPush({ msg: true });
         return;
@@ -10043,7 +10106,7 @@
           syncRenderModal();
           return;
         }
-        syncApplyCloudAndReload(r, "☁️ 클라우드 장부를 다시 불러왔어요!");
+        syncApplyCloudAndReload(r, "☁️ 메진남의 세계 장부를 다시 불러왔어요!");
       } catch (e) {
         syncBusy = false;
         const code = e && e.code ? e.code : "SERVER_ERROR";
@@ -10137,7 +10200,7 @@
       if (saveNowBtn) saveNowBtn.addEventListener("click", async () => {
         if (syncBusy) return;
         if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
-        syncSetMsg("☁️ 클라우드에 저장하는 중...", "", "in");
+        syncSetMsg("☁️ 메진남의 세계에 저장하는 중...", "", "in");
         await syncPush({ msg: true });
       });
       const pullNowBtn = document.getElementById("syncPullNowBtn");
@@ -10183,7 +10246,7 @@
                   if (r.id) localStorage.setItem(SYNC_ID_KEY, r.id);
                 } catch (_) {}
                 syncApplying = false;
-                syncReloadWithFlash("☁️ 클라우드에서 최신 장부를 불러왔어요!");
+                syncReloadWithFlash("☁️ 메진남의 세계에서 최신 장부를 불러왔어요!");
                 return;
               }
             }
