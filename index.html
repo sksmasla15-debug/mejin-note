@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    // 테마(Dark/Light) 조기 적용 — 스타일·본문이 그려지기 전에 깜빡임(FOUC) 없이 적용한다
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("ml_theme_v1") === "light" ? "light" : "dark"; } catch (_) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="shortcut icon" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
@@ -12,7 +20,37 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <title>메진남의 메소장부</title>
   <style>
-    :root {
+    /* 기본 테마 = 다크. html[data-theme="light"] 일 때만 라이트 변수로 바뀐다. */
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d111d;
+      --surface: rgba(17, 22, 42, 0.86);
+      --surface-2: rgba(28, 36, 66, 0.90);
+      --ink: #f5f7ff;
+      --muted: #a9b5d9;
+      --line: rgba(148, 174, 255, 0.22);
+      --gold: #ffbe4d;
+      --gold-bg: rgba(74, 52, 18, 0.90);
+      --gold-ink: #ffe099;
+      --green: #4ee08a;
+      --green-bg: rgba(20, 52, 36, 0.88);
+      --red: #ff7a6b;
+      --red-bg: rgba(62, 26, 28, 0.88);
+      --violet: #c4a9ff;
+      /* 캘린더 칸 글씨: 어두운 남색·갈색 칸 위에서도 쨍하게 보이는 밝은 색 */
+      --cal-sub: #c9d4f5;
+      --cal-ink: #ffffff;
+      --cal-hunt-k: #c7d4f7;
+      --cal-week: #ffd978;
+      --cal-month: #e8ccff;
+      --cal-drop: #8ff5c2;
+      --cal-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      --shadow: 0 10px 28px rgba(4, 7, 20, 0.55);
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
       --bg: #0d111d;
       --surface: rgba(248, 250, 255, 0.92);
       --surface-2: rgba(235, 240, 252, 0.92);
@@ -36,34 +74,6 @@
       --cal-drop: #146c3a;
       --cal-shadow: none;
       --shadow: 0 8px 24px rgba(10, 14, 34, 0.28);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d111d;
-        --surface: rgba(17, 22, 42, 0.86);
-        --surface-2: rgba(28, 36, 66, 0.90);
-        --ink: #f5f7ff;
-        --muted: #a9b5d9;
-        --line: rgba(148, 174, 255, 0.22);
-        --gold: #ffbe4d;
-        --gold-bg: rgba(74, 52, 18, 0.90);
-        --gold-ink: #ffe099;
-        --green: #4ee08a;
-        --green-bg: rgba(20, 52, 36, 0.88);
-        --red: #ff7a6b;
-        --red-bg: rgba(62, 26, 28, 0.88);
-        --violet: #c4a9ff;
-        /* 캘린더 칸 글씨: 어두운 남색·갈색 칸 위에서도 쨍하게 보이는 밝은 색 */
-        --cal-sub: #c9d4f5;
-        --cal-ink: #ffffff;
-        --cal-hunt-k: #c7d4f7;
-        --cal-week: #ffd978;
-        --cal-month: #e8ccff;
-        --cal-drop: #8ff5c2;
-        --cal-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
-        --shadow: 0 10px 28px rgba(4, 7, 20, 0.55);
-      }
     }
 
     * { box-sizing: border-box; }
@@ -274,6 +284,7 @@
       --sp-leaf: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAeCAYAAAA/xX6fAAACLklEQVR42r2V/XHjIBDFH55rAJcgl0BKiEtQSrBLcEo4lxCVYJVgtUAJtyVkS+D+WJAWBUnEzoQZxp/w4z12n4CfH2Htx90zix8Zu99UtwUMwX1LZQgOuNv1NesKnUUlNISTkBr7jKWuqVMWYcSA5ctDwHGTTdiHqz3YhkK1yYKtAkvDs6h7wNJULGsXIjBrZXp6UqGz27dvbaaOSe5uT1cAMD/Zh7mVgx/fUtv8QuMrdbWWhtImmb2lwQxch0zdS3desjOkuStEkjE+NpUal3m7xEJhupRgQc/7dGbzB5A4OvIINdOG+Z3cRgcINExtoGABAHQPDz1L/bG6w8YC4cMh3F/T6Yzp+IsvrRO70ybEwJmuaJV6HQTpfweahAjw1QKdVJuCjrYRA6kuB5IDen9BD4HdNMgT0PlJGU7ZoU0xyloH9B7vHePvyWaKmKd9XRMPq4ptIJ0ZJxyoywrJZOkSK5IGHhf1fupx5jz5UjYMKmgmVQ7kLI79WxE42phibSABWJuDSmGTWycgAF9gaz2DVL1zWA5ZBRX3N1sxdlMfmliPhB4eAAHoy+sW960CvqketGjHivUAjoI0tdFmtp7ksR9NSW2Khf03oKYSJuKAz9vsj8nmF4Hu54lbAwzBAUZy4KBg6fWexZyyOtp7nMFYzQxoAXwG6XnEOjvPgPr92jPpfQajOFnbZQH8my2yBWDxYbXw3SqwUeBa0BzGC8BFS0vWYfYdVyhcOgT+A9IgD+/lTQQtAAAAAElFTkSuQmCC");
       --sp-meso: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAcCAYAAAB/E6/TAAACaUlEQVR42pWWa5HjMBCE26klMIYwC0EUvBBEIQvhFsIZwoXCQjhDyEDYgZCB4Psh2Zb1Kp+rXKkoqv7m0RplwLVn7fw2XBEYrgDWZ7ZKicD7Na23LuD1G9AZ8yMsOlfZ+BPIw7uuPWBtcV3XF2APzF8zAMB7a0ZqtgXBABGGUaq6Qwvy9Tnjfg8qnJRKNM2M9jqKKNzkADCG8bvQvvUgTGeIxuhVy8ycY8giQejlCwPdepD02SCOAZUGbHJQWaqwI6PYk/vdYBZKpGlrDGD3B2YAMyByhogoloeAnYOpFEHciq5u0THDFFiWhKWfsAQMACoKEQVRIVGA1vXnF+b5gWmy0F6KzXUMdiE7gA4hAogBEQM7F/YvgPfxZw5Zra/7Xr5bgSbs0alqKBkBmoVL0Y2qcvSLXTcjAHNxGKcpNJwoVIk5i4fDuml4vT/KeWpsxd7FFuJQBupssljqfDTlC7fCB8lZcc5BVdDs8XbOKJqm4rZuRikkq0D1OcOWakbbmFhffwHR4ILcpkSxR3TOXLQMgghwE4PYYxjnnfFWjpKzoGkQFAk94zgZtmC8j81MLGuqALh9TTg2iBIc2w4jBjyHclpytgOgdICpgtwTsLnao2H82DKyWMKzP3Z7d/plZjskLVtuhhNMLYraoW9azrh0ghF7AFJAmhff63m4j4hAsH1ilADex06I9vvSxXe6yjegGWXOomRCnAD/dZU3gMfxJ+L96zDu52Zszp8KqDZMCMCzE8xHY4Ih6bIN2eWfvzUoepFn6wZAAehbIsrJZyu7q4+1/tdRZ5NdFLRKNs3S9UpEDahdgf8Dl8w1ugucYesAAAAASUVORK5CYII=");
       --sp-bag: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAgCAYAAAAFQMh/AAAGQklEQVR42pWXIZjbSBKFf8+GGL7AOVaBgR0Y2AMXamCOaegxD7xjHrjQosssusxNl7lpmIqGuahZH5Ds8SSXvTt/n7+W7Fa/qldVr0orgDYBdAlqgDuBsN6IUrFsEKpjdGPxBAgICIF+WPvOqmUNBL56P/Kzz+py0aac0WZDPBW0TcgDL/H4VDNCQmZJhIPMvsNnvka4VyK87rd5xChA4Pjqw/gzYIC8w7bdOAwax8EDs77vAAh3iLrstgXs8plBL4ssMQwjRISE7w/5BWe8BX8FPiJstx9LzTllqhcIKGNBEtUdr4F09XVeA7RgRkBOgBnJbP4DYxxH3+/tYfW++AXv7mqCbRJ4mFI8P78wk1lJORNe2W2Nw8FIC8u7Dex2sN+LfpPIOXGY9siMZCIlJ6kgBkoNIdQmqU2ydtSFZtGOUptSf5wOp+mYW0rW2mnT2lHtdFBr7dDa1Ld2VGunY2vH1Fo7zntOh3Y60Noxt9MxtWlPO+xo+y3NjNZO3bZNpjZtdu2027fjTZTaEVo7HNupPwhaa9vWDrTTtG1t2rbTQe10TO10sNYOtHY6tDbl+b4dr9fHndp06Npuo2bGqU3dpk1dbqfdph2xNsnaJN5dkSWoDw8op5TNyugmJaK8YAoiBJawlAgfoD7NCSeI4RMh8DCSdZRaGApMhzyAD0AH6oBh9SECYNUmsfoQ3JQVSP3DQ9luthuZ5qSyJNwLXpzc9WBz6ShiLnsZhKjjCy8FNptE16fnOftyjzojnkeCArWs5jLqO/BYfSgFoJ06gP3q/dgdN0KbHi8jCkdJ1BrEyGwAEIjwQi0VS0CFxwrttC2gQJYhixgqxEiM46odBZY7IoKoZfUpaFOXhqEeYnSlBOGzTphpKaG4ls9FtxAY4BXCoDhYku+2eiIwbLfBHx4AR+IOAT6OED1SP1NNP46unBf+M7MnCpzAAdJVSmavK3iAC5QgC4YxDKWMzCFGhK8+wepDzALSJkGoQwpkNryUbcqm8EoUsMUjj7cqrQw+zoaxMHARMhk4UF1x2KfHhVFHitWHuAhIAtl4Ac3ZpEUeLUNkqJq35V2HZREZLM0yljKkDpLmUCjNlCdBLSFARCSU9yzGvbuWEvTDS9nmrpcoVAdJmAn3IC0KKOtInWE+zjq5nBTF8HAIsEVCPUAmCGWkAWqdsYJf2tTBmX74vWzzr51M3/j2zZHg/j6j9Bvr81fgG2YbuM+scfhWON/fY5/v+fMfZ2L9DevmjF4L1hn8D/j8+czf//U1ffny2deysvrbn+dZqw0bx9oLyZLNokAgaSHCUDog2xC3YqMOS3ss7+iPmdzr2jxg9poAM+gzPDyWrTv9UqrcRY3OI8xSvrY7yQAjwsGfZyzbINssedyjtFsyreC1Aroau9iObC7FZGAKnp5Kj5QAfjHjn+v1+uOvXzIErHHO6zVaB+dzcF7DmntY2+LP+fUbFa/PwBnpI+v7e5Dz9Y8Z9D5B+X1e14Cf1/p4v47db6ncXeh809ljodh2SN1PxxeUkPWYbVDqZi8lbGnQl94Ns9dE8DJ4Rti718DdzBKKpcE7qF9+jR+Bg4V+J/yFCEcSwTwwXOr69kkTgHiHiPC6qMBFEjWD+wAqc1jUvbISsSgIEANey5vjRVxjbHnZehlIlufvui4VQZSxzgcpLwcKJBRORJnbYIwLwAhRCH/G67i0iZsIdItwxxzFuBoEgQIRd8CIVL2WOQUBXcBvtsfl8CgL6DjbubgR3JCheJ3LFkEpFQKL3dZGnLhbvR+j3+SX6vLn54HwxStlpLQAaikxn0GXOo8lmS4UXjrXwvS1q10NMiqap83XKbPl/PjoW+Epmeg7zYFhmT4UN2P72wSKJYsi4ub61ZixArK62+VnPMoVuB0B9T2GPT2W5B7ZLJbSgJy5enEN/829x2uMF4cp5VIhAFa3u/T8/v1Y3szV0wEsbXdEqaVGSdny01Ptl65isyf8RT2/DtoXA2QWl3G76214eCjjrUqsAHYbMZRQOHgsuZ1lZlJOyqWQpEu0YymYQG9H+9fhPiAn1aGGh4fXGjEnCP4G+MZu+27lraS9fXH5Tnd+9ttFfS7AAPHuJ4fGjy9G/xXgZ8/Gd0bwnzz+Xz3k/zTgh/t/A6jY2e6Et6PvAAAAAElFTkSuQmCC");
+      --sp-innocent: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADHUlEQVR4nKWWjXGzMAyGxV0XcEagIzgjwAh0BBghjBBGqEcoI5QR4hHKCNUIfJKMwRDzk366I9gE+5HsVzJv8P82vPBu4ht/AS9Aw+C7ON6V/HYNQHYDaJoKsqyAruugrhv/cnIWPMFm0NrU1AqhWmuBluUdyuIOprlAbXA4Ax4Y1tJkxe2cl4iRh/YKpu2n7hFYoJ05guII7OlC6FoFmHaglJK+t7JIJ/gemJi/q0hx41V+rgTEV6oVFEUBxjQCTlMCWk17bPyA4z3G3k/sJp+jo54KlxWDMe79nsYaY8Lpzqna2g5sx8uVjpAwYpyg3on5LyV+jNAEIrYFHn5/H2A+Urg/+gVEHOqAlo9gqXOGndNZELEbsRfTfsQ+QlzJ1JJ4rOK9JyEZJU7pDF6yLXByuVyHn59vqK8p3L6XYInIgkAler0ePmvhVfAKA9BbNe4jqVTT8vYMdf/xklvrnMlKIEd7aHIF7Pj7e84V52mfj1UN83JzanGP9zfcQ46a/88KtRiHuB31LrinfCDZyDS8hxxx24KkySJ9xj2mkhzA1J/BSZ5Xss+8bLzPvJclRdsaHPPb7S875KNVY17dv6lW5xoejy+4Xj+elvul04lhbYuuQCiOktZDO1XPBQW5hvkNkvarET+D0UWttBMai2qhXi4cAp2xW/l8BE5YlbxcTZ5C+YXgM0eNk2pdSJ9VzWqvqkr6ZVlsxHoOvDAPWRurmitXXVdT6WxJhQjlKXD0hPcH/+dPfALOZVZ0XdfjMRg6Ciwsbm7msZy7znN4wXAUFh99XtXun67RUH6yGuMj385DYycTS9nSsvYH78fBJIyWikJGwonJAaf7oiCgq058yHeGorujfFt1jUidogWgOsDN7WORRWPFazXPGoFNUa5MoATMbhmpOpdnrbtFoR6ckMlnTlNZuH2qaGRslFqwa+5j4xI82TymvLiIfRH51gb27Aqwm55s4SGJwR2D/iKdknHS2OW9z4L22va+BPnqxwvXYA9Jg3sIOYp0Cxq1deVafLKdnQTWubZsr68nsF+OEB6Lckswe44+vf8Pb2mgFmSsYt8AAAAASUVORK5CYIIA4QF7Im5vdGljZSI6IkdlbmVyYXRlZCBieSBNYXBsZVN0b3J5LklPIiwiY29udGFpbmVyIjoiaW8taXRlbXMtNmQ0OWM2ODY2LXZnd21sIiwiZ2l0SGFzaCI6IjY5YmQ1MWFmMzcyODI3MTUwNDNmN2Y5ZGQzMGQ5OTBkM2RkZGM5NjUiLCJ1cmwiOiIvYXBpL0tNUy8zODkvaXRlbS8yMDQ5NjAwL2ljb24iLCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE5VDEzOjQyOjQzLjg5NjY3NTFaIiwibWV0YSI6bnVsbH0=");
       --sp-crystal-w: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAmCAYAAAA820BcAAAEiklEQVR42qWY4ZHbOAyFP++kAaQEtMArgSnBV4JSgl2CXcK6hHUJxxKOJRxKuFdC7gcpi9LKe9lEMxpbEsUHPOCBoA78xOH84FeO4PDh88NvANvmWnuDsq+vb7FAfvkFYHsC/pERtnf/5ReADfB+pn7O17ZjlE2vTHvGvqN98gZa4kNgmya9zQ/KrRLkP7t30X/VabeRkZH2Z55bdjz5iuKHx9Okt5yNnA13Y7pknPK2x4DW7+/TfuEHl4VqO71y2kw0A7/mbNQb1BuotLMb8LpjgPe5bBvOwwhO5wzHBCZBqKfAABw9JCpbuuB2LgT5e58qkpOs5UUpQRll+LJcQIAFeAmogT4CnsFWad4ZyGsG/PWfFYtrz50f9HmSwCvUR9IPwJ5AAgUrI/YYKOdCIX93AzMMqIr26pwKD8/LkhjJwG0D/JlDBXJnIIRqUGoQzY7F+y9jAkSXiJZBK9Soi2hM7amgMTLngXZKxlJg5sSNlefJMQyXIdrcNk26bOOMuhG+0VFqFm+9P1Ivo1psiP2oc58uTBupLF73OI+e7QXD7EnB7DYO9q6LzO1MPEripNOs51WJE6TjexDvRdZseaYC6ZKYmvfUnq/vK5yw6UTaejtPMgPP8hpniWhjRgP+Z0HyNbhh9ytY83rK2R4SMutFILfYRi8IWK9w3QrPPOQ4GmX54f0qiVcxf/v3sUItN+dopXVMJYiyZqme+5jU3jNb2AsTBu5GMtt4LhHfvlIEhNS861LC22SeoZYleCtta/n13FhK/i4Z/fJGnrX+aCZ6KdV2Qu9Eee5a7jTv6LkZ3N/LE5SyyR3B+U9CXedf9jqOCK0m9/Teu48O8w/6Oi3r18ueTJ9O3jN8m82j/iVI6eeavpdN7/UOVloWDnPwY0/CjRzN2vN8+qC7W3o57YG3P5Fut17I51XsAZ7WoZiBPfVE64bV+zKjVDDlahsnX9ZCogrCdryv1wHsuO9cRKv79d7Yqus+cC6tMdJuwHFYWcNAFuk6eh+1GfBY2XZkRoDuQ34IpDumrHXPsvTtAu7DzYe06wYg6lKBIkYJBfcb5Kk91e2R1atcjQ34Yac/97mmGHjxepo87VI8A4fW/Lo5Zt69Ps6rcFVjtvZzrfPsbSMQrXGUP9kCbYFlGgJre8Or1j19i3lwIDjMeyq//M2r2YMf5Ujn216gn+101l6r9aKoe6tdnd/igFCc/9B3qUpUgvBKuIfdfsaARFrRHSjyhWQWg5DE7PBhf0tkZhxTstN0PLnfryEUIbc8x3+kftG7U+NM4kIQITOEkGoRVCMb6C7u72r7sDORg/x4wqcThozrFbeo9UokgJMfhw4J7uUMAuekSgnM7K9/3b99VQ1KQJKotQnnzLOFpSujxv1aq4HfbyGQhJtFFAOu3LMPoTCOpQm5KIgwuX37ai6iChUjJK4xKO0Z7fNFdrdkIc2F0A2zNsgQZq3ZRQZMr56u53oPlSpCNJo7qD73ZWKnBmz353PNkUGkZkmE1t32s88knwUfrXj0lLZsNvSZbzS/803m3RqtT34U+g+JTZu0k2bWQgAAAABJRU5ErkJggg==");
       --sp-crystal-m: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAmCAYAAAClI5npAAAEjklEQVR42qWY7XnbOgyF3/jpAlgBGYF3BHUEdwR1BHsEe4R4hGiEaoRyhIsRekZIf5CSKUtK05R+5EQWxXMAHIAfT3ygvV2Mz7Sns/7c5x/AHx9so518CfiUF/dfPgFuOwTeI2J7BA+fADfA65XqNd3bBjGDS79HeBWCt7dU/rnGe+BG8tfpwThmOrNv1cqof4vFvVuF1lYIDrvx7d05um1anvyVroeuh2R0p45Ret30RKFiex6YCbz9ct5++f0Fezk9DDaBv9D1kM/ligyRJxIvGyQcezkhDK1Du/aAVHjH9yshbYJrAE/L9/ZJOPouwLnFSl93AgEERqh0HEJksQk+tT0SQUvCsZ/Fm74Ow+GBkWMkDMPrdwtOD3YBO75P4pLuJEIi/jsjYh7V7ph3D4yqYrM0Ay/A/6K1JLLEECNjBFT4piIcFqIICUlVtb5W7g0YQbloRXUkS+/RaQU5jTtr4e6BoxtmTqCqWMP9soq7VAj4sSlugnRc8r174XLPBvNHw74smKZLj855tmyRHUObJVuZ8ycvCGkqyXNpPiwGyeeYC4/7ac73BZDAT0trzYAOUveeF0D1s1MHDD+lTasjN+CXJm+nflGJbpBox4+5KvqagJnBreg0eU/XF+DWer/UuSdDDAVo6mMGHAuJ6mBF9UIPY+ZSEnDJ7rCIk/+cUvCBu0Hqm3BONf7RC8+1S7f4ufAXmDnJEm4bHpCC/DyWihh395vVAb1aOEAetqd3m7R1hO5SbpdBcNJr11bEO4EsyLUOrJYXE3iusd5RvQLiVvrRr7xQcL4FugvosOJo1V1t/El3NvaR9eFOHwlCEHqHwLtNu4Yrmgzn+OGq3WhgnaMzaFzvnvAL3DU0u9cA3MFe9u2wuQBpywPzj+Z20yjWQfSSZlv1P3ktUKmZN+o8N4jjxfLC1IaANW/lSSClarZe+Nok7GUnHFEmK24wnh8q9CyeeAyBNUEb67JE3nGNoeWQK4lxX3gxQJyX8+dVHF9M1Y5FBkyTkUpyzw80laW1HPJdD4o5MhGCGEnHGp6V9fO48eiBp9X63/D5Ax43Tn7cVv4E/ghmBu7G7SpOP6xYnsmIEZFrodjYGfVeNhslV4Vv590jeEtgo0wEQa7Si1Y8T2dxeDqrbCJPXqy3Hy+YTc6S95wXWvhTCVpaL8Im8Lyl3EO7aVQQiq/fc5Zyhgg8Mk7H7SMk3BvwV0OZwPoUghwohEnF8mnn/LS1/TKwY2fpdLLevfeImyIUHnSTHhYCnAnYlPNEEIaVdc6oEZE7xwTDkMvb53GpgXnRqHrhveOnEtZ89RFlv5UKNC2UU929DVcRWXQn0zgSZmZ+/N81POcxK5KhLMuAzuP+9tzmhAtFzrcMeOSbFMjNLEwjBuPNunbi9N5GBGNGkRXumA3PHqEsMQboOqh12H4IppuuM08JUwaTSMnc6sbCrGwiNOW4g6dLyuN5GAflCNQ5JqHrSOgzJyQbZwRWP2V5rblYCSdwE0aQFcuE2z+y+fKXxz7TRBIzlWkFKESWmi35x86R/umA6nGJqY9Z3bbfPD2eLnlVzXAAAAAASUVORK5CYII=");
       --sp-erda: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAhCAYAAADOHBvaAAAEl0lEQVR42q2XK3fkuBaFv0yHCJ4LDc/AgqIDPbChLxxY/RPSMDD5CV3wDmvTYSMaKFpQ1HBTsRoguR5Jpbpz12gtr7JdkrbOPvs8fMcHx/j9cHoQmLh4Bpif7364zy8fAv378OadjP9r3H8YzE6WrfeyV5Z/FPhIo10BeQ/89fufHHcA07fDJW327kbGpU+1Pn/U1/cr6A+GnV8rw4CwBq713PqXfAx4B3PAsGa1gQQyUc7gLmCn7YF5d/cOsG76xgE3cDeid4sFKkKCcubx0i+dH2GaGqPzfHfFYr3rT3cjjkbMQgmKAdHwbrU/jERAzzO7k8f5Iem/3IhHc8MnZ8xAaUIqEjkXsvWN1fNIZycCjo56OI7tdLii6qfDcVo/gFkD3UZn+pqYj1Sq/w+uJq0mNh3pXrVeXvkfgF2n/P6CGDtK2BA2OqM1EJNwR0/KfXr3bpysqFAkcGN0BxVKKfSZb8EB7g+HA/99PuN3pcmaqPqh3KRobti4zmt7pVlujj1tDfcTvTmR5rkd6DwlPIwHntNd8/HDBN8feDrzjSO8xypWFI+kqE3K/c9pMqKZYVhKaLcjp0Rxx2NktBYV9lpun/b1kZcMcyIRGKg4gQ2wCWCbAStLpQbDqvjNjZcKVRUf4HMM1CCenytaQi0ZLZklGAwDts8Xfgfgsz/yabN5hNDZCAxT5I/BiKUQasHiBhssoAFqDZQKSxbsYVmg1MoiCIJSahgIC1Cp1MFg2VOCUIDar7Nw6mcZHY9OLKWromC71NVmYN79NBlFhmQogaUWR+cBZIblfEpCawZ8W48FpbQ0OMaGsyb/OUFJUEqLmy9f+xKtstUxKEzCe1pV0Urwm7j+tImP632VIATCGPltGtloIUQDdyhF1FypAQIVs8r3b4Gyr7gHBodgECoV1bqUKioL1Aq1O4O68vtp44/tMRzpZSnUEBj+esEYRC2VnPsWFR62xlIqLy+VwdvaReAmpofBSq6LFva0FLsEUKUuUBcItQFvusUVqAQqw1KxfQYbqFIY6iagfUW0ZctLPa6xAONna8J7Aany+Q8b9nNNAfbbv+1/+c/6HGgCq+34b3ou68Wh+SgjZWYl8MnYRk6prBULVCDPYhzBI+TUq0dsaXz3u369lrnea/Z0Vuqkwq4kkXsus54VihkS5JmMIEaTmaFC0alMXuy5quz+StNYWh3FPRJLJqeZQrFd3mmbV3la86mJBEjCrbNRknbKb0FvdSBHK+PI1oxohtJMAojYrqfVVgsNoZZDzTEVCmKXE3n6ZtP8Rbv36vL9xevLjLrrlqSuTsxa93HsMdSK4vTEtq9Jyo2BV6AX4F/Sf7ibxsPVDlWUfm9YK7nujpvjR6od88iIYcqk3dfSwFpm0VpkpMyufHm/2ZvT3ZuWy80xi7hFKXsxoRjN3c1paTGlOaecikCSSm9UhCRrpOl6X32jNbdT6nXMmp4Ns1NTL4mCtAKIK32XXgvs7lb//CrHrv1JRz319Gf76QeheexG7q+A+tnvFeuFrgv1Wq+qn23o7cYi3fhy0o17fYTqW59hdoPSnzkMAP8AiiCWrhxOnSgAAAAASUVORK5CYII=");
@@ -332,6 +343,7 @@
     .sp-leaf { background-image: var(--sp-leaf); width: var(--w, 24px); height: var(--h, 26px); }
     .sp-meso { background-image: var(--sp-meso); width: var(--w, 22px); height: var(--h, 24px); }
     .sp-bag { background-image: var(--sp-bag); width: var(--w, 26px); height: var(--h, 28px); }
+    .sp-innocent { background-image: var(--sp-innocent); width: var(--w, 20px); height: var(--h, 20px); }
     .sp-crystal-w { background-image: var(--sp-crystal-w); width: var(--w, 24px); height: var(--h, 29px); }
     .sp-crystal-m { background-image: var(--sp-crystal-m); width: var(--w, 24px); height: var(--h, 29px); }
     .sp-erda { background-image: var(--sp-erda); width: var(--w, 20px); height: var(--h, 22px); }
@@ -920,6 +932,31 @@
       box-shadow: 0 0 12px rgba(190, 210, 255, 0.28);
     }
     .mt-top-btn .mt-top-arrow { font-size: 1.05em; line-height: 1; font-weight: 900; display: inline-block; transform: translateY(-0.5px); }
+    /* 🌙/☀️ 다크·라이트 모드 전환 — 빠른 이동 줄 옆의 동글 컴팩트 버튼 */
+    .mt-btn.mt-theme-btn {
+      width: 44px;
+      min-width: 44px;
+      flex: 0 0 auto;
+      padding: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(214, 230, 255, 0.20), rgba(140, 165, 240, 0.10));
+      border-color: rgba(190, 210, 255, 0.55);
+      color: #f0f4ff;
+      font-size: 17px;
+      line-height: 1;
+    }
+    .mt-btn.mt-theme-btn:hover {
+      border-color: #ffffff;
+      background: linear-gradient(180deg, rgba(214, 230, 255, 0.34), rgba(140, 165, 240, 0.18));
+      box-shadow: 0 0 12px rgba(190, 210, 255, 0.28);
+    }
+    .mt-theme-btn .mt-theme-icon {
+      display: inline-block;
+      line-height: 1;
+      transform: translateY(-1px);
+      font-size: 17px;
+      pointer-events: none;
+    }
     /* 툴바 제목: 누르면 맨 위로 */
     .mt-title-top {
       cursor: pointer;
@@ -935,8 +972,11 @@
     @media (max-width: 640px) {
       .maple-toolbar { padding: 9px 11px; gap: 7px; }
       .maple-toolbar .hero-title { font-size: 19px; }
-      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 38px; }
       .maple-toolbar.stuck { padding: 6px 8px; gap: 5px 8px; }
+      .mt-btn.mt-theme-btn { width: 38px; min-width: 38px; min-height: 44px; padding: 0; }
+      .maple-toolbar.stuck .mt-btn.mt-theme-btn { min-height: 34px; padding: 0; }
+      .mt-theme-btn .mt-theme-icon { font-size: 15px; }
       .maple-toolbar.stuck .mt-headtext { gap: 6px; }
       .maple-toolbar.stuck .mt-main-avatar { width: 28px; height: 28px; }
       .maple-toolbar.stuck .mt-main-name { max-width: 78px; font-size: 11px; }
@@ -984,9 +1024,11 @@
       .maple-toolbar .mt-mascots .sp-shroom { --w: 37px; --h: 40px; }
       .mt-btn { padding: 8px 7px; font-size: 11px; gap: 4px; }
       .mt-top-btn { padding-left: 7px; padding-right: 9px; }
+      .mt-btn.mt-theme-btn { width: 36px; min-width: 36px; padding: 0; }
       .maple-toolbar.stuck { padding: 6px 8px; gap: 5px 8px; }
       .maple-toolbar.stuck .mt-btn { padding: 6px 7px; font-size: 10.5px; gap: 3px; }
       .maple-toolbar.stuck .mt-top-btn { padding-left: 7px; padding-right: 9px; }
+      .maple-toolbar.stuck .mt-btn.mt-theme-btn { padding: 0; }
     }
     .jump-flash { animation: jumpFlash 1.1s ease; }
     @keyframes jumpFlash {
@@ -1227,7 +1269,7 @@
     .sync-btn-help { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #9aa7d4; }
     .sync-btn-help b { color: #ffe9b0; }
     @media (max-width: 640px) {
-      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 38px; }
       .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
       .mt-sync-btn .sync-pill-label { max-width: 100%; }
       .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
@@ -2308,24 +2350,19 @@
       background: var(--surface);
     }
 
-    /* Dark-theme native dropdown lists (Windows/Chrome) */
+    /* Native dropdown lists (Windows/Chrome) follow the selected theme */
     select {
-      color-scheme: light dark;
+      color-scheme: inherit;
     }
-    select option,
-    select optgroup {
+    :root[data-theme="light"] select option,
+    :root[data-theme="light"] select optgroup {
       background-color: #f4f6fd;
       color: #171c2e;
     }
-    @media (prefers-color-scheme: dark) {
-      select {
-        color-scheme: dark;
-      }
-      select option,
-      select optgroup {
-        background-color: #1c2442;
-        color: #f5f7ff;
-      }
+    :root[data-theme="dark"] select option,
+    :root[data-theme="dark"] select optgroup {
+      background-color: #1c2442;
+      color: #f5f7ff;
     }
 
     .chips-wrap {
@@ -3313,7 +3350,7 @@
       padding: 8px 10px;
       font-size: 13px;
       font-weight: 700;
-      color-scheme: light dark;
+      color-scheme: inherit;
       background: var(--surface);
       border: 1px solid rgba(255, 190, 77, 0.45);
       cursor: pointer;
@@ -3679,53 +3716,51 @@
     .boss-diff:active { transform: translateY(1px); }
     .boss-diff.active:active { transform: none; }
 
-    @media (prefers-color-scheme: dark) {
-      .boss-diff.diff-easy {
-        --diff-line: rgba(205, 210, 218, 0.55);
-        --diff-line-strong: #e3e6ea;
-        --diff-ink: #e3e6ea;
-        --diff-bg: rgba(190, 196, 204, 0.14);
-        --diff-bg-2: rgba(190, 196, 204, 0.10);
-        --diff-active-border: #eef0f2;
-        --diff-ring: rgba(220, 224, 230, 0.5);
-        --diff-glow: rgba(190, 196, 204, 0.45);
-      }
-      .boss-diff.diff-normal {
-        --diff-line: rgba(85, 204, 221, 0.55);
-        --diff-line-strong: #9af0fb;
-        --diff-ink: #9ef0fb;
-        --diff-bg: rgba(60, 180, 200, 0.16);
-        --diff-bg-2: rgba(60, 180, 200, 0.10);
-        --diff-active-border: #9ff0fb;
-        --diff-ring: rgba(85, 204, 221, 0.5);
-        --diff-glow: rgba(60, 190, 210, 0.5);
-      }
-      .boss-diff.diff-hard {
-        --diff-line: rgba(238, 119, 170, 0.55);
-        --diff-line-strong: #ffb6d3;
-        --diff-ink: #ffb6d3;
-        --diff-bg: rgba(221, 85, 136, 0.17);
-        --diff-bg-2: rgba(221, 85, 136, 0.11);
-        --diff-active-border: #ffb6d3;
-        --diff-ring: rgba(238, 119, 170, 0.5);
-        --diff-glow: rgba(221, 85, 136, 0.5);
-      }
-      .boss-diff.diff-chaos {
-        --diff-line: rgba(221, 187, 136, 0.55);
-        --diff-line-strong: #ffe0b8;
-        --diff-ink: #ffe0b8;
-        --diff-bg: rgba(221, 187, 136, 0.15);
-        --diff-bg-2: rgba(221, 187, 136, 0.10);
-        --diff-glow: rgba(221, 187, 136, 0.5);
-      }
-      .boss-diff.diff-extreme {
-        --diff-line: rgba(255, 90, 100, 0.55);
-        --diff-line-strong: #ffb29a;
-        --diff-ink: #ffb29a;
-        --diff-bg: rgba(238, 68, 85, 0.16);
-        --diff-bg-2: rgba(238, 68, 85, 0.10);
-        --diff-glow: rgba(238, 68, 85, 0.55);
-      }
+    :root[data-theme="dark"] .boss-diff.diff-easy {
+      --diff-line: rgba(205, 210, 218, 0.55);
+      --diff-line-strong: #e3e6ea;
+      --diff-ink: #e3e6ea;
+      --diff-bg: rgba(190, 196, 204, 0.14);
+      --diff-bg-2: rgba(190, 196, 204, 0.10);
+      --diff-active-border: #eef0f2;
+      --diff-ring: rgba(220, 224, 230, 0.5);
+      --diff-glow: rgba(190, 196, 204, 0.45);
+    }
+    :root[data-theme="dark"] .boss-diff.diff-normal {
+      --diff-line: rgba(85, 204, 221, 0.55);
+      --diff-line-strong: #9af0fb;
+      --diff-ink: #9ef0fb;
+      --diff-bg: rgba(60, 180, 200, 0.16);
+      --diff-bg-2: rgba(60, 180, 200, 0.10);
+      --diff-active-border: #9ff0fb;
+      --diff-ring: rgba(85, 204, 221, 0.5);
+      --diff-glow: rgba(60, 190, 210, 0.5);
+    }
+    :root[data-theme="dark"] .boss-diff.diff-hard {
+      --diff-line: rgba(238, 119, 170, 0.55);
+      --diff-line-strong: #ffb6d3;
+      --diff-ink: #ffb6d3;
+      --diff-bg: rgba(221, 85, 136, 0.17);
+      --diff-bg-2: rgba(221, 85, 136, 0.11);
+      --diff-active-border: #ffb6d3;
+      --diff-ring: rgba(238, 119, 170, 0.5);
+      --diff-glow: rgba(221, 85, 136, 0.5);
+    }
+    :root[data-theme="dark"] .boss-diff.diff-chaos {
+      --diff-line: rgba(221, 187, 136, 0.55);
+      --diff-line-strong: #ffe0b8;
+      --diff-ink: #ffe0b8;
+      --diff-bg: rgba(221, 187, 136, 0.15);
+      --diff-bg-2: rgba(221, 187, 136, 0.10);
+      --diff-glow: rgba(221, 187, 136, 0.5);
+    }
+    :root[data-theme="dark"] .boss-diff.diff-extreme {
+      --diff-line: rgba(255, 90, 100, 0.55);
+      --diff-line-strong: #ffb29a;
+      --diff-ink: #ffb29a;
+      --diff-bg: rgba(238, 68, 85, 0.16);
+      --diff-bg-2: rgba(238, 68, 85, 0.10);
+      --diff-glow: rgba(238, 68, 85, 0.55);
     }
     .boss-party-line {
       display: flex;
@@ -4094,33 +4129,45 @@
       color: #7a5a22;
     }
     .drop-help-box .thb-close:hover { border-color: #d98218; color: #6b3d00; }
-    @media (prefers-color-scheme: dark) {
-      .drop-char-select {
-        background-color: rgba(22, 28, 52, 0.96);
-        border-color: rgba(246, 200, 102, 0.55);
-      }
-      .drop-char-select option { background: #161c33; color: #f5f7ff; }
-      .drop-help-box {
-        border-color: rgba(246, 200, 102, 0.42);
-        background: linear-gradient(180deg, rgba(30, 38, 74, 0.97) 0%, rgba(16, 21, 42, 0.97) 100%);
-        box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.14), 0 6px 16px rgba(3, 6, 18, 0.45);
-      }
-      .dhb-title { color: #ffeec2; }
-      .dhb-sub { color: #a9b6e0; }
-      .dhb-step {
-        background: rgba(255, 255, 255, 0.055);
-        border-color: rgba(246, 200, 102, 0.18);
-        color: #dfe5fa;
-      }
-      .dhb-num { background: #ffd77a; color: #2a2210; }
-      .dhb-step b { color: #ffeec2; }
-      .dhb-key { background: rgba(255, 190, 77, 0.16); color: #ffe099; }
-      .drop-help-box .thb-close {
-        border-color: rgba(246, 200, 102, 0.3);
-        background: rgba(255, 255, 255, 0.05);
-        color: #cfd9ff;
-      }
-      .drop-help-box .thb-close:hover { border-color: #ffd77a; color: #ffe9b0; }
+    :root[data-theme="dark"] .drop-char-select {
+      background-color: rgba(22, 28, 52, 0.96);
+      border-color: rgba(246, 200, 102, 0.55);
+    }
+    :root[data-theme="dark"] .drop-char-select option {
+      background: #161c33; color: #f5f7ff;
+    }
+    :root[data-theme="dark"] .drop-help-box {
+      border-color: rgba(246, 200, 102, 0.42);
+      background: linear-gradient(180deg, rgba(30, 38, 74, 0.97) 0%, rgba(16, 21, 42, 0.97) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.14), 0 6px 16px rgba(3, 6, 18, 0.45);
+    }
+    :root[data-theme="dark"] .dhb-title {
+      color: #ffeec2;
+    }
+    :root[data-theme="dark"] .dhb-sub {
+      color: #a9b6e0;
+    }
+    :root[data-theme="dark"] .dhb-step {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(246, 200, 102, 0.18);
+      color: #dfe5fa;
+    }
+    :root[data-theme="dark"] .dhb-num {
+      background: #ffd77a; color: #2a2210;
+    }
+    :root[data-theme="dark"] .dhb-step b {
+      color: #ffeec2;
+    }
+    :root[data-theme="dark"] .dhb-key {
+      background: rgba(255, 190, 77, 0.16); color: #ffe099;
+    }
+    :root[data-theme="dark"] .drop-help-box .thb-close {
+      border-color: rgba(246, 200, 102, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cfd9ff;
+    }
+    :root[data-theme="dark"] .drop-help-box .thb-close:hover {
+      border-color: #ffd77a; color: #ffe9b0;
     }
     @media (max-width: 430px) {
       .drop-help-box { padding: 10px 9px 11px; }
@@ -5360,8 +5407,8 @@
       from { opacity: 0; transform: translateY(-2px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @media (prefers-color-scheme: dark) {
-      .frag-egg-hint { color: #ffb27a; }
+    :root[data-theme="dark"] .frag-egg-hint {
+      color: #ffb27a;
     }
     @media (prefers-reduced-motion: reduce) {
       .frag-egg-hint:not([hidden]) { animation: none; }
@@ -5611,6 +5658,9 @@
         </button>
         <button type="button" class="mt-btn mt-top-btn" data-jump="top" title="맨 위로 이동" aria-label="맨 위로 이동">
           <span class="mt-top-arrow" aria-hidden="true">↑</span><span>맨 위</span>
+        </button>
+        <button type="button" class="mt-btn mt-theme-btn" id="themeToggleBtn" title="라이트 모드로 전환" aria-label="라이트 모드로 전환">
+          <span class="mt-theme-icon" id="themeToggleIcon" aria-hidden="true">☀️</span>
         </button>
         <button type="button" class="mt-btn mt-sync-btn" id="syncPillBtn" title="✨ 메진남의 세계로 입장 — 가상 아이디로 PC·폰 장부 동기화">
           <span class="sync-cloud" aria-hidden="true" id="syncPillIcon">✨</span><span class="sync-pill-label" id="syncPillLabel">메진남의 세계로</span><span class="sync-on-dot" id="syncPillDot" aria-hidden="true" hidden></span>
@@ -5916,9 +5966,9 @@
           <span class="btn-item"><span class="sprite sp-bag" aria-hidden="true"></span></span>
           <span>오늘도 달렸다! 메소 야무지게 창고로!</span>
         </button>
-        <button type="button" id="resetFormBtn" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:13px 13px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; display:flex; align-items:center; gap:5px;">
-          <svg class="ico ico-btn" style="width:14px; height:14px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-          <span>싹 비우기</span>
+        <button type="button" id="resetFormBtn" title="이노센트의 주문서 — 입력칸을 말끔히 되돌려요!" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:10px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; display:flex; align-items:center; gap:4px;">
+          <span class="sprite sp-innocent" style="--w:21px; --h:21px;" aria-hidden="true"></span>
+          <span>이노센트!</span>
         </button>
       </div>
       </div>
@@ -7592,6 +7642,7 @@
       document.getElementById("inFrag").value = "";
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
       updatePreview();
+      showToast("📜 이노센트 성공! 입력칸이 말끔히 초기화됐어요!");
     });
 
     function getDayMesoSavedMan(dateStr) {
@@ -8130,6 +8181,31 @@
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); smoothScrollToTop(); }
       });
     }
+
+    // 🌙/☀️ 다크·라이트 모드 전환 버튼 (기본 = 다크, 선택은 localStorage ml_theme_v1 에 기억)
+    (function initThemeToggle() {
+      const THEME_KEY = "ml_theme_v1";
+      const btn = document.getElementById("themeToggleBtn");
+      if (!btn) return;
+      const iconEl = document.getElementById("themeToggleIcon");
+      function currentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      }
+      function renderThemeBtn() {
+        const t = currentTheme();
+        const label = t === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환";
+        if (iconEl) iconEl.textContent = t === "dark" ? "☀️" : "🌙";
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+      }
+      btn.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        renderThemeBtn();
+      });
+      renderThemeBtn();
+    })();
 
     // Cute Maple Mini Toolbar quick jump buttons
     document.querySelectorAll("[data-jump]").forEach(btn => {
@@ -11764,6 +11840,7 @@
     const WELCOME_DISMISSED_KEY = "ml_welcome_dismissed";
     const VISIT_VID_KEY = "ml_vid_v1"; // 익명 브라우저 ID — 방문자 수 집계용, 클라우드 동기화에서 제외
     const WED_BOSS_DISMISS_KEY = "ml_boss_wed_dismiss_v1"; // 수요일 주보 알림 '오늘은 그만 보기' — 기기별 날짜라 클라우드 동기화에서 제외
+    const THEME_PREF_KEY = "ml_theme_v1"; // 다크/라이트 테마 선택 — 기기별 취향이라 클라우드 동기화에서 제외
     const SYNC_API_URL = "/api/sync";
     const SYNC_DEBOUNCE_MS = 1500;
 
@@ -11777,7 +11854,7 @@
     let syncSaving = false;
 
     function syncIsKey(k) {
-      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY && k !== VISIT_VID_KEY && k !== WED_BOSS_DISMISS_KEY;
+      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY && k !== VISIT_VID_KEY && k !== WED_BOSS_DISMISS_KEY && k !== THEME_PREF_KEY;
     }
 
     // 장부 상태(기록·캐릭터·대표 캐릭·보스 체크·분배 장부·설정·목표)를 통째로 모은다.
