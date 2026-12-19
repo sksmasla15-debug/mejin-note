@@ -918,9 +918,9 @@
       45% { box-shadow: 0 0 0 5px rgba(246, 200, 102, 0.35), var(--shadow); }
       100% { box-shadow: 0 0 0 0 rgba(246, 200, 102, 0), var(--shadow); }
     }
-    #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard, .boss-acc { scroll-margin-top: 96px; }
+    #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 96px; }
     @media (max-width: 640px) {
-      #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard, .boss-acc { scroll-margin-top: 104px; }
+      #charCard, #huntCard, #bossCard, #calendarCard, #dropCard, #unsettledCard { scroll-margin-top: 104px; }
     }
     /* ===== ✨ 메진남의 세계로 (가상 아이디·비번 클라우드 동기화) ===== */
     .mt-sync-btn {
@@ -8443,7 +8443,19 @@
         const body = item.querySelector(".boss-acc-body");
         if (body) body.removeAttribute("inert");
       }
-      try { item.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { item.scrollIntoView(); }
+      const toolbar = document.getElementById("mapleToolbar");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // 보스 카드까지 내려가면 툴바가 컴팩트(stuck)로 접히며 내용이 위로 당겨지므로,
+      // 접힌 상태를 먼저 맞춘 뒤 그 높이만큼 여유를 두고 목표 위치를 잡아요.
+      const estDest = window.scrollY + item.getBoundingClientRect().top - 120;
+      if (toolbar) toolbar.classList.toggle("stuck", estDest > 60);
+      const toolbarH = toolbar ? toolbar.getBoundingClientRect().height : 0;
+      const dest = Math.max(0, Math.round(window.scrollY + item.getBoundingClientRect().top - (8 + toolbarH + 12)));
+      if (reduceMotion) window.scrollTo(0, dest);
+      else {
+        try { window.scrollTo({ top: dest, behavior: "smooth" }); }
+        catch (_) { window.scrollTo(0, dest); }
+      }
       item.classList.remove("flash");
       void item.offsetWidth;
       item.classList.add("flash");
