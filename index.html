@@ -434,6 +434,7 @@
     .btn-item .sprite { --w: 21px; --h: 22px; }
     .btn-item .sp-crystal-w, .btn-item .sp-crystal-m { --w: 18px; --h: 22px; }
     .btn-item .sp-meso { --w: 19px; --h: 20px; }
+    .btn-item .sp-erda { --w: 19px; --h: 21px; }
 
     /* Cute Maple Mini Toolbar */
     .maple-toolbar {
@@ -5203,6 +5204,59 @@
       text-overflow: ellipsis;
       text-align: right;
     }
+    /* 저장 버튼 바로 위 한 줄: 왼쪽 = 오늘 기록될 날짜 약(요일·자정 강조), 오른쪽 = 오늘 저장한 사냥 누적 (기록 없으면 숨김) */
+    .hunt-save-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: -4px 2px 10px;
+      min-width: 0;
+    }
+    .hunt-record-date {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .hunt-record-date .hrd-wd { color: var(--gold); font-weight: 900; }
+    :root[data-theme="light"] .hunt-record-date .hrd-wd { color: var(--gold-ink); }
+    /* 자정~새벽 5시 전: 날짜를 한 번 더 보게 금빛으로 살짝 강조 */
+    .hunt-record-date.is-midnight {
+      background: var(--gold-bg);
+      border-color: rgba(246, 200, 102, 0.62);
+      color: var(--gold-ink);
+    }
+    .hunt-record-date.is-midnight .hrd-wd { color: var(--gold-ink); }
+    .today-hunt-summary {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .today-hunt-summary .ths-label { flex: none; color: var(--muted); }
+    .today-hunt-summary .ths-val {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+      font-weight: 800;
+    }
     .hunt-zone-divider {
       height: 1px;
       margin: 14px 0;
@@ -6526,7 +6580,7 @@
         <div class="field">
           <label for="inMeso" style="display:flex; align-items:center; gap:6px; white-space:nowrap;"><span class="sprite sp-meso" style="--w:28px; --h:30px;" aria-hidden="true"></span>메소 (만 단위)</label>
           <div class="unit-input-wrap">
-            <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000" />
+            <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (= 1억 2,000만)" />
             <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="메소 한글 단위 변환"></span>
           </div>
           <div id="todayCapNote" class="today-cap-note" hidden></div>
@@ -6585,10 +6639,15 @@
         <span class="preview-num" id="previewNet">0만 메소</span>
       </div>
 
+      <div class="hunt-save-meta">
+        <span id="huntRecordDatePill" class="hunt-record-date" title="지금 저장하면 이 날짜로 기록돼요"></span>
+        <span id="todayHuntSummaryLine" class="today-hunt-summary" style="display:none;"></span>
+      </div>
+
       <div style="display:flex; gap:8px; align-items:stretch;">
         <button class="btn-primary" id="saveBtn" type="button" style="flex:1; display:flex; align-items:center; justify-content:center; gap:7px;">
-          <span class="btn-item"><span class="sprite sp-bag" aria-hidden="true"></span></span>
-          <span>오늘도 달렸다! 메소 야무지게 창고로!</span>
+          <span class="btn-item"><span class="sprite sp-bag" id="saveBtnIcon" aria-hidden="true"></span></span>
+          <span id="saveBtnLabel">오늘도 달렸다! 메소 야무지게 창고로!</span>
         </button>
         <button type="button" id="resetFormBtn" title="이노센트의 주문서 — 입력칸을 말끔히 되돌려요!" style="flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); border-radius:13px; padding:10px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; display:flex; align-items:center; gap:4px;">
           <span class="sprite sp-innocent" style="--w:21px; --h:21px;" aria-hidden="true"></span>
@@ -7171,6 +7230,35 @@
       const net = calcNet(meso, frag, 0);
       document.getElementById("previewNet").textContent = `${fmtMeso(net)} 메소`;
       if (typeof updateUnitHints === "function") updateUnitHints();
+      if (typeof updateHuntSaveBtnLabel === "function") updateHuntSaveBtnLabel();
+    }
+
+    // 🏷️ 저장 버튼 문구 센스 — 순메소 0 + 조각만 적었으면 조각 전용 문구·조각 도트로 바뀐다 (기본은 원래 문구·가방 도트)
+    function updateHuntSaveBtnLabel() {
+      const btn = document.getElementById("saveBtn");
+      const label = document.getElementById("saveBtnLabel");
+      const icon = document.getElementById("saveBtnIcon");
+      if (!btn || !label) return;
+      const mesoInp = document.getElementById("inMeso");
+      const fragInp = document.getElementById("inFrag");
+      const rawMeso = Number(mesoInp && mesoInp.value);
+      const rawFrag = Number(fragInp && fragInp.value);
+      const meso = Number.isFinite(rawMeso) ? rawMeso : 0;
+      const frag = Number.isFinite(rawFrag) ? rawFrag : 0;
+      const fragOnly = meso <= 0 && frag > 0;
+      const fragTxt = frag.toLocaleString();
+      const nextTxt = fragOnly
+        ? `오늘 조각 ${fragTxt}개 야무지게 창고로!`
+        : "오늘도 달렸다! 메소 야무지게 창고로!";
+      if (label.textContent !== nextTxt) label.textContent = nextTxt;
+      btn.classList.toggle("is-frag-only", fragOnly);
+      if (icon) {
+        const hasErda = icon.classList.contains("sp-erda");
+        if (fragOnly !== hasErda) {
+          icon.classList.toggle("sp-erda", fragOnly);
+          icon.classList.toggle("sp-bag", !fragOnly);
+        }
+      }
     }
 
     // 🪙 입력칸 안쪽 오른쪽에 붙는 실시간 한글 단위(470만 / 1억 2,000만) — 순메소·조각 가격 공통
@@ -8300,6 +8388,51 @@
         }
       }
       updateFullMesoBtn(remainMan);
+      if (typeof updateTodayHuntSummaryLine === "function") updateTodayHuntSummaryLine();
+      if (typeof updateHuntRecordDatePill === "function") updateHuntRecordDatePill();
+    }
+
+    // 🗓️ 저장 버튼 바로 위 기록 날짜 약 — 저장 버튼은 항상 오늘(todayStr) 날짜로 기록된다.
+    //    자정~새벽 5시 전(00:00~04:59 KST)에는 날짜를 한 번 더 보게 금빛으로 강조한다.
+    function updateHuntRecordDatePill() {
+      const el = document.getElementById("huntRecordDatePill");
+      if (!el) return;
+      const d = todayStr();
+      const p = d.split("-");
+      if (p.length !== 3) return;
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      const wd = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()] || "";
+      const mmdd = `${p[1]}/${p[2]}`;
+      const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
+      const isMidnight = kstHour >= 0 && kstHour < 5;
+      const html = `${mmdd}<span class="hrd-wd">(${wd})</span> 기록`;
+      if (el.innerHTML !== html) el.innerHTML = html;
+      el.classList.toggle("is-midnight", isMidnight);
+      el.title = isMidnight
+        ? `자정 사냥 중! 지금 저장하면 오늘(${mmdd}) 날짜로 기록돼요`
+        : "지금 저장하면 이 날짜로 기록돼요";
+      el.setAttribute("aria-label", `${d} ${wd}요일 기록일`);
+    }
+
+    // 🧾 오늘 누적 한 줄 — 오늘 저장된 사냥 기록(주보·물욕 제외, 남은 상한과 같은 범위)의 시간·조각 합계. 기록이 없으면 숨긴다.
+    function updateTodayHuntSummaryLine() {
+      const el = document.getElementById("todayHuntSummaryLine");
+      if (!el) return;
+      const d = todayStr();
+      const todays = loadEntries().filter(e => e && e.date === d && e.type !== "boss" && e.type !== "drop");
+      if (!todays.length) {
+        if (el.innerHTML) el.innerHTML = "";
+        el.style.display = "none";
+        return;
+      }
+      const totalMins = todays.reduce((sum, e) => sum + entryMins(e), 0);
+      const totalFrag = todays.reduce((sum, e) => sum + (Number(e.frag) || 0), 0);
+      const parts = [];
+      if (totalMins > 0) parts.push(fmtDuration(0, totalMins));
+      if (totalFrag > 0) parts.push(`조각 ${totalFrag.toLocaleString()}개`);
+      const body = parts.length ? parts.join(" · ") : `기록 ${todays.length}건`;
+      el.innerHTML = `<span class="ths-label">오늘 누적:</span><span class="ths-val">${body}</span>`;
+      el.style.display = "flex";
     }
 
     // 🍁 풀메제 1탭 저장: 지금 고른 사냥터·몬스터·메획·마릿수 기준 시간당 예상 순메소(만)
