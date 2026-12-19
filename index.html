@@ -972,9 +972,9 @@
     @media (max-width: 640px) {
       .maple-toolbar { padding: 9px 11px; gap: 7px; }
       .maple-toolbar .hero-title { font-size: 19px; }
-      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 38px; }
+      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
       .maple-toolbar.stuck { padding: 6px 8px; gap: 5px 8px; }
-      .mt-btn.mt-theme-btn { width: 38px; min-width: 38px; min-height: 44px; padding: 0; }
+      .mt-btn.mt-theme-btn { width: 36px; min-width: 36px; min-height: 44px; padding: 0; }
       .maple-toolbar.stuck .mt-btn.mt-theme-btn { min-height: 34px; padding: 0; }
       .mt-theme-btn .mt-theme-icon { font-size: 15px; }
       .maple-toolbar.stuck .mt-headtext { gap: 6px; }
@@ -1269,13 +1269,53 @@
     .sync-btn-help { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #9aa7d4; }
     .sync-btn-help b { color: #ffe9b0; }
     @media (max-width: 640px) {
-      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 38px; }
+      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
       .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
       .mt-sync-btn .sync-pill-label { max-width: 100%; }
       .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
       .maple-toolbar.stuck .mt-btn .sync-cloud { font-size: 11px; }
       .sync-card { padding: 16px 14px 14px; }
       .sync-btn { font-size: 12px; padding: 9px 6px; }
+    }
+    /* 641~1139px: 🌙/☀️ 버튼이 늘어난 만큼 툴바를 살짝 조여 한 줄을 유지한다 */
+    @media (min-width: 641px) and (max-width: 860px) {
+      .maple-toolbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+      .maple-toolbar .hero-left { gap: 5px; }
+      .maple-toolbar .hero-title { font-size: 17px; }
+      .maple-toolbar .mt-mascots .sp-rock { --w: 28px; --h: 31px; }
+      .maple-toolbar .mt-mascots .sp-shroom { --w: 24px; --h: 26px; }
+      .mt-nav { gap: 3px; }
+      .mt-btn { padding: 8px 5px; font-size: 10.5px; gap: 3px; }
+      .mt-top-btn { padding-left: 5px; padding-right: 7px; }
+      .mt-btn.mt-theme-btn { width: 32px; min-width: 32px; padding: 0; }
+      .mt-sync-btn { padding-left: 7px; padding-right: 7px; }
+      .mt-sync-btn .sync-pill-label { max-width: 54px; }
+      .maple-toolbar.stuck { gap: 5px 6px; }
+      .maple-toolbar.stuck .mt-btn { padding: 6px 5px; font-size: 10.5px; gap: 3px; }
+      .maple-toolbar.stuck .mt-top-btn { padding-left: 5px; padding-right: 7px; }
+      .maple-toolbar.stuck .mt-btn.mt-theme-btn { padding: 0; }
+      .maple-toolbar.stuck .mt-sync-btn { padding-left: 8px; padding-right: 8px; }
+    }
+    /* 768px 이상 태블릿은 제목·마스코트를 원래 크기로 되돌려도 한 줄에 들어간다 */
+    @media (min-width: 768px) and (max-width: 860px) {
+      .maple-toolbar .hero-left { gap: 9px; }
+      .maple-toolbar .hero-title { font-size: 19px; }
+      .maple-toolbar .mt-mascots .sp-rock { --w: 42px; --h: 45px; }
+      .maple-toolbar .mt-mascots .sp-shroom { --w: 37px; --h: 40px; }
+    }
+    @media (min-width: 861px) and (max-width: 1139px) {
+      .maple-toolbar { gap: 8px; padding-left: 10px; padding-right: 10px; }
+      .mt-nav { gap: 4px; }
+      .mt-btn { padding: 8px 8px; font-size: 12px; gap: 4px; }
+      .mt-top-btn { padding-left: 8px; padding-right: 10px; }
+      .mt-btn.mt-theme-btn { width: 40px; min-width: 40px; padding: 0; }
+      .mt-sync-btn { padding-left: 10px; padding-right: 10px; }
+      .mt-sync-btn .sync-pill-label { max-width: 104px; }
+      .maple-toolbar.stuck { gap: 5px 6px; }
+      .maple-toolbar.stuck .mt-btn { padding: 6px 8px; font-size: 11.5px; gap: 4px; }
+      .maple-toolbar.stuck .mt-top-btn { padding-left: 8px; padding-right: 10px; }
+      .maple-toolbar.stuck .mt-btn.mt-theme-btn { padding: 0; }
+      .maple-toolbar.stuck .mt-sync-btn { padding-left: 10px; padding-right: 10px; }
     }
 
     /* ===== ✨ 첫 방문 웰컴 팝업 (#welcomeModal) ===== */
