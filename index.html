@@ -2249,46 +2249,200 @@
       .cal-line .k { letter-spacing: -0.4px; }
     }
 
-    /* Character Card */
+    /* Character Card — 대형 세로형 포트레이트 카드 */
+    #charCard .card-head.char-head {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .char-count {
+      margin-left: auto;
+      flex: none;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
     .char-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 12px;
+      align-items: stretch;
     }
     .char-item {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
       border: 1.5px solid var(--line);
       background: var(--surface-2);
-      border-radius: 13px;
+      border-radius: 18px;
+      padding: 14px 10px 12px;
       min-width: 0;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .char-item.active {
+      border-color: var(--gold);
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgba(255, 214, 120, 0.22), transparent 58%),
+        var(--gold-bg);
+      box-shadow: 0 0 0 1.5px rgba(255, 190, 77, 0.28), 0 6px 16px rgba(255, 176, 60, 0.16);
     }
     .char-main {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 9px;
-      flex: 1;
+      gap: 8px;
+      width: 100%;
       min-width: 0;
       border: none;
       background: transparent;
       color: inherit;
       font-family: inherit;
-      text-align: left;
-      padding: 8px 26px 8px 9px;
+      text-align: center;
+      padding: 0;
       border-radius: 12px;
       cursor: pointer;
     }
     .char-main:focus-visible {
       outline: 2px solid var(--gold);
-      outline-offset: 2px;
+      outline-offset: 4px;
     }
-    .char-item.active {
-      border-color: var(--gold);
-      background: var(--gold-bg);
-      box-shadow: 0 0 0 1.5px rgba(255, 190, 77, 0.25);
+    /* 큰 도트 스프라이트 쇼케이스 박스 (넥슨 300×300 원본에서 캐릭터를 3배 도트 줌) */
+    .char-portrait-wrap {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(112, 142, 242, 0.46) 0%, rgba(38, 50, 100, 0.92) 55%, #141b36 100%);
+      border: 1.5px solid rgba(160, 184, 255, 0.30);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -12px 22px rgba(6, 10, 26, 0.55), 0 3px 10px rgba(6, 10, 26, 0.35);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .char-item.active .char-portrait-wrap {
+      border-color: rgba(255, 196, 92, 0.62);
+      box-shadow: inset 0 0 0 1px rgba(255, 236, 190, 0.14), inset 0 -12px 22px rgba(6, 10, 26, 0.55), 0 0 14px rgba(255, 190, 77, 0.22);
+    }
+    .char-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      /* 원본 300×300에서 캐릭터(가로 72·세로 79~86 도트)가 박스의 86%쯤을 채우고 위아래가 잘리지 않도록 정렬 */
+      transform: translate(2.5%, -10.5%) scale(3);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 2px 2px rgba(6, 10, 26, 0.55));
+    }
+    .char-portrait-fallback {
+      display: none;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--gold-ink);
+    }
+    .char-portrait-wrap.no-img .char-portrait-fallback { display: block; }
+    .char-info { min-width: 0; width: 100%; display: block; }
+    .char-name {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 5px;
+      max-width: 100%;
+      font-weight: 900;
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+    .char-name-text {
+      min-width: 0;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-lv {
+      flex: none;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .char-meta {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-del {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      display: inline-grid;
+      place-items: center;
+      border: none;
+      background: rgba(120, 140, 210, 0.10);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      opacity: 0.75;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+    .char-del:hover { background: var(--red-bg); color: var(--red); opacity: 1; }
+    .char-del.confirm {
+      width: auto;
+      padding: 0 8px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(255, 122, 107, 0.4);
+      opacity: 1;
+    }
+    .char-foot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .char-main-btn {
+      flex: 1;
+      max-width: 112px;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .char-main-btn:hover { border-color: var(--gold); color: var(--gold-ink); }
+    .char-main-btn:active { transform: scale(0.96); }
+    .char-main-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 1px rgba(255, 190, 77, 0.25); }
+    /* 보스 결정석 접이식 바에서 쓰는 작은 썸네일 */
     .char-thumb-wrap {
       position: relative;
       width: 44px;
@@ -2320,60 +2474,57 @@
       color: var(--gold-ink);
     }
     .char-thumb-wrap.no-img .char-thumb-fallback { display: block; }
-    .char-info { min-width: 0; flex: 1; }
-    .char-name {
-      font-weight: 800;
-      font-size: 13.5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .char-lv {
-      font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .char-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .char-del {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      padding: 4px 5px;
-      border-radius: 6px;
-      font-family: inherit;
-    }
-    .char-del.confirm {
-      background: var(--red-bg);
-      color: var(--red);
-    }
+    /* 캐릭터 카드 헤더 인라인 알림 필 (성공은 3.5초 뒤 스르륵 사라짐) */
     .char-msg {
       display: none;
-      margin-top: 9px;
-      font-size: 12px;
-      line-height: 1.5;
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-weight: 600;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      font-weight: 700;
       word-break: keep-all;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.32s ease, transform 0.32s ease;
     }
+    .char-msg.show { display: block; }
+    .char-msg.leaving { opacity: 0; transform: translateY(-2px); }
     .char-msg.warn { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255, 122, 107, 0.3); }
     .char-msg.ok { background: var(--green-bg); color: var(--green); border: 1px solid rgba(78, 224, 138, 0.3); }
     .char-msg.info { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid rgba(255, 190, 77, 0.35); }
+    /* 경고·안내는 글이 길어서 헤더 아래 줄에 전체 폭으로 펼쳐 읽을 수 있게 */
+    .char-msg.warn, .char-msg.info {
+      flex: 1 1 100%;
+      order: 3;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+    @media (max-width: 560px) {
+      .char-msg-extra { display: none; }
+    }
+    @media (max-width: 430px) {
+      #charCard .card-head.char-head { margin-bottom: 10px; }
+      .char-list { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+      .char-item { padding: 10px 7px 9px; border-radius: 16px; }
+      .char-portrait-wrap { width: 96px; height: 96px; border-radius: 14px; }
+      .char-name { font-size: 13.5px; gap: 4px; }
+      .char-lv { font-size: 11px; }
+      .char-meta { font-size: 10.5px; }
+      .char-del { top: 4px; right: 4px; width: 24px; height: 24px; font-size: 13px; }
+      .char-main-btn { min-height: 28px; font-size: 10.5px; }
+    }
 
     /* Boss Crystal Card */
     #bossCard .card-head { margin-bottom: 12px; }
@@ -4106,27 +4257,7 @@
     .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
     .mt-main-crown { font-size: 17px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 
-    .char-item { flex-direction: column; align-items: stretch; padding-bottom: 2px; }
-    .char-main { padding: 8px 9px 4px; }
-    .char-foot { display: flex; align-items: center; justify-content: flex-end; gap: 5px; padding: 0 6px 3px; }
-    .char-main-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 10.5px;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      line-height: 1.2;
-      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.12s ease;
-    }
-    .char-main-btn:hover { border-color: var(--gold); color: var(--gold-ink); }
-    .char-main-btn:active { transform: scale(0.96); }
-    .char-main-btn.active { background: var(--gold-bg); border-color: var(--gold); color: var(--gold-ink); box-shadow: 0 0 0 1px rgba(255, 190, 77, 0.25); }
-    .char-foot .char-del { position: static; width: 24px; height: 24px; padding: 0; display: inline-grid; place-items: center; }
+    /* 캐릭터 카드(세로형) 스타일은 위 Character Card 블록으로 옮겼어요 */
 
     /* ===== ⚡ 직전 사냥 1클릭 기록 ===== */
     .quick-repeat-btn {
@@ -4596,18 +4727,18 @@
 
     <!-- Character Card -->
     <div class="card span-2 maple-accent" id="charCard">
-      <div class="card-head">
-        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+      <div class="card-head char-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px; flex:none;">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
           <span>내 캐릭터</span>
         </h2>
-        <span id="charCountLabel" style="font-size:12px; color:var(--muted); font-weight:700;">0명</span>
+        <span id="charSearchMsg" class="char-msg" role="status" aria-live="polite" aria-atomic="true"></span>
+        <span id="charCountLabel" class="char-count">0명</span>
       </div>
       <div style="display:flex; gap:8px; align-items:stretch;">
         <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
         <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
       </div>
-      <div id="charSearchMsg" class="char-msg"></div>
       <div id="charList" class="char-list" style="margin-top:12px;"></div>
       <div style="margin-top:10px; border-top:1px dashed var(--line); padding-top:6px;">
         <button type="button" id="charManualToggle" aria-expanded="false" style="border:none; background:transparent; color:var(--muted); font-size:12px; font-weight:700; cursor:pointer; padding:6px 0; font-family:inherit;">＋ API 키 없이 캐릭터 직접 추가 ▾</button>
@@ -7406,12 +7537,15 @@
 
     let pendingCharDelId = null;
 
-    function charThumbHtml(ch) {
+    function charThumbHtml(ch, large) {
       const initial = escapeHtml(String(ch.name || "?").slice(0, 1));
+      const wrapCls = large ? "char-portrait-wrap" : "char-thumb-wrap";
+      const imgCls = large ? "char-portrait" : "char-thumb";
+      const fbCls = large ? "char-portrait-fallback" : "char-thumb-fallback";
       if (ch.image) {
-        return `<div class="char-thumb-wrap"><img class="char-thumb" src="${charImgSrc(ch.image)}" alt="${escapeHtml(ch.name)} 캐릭터 사진" onerror="this.style.display='none';this.parentElement.classList.add('no-img');"><span class="char-thumb-fallback">${initial}</span></div>`;
+        return `<div class="${wrapCls}"><img class="${imgCls}" src="${charImgSrc(ch.image)}" alt="${escapeHtml(ch.name)} 캐릭터 사진" onerror="this.style.display='none';this.parentElement.classList.add('no-img');"><span class="${fbCls}">${initial}</span></div>`;
       }
-      return `<div class="char-thumb-wrap no-img"><span class="char-thumb-fallback">${initial}</span></div>`;
+      return `<div class="${wrapCls} no-img"><span class="${fbCls}">${initial}</span></div>`;
     }
 
     function renderChars() {
@@ -7438,16 +7572,16 @@
         const meta = metaParts.length ? metaParts.join(" · ") : (ch.manual ? "직접 입력 캐릭터" : "");
         return `
           <div class="char-item ${active ? "active" : ""}">
-            <button type="button" class="char-main" data-char-id="${escapeHtml(ch.id)}" aria-pressed="${active}">
-              ${charThumbHtml(ch)}
+            <button type="button" class="char-main" data-char-id="${escapeHtml(ch.id)}" aria-pressed="${active}" title="${escapeHtml(ch.name)} 캐릭터 선택">
+              ${charThumbHtml(ch, true)}
               <span class="char-info">
-                <span class="char-name" style="display:block;">${escapeHtml(ch.name)} ${lv}</span>
-                <span class="char-meta" style="display:block;">${escapeHtml(meta)}</span>
+                <span class="char-name"><span class="char-name-text">${escapeHtml(ch.name)}</span>${lv}</span>
+                <span class="char-meta" title="${escapeHtml(meta)}">${escapeHtml(meta)}</span>
               </span>
             </button>
+            <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제" title="캐릭터 삭제">${isConfirm ? "삭제?" : "×"}</button>
             <div class="char-foot">
               <button type="button" class="char-main-btn ${isMain ? "active" : ""}" data-mainchar="${escapeHtml(ch.id)}" aria-pressed="${isMain}" title="대표 캐릭터로 지정">👑 대표</button>
-              <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제">${isConfirm ? "삭제?" : "×"}</button>
             </div>
           </div>`;
       }).join("");
@@ -7493,18 +7627,54 @@
       else { pendingCharDelId = null; renderChars(); focusBossAcc(item.dataset.charId); }
     });
 
+    let charMsgTimer = null;
+    let charMsgFadeTimer = null;
+    function clearCharMsgTimers() {
+      if (charMsgTimer) { clearTimeout(charMsgTimer); charMsgTimer = null; }
+      if (charMsgFadeTimer) { clearTimeout(charMsgFadeTimer); charMsgFadeTimer = null; }
+    }
+    function finishCharMsgHide(el) {
+      el.className = "char-msg";
+      el.style.display = "none";
+      el.innerHTML = "";
+      el.removeAttribute("title");
+    }
     function showCharMsg(html, kind) {
       const el = document.getElementById("charSearchMsg");
+      clearCharMsgTimers();
       if (!html) {
         el.textContent = "";
         el.className = "char-msg";
         el.style.display = "none";
+        el.removeAttribute("title");
         return;
       }
-      el.className = "char-msg " + (kind || "warn");
+      const k = kind || "warn";
+      el.className = "char-msg " + k + " show";
       el.innerHTML = html;
       el.style.display = "block";
+      el.title = k === "ok" ? el.textContent : "눌러서 닫기";
+      // 성공(초록)은 3.5초, 경고·안내는 조금 더(6초) 보여주고 스르륵 사라져요. 새 알림이 오면 타이머는 처음부터 다시!
+      const ttl = k === "ok" ? 3500 : 6000;
+      charMsgTimer = setTimeout(() => {
+        charMsgTimer = null;
+        el.classList.add("leaving");
+        charMsgFadeTimer = setTimeout(() => {
+          charMsgFadeTimer = null;
+          finishCharMsgHide(el);
+        }, 340);
+      }, ttl);
     }
+    document.getElementById("charSearchMsg").addEventListener("click", () => {
+      const el = document.getElementById("charSearchMsg");
+      if (el.style.display === "none" || el.classList.contains("leaving")) return;
+      clearCharMsgTimers();
+      el.classList.add("leaving");
+      charMsgFadeTimer = setTimeout(() => {
+        charMsgFadeTimer = null;
+        finishCharMsgHide(el);
+      }, 340);
+    });
 
     function openManualBox(prefillName) {
       const box = document.getElementById("charManualBox");
@@ -7569,7 +7739,8 @@
           ? ` <span style="font-family:'JetBrains Mono', monospace; font-weight:700;">Lv.${escapeHtml(String(c.level))}</span>`
           : "";
         const meta = [c.world, c.job].filter(Boolean).join(" · ");
-        showCharMsg(`✨ <b>${escapeHtml(c.name)}</b> 캐릭터를 불러왔어요!${lvText}${meta ? " · " + escapeHtml(meta) : ""}`, "ok");
+        const extra = `${lvText}${meta ? " · " + escapeHtml(meta) : ""}`;
+        showCharMsg(`✨ <b>${escapeHtml(c.name)}</b> 캐릭터를 불러왔어요!${extra ? `<span class="char-msg-extra">${extra}</span>` : ""}`, "ok");
       } catch (err) {
         showCharMsg("⚠️ 캐릭터 조회 서버에 연결하지 못했어요. (오프라인으로 열었거나 파일을 직접 연 경우)<br>아래 <b>직접 추가</b>로 캐릭터를 넣으면 보스 결정석을 바로 쓸 수 있어요!", "warn");
         openManualBox(name);
@@ -7609,7 +7780,7 @@
       ["mcName", "mcLv", "mcJob", "mcWorld"].forEach(id => { document.getElementById(id).value = ""; });
       document.getElementById("charManualBox").style.display = "none";
       document.getElementById("charManualToggle").setAttribute("aria-expanded", "false");
-      if (ch) showCharMsg(`✨ <b>${escapeHtml(ch.name)}</b> 캐릭터를 추가하고 활성 캐릭터로 선택했어요!`, "ok");
+      if (ch) showCharMsg(`✨ <b>${escapeHtml(ch.name)}</b> 캐릭터를 추가했어요!<span class="char-msg-extra"> 활성 캐릭터로 선택됐어요</span>`, "ok");
     });
 
     // ===== Weekly Boss Crystal Checklist (one collapsible bar per character) =====
