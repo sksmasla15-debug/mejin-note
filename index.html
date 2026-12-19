@@ -134,13 +134,11 @@
       background: transparent;
     }
     /* Inner scroll boxes keep a slimmer bar without leaf buttons */
-    .hours-drawer::-webkit-scrollbar,
     .boss-list::-webkit-scrollbar,
     .cal-day-list::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
-    .hours-drawer::-webkit-scrollbar-button,
     .boss-list::-webkit-scrollbar-button,
     .cal-day-list::-webkit-scrollbar-button {
       display: none;
@@ -2305,65 +2303,219 @@
       margin-bottom: 6px;
     }
 
-    /* Expandable Hours Picker */
-    .hours-trigger {
-      width: 100%;
+    /* ⏱️ 스마트 사냥 시간 바 (1분 단위 자동 계산) */
+    .hunt-time-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .hunt-time-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .hunt-time-head label { margin-bottom: 0; }
+    .hunt-time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid rgba(255, 190, 77, 0.55);
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-family: inherit;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: default;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .hunt-time-badge.is-manual {
+      cursor: pointer;
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #2a1c00;
+      box-shadow: 0 2px 8px rgba(255, 190, 77, 0.28);
+    }
+    .hunt-time-badge.is-manual:hover { filter: brightness(1.06); }
+    .hunt-time-badge.is-manual:active { transform: scale(0.95); }
+    .hunt-time-badge:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+
+    .hunt-time-help {
+      display: none;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .hunt-time-help.open { display: block; }
+    .hunt-time-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: 7px;
+    }
+    .hunt-time-step {
+      min-width: 50px;
+      min-height: 48px;
+      padding: 0 9px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.08s ease, background 0.15s ease;
+    }
+    .hunt-time-step:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-ink);
+      background: var(--gold-bg);
+    }
+    .hunt-time-step:active:not(:disabled) { transform: scale(0.95); }
+    .hunt-time-step:disabled { opacity: 0.38; cursor: default; }
+    .hunt-time-step:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .hunt-time-center { min-width: 0; display: flex; }
+    .hunt-time-display {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: 1.5px solid rgba(255, 190, 77, 0.48);
       background: linear-gradient(135deg, rgba(255, 190, 77, 0.14), var(--surface-2));
       color: var(--ink);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 15px;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: 0 2px 10px rgba(255, 190, 77, 0.10);
-    }
-    .hours-trigger:hover { border-color: var(--gold); }
-    .hours-trigger .arrow {
-      font-size: 14px;
-      color: var(--gold);
-      transition: transform 0.15s ease;
-    }
-    .hours-trigger.open .arrow { transform: rotate(180deg); }
-
-    .hours-drawer {
-      display: none;
-      margin-top: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 8px;
-      max-height: 184px;
-      overflow-y: auto;
-    }
-    .hours-drawer.open { display: block; }
-    .hours-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .hours-opt {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 9px;
-      padding: 8px 6px;
-      font-size: 12.5px;
-      font-weight: 600;
+      border-radius: 13px;
+      padding: 6px 8px;
       font-family: inherit;
       cursor: pointer;
       text-align: center;
+      box-shadow: 0 2px 10px rgba(255, 190, 77, 0.10);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
     }
-    .hours-opt.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent-2);
+    :root[data-theme="light"] .hunt-time-display {
+      border-color: rgba(217, 130, 24, 0.48);
+      background: linear-gradient(135deg, rgba(255, 190, 77, 0.24), var(--surface-2));
+      box-shadow: 0 2px 10px rgba(217, 130, 24, 0.10);
+    }
+    .hunt-time-display:hover { border-color: var(--gold); }
+    .hunt-time-display:active { transform: scale(0.99); }
+    .hunt-time-display:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .hunt-time-display[hidden] { display: none; }
+    .hunt-time-value {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 5px;
+      min-width: 0;
+      line-height: 1.2;
+    }
+    .hunt-time-approx { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .hunt-time-approx[hidden] { display: none; }
+    .hunt-time-main {
+      font-size: 17px;
       font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gold-ink);
+    }
+    .hunt-time-jae { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .hunt-time-jae[hidden] { display: none; }
+
+    .hunt-time-bar.is-placeholder .hunt-time-display {
+      border-style: dashed;
+      border-color: var(--line);
+      background: var(--surface-2);
+      box-shadow: none;
+    }
+    .hunt-time-bar.is-placeholder .hunt-time-main {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    .hunt-time-editor {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px solid var(--gold);
+      background: var(--surface);
+      border-radius: 13px;
+      padding: 4px 5px 4px 6px;
+      box-shadow: 0 0 0 2px rgba(255, 190, 77, 0.18);
+    }
+    .hunt-time-editor[hidden] { display: none; }
+    #huntTimeInput {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 4px 4px;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    #huntTimeInput:focus { border: none; background: transparent; }
+    #huntTimeInput::-webkit-inner-spin-button,
+    #huntTimeInput::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .hunt-time-editor-unit { flex: none; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .hunt-time-apply {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #2a1c00;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      touch-action: manipulation;
+    }
+    .hunt-time-apply:hover { filter: brightness(1.06); }
+    .hunt-time-apply:active { transform: scale(0.94); }
+    .hunt-time-apply:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+
+    @media (max-width: 400px) {
+      .hunt-time-bar { gap: 6px; }
+      .hunt-time-step { min-width: 46px; padding: 0 7px; font-size: 12.5px; }
+      .hunt-time-main { font-size: 15.5px; }
+      .hunt-time-bar.is-placeholder .hunt-time-main { font-size: 12px; }
+      .hunt-time-jae { font-size: 10px; }
     }
 
     .row-2 {
@@ -6094,7 +6246,7 @@
       </div>
       <div class="stat">
         <div class="stat-label"><span class="sprite sp-leaf" aria-hidden="true"></span>총 사냥</div>
-        <div class="stat-val" id="sumHours">0시간</div>
+        <div class="stat-val" id="sumHours">0분</div>
         <div class="stat-sub" id="sumJaehoek">0재획</div>
       </div>
     </div>
@@ -6321,7 +6473,7 @@
           </div>
           <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
             <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; color:var(--muted); font-weight:600;"><span id="expectedHoursLabel">2시간 (1재획)</span> 예상 메소</span>
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;"><span id="expectedHoursLabel">0분</span> 예상 메소</span>
               <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
             </div>
             <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
@@ -6386,24 +6538,35 @@
           </div>
         </div>
 
-      <div class="field">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
-          <label style="margin-bottom:0;">사냥 시간 (30분 단위)</label>
-          <button type="button" id="hoursAutoHelpBtn" aria-expanded="false" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
+      <div class="field" id="huntTimeField">
+        <div class="hunt-time-head">
+          <div class="hunt-time-head-left">
+            <label id="huntTimeLabel" style="margin-bottom:0;">사냥 시간</label>
+            <button type="button" id="hoursAutoBadge" class="hunt-time-badge is-auto" aria-label="사냥 시간 자동 계산 중" title="입력한 메소 기준 자동 계산 중">자동</button>
+          </div>
+          <button type="button" id="hoursAutoHelpBtn" aria-expanded="false" aria-label="사냥 시간 자동 계산 도움말" aria-controls="hoursAutoHelpBox" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
         </div>
-        <div id="hoursAutoHelpBox" style="display:none; font-size:11.5px; line-height:1.45; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px;">
-          사냥 시간을 고르면 위 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요. 용사님 편한 대로 기록해 봐요!
+        <div id="hoursAutoHelpBox" class="hunt-time-help">
+          입력한 메소 ÷ 현재 사냥터·메획 기준 예상 시급으로 <b>순수 사냥 시간을 자동 환산</b>해요!<br>다를 때만 <b>−10 / +10</b> 또는 <b>시간 숫자 클릭</b>으로 수정하면 돼요!
         </div>
-        <input type="hidden" id="inHours" value="2" />
-        <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
-          <span style="display:flex; align-items:center; gap:7px;">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-            <span id="hoursTriggerText" style="color:var(--gold);">2시간 (1재획)</span>
-          </span>
-          <span class="arrow">▾</span>
-        </button>
-        <div class="hours-drawer" id="hoursDrawer">
-          <div class="hours-grid" id="hoursGrid"></div>
+        <input type="hidden" id="inHours" value="0" />
+        <div class="hunt-time-bar is-placeholder" id="huntTimeBar">
+          <button type="button" class="hunt-time-step" id="huntTimeMinusBtn" aria-label="사냥 시간 10분 줄이기" title="10분 줄이기" disabled>−10</button>
+          <div class="hunt-time-center">
+            <button type="button" class="hunt-time-display" id="huntTimeDisplayBtn" aria-label="사냥 시간 직접 입력 — 메소를 입력하면 자동 계산돼요">
+              <span class="hunt-time-value">
+                <span class="hunt-time-approx" id="huntTimeApprox" hidden>약</span>
+                <span class="hunt-time-main" id="huntTimeMain">메소 입력 시 자동 계산</span>
+                <span class="hunt-time-jae" id="huntTimeJae" hidden></span>
+              </span>
+            </button>
+            <div class="hunt-time-editor" id="huntTimeEditor" hidden>
+              <input type="number" id="huntTimeInput" inputmode="numeric" min="0" max="720" step="1" placeholder="분" aria-label="사냥 시간(분) 직접 입력" />
+              <span class="hunt-time-editor-unit">분</span>
+              <button type="button" class="hunt-time-apply" id="huntTimeApplyBtn" aria-label="입력한 분으로 사냥 시간 설정">✓</button>
+            </div>
+          </div>
+          <button type="button" class="hunt-time-step" id="huntTimePlusBtn" aria-label="사냥 시간 10분 늘리기" title="10분 늘리기">+10</button>
         </div>
       </div>
 
@@ -6906,6 +7069,58 @@
       return `${sign}${abs.toLocaleString()}만`;
     }
 
+    // ⏱️ 순수 사냥 시간 표시 — 13분 / 1시간 27분 / 2시간 (0.22시간 같은 소수 시간 대신)
+    function fmtDuration(hours, mins) {
+      let total;
+      if (mins !== undefined && mins !== null && mins !== "" && Number.isFinite(Number(mins))) {
+        total = Math.round(Number(mins));
+      } else {
+        total = Math.round((Number(hours) || 0) * 60);
+      }
+      total = Math.max(0, total);
+      if (total <= 0) return "0분";
+      if (total < 60) return `${total}분`;
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      return m > 0 ? `${h}시간 ${m}분` : `${h}시간`;
+    }
+
+    // 1시간 이상일 때만 살짝 덧붙이는 재획 환산: (0.7재획) / (1재획) / (1.5재획)
+    function fmtJaehoekShort(mins) {
+      const total = Math.max(0, Math.round(Number(mins) || 0));
+      if (total < 60) return "";
+      const jae = total / 120;
+      const txt = Number.isInteger(jae) ? String(jae) : (Math.round(jae * 10) / 10).toFixed(1).replace(/\.0$/, "");
+      return `(${txt}재획)`;
+    }
+
+    function fmtDurationWithJae(hours, mins) {
+      const total = (mins !== undefined && mins !== null && mins !== "" && Number.isFinite(Number(mins)))
+        ? Math.max(0, Math.round(Number(mins)))
+        : Math.max(0, Math.round((Number(hours) || 0) * 60));
+      const d = fmtDuration(0, total);
+      const j = fmtJaehoekShort(total);
+      return j ? `${d} ${j}` : d;
+    }
+
+    // 저장된 기록의 정확한 분(새 기록은 mins, 예전 기록은 hours에서 환산)
+    function entryMins(e) {
+      if (!e) return 0;
+      if (e.mins !== undefined && e.mins !== null && Number.isFinite(Number(e.mins))) {
+        return Math.max(0, Math.round(Number(e.mins)));
+      }
+      const h = Number(e.hours);
+      return Number.isFinite(h) && h > 0 ? Math.round(h * 60) : 0;
+    }
+
+    function entryHours(e) {
+      if (!e) return 0;
+      if (e.mins !== undefined && e.mins !== null && Number.isFinite(Number(e.mins))) {
+        return Math.max(0, Number(e.mins)) / 60;
+      }
+      return Number(e.hours) || 0;
+    }
+
     function loadEntries() {
       const items = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -7086,8 +7301,11 @@
           `;
         }
         const net = entryNet(e);
-        const h = Number(e.hours) || 1;
+        const mins = entryMins(e);
+        const h = mins > 0 ? mins / 60 : 1;
         const hourly = net / h;
+        const durTxt = fmtDuration(0, mins);
+        const jaeTxt = fmtJaehoekShort(mins);
         const tags = [];
         if (e.meso) tags.push(`메소 ${fmtMeso(e.meso)}`);
         if (e.frag) tags.push(`조각 ${e.frag}개${e.fragPrice ? ` (@${e.fragPrice}만)` : ""}`);
@@ -7099,7 +7317,7 @@
             <div class="entry-top">
               <div>
                 <div class="entry-place">${escapeHtml(e.place || "사냥터 미입력")}</div>
-                <div class="entry-date">${escapeHtml(e.date)} · ${h}시간 (${Number((h/2).toFixed(1))}재획)</div>
+                <div class="entry-date">${escapeHtml(e.date)} · ${durTxt}${jaeTxt ? ` ${jaeTxt}` : ""}</div>
               </div>
               <div class="entry-net">
                 <div class="entry-meso">${fmtMeso(net)}</div>
@@ -7143,7 +7361,7 @@
       for (const e of entries) {
         if (!e.date) continue;
         const net = entryNet(e);
-        const h = Number(e.hours) || 0;
+        const h = entryHours(e);
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
         if (e.type === "boss") {
           const bk = entryBossKind(e);
@@ -7265,7 +7483,8 @@
       document.getElementById("calGrid").innerHTML = html;
       const selEntries = entries.filter(e => e.date === selectedDate);
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
-      const selJae = Number((selEntries.reduce((acc, e) => acc + Number(e.hours || 0), 0) / 2).toFixed(1));
+      const selMins = selEntries.reduce((acc, e) => acc + entryMins(e), 0);
+      const selJae = Number((selMins / 120).toFixed(1));
       const selHunt = selEntries.filter(e => e.type !== "boss" && e.type !== "drop").reduce((acc, e) => acc + entryNet(e), 0);
       const selDropGroups = new Map();
       selEntries.forEach(e => {
@@ -7293,7 +7512,7 @@
         if (amt) selParts.push(`${name ? `월보(${escapeHtml(name)})` : "월보"} ${fmtMeso(amt)}`);
       });
       document.getElementById("selectedDateLabel").innerHTML = selEntries.length
-        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selJae > 0 ? ` (${selJae}재획)` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
+        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selMins > 0 ? ` · ${fmtDuration(0, selMins)}${selJae > 0 ? ` (${selJae}재획)` : ""}` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
         : `${selectedDate} 기록`;
     }
 
@@ -7301,18 +7520,20 @@
       const entries = loadEntries();
       let totalNet = 0;
       let totalHours = 0;
+      let totalMins = 0;
 
       for (const e of entries) {
         const net = entryNet(e);
         totalNet += net;
-        totalHours += Number(e.hours) || 0;
+        totalHours += entryHours(e);
+        totalMins += entryMins(e);
       }
       const huntNet = getHuntNet(entries);
 
       document.getElementById("sumTotal").textContent = fmtMeso(totalNet);
       document.getElementById("sumCount").textContent = `${new Set(entries.map(e => e.date).filter(Boolean)).size}일 기록`;
-      document.getElementById("sumHours").textContent = `${Number(totalHours.toFixed(1))}시간`;
-      document.getElementById("sumJaehoek").textContent = `${Number((totalHours / 2).toFixed(1))}재획`;
+      document.getElementById("sumHours").textContent = fmtDuration(0, totalMins);
+      document.getElementById("sumJaehoek").textContent = `${Number((totalMins / 120).toFixed(1))}재획`;
       updateMefinTitle(huntNet, totalHours);
       updateMainCharHeader();
       syncTitleHelp(huntNet);
@@ -7737,11 +7958,8 @@
       });
     }
 
-    let isAutoMeso = false;
-
     ["inMeso", "inFrag"].forEach(id => {
       document.getElementById(id).addEventListener("input", () => {
-        if (id === "inMeso") isAutoMeso = false;
         updatePreview();
         if (id === "inMeso") updateUnitHints();
       });
@@ -7749,7 +7967,7 @@
 
     // Region mob & meso rate calculator
     function calcExpectedMesoMan() {
-      const hours = Number(document.getElementById("inHours").value) || 2;
+      const hours = Number(document.getElementById("inHours").value) || 0;
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
       const basePerMob = selectedMobLv * 7.5;
@@ -7758,8 +7976,13 @@
       return Math.round(totalMeso / 10000);
     }
 
-    function updateMobCalcUI() {
-      const hours = Number(document.getElementById("inHours").value) || 2;
+    function updateMobCalcUI(opts) {
+      const skipLimit = !!(opts && opts.skipLimit);
+      // 사냥터·몬스터·메획·마릿수가 바뀌면 먼저 남은 상한을 반영(한도 넘는 메소는 자름)
+      if (!skipLimit && typeof updateLimitUI === "function") updateLimitUI();
+      // ⏱️ 입력한 메소와 현재 시급 기준으로 1분 단위 사냥 시간을 자동 환산
+      renderHuntTimeUI();
+      const curMins = syncHuntTimeState();
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const kills = Number(document.getElementById("inKillsPerHour").value) || 19200;
       const basePerMob = selectedMobLv * 7.5;
@@ -7767,32 +7990,13 @@
       const expectedMan = calcExpectedMesoMan();
       const minPerMob = Math.round(selectedMobLv * 6);
       const maxPerMob = Math.round(selectedMobLv * 9);
-      const hLabel = document.getElementById("hoursTriggerText").textContent || `${hours}시간`;
-      document.getElementById("expectedHoursLabel").textContent = hLabel;
+      document.getElementById("expectedHoursLabel").textContent = fmtDurationWithJae(0, curMins);
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
       document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 메소를 계산해 봐요!`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
       if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
-      if (typeof updateLimitUI === "function") updateLimitUI();
-      if (isAutoMeso) {
-        const limitMan = getActualMesoLimitMan();
-        const alreadyMan = getDayMesoSavedMan(todayStr());
-        const remainMan = Math.max(0, limitMan - alreadyMan);
-        const cappedMan = Math.min(expectedMan, remainMan);
-        document.getElementById("inMeso").value = cappedMan > 0 ? cappedMan : "";
-        const warnEl = document.getElementById("mesoLimitBlockWarn");
-        if (expectedMan > remainMan) {
-          warnEl.innerHTML = remainMan > 0
-            ? `<div style="color:var(--gold);">💡 예상 메소(${fmtMeso(expectedMan)})가 오늘 남은 상한을 넘어, 남은 한도(<b>${fmtMeso(remainMan)}</b>)까지만 자동 기입했어요!</div>`
-            : `<div style="color:var(--gold);">💡 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채워서 메소는 비워뒀어요! (솔 에르다 조각만 기록 가능)</div>`;
-          warnEl.style.display = "block";
-        } else {
-          warnEl.style.display = "none";
-        }
-        updatePreview();
-      }
     }
 
     const savedRate = localStorage.getItem(CFG_MESO_RATE);
@@ -8174,74 +8378,203 @@
 
     syncKillsChips();
 
-    const HOURS_OPTIONS = [
-      { h: 0.5, label: "30분" },
-      { h: 1,   label: "1시간" },
-      { h: 1.5, label: "1시간 30분" },
-      { h: 2,   label: "2시간 (1재획)" },
-      { h: 2.5, label: "2시간 30분" },
-      { h: 3,   label: "3시간" },
-      { h: 3.5, label: "3시간 30분" },
-      { h: 4,   label: "4시간 (2재획)" },
-      { h: 4.5, label: "4시간 30분" },
-      { h: 5,   label: "5시간" },
-      { h: 5.5, label: "5시간 30분" },
-      { h: 6,   label: "6시간 (3재획)" },
-      { h: 6.5, label: "6시간 30분" },
-      { h: 7,   label: "7시간" },
-      { h: 7.5, label: "7시간 30분" },
-      { h: 8,   label: "8시간 (4재획)" },
-      { h: 8.5, label: "8시간 30분" },
-      { h: 9,   label: "9시간" },
-      { h: 9.5, label: "9시간 30분" },
-      { h: 10,  label: "10시간 (5재획)" },
-      { h: 10.5, label: "10시간 30분" },
-      { h: 11,  label: "11시간" },
-      { h: 11.5, label: "11시간 30분" },
-      { h: 12,  label: "12시간 (6재획)" }
-    ];
+    // ===== ⏱️ 스마트 사냥 시간 바 (1분 단위 자동 계산) =====
+    const HUNT_TIME_MAX_MINS = 720;   // 최대 12시간
+    const HUNT_TIME_STEP_MINS = 10;   // −10 / +10 버튼 간격
+    let autoTimeMode = true;          // true = 입력한 메소 기준 자동 환산
+    let manualHuntMins = 0;           // false 일 때 사용자가 정한 분
+    let huntTimeEditorOpen = false;
 
-    function setHuntingHours(hVal) {
-      const val = Number(hVal) || 2;
-      document.getElementById("inHours").value = String(val);
-      const found = HOURS_OPTIONS.find(o => o.h === val);
-      document.getElementById("hoursTriggerText").textContent = found ? found.label : `${val}시간`;
-      document.querySelectorAll("#hoursGrid .hours-opt").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.h) === val);
-      });
-      updateMobCalcUI();
+    // 메소 입력값 ÷ 현재 사냥터·메획 기준 예상 시급(만/시간) → 순수 사냥 분(1분 단위)
+    function calcAutoHuntMins() {
+      const inp = document.getElementById("inMeso");
+      const mesoMan = inp ? (Number(inp.value) || 0) : 0;
+      const perHour = expectedMesoPerHourMan();
+      if (!(mesoMan > 0) || !(perHour > 0)) return 0;
+      return Math.min(HUNT_TIME_MAX_MINS, Math.max(1, Math.round((mesoMan / perHour) * 60)));
     }
 
-    (function initHoursPicker() {
-      const grid = document.getElementById("hoursGrid");
-      const trigger = document.getElementById("hoursTrigger");
-      const drawer = document.getElementById("hoursDrawer");
-      grid.innerHTML = HOURS_OPTIONS.map(o =>
-        `<button type="button" class="hours-opt ${o.h === 2 ? "active" : ""}" data-h="${o.h}">${o.label}</button>`
-      ).join("");
+    function currentHuntMins() {
+      if (autoTimeMode) return calcAutoHuntMins();
+      const n = Math.round(Number(manualHuntMins) || 0);
+      return Math.max(0, Math.min(HUNT_TIME_MAX_MINS, n));
+    }
 
-      trigger.addEventListener("click", () => {
-        const isOpen = drawer.classList.toggle("open");
-        trigger.classList.toggle("open", isOpen);
-        trigger.setAttribute("aria-expanded", String(isOpen));
+    // 현재 분 → 숨김 #inHours(시간 단위)에 반영하고 분을 돌려준다
+    function syncHuntTimeState() {
+      const mins = currentHuntMins();
+      const hoursEl = document.getElementById("inHours");
+      if (hoursEl) hoursEl.value = mins > 0 ? String(Number((mins / 60).toFixed(4))) : "0";
+      return mins;
+    }
+
+    function renderHuntTimeUI() {
+      const mins = syncHuntTimeState();
+      const badge = document.getElementById("hoursAutoBadge");
+      const bar = document.getElementById("huntTimeBar");
+      const mainEl = document.getElementById("huntTimeMain");
+      const approxEl = document.getElementById("huntTimeApprox");
+      const jaeEl = document.getElementById("huntTimeJae");
+      const dispBtn = document.getElementById("huntTimeDisplayBtn");
+      const minusBtn = document.getElementById("huntTimeMinusBtn");
+      const plusBtn = document.getElementById("huntTimePlusBtn");
+
+      if (badge) {
+        badge.classList.toggle("is-auto", autoTimeMode);
+        badge.classList.toggle("is-manual", !autoTimeMode);
+        const bTxt = autoTimeMode ? "자동" : "수동 · 자동 복귀";
+        if (badge.textContent !== bTxt) badge.textContent = bTxt;
+        badge.title = autoTimeMode
+          ? "입력한 메소 기준 자동 계산 중"
+          : "눌러서 메소 기준 자동 계산으로 복귀!";
+        badge.setAttribute("aria-label", autoTimeMode
+          ? "사냥 시간 자동 계산 중"
+          : "사냥 시간 수동 설정 중 — 눌러서 자동 계산으로 복귀");
+      }
+      const isPlaceholder = autoTimeMode && mins <= 0;
+      if (bar) bar.classList.toggle("is-placeholder", isPlaceholder);
+      if (mainEl) mainEl.textContent = isPlaceholder ? "메소 입력 시 자동 계산" : fmtDuration(0, mins);
+      if (approxEl) approxEl.hidden = !(autoTimeMode && !isPlaceholder);
+      const jaeTxt = isPlaceholder ? "" : fmtJaehoekShort(mins);
+      if (jaeEl) {
+        jaeEl.textContent = jaeTxt;
+        jaeEl.hidden = !jaeTxt;
+      }
+      if (dispBtn) {
+        dispBtn.setAttribute("aria-label", isPlaceholder
+          ? "사냥 시간 직접 입력 — 메소를 입력하면 자동 계산돼요"
+          : `사냥 시간 직접 입력 — 현재 ${autoTimeMode ? "약 " : ""}${fmtDuration(0, mins)}${jaeTxt ? " " + jaeTxt : ""}`);
+      }
+      if (minusBtn) minusBtn.disabled = mins <= 0;
+      if (plusBtn) plusBtn.disabled = mins >= HUNT_TIME_MAX_MINS;
+    }
+
+    function resetHuntTimeAuto() {
+      autoTimeMode = true;
+      manualHuntMins = 0;
+      closeHuntTimeEditor(false);
+      renderHuntTimeUI();
+    }
+
+    function openHuntTimeEditor() {
+      const editor = document.getElementById("huntTimeEditor");
+      const input = document.getElementById("huntTimeInput");
+      const dispBtn = document.getElementById("huntTimeDisplayBtn");
+      if (!editor || !input) return;
+      huntTimeEditorOpen = true;
+      const cur = currentHuntMins();
+      input.value = cur > 0 ? String(cur) : "";
+      editor.hidden = false;
+      if (dispBtn) dispBtn.hidden = true;
+      requestAnimationFrame(() => {
+        try { input.focus({ preventScroll: true }); } catch (_) { try { input.focus(); } catch (e) {} }
+        try { input.select(); } catch (_) {}
       });
+    }
 
-      grid.addEventListener("click", e => {
-        const btn = e.target.closest(".hours-opt");
-        if (!btn) return;
-        isAutoMeso = true;
-        setHuntingHours(btn.dataset.h);
-        drawer.classList.remove("open");
-        trigger.classList.remove("open");
-        trigger.setAttribute("aria-expanded", "false");
+    function closeHuntTimeEditor(returnFocus) {
+      const editor = document.getElementById("huntTimeEditor");
+      const dispBtn = document.getElementById("huntTimeDisplayBtn");
+      huntTimeEditorOpen = false;
+      if (editor) editor.hidden = true;
+      if (dispBtn) {
+        dispBtn.hidden = false;
+        if (returnFocus) {
+          try { dispBtn.focus({ preventScroll: true }); } catch (_) {}
+        }
+      }
+    }
+
+    function commitHuntTimeEditor() {
+      if (!huntTimeEditorOpen) return;
+      const input = document.getElementById("huntTimeInput");
+      const raw = input ? String(input.value).trim() : "";
+      closeHuntTimeEditor(true);
+      if (raw === "") {
+        // 빈칸으로 두면 자동 계산으로 복귀
+        autoTimeMode = true;
+        manualHuntMins = 0;
+        updateMobCalcUI();
+        return;
+      }
+      const n = Number(raw);
+      if (!Number.isFinite(n)) { renderHuntTimeUI(); return; }
+      autoTimeMode = false;
+      manualHuntMins = Math.max(0, Math.min(HUNT_TIME_MAX_MINS, Math.round(n)));
+      updateMobCalcUI();
+      showToast(`⏱️ 사냥 시간 ${fmtDuration(0, manualHuntMins)}으로 수동 설정!`, 1600);
+    }
+
+    // 기존 호출부 호환: 시간(h)을 분으로 바꿔 스마트 바에 수동 설정
+    function setHuntingHours(hVal) {
+      const h = Number(hVal);
+      const mins = (Number.isFinite(h) && h > 0)
+        ? Math.max(1, Math.min(HUNT_TIME_MAX_MINS, Math.round(h * 60)))
+        : 0;
+      autoTimeMode = false;
+      manualHuntMins = mins;
+      updateMobCalcUI();
+      return mins;
+    }
+
+    (function initHuntTimeBar() {
+      const minusBtn = document.getElementById("huntTimeMinusBtn");
+      const plusBtn = document.getElementById("huntTimePlusBtn");
+      const dispBtn = document.getElementById("huntTimeDisplayBtn");
+      const badge = document.getElementById("hoursAutoBadge");
+      const input = document.getElementById("huntTimeInput");
+      const applyBtn = document.getElementById("huntTimeApplyBtn");
+
+      if (minusBtn) minusBtn.addEventListener("click", () => {
+        const base = autoTimeMode ? calcAutoHuntMins() : currentHuntMins();
+        const next = Math.max(0, base - HUNT_TIME_STEP_MINS);
+        if (next === base) return;
+        autoTimeMode = false;
+        manualHuntMins = next;
+        updateMobCalcUI();
+      });
+      if (plusBtn) plusBtn.addEventListener("click", () => {
+        const base = autoTimeMode ? calcAutoHuntMins() : currentHuntMins();
+        const next = Math.min(HUNT_TIME_MAX_MINS, base + HUNT_TIME_STEP_MINS);
+        if (next === base) return;
+        autoTimeMode = false;
+        manualHuntMins = next;
+        updateMobCalcUI();
+      });
+      if (dispBtn) dispBtn.addEventListener("click", () => {
+        if (huntTimeEditorOpen) { closeHuntTimeEditor(true); return; }
+        openHuntTimeEditor();
+      });
+      if (badge) badge.addEventListener("click", () => {
+        if (autoTimeMode) {
+          showToast("⏱️ 지금은 메소로 자동 계산 중! −10 / +10 또는 시간을 눌러 직접 고칠 수 있어요.", 2200);
+          return;
+        }
+        closeHuntTimeEditor(false);
+        autoTimeMode = true;
+        manualHuntMins = 0;
+        updateMobCalcUI();
+        showToast("✨ 메소 기준 자동 계산으로 복귀했어요!", 1800);
+      });
+      if (input) {
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); commitHuntTimeEditor(); }
+          else if (e.key === "Escape") { e.preventDefault(); closeHuntTimeEditor(true); }
+        });
+        input.addEventListener("blur", () => {
+          if (huntTimeEditorOpen) commitHuntTimeEditor();
+        });
+      }
+      if (applyBtn) applyBtn.addEventListener("click", () => {
+        if (huntTimeEditorOpen) commitHuntTimeEditor();
       });
     })();
 
     document.getElementById("hoursAutoHelpBtn").addEventListener("click", () => {
       const box = document.getElementById("hoursAutoHelpBox");
       const btn = document.getElementById("hoursAutoHelpBtn");
-      const isOpen = box.style.display === "none";
-      box.style.display = isOpen ? "block" : "none";
+      const isOpen = !box.classList.contains("open");
+      box.classList.toggle("open", isOpen);
       btn.setAttribute("aria-expanded", String(isOpen));
     });
 
@@ -8257,11 +8590,11 @@
     updateRegionRecommendBadge();
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
-      isAutoMeso = false;
-      setHuntingHours(2);
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
+      resetHuntTimeAuto();
+      updateMobCalcUI({ skipLimit: true });
       updatePreview();
       showToast("📜 이노센트 성공! 입력칸이 말끔히 초기화됐어요!");
     });
@@ -8323,16 +8656,28 @@
     }
 
     document.getElementById("inMeso").addEventListener("input", () => {
-      if (clearMesoIfCapReached(true)) return;   // 상한 도달 시 자동 비움 + 안내 유지
-      if (clampMesoToRemaining(true)) return;    // 남은 상한을 넘으면 남은 상한까지만 잘라서 입력
-      document.getElementById("mesoLimitBlockWarn").style.display = "none";
+      const capBlocked = clearMesoIfCapReached(true);   // 상한 도달 시 자동 비움 + 안내 유지
+      if (!capBlocked) {
+        const clamped = clampMesoToRemaining(true);     // 남은 상한을 넘으면 남은 상한까지만 잘라서 입력
+        if (!clamped) document.getElementById("mesoLimitBlockWarn").style.display = "none";
+      }
+      // ⏱️ 메소 입력 → 사냥 시간 자동 환산 + 계산기 예상 메소 갱신 (상한 안내는 위에서 처리했으니 다시 건드리지 않음)
+      updateMobCalcUI({ skipLimit: true });
     });
 
     // 사냥 기록 저장 공통 로직: 일일 메소 상한 가드 → 저장 → 마지막 사냥 프리셋(ml_last_hunt_v1) 저장
     function saveHuntSession(opts) {
       const today = todayStr();
       const date = (opts.date && isDateStr(opts.date) && opts.date <= today) ? opts.date : today;
-      const hours = Number(opts.hours) || 2;
+      // ⏱️ 1분 단위 사냥 시간: mins가 있으면 그대로, 없으면 hours에서 분으로 환산해 함께 저장
+      let mins;
+      if (opts.mins !== undefined && opts.mins !== null && Number.isFinite(Number(opts.mins))) {
+        mins = Math.max(0, Math.min(720, Math.round(Number(opts.mins))));
+      } else {
+        const hRaw = Number(opts.hours);
+        mins = (Number.isFinite(hRaw) && hRaw > 0) ? Math.max(0, Math.min(720, Math.round(hRaw * 60))) : 0;
+      }
+      const hours = mins > 0 ? Number((mins / 60).toFixed(4)) : 0;
       const place = String(opts.place || "기어드락").trim() || "기어드락";
       const meso = Number(opts.meso) || 0;
       const frag = Number(opts.frag) || 0;
@@ -8380,7 +8725,7 @@
       warnEl.style.display = "none";
 
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const entry = { id, date, hours, place, meso, frag, fragPrice, extra: 0, memo: "", createdAt: Date.now() };
+      const entry = { id, date, hours, mins, place, meso, frag, fragPrice, extra: 0, memo: "", createdAt: Date.now() };
       localStorage.setItem(PREFIX + id, JSON.stringify(entry));
 
       // ⚡ 직전 사냥 그대로 1클릭 기록용 프리셋
@@ -8391,6 +8736,7 @@
         mob: (opts.mob !== undefined && opts.mob !== null && opts.mob !== "") ? String(opts.mob) : selectedMobName,
         mobLv: Number(opts.mobLv) || selectedMobLv,
         hours,
+        mins,
         meso,
         solErda: frag,
         solPrice: fragPrice,
@@ -8415,18 +8761,26 @@
       try {
         const raw = JSON.parse(localStorage.getItem(LAST_HUNT_KEY) || "null");
         if (!raw || typeof raw !== "object") return null;
-        const hours = Number(raw.hours);
         const meso = Number(raw.meso) || 0;
         const frag = Number(raw.solErda) || 0;
         const solPrice = Number(raw.solPrice);
         const place = String(raw.region || raw.place || "").trim();
-        if (!place || !(hours > 0) || (meso <= 0 && frag <= 0)) return null;
+        let mins = 0;
+        if (raw.mins !== undefined && raw.mins !== null && Number.isFinite(Number(raw.mins))) {
+          mins = Math.max(0, Math.min(720, Math.round(Number(raw.mins))));
+        } else {
+          const hRaw = Number(raw.hours);
+          if (Number.isFinite(hRaw) && hRaw > 0) mins = Math.max(0, Math.min(720, Math.round(hRaw * 60)));
+        }
+        const hours = mins > 0 ? Number((mins / 60).toFixed(4)) : 0;
+        if (!place || (meso <= 0 && frag <= 0)) return null;
         const safePrice = Number.isFinite(solPrice) && solPrice >= 0 ? solPrice : 0;
         return {
           region: place,
           mob: raw.mob || "",
           mobLv: Number(raw.mobLv) || null,
           hours,
+          mins,
           meso,
           solErda: frag,
           solPrice: safePrice,
@@ -8437,11 +8791,9 @@
       } catch (_) { return null; }
     }
 
-    function fmtPresetHours(h) {
-      const val = Number(h) || 0;
-      const found = HOURS_OPTIONS.find(o => o.h === val);
-      if (found) return found.label.replace(/\s*\(.*\)$/, "");
-      return `${val}시간`;
+    function fmtPresetDuration(preset) {
+      if (!preset) return "0분";
+      return fmtDuration(preset.hours, preset.mins);
     }
 
     function showQuickRepeatButton() {
@@ -8456,7 +8808,7 @@
         if (grid) grid.classList.remove("has-repeat");
         return;
       }
-      sumEl.textContent = `${p.region} · ${fmtPresetHours(p.hours)} · +${fmtMeso(p.netMan)}`;
+      sumEl.textContent = `${p.region} · ${fmtPresetDuration(p)} · +${fmtMeso(p.netMan)}`;
       btn.style.display = "flex";
       if (grid) grid.classList.add("has-repeat");
     }
@@ -8485,7 +8837,7 @@
       if (title) title.textContent = "직전 사냥 기록! 조각 몇 개 드셨어요?";
       const summary = document.getElementById("fmSummary");
       if (summary) {
-        const base = `${preset.region} · ${fmtPresetHours(preset.hours)} · 메소 ${fmtMeso(preset.meso)}`;
+        const base = `${preset.region} · ${fmtPresetDuration(preset)} · 메소 ${fmtMeso(preset.meso)}`;
         if (preset.meso > 0 && saveMeso <= 0) summary.textContent = `${base} · 오늘 남은 상한 0이라 조각만 저장돼요`;
         else if (saveMeso > 0 && saveMeso < preset.meso) summary.textContent = `${base} → 오늘 남은 상한 ${fmtMeso(saveMeso)}까지만 저장돼요`;
         else summary.textContent = base;
@@ -8507,12 +8859,13 @@
 
     document.getElementById("saveBtn").addEventListener("click", () => {
       const date = todayStr();
-      const hours = Number(document.getElementById("inHours").value) || 2;
+      const mins = syncHuntTimeState();
+      const hours = mins > 0 ? Number((mins / 60).toFixed(4)) : 0;
       const place = selectedPlace || "기어드락";
       const meso = Number(document.getElementById("inMeso").value) || 0;
       const frag = Number(document.getElementById("inFrag").value) || 0;
       const res = saveHuntSession({
-        date, hours, place, meso, frag,
+        date, hours, mins, place, meso, frag,
         fragPrice: getFragPrice(),
         mob: selectedMobName,
         mobLv: selectedMobLv
@@ -8520,8 +8873,12 @@
       if (!res) return;
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
+      resetHuntTimeAuto();
+      updateMobCalcUI({ skipLimit: true });
       updatePreview();
-      showToast("🪙 창고에 야무지게 저장됐어요!");
+      showToast(mins > 0
+        ? `🪙 ${fmtDuration(0, mins)} 사냥 완료! 창고에 야무지게 저장됐어요!`
+        : "🪙 창고에 야무지게 저장됐어요!");
       spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
 
@@ -8663,7 +9020,6 @@
 
       const mainCount = document.getElementById("inFrag");
       const mainPrice = document.getElementById("inFragPrice");
-      isAutoMeso = false;
       setHuntingHours(hours);
       document.getElementById("inMeso").value = String(remainMan);
       if (mainCount) mainCount.value = String(fragCount);
@@ -8674,13 +9030,15 @@
       updatePreview();
 
       const res = saveHuntSession({
-        date, hours, place, meso: remainMan, frag: fragCount, fragPrice,
+        date, hours, mins: Math.round(hours * 60), place, meso: remainMan, frag: fragCount, fragPrice,
         mob: selectedMobName, mobLv: selectedMobLv
       });
       if (!res) return;
 
       document.getElementById("inMeso").value = "";
       if (mainCount) mainCount.value = "";
+      resetHuntTimeAuto();
+      updateMobCalcUI({ skipLimit: true });
       updatePreview();
       closeFullMesoFragPopup();
       const fragValue = Math.round(fragCount * fragPrice);
@@ -8726,6 +9084,7 @@
       const res = saveHuntSession({
         date,
         hours: preset.hours,
+        mins: preset.mins,
         place: preset.region,
         meso: saveMeso,
         frag: fragCount,
@@ -8743,7 +9102,7 @@
       const toastBody = saveMeso > 0
         ? `🪙 ${fmtMeso(res.netMan)}${fragCount > 0 ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`) : ""}`
         : `🪙 조각 ${fragCount}개${fragValue > 0 ? ` (+${fmtMeso(fragValue)})` : ""}`;
-      showToast(`⚡ ${preset.region} ${fmtPresetHours(preset.hours)} 사냥 기록 완료! ${toastBody}`, 2800);
+      showToast(`⚡ ${preset.region} ${fmtPresetDuration(preset)} 사냥 기록 완료! ${toastBody}`, 2800);
       const btn = document.getElementById("quickRepeatBtn");
       if (btn) spawnMesoShower("hunt", btn);
     }
