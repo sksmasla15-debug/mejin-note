@@ -4760,30 +4760,6 @@
       .mt-main-name { max-width: 92px; }
     }
 
-    /* ===== 🔢 실시간 한글 단위 도우미 (= 3억 2,000만) ===== */
-    .unit-hint {
-      display: none;
-      align-items: center;
-      width: fit-content;
-      max-width: 100%;
-      margin-top: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 130, 24, 0.45);
-      background: var(--gold-bg);
-      color: var(--gold-ink);
-      font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    }
-    .unit-hint.show { display: inline-flex; }
-    .unit-hint::before { content: "💰"; margin-right: 4px; font-size: 11px; }
-
     /* ===== 🪙 입력칸 안쪽 오른쪽에 붙는 실시간 단위 (470만 / 1억 2,000만) ===== */
     .unit-input-wrap {
       position: relative;
@@ -4825,6 +4801,30 @@
         font-size: 11px;
         letter-spacing: -0.3px;
       }
+    }
+
+    /* ===== 🪙 조각 가격 천만 돌파 텍스트 이스터에그 (팝업 없이 한 줄만) ===== */
+    .frag-egg-hint {
+      margin-top: 6px;
+      color: #b8451f;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.1px;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .frag-egg-hint[hidden] { display: none; }
+    .frag-egg-hint:not([hidden]) { animation: fragEggIn 0.18s ease both; }
+    @keyframes fragEggIn {
+      from { opacity: 0; transform: translateY(-2px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-color-scheme: dark) {
+      .frag-egg-hint { color: #ffb27a; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frag-egg-hint:not([hidden]) { animation: none; }
     }
 
     /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
@@ -5338,8 +5338,10 @@
 
       <div class="field">
         <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>순메소 (만 단위)</label>
-        <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (=1.2억)" />
-        <div id="inMesoUnitHint" class="unit-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></div>
+        <div class="unit-input-wrap">
+          <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000" />
+          <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></span>
+        </div>
         <div id="todayRemainLine" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
       </div>
 
@@ -5354,6 +5356,7 @@
             <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
             <span id="inFragPriceUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></span>
           </div>
+          <div id="fragEggHint" class="frag-egg-hint" aria-live="polite" hidden>조각 1개에 천만?! 6차 포기 선언… ㅋ</div>
         </div>
       </div>
 
@@ -5885,33 +5888,32 @@
       if (typeof updateUnitHints === "function") updateUnitHints();
     }
 
-    // 🔢 입력한 숫자를 한글 단위(= 3억 2,000만)로 바로 읽어 주는 도우미
-    function fmtUnitHintNumber(v) {
-      const n = Number(v);
-      if (!Number.isFinite(n) || n <= 0) return "";
-      return `= ${fmtMeso(Math.round(n))}`;
+    // 🪙 입력칸 안쪽 오른쪽에 붙는 실시간 한글 단위(470만 / 1억 2,000만) — 순메소·조각 가격 공통
+    function applyInlineUnitHint(inp, el) {
+      if (!inp || !el) return;
+      const n = Number(inp.value);
+      const txt = (inp.value !== "" && Number.isFinite(n) && n > 0) ? fmtMeso(Math.round(n)) : "";
+      if (el.textContent !== txt) el.textContent = txt;
+      el.classList.toggle("show", !!txt);
+      // 적은 숫자가 오른쪽 단위 글자에 겹치지 않게 입력칸 오른쪽 여백을 글자 너비에 맞춰 비워 둔다
+      const hs = window.getComputedStyle(el);
+      const inset = parseFloat(hs.right) || 11;
+      inp.style.paddingRight = txt ? `${Math.ceil(el.offsetWidth + inset + 8)}px` : "";
     }
 
     function updateUnitHints() {
-      const mesoInp = document.getElementById("inMeso");
-      const mesoEl = document.getElementById("inMesoUnitHint");
-      if (mesoInp && mesoEl) {
-        const txt = fmtUnitHintNumber(mesoInp.value);
-        if (mesoEl.textContent !== txt) mesoEl.textContent = txt;
-        mesoEl.classList.toggle("show", !!txt);
-      }
+      applyInlineUnitHint(document.getElementById("inMeso"), document.getElementById("inMesoUnitHint"));
+      applyInlineUnitHint(document.getElementById("inFragPrice"), document.getElementById("inFragPriceUnitHint"));
+      updateFragEggHint();
+    }
+
+    // 🪙 조각 1개 가격이 천만 이상이면 살짝 웃긴 한 줄 텍스트만 보여 준다 (팝업·차단 없음)
+    function updateFragEggHint() {
       const priceInp = document.getElementById("inFragPrice");
-      const priceEl = document.getElementById("inFragPriceUnitHint");
-      if (priceInp && priceEl) {
-        const n = Number(priceInp.value);
-        const txt = (Number.isFinite(n) && n > 0) ? fmtMeso(Math.round(n)) : "";
-        if (priceEl.textContent !== txt) priceEl.textContent = txt;
-        priceEl.classList.toggle("show", !!txt);
-        // 적은 숫자가 오른쪽 단위 글자에 겹치지 않게 입력칸 오른쪽 여백을 글자 너비에 맞춰 비워 둔다
-        const hs = window.getComputedStyle(priceEl);
-        const inset = parseFloat(hs.right) || 11;
-        priceInp.style.paddingRight = txt ? `${Math.ceil(priceEl.offsetWidth + inset + 8)}px` : "";
-      }
+      const egg = document.getElementById("fragEggHint");
+      if (!priceInp || !egg) return;
+      const n = Number(priceInp.value);
+      egg.hidden = !(priceInp.value !== "" && Number.isFinite(n) && n >= 1000);
     }
 
     function fmtShortMeso(man) {
@@ -6842,8 +6844,8 @@
       const sumEl = document.getElementById("limitSummary");
       if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
       updateTodayRemainLine();
-      // 상한을 이미 다 채운 상태에서 순메소 칸에 값이 들어 있으면 자동으로 비워 준다
-      clearMesoIfCapReached(true);
+      // 레벨·메획이 바뀌어 남은 상한이 줄면 순메소 칸도 남은 상한까지 다듬고, 이미 다 채웠으면 비워 준다
+      clampMesoToRemaining(true);
     }
 
     (function initSubCards() {
@@ -6922,7 +6924,7 @@
       document.getElementById("inMeso").value = mesoToFill;
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
       updatePreview();
-      clearMesoIfCapReached(true);
+      clampMesoToRemaining(true);
     });
 
     updateLimitUI();
@@ -7034,7 +7036,7 @@
       const expectedMan = calcExpectedMesoMan();
       document.getElementById("inMeso").value = expectedMan;
       updatePreview();
-      clearMesoIfCapReached(true);
+      clampMesoToRemaining(true);
     });
 
     renderMobChips(selectedPlace);
@@ -7074,8 +7076,30 @@
       return true;
     }
 
+    // 순메소 입력값이 오늘 남은 일일 메소 상한을 넘으면 남은 상한까지만 바로 잘라 준다.
+    // 남은 상한이 0이면 clearMesoIfCapReached()가 빈칸으로 비우고 기존 안내를 띄운다.
+    function clampMesoToRemaining(showWarn) {
+      const inp = document.getElementById("inMeso");
+      if (!inp || inp.value === "") return false;
+      const limitMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(todayStr());
+      const remainMan = Math.max(0, limitMan - alreadyMan);
+      if (remainMan <= 0) return clearMesoIfCapReached(showWarn);
+      const val = Number(inp.value);
+      if (!Number.isFinite(val) || val <= remainMan) return false;
+      inp.value = String(remainMan);
+      updatePreview();
+      if (showWarn !== false) {
+        const warnEl = document.getElementById("mesoLimitBlockWarn");
+        warnEl.innerHTML = `<div>⚠️ 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`;
+        warnEl.style.display = "block";
+      }
+      return true;
+    }
+
     document.getElementById("inMeso").addEventListener("input", () => {
       if (clearMesoIfCapReached(true)) return;   // 상한 도달 시 자동 비움 + 안내 유지
+      if (clampMesoToRemaining(true)) return;    // 남은 상한을 넘으면 남은 상한까지만 잘라서 입력
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
     });
 
@@ -7345,6 +7369,7 @@
       calYear = t.getFullYear();
       calMonth = t.getMonth();
       selectedDate = todayStr();
+      clampMesoToRemaining(true);
       const el = document.getElementById("calFutureWarn");
       el.style.display = "block";
       if (warnTimer) clearTimeout(warnTimer);
@@ -7402,6 +7427,7 @@
         showFutureDateWarning();
       } else {
         selectedDate = picked;
+        clampMesoToRemaining(true);
       }
       pendingDeleteId = null;
       render();
@@ -7445,6 +7471,7 @@
       calYear = t.getFullYear();
       calMonth = t.getMonth();
       selectedDate = todayStr();
+      clampMesoToRemaining(true);
       pickerOpen = false;
       renderMonthPicker();
       render();
