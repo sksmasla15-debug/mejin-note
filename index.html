@@ -5075,6 +5075,10 @@
       .quick-record-grid .quick-repeat-btn .qr-head { font-size: 12px; gap: 4px; }
       .quick-record-grid .full-meso-btn .fm-sub,
       .quick-record-grid .quick-repeat-btn .qr-sub { font-size: 10px; letter-spacing: -0.25px; }
+      /* 좁은 폰: 계산기 머리줄 제목이 글자 하나씩 세로로 꺾이지 않게 요약을 아랫줄 오른쪽으로 내린다 */
+      #mobCalcCard .sub-toggle { flex-wrap: wrap; gap: 4px 8px; padding: 11px 12px; }
+      #mobCalcCard .sub-toggle > span:first-child { flex: 1 1 auto; min-width: 0; }
+      #mobCalcCard .sub-toggle-right { margin-left: auto; }
     }
     @media (max-width: 339px) {
       .quick-record-grid { grid-template-columns: 1fr; }
