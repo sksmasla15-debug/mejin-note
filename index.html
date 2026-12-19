@@ -2522,6 +2522,23 @@
       gap: 10px;
     }
 
+    /* 솔 에르다 조각 · 조각 가격 두 칸: 왼쪽 스프라이트(26×29)와 오른쪽 라벨 높이를 29px로 통일해
+       두 라벨과 두 입력칸이 정확히 같은 수평선에 놓이게 한다 */
+    .row-2.frag-row { align-items: end; }
+    .frag-row .field {
+      display: flex;
+      flex-direction: column;
+      align-self: start; /* 조각 가격 이스터에그 한 줄이 떠도 두 입력칸 수평 정렬 유지 */
+    }
+    .frag-row .field label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 29px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
     input[type="text"],
     input[type="number"],
     input[type="date"] {
@@ -5155,29 +5172,19 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
     :root[data-theme="light"] .hunt-zone-label { text-shadow: none; }
-    /* ① ② ③ 단계 번호: 금빛 원형 배지로 또렷하게 */
-    .hz-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    /* 단계 번호 배지 대신: 섹션 제목 왼쪽의 금빛 세로 강조 바 (3px × 14px) */
+    .hz-bar {
+      display: inline-block;
       flex: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: linear-gradient(160deg, #ffe9a8 0%, #ffbe4d 50%, #e09a24 100%);
-      color: #2a1a02;
-      font-family: "JetBrains Mono", Pretendard, sans-serif;
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: 0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      text-shadow: none;
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ffe9a8, #f5b942);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
-    :root[data-theme="light"] .hz-num {
-      background: linear-gradient(160deg, #f9bd55 0%, #e89a24 55%, #cc7f12 100%);
-      color: #2a1a02;
-      box-shadow: 0 1px 3px rgba(120, 70, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    :root[data-theme="light"] .hz-bar {
+      background: linear-gradient(180deg, #edb044, #c97d10);
+      box-shadow: 0 1px 2px rgba(120, 70, 0, 0.25);
     }
     .hunt-zone-label-row {
       align-items: center;
@@ -5670,7 +5677,6 @@
       .region-opt-lv { font-size: 10px; }
       .region-opt-rec { font-size: 9px; padding: 1px 4px; }
       .hunt-zone-label { font-size: 13px; gap: 6px; }
-      .hz-num { width: 20px; height: 20px; font-size: 12.5px; }
       .hunt-zone-label-row > span:first-child { gap: 6px; }
       .today-remain-line { font-size: 11.5px; }
       .quick-record-grid { gap: 7px; }
@@ -5918,6 +5924,11 @@
     }
     /* 조각 개수 칸처럼 짧은 단위(개) 하나만 안쪽에 붙는 입력칸: 글자가 겹치지 않게 오른쪽 여백을 따로 비운다 */
     .unit-input-wrap.unit-suffix-sm input[type="number"] { padding-right: 30px; }
+    /* 솔 에르다 조각·조각 가격 입력칸: 높이·줄높이·패딩을 똑같이 맞춰 두 칸 높이가 항상 동일하게 */
+    .frag-row .unit-input-wrap input[type="number"] {
+      height: 41px;
+      line-height: 20px;
+    }
     .unit-inline-hint.unit-suffix-static { right: 11px; color: var(--muted); font-weight: 800; }
     @media (max-width: 430px) {
       .unit-inline-hint.unit-suffix-static { right: 9px; }
@@ -6284,7 +6295,7 @@
 
       <!-- ① 사냥터 & 예상 수익 -->
       <div class="hunt-zone hunt-zone-1">
-        <div class="hunt-zone-label"><span class="hz-num">1</span><span>사냥터 &amp; 예상 수익</span></div>
+        <div class="hunt-zone-label"><span class="hz-bar" aria-hidden="true"></span><span>사냥터 &amp; 예상 수익</span></div>
         <div class="region-select-wrap rc-gea" id="regionSelectWrap">
           <button type="button" class="region-select-btn" id="placeSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="placeSelectMenu" aria-label="사냥터 선택 (레벨순)">
             <span class="sprite sp-sym-gea region-select-icon" id="placeRegionIcon" aria-hidden="true"></span>
@@ -6487,7 +6498,7 @@
 
       <!-- ② 빠른 기록 (1클릭) -->
       <div class="hunt-zone hunt-zone-2">
-        <div class="hunt-zone-label"><span class="hz-num">2</span><span>빠른 기록 (1클릭)</span></div>
+        <div class="hunt-zone-label"><span class="hz-bar" aria-hidden="true"></span><span>빠른 기록 (1클릭)</span></div>
         <div class="quick-record-grid" id="quickRecordGrid">
           <button type="button" id="fullMesoBtn" class="full-meso-btn" aria-label="오늘 남은 상한까지 풀메제 컷! 1탭 기록">
             <span class="fm-head">
@@ -6508,7 +6519,7 @@
       <!-- ③ 직접 입력 -->
       <div class="hunt-zone hunt-zone-3">
         <div class="hunt-zone-label hunt-zone-label-row">
-          <span><span class="hz-num">3</span><span>직접 입력</span></span>
+          <span><span class="hz-bar" aria-hidden="true"></span><span>직접 입력</span></span>
           <span id="todayRemainLine" class="today-remain-line"></span>
         </div>
 
@@ -6522,9 +6533,9 @@
           <div id="mesoLimitBlockWarn" style="display:none; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--red-bg); border:1px solid rgba(255,122,107,0.35); color:var(--red); font-size:12px; line-height:1.45; font-weight:700;"></div>
         </div>
 
-        <div class="row-2">
+        <div class="row-2 frag-row">
           <div class="field">
-            <label for="inFrag" style="display:flex; align-items:center; gap:6px; white-space:nowrap;"><span class="sprite sp-erda" style="--w:26px; --h:29px;" aria-hidden="true"></span>솔 에르다 조각</label>
+            <label for="inFrag"><span class="sprite sp-erda" style="--w:26px; --h:29px;" aria-hidden="true"></span>솔 에르다 조각</label>
             <div class="unit-input-wrap unit-suffix-sm">
               <input type="number" id="inFrag" inputmode="numeric" placeholder="0" />
               <span class="unit-inline-hint unit-suffix-static show" aria-hidden="true">개</span>
