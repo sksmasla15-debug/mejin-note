@@ -1721,6 +1721,277 @@
       .wed-modal, .wed-card, .wed-glow, .wed-crystal, .wed-leaf, .wed-spark { animation: none; }
     }
 
+    /* ===== 🍁 풀메제 달성! 조각 개수·시세 미니 팝업 (#fullMesoFragModal) ===== */
+    .fm-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 215;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(78% 58% at 50% 42%, rgba(255, 206, 92, 0.18), rgba(4, 7, 18, 0.66) 72%),
+        rgba(4, 7, 18, 0.58);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      animation: easterBackdropIn 0.22s ease both;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .fm-modal[hidden] { display: none; }
+    .fm-card {
+      position: relative;
+      width: min(400px, 100%);
+      margin: auto;
+      padding: 20px 20px 14px;
+      border: 2px solid #f6c866;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 78% at 50% 0%, rgba(255, 214, 120, 0.2), transparent 56%),
+        radial-gradient(92% 60% at 50% 100%, rgba(124, 92, 232, 0.2), transparent 62%),
+        linear-gradient(180deg, #1c2750 0%, #121a36 56%, #0b1124 100%);
+      box-shadow:
+        0 0 0 5px rgba(246, 200, 102, 0.13),
+        0 26px 70px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f6f2e4;
+      text-align: center;
+      animation: easterCardPop 0.34s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .fm-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1px dashed rgba(246, 200, 102, 0.18);
+      pointer-events: none;
+    }
+    .fm-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 200, 102, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #c9d4f5;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+      transition: background 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+    }
+    .fm-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .fm-close:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    .fm-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 62px;
+      margin: 0 auto 4px;
+      pointer-events: none;
+    }
+    .fm-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 124px;
+      height: 86px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(138, 106, 255, 0.55), rgba(96, 130, 255, 0.22) 56%, transparent 100%);
+      animation: welcomeGlowPulse 3.2s ease-in-out infinite;
+    }
+    .fm-sprite { position: relative; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); }
+    .fm-leaf { --w: 22px; --h: 24px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 6px rgba(255, 120, 70, 0.35)); }
+    .fm-leaf-l { transform: rotate(-8deg); animation: welcomeFloat 2.8s ease-in-out infinite; }
+    .fm-leaf-r { transform: rotate(8deg); animation: welcomeFloat 2.8s ease-in-out infinite; animation-delay: -1.2s; }
+    .fm-erda {
+      --w: 48px;
+      --h: 52px;
+      filter: drop-shadow(0 0 10px rgba(150, 120, 255, 0.85)) drop-shadow(0 0 20px rgba(110, 170, 255, 0.55));
+      animation: fmErdaFloat 2.1s ease-in-out infinite;
+    }
+    @keyframes fmErdaFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.05); }
+    }
+    .fm-title {
+      margin: 0 0 10px;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      line-height: 1.26;
+      font-weight: 700;
+      color: #ffdf8a;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 0 rgba(112, 66, 0, 0.85), 0 0 20px rgba(255, 196, 84, 0.3);
+      word-break: keep-all;
+    }
+    .fm-pill {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0 0 14px;
+      padding: 8px 14px;
+      border: 1px solid rgba(143, 163, 224, 0.45);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #dbe4ff;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .fm-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .fm-field { min-width: 0; }
+    .fm-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 2px 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #c9d4f5;
+    }
+    .fm-input-wrap {
+      position: relative;
+      display: block;
+    }
+    .fm-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 8px 30px 8px 12px;
+      border: 1.5px solid rgba(246, 200, 102, 0.72);
+      border-radius: 13px;
+      background: rgba(8, 12, 28, 0.72);
+      color: #ffe9a8;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      text-align: right;
+      outline: none;
+      -moz-appearance: textfield;
+      appearance: textfield;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .fm-input::-webkit-outer-spin-button,
+    .fm-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .fm-input::placeholder { color: rgba(201, 212, 245, 0.45); font-weight: 700; }
+    .fm-input:focus {
+      border-color: #ffe08a;
+      background: rgba(12, 18, 40, 0.92);
+      box-shadow: 0 0 0 3px rgba(255, 206, 92, 0.24), inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .fm-unit {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #c9d4f5;
+      pointer-events: none;
+    }
+    .fm-subtotal {
+      margin: 0 0 4px;
+      min-height: 19px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #8fe8a8;
+      word-break: keep-all;
+    }
+    .fm-subtotal.is-hint { color: #9aa8d4; font-weight: 700; font-size: 12px; }
+    .fm-egg {
+      margin: 0 0 4px;
+      color: #ffb27a;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .fm-egg[hidden] { display: none; }
+    .fm-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .fm-btn {
+      min-height: 50px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      cursor: pointer;
+      word-break: keep-all;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease, border-color 0.15s ease;
+    }
+    .fm-btn-ghost {
+      flex: 0 0 auto;
+      min-width: 96px;
+      border: 1.5px solid rgba(143, 163, 224, 0.6);
+      background: linear-gradient(180deg, rgba(52, 68, 120, 0.92), rgba(30, 42, 82, 0.92));
+      color: #dbe4ff;
+      box-shadow: 0 4px 0 #141d3a, 0 10px 20px rgba(0, 0, 0, 0.34);
+    }
+    .fm-btn-ghost:hover { border-color: #c7d4ff; filter: brightness(1.08); }
+    .fm-btn-gold {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: linear-gradient(135deg, #ffe89c 0%, #f6c866 42%, #e09a2b 100%);
+      color: #2a1a00;
+      box-shadow: 0 4px 0 #9d5c08, 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 196, 84, 0.28);
+    }
+    .fm-btn-gold:hover { filter: brightness(1.06); }
+    .fm-btn-ghost:active, .fm-btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 #141d3a, 0 4px 10px rgba(0, 0, 0, 0.35); }
+    .fm-btn-gold:active { box-shadow: 0 1px 0 #9d5c08, 0 4px 10px rgba(0, 0, 0, 0.35); }
+    .fm-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 2px; }
+    .fm-foot {
+      margin: 10px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8f9cc8;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    @media (max-width: 400px) {
+      .fm-modal { padding: 12px 10px calc(12px + env(safe-area-inset-bottom)); }
+      .fm-card { padding: 18px 14px 12px; border-radius: 22px; }
+      .fm-card::before { inset: 5px; border-radius: 17px; }
+      .fm-title { font-size: 20px; }
+      .fm-pill { font-size: 11.5px; padding: 7px 12px; }
+      .fm-input { font-size: 18px; min-height: 50px; padding-left: 10px; padding-right: 27px; }
+      .fm-btn { font-size: 13px; padding-left: 8px; padding-right: 8px; }
+    }
+    @media (max-width: 339px) {
+      .fm-inputs { grid-template-columns: 1fr; }
+      .fm-actions { flex-direction: column; }
+      .fm-btn-ghost { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fm-modal, .fm-card, .fm-glow, .fm-leaf, .fm-erda { animation: none; }
+    }
+
     /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
     .scroll-top-btn {
       position: fixed;
@@ -5818,6 +6089,44 @@
     </div>
   </div>
 
+  <!-- 🍁 풀메제 달성! 조각 개수·시세 미니 팝업 -->
+  <div id="fullMesoFragModal" class="fm-modal" role="dialog" aria-modal="true" aria-labelledby="fmTitle" aria-describedby="fmSummary" hidden>
+    <div class="fm-card">
+      <button type="button" class="fm-close" id="fmCloseBtn" aria-label="닫기">✕</button>
+      <div class="fm-stage" aria-hidden="true">
+        <span class="fm-glow"></span>
+        <span class="sprite sp-maple fm-sprite fm-leaf fm-leaf-l"></span>
+        <span class="sprite sp-erda fm-sprite fm-erda"></span>
+        <span class="sprite sp-maple fm-sprite fm-leaf fm-leaf-r"></span>
+      </div>
+      <h2 class="fm-title" id="fmTitle">풀메제 달성! 조각 몇 개 드셨어요?</h2>
+      <div class="fm-pill" id="fmSummary">순메소 0만 · 약 30분 · 기어드락</div>
+      <div class="fm-inputs">
+        <div class="fm-field">
+          <label class="fm-label" for="fmFragCount">조각 개수</label>
+          <div class="fm-input-wrap">
+            <input type="number" class="fm-input" id="fmFragCount" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off" />
+            <span class="fm-unit" aria-hidden="true">개</span>
+          </div>
+        </div>
+        <div class="fm-field">
+          <label class="fm-label" for="fmFragPrice">조각 시세</label>
+          <div class="fm-input-wrap">
+            <input type="number" class="fm-input" id="fmFragPrice" inputmode="numeric" min="0" placeholder="470" autocomplete="off" />
+            <span class="fm-unit" aria-hidden="true">만</span>
+          </div>
+        </div>
+      </div>
+      <p class="fm-subtotal is-hint" id="fmSubtotal">조각 개수를 적으면 가치를 바로 더해 드려요</p>
+      <p class="fm-egg" id="fmEgg" hidden></p>
+      <div class="fm-actions">
+        <button type="button" class="fm-btn fm-btn-ghost" id="fmSaveNoFragBtn">조각 없이 저장</button>
+        <button type="button" class="fm-btn fm-btn-gold" id="fmSaveBtn">저장! (총 0만)</button>
+      </div>
+      <p class="fm-foot">엔터 한 번이면 저장 끝 · 모바일에선 딱 엄지 크기 카드 한 장</p>
+    </div>
+  </div>
+
   <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
 
   <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="맨 위로 이동" title="맨 위로">
@@ -7288,10 +7597,61 @@
     });
 
     // 🍁 풀메제 1탭 저장: 오늘 남은 일일 메소 상한 전부 + 그만큼 사냥할 예상 시간(현재 사냥터·메획 기준)을
-    //    자동 계산해 캘린더에 바로 기록한다. 이미 오늘 기록한 사냥이 있으면 남은 상한만큼만 더해 중복 계산이 없다.
-    function saveFullMesoOneTap() {
-      const btn = document.getElementById("fullMesoBtn");
-      const date = todayStr(); // 사냥 기록 폼은 항상 오늘 날짜로 저장된다
+    //    자동 계산해 미니 팝업(#fullMesoFragModal)에서 조각 개수·시세까지 함께 적어 저장한다.
+    //    이미 오늘 기록한 사냥이 있으면 남은 상한만큼만 더해 중복 계산이 없다.
+    let fullMesoFragCtx = null;
+    let fullMesoLastFocus = null;
+
+    function fmReadCount() {
+      const el = document.getElementById("fmFragCount");
+      const n = Number(el && el.value);
+      return (el && el.value !== "" && Number.isFinite(n) && n > 0) ? Math.floor(n) : 0;
+    }
+
+    function fmReadPrice() {
+      const el = document.getElementById("fmFragPrice");
+      if (el && el.value !== "") {
+        const n = Number(el.value);
+        if (Number.isFinite(n) && n >= 0) return n;
+      }
+      return getFragPrice();
+    }
+
+    function updateFullMesoFragPopup() {
+      const sub = document.getElementById("fmSubtotal");
+      const egg = document.getElementById("fmEgg");
+      const saveBtn = document.getElementById("fmSaveBtn");
+      if (!sub || !saveBtn) return;
+      const count = fmReadCount();
+      const price = fmReadPrice();
+      const fragValue = Math.round(count * price);
+      if (count > 0 && price > 0) {
+        sub.textContent = `조각 가치: +${fmtMeso(fragValue)}`;
+        sub.classList.remove("is-hint");
+      } else if (count > 0) {
+        sub.textContent = "조각 시세를 적으면 가치를 바로 더해 드려요";
+        sub.classList.add("is-hint");
+      } else {
+        sub.textContent = "조각 개수를 적으면 가치를 바로 더해 드려요";
+        sub.classList.add("is-hint");
+      }
+      if (egg) {
+        const priceEl = document.getElementById("fmFragPrice");
+        const n = Number(priceEl && priceEl.value);
+        const showEgg = !!(priceEl && priceEl.value !== "" && Number.isFinite(n) && n >= 1000);
+        if (showEgg) egg.textContent = `조각 1개에 ${fmtMeso(n)}?! 6차 포기 선언… ㅋ`;
+        egg.hidden = !showEgg;
+      }
+      const remainMan = fullMesoFragCtx ? fullMesoFragCtx.remainMan : 0;
+      const total = remainMan + (count > 0 ? fragValue : 0);
+      const label = `저장! (총 ${fmtMeso(total)})`;
+      if (saveBtn.textContent !== label) saveBtn.textContent = label;
+    }
+
+    function showFullMesoFragPopup() {
+      const modal = document.getElementById("fullMesoFragModal");
+      if (!modal) return;
+      const date = todayStr();
       const limitMan = getActualMesoLimitMan();
       const alreadyMan = getDayMesoSavedMan(date);
       const remainMan = Math.max(0, limitMan - alreadyMan);
@@ -7301,29 +7661,122 @@
       }
       const hours = calcFullMesoHours(remainMan);
       const place = selectedPlace || "기어드락";
-      const frag = Number(document.getElementById("inFrag").value) || 0;
-      const fragPrice = getFragPrice();
+      fullMesoFragCtx = { remainMan, hours, place };
+      fullMesoLastFocus = document.activeElement && typeof document.activeElement.focus === "function" ? document.activeElement : null;
 
-      // 입력칸에도 계산된 순메소·사냥 시간을 그대로 채운 뒤 저장한다 (조각 개수·가격은 입력된 값 유지, 비어 있으면 0)
+      const summary = document.getElementById("fmSummary");
+      if (summary) summary.textContent = `순메소 ${fmtMeso(remainMan)} · 약 ${fmtFullMesoHours(hours)} · ${place}`;
+
+      const countEl = document.getElementById("fmFragCount");
+      const priceEl = document.getElementById("fmFragPrice");
+      const mainCount = document.getElementById("inFrag");
+      const mainPrice = document.getElementById("inFragPrice");
+      if (countEl) countEl.value = (mainCount && mainCount.value !== "") ? mainCount.value : "";
+      if (priceEl) {
+        const mp = (mainPrice && mainPrice.value !== "") ? mainPrice.value : "";
+        priceEl.value = mp !== "" ? mp : String(getFragPrice());
+      }
+      updateFullMesoFragPopup();
+
+      modal.hidden = false;
+      requestAnimationFrame(() => {
+        if (!countEl) return;
+        try { countEl.focus({ preventScroll: true }); } catch (e) { try { countEl.focus(); } catch (e2) {} }
+        try { countEl.select(); } catch (e3) {}
+      });
+    }
+
+    function closeFullMesoFragPopup() {
+      const modal = document.getElementById("fullMesoFragModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      const egg = document.getElementById("fmEgg");
+      if (egg) egg.hidden = true;
+      fullMesoFragCtx = null;
+      if (fullMesoLastFocus && document.contains(fullMesoLastFocus)) {
+        try { fullMesoLastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+      fullMesoLastFocus = null;
+    }
+
+    function saveFullMesoFromPopup(withFrag) {
+      const modal = document.getElementById("fullMesoFragModal");
+      if (modal && modal.hidden) return;
+      const date = todayStr(); // 사냥 기록 폼은 항상 오늘 날짜로 저장된다
+      const limitMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(date);
+      const remainMan = Math.max(0, limitMan - alreadyMan);
+      if (remainMan <= 0) {
+        closeFullMesoFragPopup();
+        showToast("용사님, 오늘은 이미 풀메제 완료예요! 🎉", 2200);
+        return;
+      }
+      const hours = calcFullMesoHours(remainMan);
+      const place = selectedPlace || "기어드락";
+      const fragCount = withFrag ? fmReadCount() : 0;
+      let fragPrice = getFragPrice();
+      if (withFrag) {
+        const priceRaw = document.getElementById("fmFragPrice").value;
+        const p = Number(priceRaw);
+        if (priceRaw !== "" && Number.isFinite(p) && p >= 0) fragPrice = p;
+      }
+
+      const mainCount = document.getElementById("inFrag");
+      const mainPrice = document.getElementById("inFragPrice");
       isAutoMeso = false;
       setHuntingHours(hours);
       document.getElementById("inMeso").value = String(remainMan);
+      if (mainCount) mainCount.value = String(fragCount);
+      if (withFrag && fragPrice > 0) {
+        if (mainPrice) mainPrice.value = String(fragPrice);
+        try { localStorage.setItem(CFG_FRAG, String(fragPrice)); } catch (e) {}
+      }
       updatePreview();
 
       const res = saveHuntSession({
-        date, hours, place, meso: remainMan, frag, fragPrice,
+        date, hours, place, meso: remainMan, frag: fragCount, fragPrice,
         mob: selectedMobName, mobLv: selectedMobLv
       });
       if (!res) return;
+
       document.getElementById("inMeso").value = "";
-      document.getElementById("inFrag").value = "";
+      if (mainCount) mainCount.value = "";
       updatePreview();
-      const fragTxt = frag > 0 ? ` + 조각 ${frag}개` : "";
+      closeFullMesoFragPopup();
+      const fragValue = Math.round(fragCount * fragPrice);
+      const fragTxt = fragCount > 0
+        ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`)
+        : "";
       showToast(`🍁 풀메제 완료! ${fmtMeso(remainMan)} · ${fmtFullMesoHours(hours)}${fragTxt} 자동 기록, 캘린더에 콕!`, 3200);
+      const btn = document.getElementById("fullMesoBtn");
       if (btn) spawnMesoShower("hunt", btn);
     }
 
-    document.getElementById("fullMesoBtn").addEventListener("click", saveFullMesoOneTap);
+    document.getElementById("fullMesoBtn").addEventListener("click", showFullMesoFragPopup);
+
+    (function initFullMesoFragPopup() {
+      const modal = document.getElementById("fullMesoFragModal");
+      if (!modal) return;
+      modal.addEventListener("click", e => { if (e.target === modal) closeFullMesoFragPopup(); });
+      const closeBtn = document.getElementById("fmCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeFullMesoFragPopup);
+      const noFragBtn = document.getElementById("fmSaveNoFragBtn");
+      if (noFragBtn) noFragBtn.addEventListener("click", () => saveFullMesoFromPopup(false));
+      const saveBtn = document.getElementById("fmSaveBtn");
+      if (saveBtn) saveBtn.addEventListener("click", () => saveFullMesoFromPopup(true));
+      ["fmFragCount", "fmFragPrice"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("input", () => {
+          const v = inp.value;
+          if (v !== "" && Number(v) < 0) inp.value = "";
+          updateFullMesoFragPopup();
+        });
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Enter") { e.preventDefault(); saveFullMesoFromPopup(true); }
+        });
+      });
+    })();
 
     document.getElementById("quickRepeatBtn").addEventListener("click", oneClickRepeatHunt);
 
@@ -11488,6 +11941,8 @@
         if (e.key !== "Escape" && e.key !== "Esc") return;
         const welcome = document.getElementById("welcomeModal");
         if (welcome && !welcome.hidden && !welcome.classList.contains("is-closing")) { hideWelcomeModal(true); return; }
+        const fm = document.getElementById("fullMesoFragModal");
+        if (fm && !fm.hidden) { closeFullMesoFragPopup(); return; }
         const wed = document.getElementById("wedBossModal");
         if (wed && !wed.hidden) { hideWedBossModal(true); return; }
         if (modal && !modal.hidden) closeSyncModal();
