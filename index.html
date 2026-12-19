@@ -1495,6 +1495,186 @@
       .welcome-modal.is-closing, .welcome-modal.is-closing .welcome-card { animation: none; }
     }
 
+    /* ===== 🗓️ 수요일 주보 결정석 환전 알림 팝업 (#wedBossModal) ===== */
+    .wed-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 205;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(78% 58% at 50% 42%, rgba(255, 206, 92, 0.18), rgba(4, 7, 18, 0.66) 72%),
+        rgba(4, 7, 18, 0.58);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      animation: easterBackdropIn 0.22s ease both;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .wed-modal[hidden] { display: none; }
+    .wed-card {
+      position: relative;
+      width: min(380px, 100%);
+      margin: auto;
+      padding: 22px 22px 16px;
+      border: 2px solid #f6c866;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 78% at 50% 0%, rgba(255, 214, 120, 0.2), transparent 56%),
+        radial-gradient(92% 60% at 50% 100%, rgba(124, 92, 232, 0.2), transparent 62%),
+        linear-gradient(180deg, #1c2750 0%, #121a36 56%, #0b1124 100%);
+      box-shadow:
+        0 0 0 5px rgba(246, 200, 102, 0.13),
+        0 26px 70px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f6f2e4;
+      text-align: center;
+      animation: easterCardPop 0.34s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .wed-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1px dashed rgba(246, 200, 102, 0.18);
+      pointer-events: none;
+    }
+    .wed-stage {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      height: 96px;
+      margin: 0 auto 8px;
+      pointer-events: none;
+    }
+    .wed-glow {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 220px;
+      height: 140px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255, 208, 104, 0.42), rgba(138, 106, 255, 0.18) 58%, transparent 100%);
+      animation: welcomeGlowPulse 3.2s ease-in-out infinite;
+    }
+    .wed-crystal {
+      position: relative;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 206, 92, 0.4));
+    }
+    .wed-crystal-c { --w: 64px; --h: 78px; animation: wedCrystalBob 1.9s ease-in-out infinite; }
+    .wed-crystal-l { --w: 34px; --h: 41px; margin-right: -4px; margin-bottom: 8px; transform: rotate(-10deg); }
+    .wed-crystal-r { --w: 30px; --h: 37px; margin-left: -4px; margin-bottom: 4px; transform: rotate(12deg); }
+    .wed-leaf {
+      position: absolute;
+      --w: 15px;
+      --h: 16px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+      animation: welcomeFloat 2.8s ease-in-out infinite;
+    }
+    .wed-leaf-l { left: calc(50% - 76px); top: 12px; animation-delay: -0.6s; }
+    .wed-leaf-r { left: calc(50% + 58px); top: 26px; animation-delay: -1.5s; }
+    .wed-spark {
+      position: absolute;
+      color: #ffe9a8;
+      font-size: 15px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(255, 214, 110, 0.9);
+      animation: welcomeTwinkle 1.9s ease-in-out infinite;
+    }
+    .wed-spark-1 { left: calc(50% - 52px); top: 2px; animation-delay: -0.3s; }
+    .wed-spark-2 { left: calc(50% + 40px); top: 14px; font-size: 12px; animation-delay: -1s; }
+    @keyframes wedCrystalBob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+    .wed-headline {
+      margin: 0 0 7px;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      line-height: 1.26;
+      font-weight: 700;
+      color: #ffdf8a;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 0 rgba(112, 66, 0, 0.85), 0 0 20px rgba(255, 196, 84, 0.3);
+      word-break: keep-all;
+    }
+    .wed-sub {
+      margin: 0 0 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 700;
+      color: #c9d4f5;
+      word-break: keep-all;
+    }
+    .wed-go-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe89c 0%, #f6c866 42%, #e09a2b 100%);
+      color: #2a1a00;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9d5c08, 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 196, 84, 0.28);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+    .wed-go-btn:hover { filter: brightness(1.06); }
+    .wed-go-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9d5c08, 0 4px 10px rgba(0, 0, 0, 0.35); }
+    .wed-go-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+    .wed-dismiss-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: #a9b4dd;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(169, 180, 221, 0.45);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+    .wed-dismiss-btn:hover { color: #e6ebfb; background: rgba(160, 180, 240, 0.08); }
+    .wed-dismiss-btn:active { transform: scale(0.985); }
+    .wed-dismiss-btn:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    @media (max-width: 400px) {
+      .wed-modal { padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+      .wed-card { padding: 20px 16px 14px; border-radius: 22px; }
+      .wed-card::before { inset: 5px; border-radius: 17px; }
+      .wed-stage { height: 86px; }
+      .wed-crystal-c { --w: 56px; --h: 68px; }
+      .wed-crystal-l { --w: 30px; --h: 37px; }
+      .wed-crystal-r { --w: 26px; --h: 32px; }
+      .wed-headline { font-size: 20px; }
+      .wed-sub { font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wed-modal, .wed-card, .wed-glow, .wed-crystal, .wed-leaf, .wed-spark { animation: none; }
+    }
+
     /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
     .scroll-top-btn {
       position: fixed;
@@ -5575,6 +5755,25 @@
         <button type="button" id="jackpotCloseBtn" class="jackpot-close-btn">크으으!! (받기)</button>
       </div>
     </div>
+
+  <div id="wedBossModal" class="wed-modal" role="dialog" aria-modal="true" aria-labelledby="wedBossTitle" aria-describedby="wedBossSub" hidden>
+    <div class="wed-card">
+      <div class="wed-stage" aria-hidden="true">
+        <span class="wed-glow"></span>
+        <span class="sprite sp-crystal-m wed-crystal wed-crystal-l"></span>
+        <span class="sprite sp-crystal-w wed-crystal wed-crystal-c"></span>
+        <span class="sprite sp-crystal-w wed-crystal wed-crystal-r"></span>
+        <span class="sprite sp-maple wed-leaf wed-leaf-l"></span>
+        <span class="sprite sp-maple wed-leaf wed-leaf-r"></span>
+        <span class="wed-spark wed-spark-1">✦</span>
+        <span class="wed-spark wed-spark-2">✦</span>
+      </div>
+      <h2 class="wed-headline" id="wedBossTitle">이번 주 주보 결정석 아직 안 팔았어!</h2>
+      <p class="wed-sub" id="wedBossSub">내일(목) 초기화되기 전에 야무지게 환전하고 가자~</p>
+      <button type="button" class="wed-go-btn" id="wedBossGoBtn"><span class="sprite sp-crystal" aria-hidden="true" style="--w:16px; --h:19px;"></span><span>보스 결정석으로 가기</span></button>
+      <button type="button" class="wed-dismiss-btn" id="wedBossDismissBtn">오늘은 그만 보기</button>
+    </div>
+  </div>
 
   <div id="saveToast" class="save-toast">🪙 창고에 야무지게 저장됐어요!</div>
 
@@ -10567,6 +10766,7 @@
     const SYNC_FLASH_KEY = "ml_sync_flash";
     const WELCOME_DISMISSED_KEY = "ml_welcome_dismissed";
     const VISIT_VID_KEY = "ml_vid_v1"; // 익명 브라우저 ID — 방문자 수 집계용, 클라우드 동기화에서 제외
+    const WED_BOSS_DISMISS_KEY = "ml_boss_wed_dismiss_v1"; // 수요일 주보 알림 '오늘은 그만 보기' — 기기별 날짜라 클라우드 동기화에서 제외
     const SYNC_API_URL = "/api/sync";
     const SYNC_DEBOUNCE_MS = 1500;
 
@@ -10580,7 +10780,7 @@
     let syncSaving = false;
 
     function syncIsKey(k) {
-      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY && k !== VISIT_VID_KEY;
+      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY && k !== VISIT_VID_KEY && k !== WED_BOSS_DISMISS_KEY;
     }
 
     // 장부 상태(기록·캐릭터·대표 캐릭·보스 체크·분배 장부·설정·목표)를 통째로 모은다.
@@ -11014,6 +11214,56 @@
     // ===== ✨ 첫 방문 웰컴 팝업 =====
     let welcomeCloseTimer = null;
 
+    // ===== 🗓️ 수요일 주보 결정석 환전 알림 (#wedBossModal) =====
+    // 한국은 서머타임이 없으니 UTC+9 고정 오프셋으로 KST 날짜·요일을 구한다 (0=일 … 3=수 … 6=토)
+    function wedKstDateInfo() {
+      const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return { date: kst.toISOString().slice(0, 10), day: kst.getUTCDay() };
+    }
+
+    function wedShiftDateStr(dateStr, delta) {
+      const p = String(dateStr).split("-").map(Number);
+      if (p.length !== 3 || p.some(n => !Number.isFinite(n))) return dateStr;
+      return new Date(Date.UTC(p[0], p[1] - 1, p[2] + delta)).toISOString().slice(0, 10);
+    }
+
+    // 목요일 ~ 수요일 7일 창 안에 '주보' 결정석 판매 기록이 있는지 (월보 검은 마법사는 주보를 막지 않는다)
+    function hasWeeklyBossSaleInWindow(todayKst) {
+      const from = wedShiftDateStr(todayKst, -6);
+      return loadEntries().some(e => e && e.type === "boss" && entryBossKind(e) !== "monthly" && typeof e.date === "string" && e.date >= from && e.date <= todayKst);
+    }
+
+    function shouldShowWedBossReminder() {
+      if (/[?&]wedboss_test=1\b/.test(location.search)) return true; // 화면 확인용 테스트 경로 (평소엔 꺼져 있음)
+      const info = wedKstDateInfo();
+      if (info.day !== 3) return false; // 수요일만
+      try { if (localStorage.getItem(WED_BOSS_DISMISS_KEY) === info.date) return false; } catch (_) {}
+      return !hasWeeklyBossSaleInWindow(info.date);
+    }
+
+    let wedBossLastFocus = null;
+    function showWedBossModal() {
+      const modal = document.getElementById("wedBossModal");
+      if (!modal || !modal.hidden) return;
+      wedBossLastFocus = document.activeElement && typeof document.activeElement.focus === "function" ? document.activeElement : null;
+      modal.hidden = false;
+      const goBtn = document.getElementById("wedBossGoBtn");
+      if (goBtn) { try { goBtn.focus({ preventScroll: true }); } catch (_) { goBtn.focus(); } }
+    }
+
+    function hideWedBossModal(markDismissed) {
+      const modal = document.getElementById("wedBossModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (markDismissed) {
+        try { localStorage.setItem(WED_BOSS_DISMISS_KEY, wedKstDateInfo().date); } catch (_) {}
+      }
+      if (wedBossLastFocus && document.contains(wedBossLastFocus)) {
+        try { wedBossLastFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      wedBossLastFocus = null;
+    }
+
     function welcomeIsDismissed() {
       try { return !!localStorage.getItem(WELCOME_DISMISSED_KEY); } catch (_) { return true; }
     }
@@ -11128,10 +11378,28 @@
       const welcomeSkipBtn = document.getElementById("welcomeSkipBtn");
       if (welcomeSkipBtn) welcomeSkipBtn.addEventListener("click", welcomeSkip);
 
+      // 🗓️ 수요일 주보 결정석 환전 알림 팝업 버튼·바깥 클릭·Esc
+      const wedModal = document.getElementById("wedBossModal");
+      if (wedModal) {
+        wedModal.addEventListener("click", e => { if (e.target === wedModal) hideWedBossModal(true); });
+      }
+      const wedGoBtn = document.getElementById("wedBossGoBtn");
+      if (wedGoBtn) wedGoBtn.addEventListener("click", () => {
+        hideWedBossModal(false);
+        const jumpBoss = document.querySelector('[data-jump="boss"]');
+        if (jumpBoss) { jumpBoss.click(); return; }
+        const bossCard = document.getElementById("bossCard");
+        if (bossCard) { try { bossCard.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (_) { bossCard.scrollIntoView(); } }
+      });
+      const wedDismissBtn = document.getElementById("wedBossDismissBtn");
+      if (wedDismissBtn) wedDismissBtn.addEventListener("click", () => hideWedBossModal(true));
+
       document.addEventListener("keydown", e => {
         if (e.key !== "Escape" && e.key !== "Esc") return;
         const welcome = document.getElementById("welcomeModal");
         if (welcome && !welcome.hidden && !welcome.classList.contains("is-closing")) { hideWelcomeModal(true); return; }
+        const wed = document.getElementById("wedBossModal");
+        if (wed && !wed.hidden) { hideWedBossModal(true); return; }
         if (modal && !modal.hidden) closeSyncModal();
       });
 
@@ -11177,10 +11445,31 @@
       syncRenderModal();
 
       // 첫 방문 웰컴 팝업: 웹사이트 + GET /api/sync가 살아 있을 때만 (미니앱·오프라인에서는 안 뜸)
+      let welcomeBootSettled = false;
       (function welcomeBoot() {
-        if (!welcomeEnvAllows()) return;
-        if (localStorage.getItem(SYNC_TOKEN_KEY) || welcomeIsDismissed()) return;
-        cloudCheckAvailable().then(() => welcomeMaybeShow());
+        if (!welcomeEnvAllows()) { welcomeBootSettled = true; return; }
+        if (localStorage.getItem(SYNC_TOKEN_KEY) || welcomeIsDismissed()) { welcomeBootSettled = true; return; }
+        cloudCheckAvailable().then(() => { welcomeMaybeShow(); welcomeBootSettled = true; });
+      })();
+
+      // 🗓️ 수요일 주보 결정석 환전 알림: 웰컴 팝업(뜨기까지 220ms)이 닫힌 뒤에만 띄워 두 팝업이 겹치지 않게 한다
+      (function wedBossReminderBoot() {
+        if (!shouldShowWedBossReminder()) return;
+        let settledAt = 0;
+        let ticks = 0;
+        const timer = setInterval(() => {
+          ticks++;
+          if (!welcomeBootSettled) { if (ticks > 1200) clearInterval(timer); return; }
+          if (!settledAt) settledAt = Date.now();
+          const welcome = document.getElementById("welcomeModal");
+          const welcomeVisible = welcome && !welcome.hidden;
+          if (Date.now() - settledAt >= 550 && !welcomeVisible) {
+            clearInterval(timer);
+            if (shouldShowWedBossReminder()) showWedBossModal();
+          } else if (ticks > 1200) {
+            clearInterval(timer);
+          }
+        }, 250);
       })();
 
       // 로그인돼 있으면 페이지를 열 때 조용히 최신 클라우드 장부를 확인한다
