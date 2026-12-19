@@ -1444,6 +1444,15 @@
     .welcome-skip:hover { color: #e6ebfb; background: rgba(160, 180, 240, 0.08); }
     .welcome-skip:active { transform: scale(0.985); }
     .welcome-skip:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    .welcome-foot {
+      margin: 2px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #8f9bc8;
+      letter-spacing: -0.1px;
+      word-break: keep-all;
+    }
     @keyframes welcomeBackdropOut {
       from { opacity: 1; }
       to { opacity: 0; }
@@ -1479,11 +1488,12 @@
       .welcome-stage { height: 86px; margin-bottom: 4px; }
       .welcome-shroom { --w: 52px; --h: 56px; }
       .welcome-treasure { --w: 37px; --h: 32px; }
-      .welcome-title { font-size: 21px; }
+      .welcome-title { font-size: 20px; }
       .welcome-list { padding: 11px 12px; gap: 9px; margin-bottom: 15px; }
       .welcome-list li { font-size: 12.5px; gap: 8px; }
       .welcome-cta { min-height: 50px; font-size: 14.5px; }
       .welcome-close { width: 34px; height: 34px; top: 10px; right: 10px; }
+      .welcome-foot { font-size: 10.5px; }
     }
     @media (max-width: 340px) {
       .welcome-title { font-size: 19px; }
@@ -5078,7 +5088,7 @@
           <span class="thb-title">🏷️ 메진남 칭호 기준표</span>
           <button type="button" class="thb-close" id="titleHelpClose" aria-label="칭호 기준표 닫기">✕</button>
         </div>
-        <p class="thb-sub">순수 사냥(재획) 누적 순수익 기준이야. (보스 결정석 제외) 지금 칭호는 금빛으로 빛나고 있어!</p>
+        <p class="thb-sub">순수 사냥(재획) 누적 순수익 기준이야. (보스 결정석 제외) 용사님의 현재 칭호는 금빛으로 빛나고 있어!</p>
         <ul class="thb-list" id="titleHelpList"></ul>
         <div class="thb-next" id="titleHelpNext"></div>
       </div>
@@ -5114,7 +5124,7 @@
         <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
         <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
       </div>
-      <div class="char-jump-hint" id="charJumpHint">💡 캐릭터를 누르면 보스 결정석으로 바로 이동해요!</div>
+      <div class="char-jump-hint" id="charJumpHint">💡 용사님, 캐릭터를 누르면 보스 결정석으로 바로 이동해요!</div>
       <div id="charList" class="char-list" style="margin-top:12px;"></div>
     </div>
 
@@ -5366,7 +5376,7 @@
           <button type="button" id="hoursAutoHelpBtn" aria-expanded="false" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
         </div>
         <div id="hoursAutoHelpBox" style="display:none; font-size:11.5px; line-height:1.45; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px;">
-          사냥 시간을 고르면 위 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 순메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요.
+          사냥 시간을 고르면 위 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 순메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요. 용사님 편한 대로 기록해 봐요!
         </div>
         <input type="hidden" id="inHours" value="2" />
         <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
@@ -5418,7 +5428,7 @@
       </div>
 
       <div id="bossNoCharWarn" class="boss-nochar">
-        어라, 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 캐릭터를 불러오면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
+        어라, 용사님 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 캐릭터를 불러오면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
       </div>
 
       <div id="bossCharList" class="boss-acc-list"></div>
@@ -5507,7 +5517,7 @@
           <span class="dhb-title">💎 보스 드랍 분배 장부 사용법</span>
           <button type="button" class="thb-close" id="dropHelpClose" aria-label="사용법 닫기">✕</button>
         </div>
-        <p class="dhb-sub">드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
+        <p class="dhb-sub">용사님, 드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
         <ol class="dhb-steps">
           <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
@@ -5671,15 +5681,16 @@
         <span class="welcome-spark wsp1">✨</span>
         <span class="welcome-spark wsp2">✦</span>
       </div>
-      <h2 class="welcome-title" id="welcomeTitle">✨ 메진남의 세계에 어서 와요!</h2>
-      <p class="welcome-sub" id="welcomeSub">재획 · 보스 · 분배 장부를 한곳에!</p>
+      <h2 class="welcome-title" id="welcomeTitle">✨ 메진남의 세계에 어서 와요, 용사님!</h2>
+      <p class="welcome-sub" id="welcomeSub">메진남의 세계에서 재획 · 보스 · 분배 장부를 한곳에!</p>
       <ul class="welcome-list">
-        <li><span class="welcome-check" aria-hidden="true">✓</span><span>이메일·인증 없이 3초 만에 가상 아이디 생성</span></li>
-        <li><span class="welcome-check" aria-hidden="true">✓</span><span>PC·폰 어디서든 장부 자동 저장 &amp; 이어쓰기</span></li>
-        <li><span class="welcome-check" aria-hidden="true">✓</span><span>대표 캐릭터까지 그대로 불러오기</span></li>
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>이메일·인증 없이 3초 만에 용사님 아이디 생성</span></li>
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>PC·폰 어디서든 용사님의 장부 자동 저장 &amp; 이어쓰기</span></li>
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>용사님의 대표 캐릭터까지 그대로 불러오기</span></li>
       </ul>
       <button type="button" class="welcome-cta" id="welcomeCreateBtn">✨ 3초 만에 아이디 만들기</button>
       <button type="button" class="welcome-skip" id="welcomeSkipBtn">그냥 아이디 없이 진행하기</button>
+      <p class="welcome-foot">용사님의 장부는 PC·폰 어디서든 안전하게 이어져요!</p>
     </div>
   </div>
 
@@ -5689,9 +5700,9 @@
         <div class="sync-title" id="syncHeadTitle">✨ 메진남의 세계</div>
         <button type="button" class="sync-close" id="syncCloseBtn" aria-label="메진남의 세계 창 닫기">✕</button>
       </div>
-      <p class="sync-subtitle">PC·폰 어디서든 같은 장부로 이어지는 비밀 포털</p>
-      <p class="sync-lead">이메일·인증 없음! 가상 아이디·비번만 치면 메진남의 세계가 열려요. 장부랑 대표 캐릭터 그대로 PC·폰 어디서든 이어져요!</p>
-      <div id="syncUnavailable" class="sync-note" hidden>웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요!</div>
+      <p class="sync-subtitle">PC·폰 어디서든 용사님의 장부로 이어지는 비밀 포털</p>
+      <p class="sync-lead">이메일·인증 없음! 가상 아이디·비번만 치면 메진남의 세계가 용사님 앞에 활짝 열려요. 장부랑 대표 캐릭터 그대로 PC·폰 어디서든 이어져요!</p>
+      <div id="syncUnavailable" class="sync-note" hidden>웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요, 용사님!</div>
       <div id="syncLoggedOut">
         <label for="syncIdInput" class="sync-label">가상 아이디</label>
         <input type="text" id="syncIdInput" maxlength="32" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: babssak123 (2~32자)" />
@@ -5702,15 +5713,15 @@
           <button type="button" id="syncRegisterBtn" class="sync-btn primary">새 아이디 만들기</button>
           <button type="button" id="syncLoginBtn" class="sync-btn">로그인 / 불러오기</button>
         </div>
-        <p class="sync-btn-help"><b>새 아이디 만들기</b> = 지금 이 장부를 메진남의 세계에 저장 · <b>로그인 / 불러오기</b> = 저장해 둔 장부를 이 브라우저로 불러오기</p>
+        <p class="sync-btn-help"><b>새 아이디 만들기</b> = 지금 이 장부를 메진남의 세계에 저장 · <b>로그인 / 불러오기</b> = 저장해 둔 장부를 이 브라우저로 불러오기<br>용사님의 장부는 어느 기기에서든 그대로 이어져요!</p>
         <div id="syncLocalConfirm" class="sync-note sync-confirm" hidden>
-          <div>이 브라우저에 이미 장부 기록이 있어요. 불러오면 지금 기록은 메진남의 세계 장부로 바뀌어요! (혹시 몰라 한 번 살짝 백업해 둘게요)</div>
+          <div>용사님, 이 브라우저에 이미 장부 기록이 있어요. 불러오면 지금 기록은 메진남의 세계 장부로 바뀌어요! (혹시 몰라 한 번 살짝 백업해 둘게요)</div>
           <div class="sync-btn-row" style="margin-top:8px;">
             <button type="button" id="syncLoginConfirmBtn" class="sync-btn primary">불러오기</button>
             <button type="button" id="syncLoginCancelBtn" class="sync-btn">취소</button>
           </div>
         </div>
-        <p class="sync-tip">한 번 입장하면 이 기기에선 다음부터 안 물어봐요. 친구는 로그인 없이 그냥 링크로 메진남의 세계를 구경할 수 있어요!</p>
+        <p class="sync-tip">한 번 입장하면 이 기기에선 다음부터 안 물어봐요. 용사님 친구는 로그인 없이 그냥 링크로 메진남의 세계를 구경할 수 있어요!</p>
       </div>
       <div id="syncLoggedIn" hidden>
         <div class="sync-status-row"><span class="sync-on-dot" aria-hidden="true"></span><b id="syncWho"></b></div>
@@ -5956,8 +5967,8 @@
     function renderEntryCards(list) {
       if (list.length === 0) {
         return viewMode === "cal"
-          ? `<div class="empty" style="padding:16px 8px;">이 날엔 아직 기록이 없어요.</div>`
-          : `<div class="empty">아직 기록이 없어요.<br>오늘 첫 재획 돌린 뒤에 바로 남겨보세요!</div>`;
+          ? `<div class="empty" style="padding:16px 8px;">용사님, 이 날엔 아직 기록이 없어요.</div>`
+          : `<div class="empty">용사님, 아직 기록이 없어요.<br>오늘 첫 재획 돌린 뒤에 바로 남겨보세요!</div>`;
       }
       return list.map(e => {
         if (e.type === "boss") {
@@ -6528,7 +6539,7 @@
       const hLabel = document.getElementById("hoursTriggerText").textContent || `${hours}시간`;
       document.getElementById("expectedHoursLabel").textContent = hLabel;
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
-      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.`;
+      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 순메소를 계산해 봐요!`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
@@ -6636,7 +6647,7 @@
         if (Math.abs(shortBy - 50) <= 12 || shortBy >= 45) hints.push("유부(+50%) / 재획비(×1.2)");
         if (shortBy >= 15) hints.push("어빌(20%) / 탈라·기어 심볼(각 15%)");
         if (shortBy >= 3) hints.push("아티팩트(12%) / 팬텀(5%)");
-        textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·어빌·장비 메획"}</b> 확인해 보세요!`;
+        textEl.innerHTML = `수동 입력 중 · 빠진 후보: <b>${hints.length ? hints.join(", ") : "심볼·아티팩트·어빌·장비 메획"}</b> 용사님 세팅에서 빠뜨린 건 없는지 확인해 보세요!`;
       } else {
         const missing = [];
         const em = Math.max(0, getEquipMeso());
@@ -7098,7 +7109,7 @@
       inp.value = String(remainMan);
       updatePreview();
       if (showWarn !== false) {
-        warnEl.innerHTML = `<div>⚠️ 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`;
+        warnEl.innerHTML = `<div>⚠️ 용사님, 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`;
         warnEl.style.display = "block";
       }
       return true;
@@ -7838,7 +7849,7 @@
       const next = idx > 0 ? MEJIN_TITLES[idx - 1] : null;
       if (!next) {
         nextEl.className = "thb-next is-top";
-        nextEl.innerHTML = `<div class="thb-next-top"><b><span class="sprite sp-${cur.sp}" aria-hidden="true"></span> ${cur.label}</b> 최고 칭호 달성! 🎉</div>`
+        nextEl.innerHTML = `<div class="thb-next-top"><b><span class="sprite sp-${cur.sp}" aria-hidden="true"></span> ${cur.label}</b> 용사님, 최고 칭호 달성! 🎉</div>`
           + `<div class="thb-next-sub">사냥 누적 ${fmtMeso(net)} · 더 오를 칭호가 없어. 이제 전설이야!</div>`;
         return;
       }
@@ -8030,7 +8041,7 @@
       updateMainCharHeader();
       if (typeof syncDropAfterCharsChange === "function") syncDropAfterCharsChange();
       if (!chars.length) {
-        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">아직 등록된 캐릭터가 없어요.<br>위에 닉네임을 입력해서 불러와 보세요!</div>`;
+        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">용사님, 아직 등록된 캐릭터가 없어요.<br>위에 닉네임을 입력해서 불러와 보세요!</div>`;
         return;
       }
       listEl.innerHTML = chars.map(ch => {
@@ -8584,7 +8595,7 @@
               </div>
 
               <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
-              <div class="boss-note">주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 싹 새로 시작해요! 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
+              <div class="boss-note">용사님, 주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 싹 새로 시작해요! 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
             </div>
           </div>
         </div>`;
@@ -9636,7 +9647,7 @@
       const ownerChar = getActiveDropChar();
       const allowMeToggle = !ownerChar; // 등록 캐릭이 소유한 파티는 1번 자리가 항상 그 캐릭
       if (!dropParty.length) {
-        listEl.innerHTML = `<div class="drop-empty">아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
+        listEl.innerHTML = `<div class="drop-empty">용사님, 아직 파티원이 없어요.<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 눌러보세요!</div>`;
         renderDropParticipants();
         updateDropCalc();
         renderUnsettledSummary();
@@ -9684,7 +9695,7 @@
       const hint = document.getElementById("dropParticipantHint");
       if (!el) return;
       if (!dropParty.length) {
-        el.innerHTML = `<div class="drop-empty" style="padding:7px 6px; text-align:left;">파티원을 추가하면 여기에 참여 체크박스가 생겨요.</div>`;
+        el.innerHTML = `<div class="drop-empty" style="padding:7px 6px; text-align:left;">용사님 파티원을 추가하면 여기에 참여 체크박스가 생겨요.</div>`;
         if (hint) hint.textContent = "";
         return;
       }
@@ -10358,7 +10369,7 @@
         return { party: p, pending, total };
       }).filter(g => g.total > 0);
       if (!groups.length) {
-        body.innerHTML = `<div class="unsettled-empty">이 캐릭터의 미정산 금액이 없어요!<br><span style="font-size:11px; opacity:0.8;">분배 장부에 적립하면 파티별로 여기에 모여요.</span></div>`;
+        body.innerHTML = `<div class="unsettled-empty">용사님, 이 캐릭터의 미정산 금액이 없어요!<br><span style="font-size:11px; opacity:0.8;">분배 장부에 적립하면 파티별로 여기에 모여요.</span></div>`;
         return;
       }
       body.innerHTML = groups.map(({ party, pending, total }) => `
@@ -10389,7 +10400,7 @@
       if (!countEl || !listEl) return;
       countEl.textContent = `${dropLogs.length}건`;
       if (!dropLogs.length) {
-        listEl.innerHTML = `<div class="drop-log-empty">아직 분배·정산 내역이 없어요.<br>첫 드랍을 야무지게 나눠보세요!</div>`;
+        listEl.innerHTML = `<div class="drop-log-empty">아직 분배·정산 내역이 없어요.<br>용사님의 첫 드랍을 야무지게 나눠보세요!</div>`;
         return;
       }
       const fmtWhen = ts => {
@@ -10909,8 +10920,8 @@
         case "LOGIN_FAILED": return "아이디나 비번이 맞지 않아요. 다시 확인해 주세요!";
         case "SESSION_EXPIRED": return "로그인이 만료됐어요. 다시 로그인해 주세요.";
         case "PAYLOAD_TOO_LARGE": return "장부가 너무 커서 저장할 수 없어요. (512KB 초과)";
-        case "NOT_CONFIGURED": return "지금은 메진남의 세계 문을 여는 중이에요!";
-        case "UNAVAILABLE": return "지금은 메진남의 세계와 연결할 수 없어요. 잠시 후 다시 눌러 주세요!";
+        case "NOT_CONFIGURED": return "지금은 메진남의 세계 문을 여는 중이에요! 용사님, 잠시만 기다려 주세요!";
+        case "UNAVAILABLE": return "지금은 메진남의 세계와 연결할 수 없어요. 용사님, 잠시 후 다시 눌러 주세요!";
         default: return "앗, 뭔가 꼬였어요! 잠시 후 다시 시도해 주세요.";
       }
     }
@@ -10964,8 +10975,8 @@
       if (inBox) inBox.hidden = !loggedIn;
       if (note) {
         if (loggedIn) note.hidden = true;
-        else if (syncApiState === "unavailable") { note.hidden = false; note.innerHTML = "웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요!"; }
-        else if (syncApiState === "unconfigured") { note.hidden = false; note.innerHTML = "지금은 메진남의 세계 문을 여는 중이에요! 곧 열릴 거예요."; }
+        else if (syncApiState === "unavailable") { note.hidden = false; note.innerHTML = "웹사이트(<b>mejin-note.vercel.app</b>)에서 메진남의 세계가 열려요, 용사님!"; }
+        else if (syncApiState === "unconfigured") { note.hidden = false; note.innerHTML = "지금은 메진남의 세계 문을 여는 중이에요! 용사님, 곧 활짝 열릴 거예요."; }
         else note.hidden = true;
       }
       ["syncRegisterBtn", "syncLoginBtn", "syncLoginConfirmBtn"].forEach(k => {
@@ -10978,13 +10989,13 @@
         const meta = document.getElementById("syncMeta");
         if (meta) {
           const at = localStorage.getItem(SYNC_UPDATED_KEY) || "";
-          meta.innerHTML = at ? `마지막 저장: <b>${escapeHtml(syncFmtTime(at))}</b>` : "아직 저장 기록이 없어요 — '지금 저장'을 눌러 볼까요?";
+          meta.innerHTML = at ? `마지막 저장: <b>${escapeHtml(syncFmtTime(at))}</b>` : "아직 저장 기록이 없어요 — 용사님, '지금 저장'을 눌러 볼까요?";
         }
         const auto = document.getElementById("syncAutoState");
         if (auto) {
           auto.innerHTML = syncDirty
             ? "⏳ 메진남의 세계에 저장 대기 중..."
-            : "🟢 자동 저장 켜짐 · 바뀐 내용은 잠깐 뒤 메진남의 세계에 자동으로 올라가요";
+            : "🟢 자동 저장 켜짐 · 용사님의 장부 변경은 잠깐 뒤 메진남의 세계로 자동으로 올라가요";
         }
         ["syncSaveNowBtn", "syncPullNowBtn", "syncLogoutBtn"].forEach(k => {
           const b = document.getElementById(k);
@@ -11113,7 +11124,7 @@
           syncDirty = false;
           syncReady = true;
           if (pwEl) pwEl.value = "";
-          syncSetMsg(`✨ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 메진남의 세계에 입장할 수 있어요.`, "ok", "in");
+          syncSetMsg(`✨ 용사님의 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 메진남의 세계에 입장할 수 있어요.`, "ok", "in");
           welcomeMarkDismissed();
           hideWelcomeModal(false);
           syncRenderPill();
@@ -11351,7 +11362,7 @@
 
     function welcomeSkip() {
       welcomeMarkDismissed();
-      hideWelcomeModal(false, () => showToast("위쪽 '✨ 메진남의 세계로'에서 언제든 만들 수 있어요!", 3200));
+      hideWelcomeModal(false, () => showToast("위쪽 '✨ 메진남의 세계로'에서 언제든 용사님 아이디를 만들 수 있어요!", 3200));
     }
 
     function welcomeMaybeShow() {
