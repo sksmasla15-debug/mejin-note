@@ -4995,23 +4995,50 @@
     .hunt-zone-label {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin: 0 2px 7px;
-      font-size: 12px;
+      gap: 7px;
+      margin: 0 2px 9px;
+      font-size: 14px;
       font-weight: 800;
-      color: var(--muted);
+      color: var(--ink);
       line-height: 1.3;
-      letter-spacing: -0.1px;
+      letter-spacing: -0.2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    :root[data-theme="light"] .hunt-zone-label { text-shadow: none; }
+    /* ① ② ③ 단계 번호: 금빛 원형 배지로 또렷하게 */
+    .hz-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, #ffe9a8 0%, #ffbe4d 50%, #e09a24 100%);
+      color: #2a1a02;
+      font-family: "JetBrains Mono", Pretendard, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      text-shadow: none;
+    }
+    :root[data-theme="light"] .hz-num {
+      background: linear-gradient(160deg, #f7b448 0%, #e0901f 55%, #c67810 100%);
+      color: #fffaf0;
+      box-shadow: 0 1px 3px rgba(120, 70, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
     .hunt-zone-label-row {
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 8px;
     }
+    .hunt-zone-label-row > span:first-child { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
     .today-remain-line {
       min-width: 0;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
       white-space: nowrap;
@@ -5153,8 +5180,10 @@
       .region-select-wrap { min-height: 48px; padding: 0 34px 0 10px; gap: 8px; margin-bottom: 9px; }
       .region-select-wrap select { font-size: 15px; padding: 11px 0; }
       .region-select-icon { --w: 24px; --h: 24px; }
-      .hunt-zone-label { font-size: 11.5px; }
-      .today-remain-line { font-size: 11px; }
+      .hunt-zone-label { font-size: 13px; gap: 6px; }
+      .hz-num { width: 20px; height: 20px; font-size: 12.5px; }
+      .hunt-zone-label-row > span:first-child { gap: 6px; }
+      .today-remain-line { font-size: 11.5px; }
       .quick-record-grid { gap: 7px; }
       .quick-record-grid .full-meso-btn,
       .quick-record-grid .quick-repeat-btn { min-height: 54px; padding: 8px 8px; }
@@ -5764,7 +5793,7 @@
 
       <!-- ① 사냥터 & 예상 수익 -->
       <div class="hunt-zone hunt-zone-1">
-        <div class="hunt-zone-label"><span>① 사냥터 &amp; 예상 수익</span></div>
+        <div class="hunt-zone-label"><span class="hz-num">1</span><span>사냥터 &amp; 예상 수익</span></div>
         <div class="region-select-wrap">
           <span class="sprite sp-sym-gea region-select-icon" id="placeRegionIcon" aria-hidden="true"></span>
           <select id="placeSelect" aria-label="사냥터 선택 (레벨순)">
@@ -5922,7 +5951,7 @@
 
       <!-- ② 빠른 기록 (1클릭) -->
       <div class="hunt-zone hunt-zone-2">
-        <div class="hunt-zone-label"><span>② 빠른 기록 (1클릭)</span></div>
+        <div class="hunt-zone-label"><span class="hz-num">2</span><span>빠른 기록 (1클릭)</span></div>
         <div class="quick-record-grid" id="quickRecordGrid">
           <button type="button" id="fullMesoBtn" class="full-meso-btn" aria-label="오늘 남은 상한까지 풀메제 컷! 1탭 기록">
             <span class="fm-head">
@@ -5943,12 +5972,12 @@
       <!-- ③ 직접 입력 -->
       <div class="hunt-zone hunt-zone-3">
         <div class="hunt-zone-label hunt-zone-label-row">
-          <span>③ 직접 입력</span>
+          <span><span class="hz-num">3</span><span>직접 입력</span></span>
           <span id="todayRemainLine" class="today-remain-line"></span>
         </div>
 
         <div class="field">
-          <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>메소 (만 단위)</label>
+          <label for="inMeso" style="display:flex; align-items:center; gap:6px;"><span class="sprite sp-meso" style="--w:23px; --h:25px;" aria-hidden="true"></span>메소 (만 단위)</label>
           <div class="unit-input-wrap">
             <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000" />
             <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="메소 한글 단위 변환"></span>
@@ -5959,7 +5988,7 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="inFrag" style="display:flex; align-items:center; gap:4px;"><span class="sprite sp-erda" style="--w:17px; --h:19px;" aria-hidden="true"></span>솔 에르다 조각</label>
+            <label for="inFrag" style="display:flex; align-items:center; gap:6px;"><span class="sprite sp-erda" style="--w:21px; --h:23px;" aria-hidden="true"></span>솔 에르다 조각</label>
             <div class="unit-input-wrap unit-suffix-sm">
               <input type="number" id="inFrag" inputmode="numeric" placeholder="0" />
               <span class="unit-inline-hint unit-suffix-static show" aria-hidden="true">개</span>
@@ -5997,7 +6026,7 @@
       </div>
 
       <div class="preview-bar">
-        <span style="display:inline-flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>이번 기록 예상 메소</span>
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span class="sprite sp-meso" style="--w:24px; --h:26px;" aria-hidden="true"></span>이번 기록 예상 메소</span>
         <span class="preview-num" id="previewNet">0만 메소</span>
       </div>
 
