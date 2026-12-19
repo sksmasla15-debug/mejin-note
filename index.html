@@ -5366,7 +5366,7 @@
             <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
             <span id="inFragPriceUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></span>
           </div>
-          <div id="fragEggHint" class="frag-egg-hint" aria-live="polite" hidden>조각 1개에 천만?! 6차 포기 선언… ㅋ</div>
+          <div id="fragEggHint" class="frag-egg-hint" aria-live="polite" hidden></div>
         </div>
       </div>
 
@@ -5918,13 +5918,18 @@
       updateFragEggHint();
     }
 
-    // 🪙 조각 1개 가격이 천만 이상이면 살짝 웃긴 한 줄 텍스트만 보여 준다 (팝업·차단 없음)
+    // 🪙 조각 1개 가격이 천만 이상이면 입력한 금액 그대로 살짝 웃긴 한 줄 텍스트만 보여 준다 (팝업·차단 없음)
     function updateFragEggHint() {
       const priceInp = document.getElementById("inFragPrice");
       const egg = document.getElementById("fragEggHint");
       if (!priceInp || !egg) return;
       const n = Number(priceInp.value);
-      egg.hidden = !(priceInp.value !== "" && Number.isFinite(n) && n >= 1000);
+      const show = priceInp.value !== "" && Number.isFinite(n) && n >= 1000;
+      if (show) {
+        const txt = `조각 1개에 ${fmtMeso(n)}?! 6차 포기 선언… ㅋ`;
+        if (egg.textContent !== txt) egg.textContent = txt;
+      }
+      egg.hidden = !show;
     }
 
     function fmtShortMeso(man) {
