@@ -5711,7 +5711,7 @@
           <span class="thb-title">🏷️ 메진남 칭호 기준표</span>
           <button type="button" class="thb-close" id="titleHelpClose" aria-label="칭호 기준표 닫기">✕</button>
         </div>
-        <p class="thb-sub">순수 사냥(재획) 누적 순수익 기준이야. (보스 결정석 제외) 용사님의 현재 칭호는 금빛으로 빛나고 있어!</p>
+        <p class="thb-sub">사냥(재획) 누적 메소 기준이야. (보스 결정석 제외) 용사님의 현재 칭호는 금빛으로 빛나고 있어!</p>
         <ul class="thb-list" id="titleHelpList"></ul>
         <div class="thb-next" id="titleHelpNext"></div>
       </div>
@@ -5722,7 +5722,7 @@
     <!-- Summary -->
     <div class="summary-grid span-2">
       <div class="stat">
-        <div class="stat-label"><span class="sprite sp-meso" aria-hidden="true"></span>누적 순수익</div>
+        <div class="stat-label"><span class="sprite sp-meso" aria-hidden="true"></span>누적 메소</div>
         <div class="stat-val gold" id="sumTotal">0만</div>
         <div class="stat-sub" id="sumCount">0일 기록</div>
       </div>
@@ -5910,7 +5910,7 @@
           </div>
           <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
             <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; color:var(--muted); font-weight:600;"><span id="expectedHoursLabel">2시간 (1재획)</span> 예상 순메소</span>
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;"><span id="expectedHoursLabel">2시간 (1재획)</span> 예상 메소</span>
               <strong id="expectedMesoText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">0만</strong>
             </div>
             <div id="expectedPerMobText" style="font-size:11.5px; color:var(--muted); margin-top:-4px;"></div>
@@ -5948,10 +5948,10 @@
         </div>
 
         <div class="field">
-          <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>순메소 (만 단위)</label>
+          <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>메소 (만 단위)</label>
           <div class="unit-input-wrap">
             <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000" />
-            <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></span>
+            <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="메소 한글 단위 변환"></span>
           </div>
           <div id="todayCapNote" class="today-cap-note" hidden></div>
           <div id="mesoLimitBlockWarn" style="display:none; margin-top:8px; padding:10px 12px; border-radius:12px; background:var(--red-bg); border:1px solid rgba(255,122,107,0.35); color:var(--red); font-size:12px; line-height:1.45; font-weight:700;"></div>
@@ -5981,7 +5981,7 @@
           <button type="button" id="hoursAutoHelpBtn" aria-expanded="false" style="width:18px; height:18px; border-radius:50%; border:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:11px; font-weight:800; line-height:1; cursor:pointer; display:inline-grid; place-items:center; padding:0;">?</button>
         </div>
         <div id="hoursAutoHelpBox" style="display:none; font-size:11.5px; line-height:1.45; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px;">
-          사냥 시간을 고르면 위 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 순메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요. 용사님 편한 대로 기록해 봐요!
+          사냥 시간을 고르면 위 계산기(사냥터·몬스터·메획·마릿수) 기준으로 <b>예상 메소가 자동 기입</b>돼요!<br>오늘 남은 일일 메소 상한을 넘으면 <b>남은 상한까지만</b> 맞춰서 들어가고, 직접 숫자를 고쳐 적을 수도 있어요. 용사님 편한 대로 기록해 봐요!
         </div>
         <input type="hidden" id="inHours" value="2" />
         <button type="button" class="hours-trigger" id="hoursTrigger" aria-expanded="false">
@@ -5997,7 +5997,7 @@
       </div>
 
       <div class="preview-bar">
-        <span style="display:inline-flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>이번 기록 예상 순수익</span>
+        <span style="display:inline-flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>이번 기록 예상 메소</span>
         <span class="preview-num" id="previewNet">0만 메소</span>
       </div>
 
@@ -6400,7 +6400,7 @@
         <span class="sprite sp-maple fm-sprite fm-leaf fm-leaf-r"></span>
       </div>
       <h2 class="fm-title" id="fmTitle">풀메제 달성! 조각 몇 개 드셨어요?</h2>
-      <div class="fm-pill" id="fmSummary">순메소 0만 · 약 30분 · 기어드락</div>
+      <div class="fm-pill" id="fmSummary">메소 0만 · 약 30분 · 기어드락</div>
       <div class="fm-inputs">
         <div class="fm-field">
           <label class="fm-label" for="fmFragCount">조각 개수</label>
@@ -6678,7 +6678,7 @@
         const h = Number(e.hours) || 1;
         const hourly = net / h;
         const tags = [];
-        if (e.meso) tags.push(`순메소 ${fmtMeso(e.meso)}`);
+        if (e.meso) tags.push(`메소 ${fmtMeso(e.meso)}`);
         if (e.frag) tags.push(`조각 ${e.frag}개${e.fragPrice ? ` (@${e.fragPrice}만)` : ""}`);
         if (e.extra) tags.push(`기타 ${e.extra > 0 ? "+" : ""}${fmtMeso(e.extra)}`);
 
@@ -6782,7 +6782,7 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 순메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>물욕 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        splitEl.innerHTML = `<span>사냥 메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>물욕 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -7190,7 +7190,7 @@
       const hLabel = document.getElementById("hoursTriggerText").textContent || `${hours}시간`;
       document.getElementById("expectedHoursLabel").textContent = hLabel;
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
-      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 순메소를 계산해 봐요!`;
+      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 메소를 계산해 봐요!`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
       document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
@@ -7205,8 +7205,8 @@
         const warnEl = document.getElementById("mesoLimitBlockWarn");
         if (expectedMan > remainMan) {
           warnEl.innerHTML = remainMan > 0
-            ? `<div style="color:var(--gold);">💡 예상 순메소(${fmtMeso(expectedMan)})가 오늘 남은 상한을 넘어, 남은 한도(<b>${fmtMeso(remainMan)}</b>)까지만 자동 기입했어요!</div>`
-            : `<div style="color:var(--gold);">💡 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채워서 순메소는 비워뒀어요! (솔 에르다 조각만 기록 가능)</div>`;
+            ? `<div style="color:var(--gold);">💡 예상 메소(${fmtMeso(expectedMan)})가 오늘 남은 상한을 넘어, 남은 한도(<b>${fmtMeso(remainMan)}</b>)까지만 자동 기입했어요!</div>`
+            : `<div style="color:var(--gold);">💡 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채워서 메소는 비워뒀어요! (솔 에르다 조각만 기록 가능)</div>`;
           warnEl.style.display = "block";
         } else {
           warnEl.style.display = "none";
@@ -7705,7 +7705,7 @@
       updatePreview();
       if (showWarn !== false) {
         const warnEl = document.getElementById("mesoLimitBlockWarn");
-        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div>`;
+        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`;
         warnEl.style.display = "block";
         const capNote = document.getElementById("todayCapNote");
         if (capNote) capNote.hidden = true;
@@ -7768,14 +7768,14 @@
       if (meso <= 0 && frag <= 0) {
         warnEl.innerHTML = alreadyMan >= limitMan
           ? `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)을 이미 채웠고, 솔 에르다 조각도 입력되지 않아 기록할 수 없어요!</div>`
-          : `<div>⚠️ 순메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`;
+          : `<div>⚠️ 메소 또는 솔 에르다 조각을 입력해 주세요! 빈 기록(0만)은 저장되지 않아요.</div>`;
         warnEl.style.display = "block";
         try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
         return null;
       }
 
       if (meso > 0 && alreadyMan >= limitMan) {
-        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div>`;
+        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`;
         warnEl.style.display = "block";
         // 버튼 없이 순메소 칸을 바로 비워 준다 (경고문은 그대로 유지)
         const inp = document.getElementById("inMeso");
@@ -7904,7 +7904,7 @@
       if (title) title.textContent = "직전 사냥 기록! 조각 몇 개 드셨어요?";
       const summary = document.getElementById("fmSummary");
       if (summary) {
-        const base = `${preset.region} · ${fmtPresetHours(preset.hours)} · 순메소 ${fmtMeso(preset.meso)}`;
+        const base = `${preset.region} · ${fmtPresetHours(preset.hours)} · 메소 ${fmtMeso(preset.meso)}`;
         if (preset.meso > 0 && saveMeso <= 0) summary.textContent = `${base} · 오늘 남은 상한 0이라 조각만 저장돼요`;
         else if (saveMeso > 0 && saveMeso < preset.meso) summary.textContent = `${base} → 오늘 남은 상한 ${fmtMeso(saveMeso)}까지만 저장돼요`;
         else summary.textContent = base;
@@ -7979,14 +7979,14 @@
       const fragValue = Math.round(count * price);
       if (count > 0 && price > 0) {
         sub.textContent = isRepeat
-          ? `순메소 ${fmtMeso(baseMeso)} + 조각 ${fmtMeso(fragValue)}`
+          ? `메소 ${fmtMeso(baseMeso)} + 조각 ${fmtMeso(fragValue)}`
           : `조각 가치: +${fmtMeso(fragValue)}`;
         sub.classList.remove("is-hint");
       } else if (count > 0) {
         sub.textContent = "조각 시세를 적으면 가치를 바로 더해 드려요";
         sub.classList.add("is-hint");
       } else if (isRepeat && baseMeso > 0) {
-        sub.textContent = `순메소 ${fmtMeso(baseMeso)} 저장돼요 · 조각 개수를 적으면 가치를 더해 드려요`;
+        sub.textContent = `메소 ${fmtMeso(baseMeso)} 저장돼요 · 조각 개수를 적으면 가치를 더해 드려요`;
         sub.classList.add("is-hint");
       } else {
         sub.textContent = "조각 개수를 적으면 가치를 바로 더해 드려요";
@@ -8023,7 +8023,7 @@
       const title = document.getElementById("fmTitle");
       if (title) title.textContent = "풀메제 달성! 조각 몇 개 드셨어요?";
       const summary = document.getElementById("fmSummary");
-      if (summary) summary.textContent = `순메소 ${fmtMeso(remainMan)} · 약 ${fmtFullMesoHours(hours)} · ${place}`;
+      if (summary) summary.textContent = `메소 ${fmtMeso(remainMan)} · 약 ${fmtFullMesoHours(hours)} · ${place}`;
 
       const countEl = document.getElementById("fmFragCount");
       const priceEl = document.getElementById("fmFragPrice");
@@ -8134,7 +8134,7 @@
       if (saveMeso <= 0 && fragCount <= 0) {
         if (sub) {
           sub.textContent = remainMan <= 0
-            ? "⚠️ 오늘 남은 상한이 다 차서 순메소는 저장되지 않아요. 조각 개수를 적으면 조각만 기록돼요!"
+            ? "⚠️ 오늘 남은 상한이 다 차서 메소는 저장되지 않아요. 조각 개수를 적으면 조각만 기록돼요!"
             : "⚠️ 조각 개수를 적어야 저장할 수 있어요!";
           sub.classList.remove("is-hint");
           sub.classList.add("is-warn");
