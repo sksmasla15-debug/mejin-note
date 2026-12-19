@@ -142,6 +142,8 @@
       margin: 0;
       padding: 0;
       background: #0d111d;
+      /* 툴바가 접히고 펴질 때 위치 보정으로 스크롤이 튀지 않게 문서 스크롤 앵커링을 끈다 */
+      overflow-anchor: none;
     }
     body {
       margin: 0;
@@ -152,6 +154,7 @@
       -webkit-font-smoothing: antialiased;
       position: relative;
       min-height: 100vh;
+      overflow-anchor: none;
     }
     body::before {
       content: "";
@@ -7017,10 +7020,16 @@
       function applyScrollState() {
         ticking = false;
         const y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-        if (topBtn) topBtn.classList.toggle("show", y > 280);
+        if (topBtn) {
+          const show = y > 280;
+          if (topBtn.classList.contains("show") !== show) topBtn.classList.toggle("show", show);
+        }
         if (toolbar) {
-          if (y > 60) toolbar.classList.add("stuck");
-          else if (y < 24) toolbar.classList.remove("stuck");
+          // 툴바가 펴질 때 내용이 밀려 스크롤 위치가 되돌아와도 다시 접히지 않도록
+          // 펴는 기준(90px)과 접는 기준(28px)을 넉넉히 벌리고, 상태가 같으면 class를 건드리지 않는다
+          const isStuck = toolbar.classList.contains("stuck");
+          if (!isStuck && y > 90) toolbar.classList.add("stuck");
+          else if (isStuck && y < 28) toolbar.classList.remove("stuck");
         }
       }
       function requestApply() {
