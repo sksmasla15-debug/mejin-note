@@ -5292,67 +5292,13 @@
         </div>
       </div>
 
-      <!-- Daily Meso Limit Calculator & Quick Add (Collapsible) -->
-      <div class="sub-card" id="limitCalcCard">
-        <button type="button" class="sub-toggle" id="limitCalcToggle" aria-expanded="false">
-          <span style="display:flex; align-items:center; gap:7px;">
-            <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15V9l3 4 3-4v6"/></svg>
-            <span>하루 메소 상한, 꽉 채우면 얼마?</span>
-          </span>
-          <span class="sub-toggle-right">
-            <span id="limitSummary">Lv.295 · 최대 4억 4,000만</span>
-            <span class="arrow">▾</span>
-          </span>
-        </button>
-        <div class="sub-body">
-          <div class="sub-sec" style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">
-            <span class="sub-label" style="margin-bottom:0;">레벨별 기본 한도</span>
-            <span id="limitBaseText" style="font-size:11.5px; color:var(--muted);">기본 한도 2억 2,000만</span>
-          </div>
-          <div class="sub-sec">
-            <label for="inCharLv" class="sub-label" style="display:block;">내 레벨 (1 ~ 350)</label>
-            <div style="display:flex; gap:8px; align-items:stretch;">
-              <input type="number" id="inCharLv" min="1" max="350" inputmode="numeric" value="295" style="flex:1; min-width:0; padding:10px 12px; font-size:14px; font-weight:700; background:var(--surface);" />
-              <button type="button" class="cfg-btn" id="lvToggleBtn" aria-expanded="false" style="white-space:nowrap; padding:10px 14px; font-size:12.5px; font-weight:700; border-radius:10px; background:var(--surface); border-color:var(--line);">레벨 선택 ▾</button>
-            </div>
-            <div class="hours-drawer" id="lvGridDrawer" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
-              <button type="button" class="chip" data-clv="260">260</button>
-              <button type="button" class="chip" data-clv="270">270</button>
-              <button type="button" class="chip" data-clv="280">280</button>
-              <button type="button" class="chip" data-clv="285">285</button>
-              <button type="button" class="chip" data-clv="290">290</button>
-              <button type="button" class="chip active" data-clv="295">295</button>
-              <button type="button" class="chip" data-clv="300">300</button>
-              <button type="button" class="chip" data-clv="305">305</button>
-              <button type="button" class="chip" data-clv="310">310</button>
-              <button type="button" class="chip" data-clv="315">315</button>
-              <button type="button" class="chip" data-clv="320">320</button>
-              <button type="button" class="chip" data-clv="325">325</button>
-              <button type="button" class="chip" data-clv="330">330</button>
-              <button type="button" class="chip" data-clv="335">335</button>
-              <button type="button" class="chip" data-clv="340">340</button>
-              <button type="button" class="chip" data-clv="345">345</button>
-              <button type="button" class="chip" data-clv="350">350</button>
-            </div>
-          </div>
-          <div class="sub-sec" style="display:flex; flex-direction:column; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:12.5px; color:var(--muted); font-weight:600;">메획 적용 최대치</span>
-              <strong id="limitActualText" style="font-size:15px; color:var(--gold); font-family:'JetBrains Mono', monospace;">4억 4,000만</strong>
-            </div>
-            <div id="limitTimeText" style="font-size:11.5px; color:var(--muted);">⏱️ 상한 채우는 데 약 5시간 11분</div>
-            <button type="button" class="cfg-btn" id="fillLimitInputBtn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:12px 16px; font-size:14px; font-weight:800; border-radius:11px;"><span class="sprite sp-bag" style="--w:19px; --h:20px;" aria-hidden="true"></span>저장고로 이동 !</button>
-          </div>
-        </div>
-      </div>
-
       <div class="field">
         <label for="inMeso" style="display:flex; align-items:center; gap:5px;"><span class="sprite sp-meso" style="--w:18px; --h:19px;" aria-hidden="true"></span>순메소 (만 단위)</label>
         <div class="unit-input-wrap">
           <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000" />
           <span id="inMesoUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="순메소 한글 단위 변환"></span>
         </div>
-        <div id="todayRemainLine" style="font-size:11.5px; color:var(--muted); margin-top:5px;"></div>
+        <div id="todayRemainLine" style="font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:5px;"></div>
       </div>
 
       <div class="row-2">
@@ -6806,66 +6752,56 @@
       return 15000 + Math.floor((n - 260) / 5) * 1000;
     }
 
+    // 일일 메소 상한 레벨: 활성 캐릭터 → 대표 캐릭터 → 등록된 다른 캐릭터 순, 캐릭터가 없으면 저장해 둔 레벨(ml_cfg_char_lv) → 295
+    // (캐릭터 저장소 키 CHARS_KEY·ACTIVE_CHAR_KEY·MAIN_CHAR_KEY 는 스크립트 뒤쪽에서 선언되므로 여기서는 같은 이름을 직접 읽는다)
+    function getLimitCharLv() {
+      const lvOf = c => { const n = Math.floor(Number(c && c.level)); return (Number.isFinite(n) && n >= 1 && n <= 350) ? n : 0; };
+      try {
+        const chars = JSON.parse(localStorage.getItem("ml_chars") || "[]");
+        if (Array.isArray(chars) && chars.length) {
+          const activeId = localStorage.getItem("ml_active_char");
+          const mainId = localStorage.getItem("ml_main_char_v1");
+          const lv = lvOf(chars.find(c => c && c.id === activeId))
+            || lvOf(chars.find(c => c && c.id === mainId))
+            || lvOf(chars.find(c => lvOf(c) > 0));
+          if (lv) return lv;
+        }
+      } catch (_) {}
+      const saved = Math.floor(Number(localStorage.getItem(CFG_CHAR_LV)));
+      if (Number.isFinite(saved) && saved >= 1 && saved <= 350) return saved;
+      return 295;
+    }
+
     function getActualMesoLimitMan() {
-      const lv = Number(document.getElementById("inCharLv").value) || 295;
+      const lv = getLimitCharLv();
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const baseMan = getBaseMesoLimitMan(lv);
       return Math.round(baseMan * (1 + rate / 100));
-    }
-
-    function getRegionByCharLv(lv) {
-      if (lv < 265) return { place: "세르니움", mobLv: 260, kills: 18720 };
-      if (lv < 270) return { place: "호텔 아르크스", mobLv: 265, kills: 18720 };
-      if (lv < 275) return { place: "오디움", mobLv: 270, kills: 18720 };
-      if (lv < 280) return { place: "도원경", mobLv: 275, kills: 18720 };
-      if (lv < 285) return { place: "아르테리아", mobLv: 280, kills: 19200 };
-      if (lv < 290) return { place: "카르시온", mobLv: 285, kills: 19200 };
-      if (lv < 295) return { place: "탈라하트", mobLv: 290, kills: 19200 };
-      if (lv < 300) return { place: "기어드락", mobLv: 295, kills: 19200 };
-      if (lv < 305) return { place: "울티마 폴리스", mobLv: 300, kills: 19200 };
-      return { place: "안타카", mobLv: 305, kills: 19200 };
     }
 
     function updateTodayRemainLine() {
       const el = document.getElementById("todayRemainLine");
       if (!el) return;
       const d = todayStr();
+      const lv = getLimitCharLv();
       const limitMan = getActualMesoLimitMan();
       const savedMan = getDayMesoSavedMan(d);
       const remainMan = Math.max(0, limitMan - savedMan);
       if (remainMan <= 0) {
-        el.innerHTML = `<span style="color:var(--gold); font-weight:700;">✅ 오늘 메소 상한(${fmtMeso(limitMan)}) 완료! 솔 에르다 조각만 기록 가능해요</span>`;
+        el.innerHTML = `<span style="color:var(--gold); font-weight:700;">✅ 오늘 메소 상한(${fmtMeso(limitMan)} · Lv.${lv}) 완료! 솔 에르다 조각만 기록 가능해요</span>`;
       } else {
-        el.innerHTML = `오늘 남은 한도: <b style="color:var(--ink);">${fmtMeso(remainMan)}</b> <span style="opacity:0.75;">(상한 ${fmtMeso(limitMan)})</span>`;
+        el.innerHTML = `오늘 남은 한도: <b style="color:var(--ink);">${fmtMeso(remainMan)}</b> <span style="opacity:0.75;">(상한 ${fmtMeso(limitMan)} · Lv.${lv})</span>`;
       }
     }
 
     function updateLimitUI() {
-      const lv = Number(document.getElementById("inCharLv").value) || 295;
-      const rate = Number(document.getElementById("inMesoRate").value) || 0;
-      const baseMan = getBaseMesoLimitMan(lv);
-      const actualMan = getActualMesoLimitMan();
-      document.getElementById("limitBaseText").textContent = `기본 한도 ${fmtMeso(baseMan)}`;
-      document.getElementById("limitActualText").textContent = `${fmtMeso(actualMan)} (메획 ${rate}%)`;
-      const reg = getRegionByCharLv(lv);
-      const useSelected = reg.place === selectedPlace;
-      const mobLv = useSelected ? selectedMobLv : reg.mobLv;
-      const kills = useSelected ? (Number(document.getElementById("inKillsPerHour").value) || reg.kills) : reg.kills;
-      const basePerHour = kills * mobLv * 7.5;
-      const totalMinutes = basePerHour > 0 ? Math.round((baseMan * 10000 / basePerHour) * 60) : 0;
-      const hrs = Math.floor(totalMinutes / 60);
-      const mins = totalMinutes % 60;
-      const jae = Number((totalMinutes / 120).toFixed(1));
-      document.getElementById("limitTimeText").textContent = `⏱️ ${reg.place}(Lv.${mobLv}) · 시간당 ${kills.toLocaleString()}마리 기준 약 ${hrs}시간 ${mins}분 (약 ${jae}재획)`;
-      const sumEl = document.getElementById("limitSummary");
-      if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
       updateTodayRemainLine();
-      // 레벨·메획이 바뀌어 남은 상한이 줄면 순메소 칸도 남은 상한까지 다듬고, 이미 다 채웠으면 비워 준다
+      // 메획·캐릭터·기록이 바뀌어 남은 상한이 줄면 순메소 칸도 남은 상한까지 다듬고, 이미 다 채웠으면 비워 준다
       clampMesoToRemaining(true);
     }
 
     (function initSubCards() {
-      [["mobCalcCard", "mobCalcToggle"], ["limitCalcCard", "limitCalcToggle"]].forEach(([cardId, btnId]) => {
+      [["mobCalcCard", "mobCalcToggle"]].forEach(([cardId, btnId]) => {
         const card = document.getElementById(cardId);
         const btn = document.getElementById(btnId);
         if (!card || !btn) return;
@@ -6878,70 +6814,6 @@
         });
       });
     })();
-
-    const savedCharLv = localStorage.getItem(CFG_CHAR_LV);
-    if (savedCharLv !== null) {
-      document.getElementById("inCharLv").value = savedCharLv;
-      document.querySelectorAll("#lvGridDrawer .chip").forEach(b => {
-        b.classList.toggle("active", b.dataset.clv === savedCharLv);
-      });
-    }
-
-    const lvToggleBtn = document.getElementById("lvToggleBtn");
-    const lvGridDrawer = document.getElementById("lvGridDrawer");
-    lvToggleBtn.addEventListener("click", () => {
-      const open = lvGridDrawer.classList.toggle("open");
-      lvToggleBtn.setAttribute("aria-expanded", String(open));
-      lvToggleBtn.textContent = open ? "접기 ▴" : "레벨 선택 ▾";
-    });
-
-    document.getElementById("inCharLv").addEventListener("input", e => {
-      localStorage.setItem(CFG_CHAR_LV, e.target.value);
-      document.querySelectorAll("#lvGridDrawer .chip").forEach(b => {
-        b.classList.toggle("active", b.dataset.clv === e.target.value);
-      });
-      updateLimitUI();
-    });
-
-    document.querySelectorAll("#lvGridDrawer .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#lvGridDrawer .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("inCharLv").value = btn.dataset.clv;
-        localStorage.setItem(CFG_CHAR_LV, btn.dataset.clv);
-        updateLimitUI();
-        lvGridDrawer.classList.remove("open");
-        lvToggleBtn.setAttribute("aria-expanded", "false");
-        lvToggleBtn.textContent = "레벨 선택 ▾";
-      });
-    });
-
-    document.getElementById("fillLimitInputBtn").addEventListener("click", () => {
-      const lv = Number(document.getElementById("inCharLv").value) || 295;
-      const baseMan = getBaseMesoLimitMan(lv);
-      const actualMan = getActualMesoLimitMan();
-      const alreadyMan = getDayMesoSavedMan(todayStr());
-      const remainMan = Math.max(0, actualMan - alreadyMan);
-      const mesoToFill = remainMan > 0 ? remainMan : actualMan;
-      const ratio = actualMan > 0 ? (mesoToFill / actualMan) : 1;
-
-      const reg = getRegionByCharLv(lv);
-      const useSelected = reg.place === selectedPlace;
-      const mobLv = useSelected ? selectedMobLv : reg.mobLv;
-      const kills = useSelected ? (Number(document.getElementById("inKillsPerHour").value) || reg.kills) : reg.kills;
-      const basePerHour = kills * mobLv * 7.5;
-      const capHours = basePerHour > 0 ? Number(((baseMan * 10000 * ratio) / basePerHour).toFixed(2)) : 2;
-      const capJae = Number((capHours / 2).toFixed(1));
-
-      isAutoMeso = false;
-      document.getElementById("inHours").value = String(capHours);
-      document.getElementById("hoursTriggerText").textContent = `${Number(capHours.toFixed(1))}시간 (${capJae}재획 · 상한)`;
-      document.querySelectorAll("#hoursDrawer .hour-opt").forEach(b => b.classList.remove("active"));
-      document.getElementById("inMeso").value = mesoToFill;
-      document.getElementById("mesoLimitBlockWarn").style.display = "none";
-      updatePreview();
-      clampMesoToRemaining(true);
-    });
 
     updateLimitUI();
 
@@ -7736,6 +7608,7 @@
       localStorage.setItem(MAIN_CHAR_KEY, ch.id);
       renderChars();
       renderBoss();
+      updateLimitUI();
       const nm = String(ch.name || "");
       const lastCode = nm.charCodeAt(nm.length - 1);
       const hasBatchim = lastCode >= 0xAC00 && lastCode <= 0xD7A3 && ((lastCode - 0xAC00) % 28) !== 0;
@@ -7969,12 +7842,7 @@
     function syncLevelFromChar(ch) {
       const lvNum = Number(ch && ch.level);
       if (!Number.isFinite(lvNum) || lvNum < 1 || lvNum > 350) return;
-      const lv = String(Math.floor(lvNum));
-      const lvInput = document.getElementById("inCharLv");
-      if (!lvInput) return;
-      lvInput.value = lv;
-      localStorage.setItem(CFG_CHAR_LV, lv);
-      document.querySelectorAll("#lvGridDrawer .chip").forEach(b => b.classList.toggle("active", b.dataset.clv === lv));
+      localStorage.setItem(CFG_CHAR_LV, String(Math.floor(lvNum)));
       updateLimitUI();
     }
 
