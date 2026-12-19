@@ -27,6 +27,14 @@
       --red: #c93b2b;
       --red-bg: #fdece9;
       --violet: #6a3fd0;
+      /* 캘린더 칸 글씨: 밝은 칸(--surface-2 / --gold-bg) 위에서도 또렷한 짙은 색 */
+      --cal-sub: #3d496e;
+      --cal-ink: #0f1730;
+      --cal-hunt-k: #3c4a70;
+      --cal-week: #7a4300;
+      --cal-month: #4f2bb0;
+      --cal-drop: #146c3a;
+      --cal-shadow: none;
       --shadow: 0 8px 24px rgba(10, 14, 34, 0.28);
     }
 
@@ -46,6 +54,14 @@
         --red: #ff7a6b;
         --red-bg: rgba(62, 26, 28, 0.88);
         --violet: #c4a9ff;
+        /* 캘린더 칸 글씨: 어두운 남색·갈색 칸 위에서도 쨍하게 보이는 밝은 색 */
+        --cal-sub: #c9d4f5;
+        --cal-ink: #ffffff;
+        --cal-hunt-k: #c7d4f7;
+        --cal-week: #ffd978;
+        --cal-month: #e8ccff;
+        --cal-drop: #8ff5c2;
+        --cal-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
         --shadow: 0 10px 28px rgba(4, 7, 20, 0.55);
       }
     }
@@ -1953,8 +1969,9 @@
     .sel-breakdown {
       font-size: 11.5px;
       font-weight: 700;
-      color: var(--muted);
+      color: var(--cal-sub);
     }
+    #calendarCard .empty { color: var(--cal-sub); font-weight: 700; }
     .entry-tags {
       display: flex;
       flex-wrap: wrap;
@@ -2045,8 +2062,8 @@
     .cal-month-sum {
       font-family: "JetBrains Mono", Pretendard, monospace;
       font-size: 12px;
-      color: var(--gold);
-      font-weight: 700;
+      color: var(--gold-ink);
+      font-weight: 800;
     }
     .cal-grid {
       display: grid;
@@ -2077,6 +2094,8 @@
       cursor: pointer;
       min-width: 0;
       overflow: hidden;
+      font-family: inherit;
+      container-type: inline-size;
     }
     .cal-cell.empty-cell {
       background: transparent;
@@ -2194,7 +2213,10 @@
       max-width: 100%;
       min-width: 0;
       font-size: 8.5px;
-      line-height: 1.12;
+      /* 칸 폭에 맞춰 요약 글씨 크기가 따라 커진다 (좁은 칸은 잘리지 않게, 넓은 칸은 또렷하게) */
+      font-size: clamp(7.6px, 22cqw, 12px);
+      line-height: 1.16;
+      text-shadow: var(--cal-shadow);
     }
     .cal-line .k {
       font-weight: 800;
@@ -2209,19 +2231,21 @@
     .cal-line .v {
       font-family: "JetBrains Mono", Pretendard, monospace;
       font-style: normal;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
-    .cal-line.hunt .k { color: var(--muted); }
-    .cal-line.hunt .v { color: var(--ink); }
-    .cal-line.week .k { color: var(--gold); }
-    .cal-line.week .v { color: var(--gold); }
-    .cal-line.month .k { color: var(--violet); }
-    .cal-line.month .v { color: var(--violet); }
+    .cal-line.hunt .k { color: var(--cal-hunt-k); }
+    .cal-line.hunt .v { color: var(--cal-ink); }
+    .cal-line.week .k { color: var(--cal-week); }
+    .cal-line.week .v { color: var(--cal-week); }
+    .cal-line.month .k { color: var(--cal-month); }
+    .cal-line.month .v { color: var(--cal-month); }
+    .cal-line.drop .k { color: var(--cal-drop); }
+    .cal-line.drop .v { color: var(--cal-drop); }
 
     /* 📅 날짜 칸 미니 도트 스탬프 (기록 있는 날 = 메이플 도장판) */
     .cal-stamps {
@@ -2245,8 +2269,31 @@
       .cal-card { padding-left: 11px; padding-right: 11px; }
       .cal-grid { gap: 3px; }
       .cal-cell { border-radius: 8px; padding: 4px 0 3px; }
-      .cal-line { font-size: 7.5px; column-gap: 1px; }
+      .cal-line { font-size: 7.5px; font-size: clamp(7.4px, 22cqw, 9px); column-gap: 1px; }
       .cal-line .k { letter-spacing: -0.4px; }
+    }
+
+    /* 데스크톱: 칸이 넓어지는 만큼 날짜·요약 글씨·도트 스탬프를 키워 한눈에 또렷하게 */
+    @media (min-width: 960px) {
+      .cal-cell { min-height: 78px; padding: 5px 1px 4px; gap: 4px; }
+      .cal-day { font-size: 13px; }
+      .cal-lines { gap: 3px; }
+      .cal-line { font-size: 11px; font-size: clamp(11px, 22cqw, 12px); line-height: 1.18; }
+      .cal-stamps { min-height: 15px; }
+      .cal-stamps .cal-stamp { --h: 15px; }
+      .cal-stamps .sp-potion { --w: 15px; }
+      .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: 13px; }
+      .cal-stamps .sp-title-treasure { --w: 15px; --h: 14px; }
+    }
+    @media (min-width: 1140px) {
+      .cal-cell { min-height: 84px; }
+      .cal-day { font-size: 13.5px; }
+      .cal-line { font-size: 12px; }
+      .cal-stamps { min-height: 16px; }
+      .cal-stamps .cal-stamp { --h: 16px; }
+      .cal-stamps .sp-potion { --w: 16px; }
+      .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: 14px; }
+      .cal-stamps .sp-title-treasure { --w: 16px; --h: 15px; }
     }
 
     /* Character Card — 대형 세로형 포트레이트 카드 */
@@ -4010,8 +4057,6 @@
       white-space: nowrap;
     }
     .drop-log-undo:hover { border-color: var(--gold); color: var(--gold-ink); }
-    .cal-line.drop .k { color: var(--green); }
-    .cal-line.drop .v { color: var(--green); }
     .entry-kind.drop { background: var(--green-bg); color: var(--green); }
     @media (max-width: 430px) {
       #dropCard { padding: 14px 13px; }
@@ -5108,7 +5153,7 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calFutureWarn" style="display:none; font-size:12px; font-weight:700; color:var(--red); background:rgba(217,45,32,0.08); border:1px solid rgba(217,45,32,0.25); border-radius:10px; padding:7px 10px; margin-bottom:8px;">오늘 날짜가 아닙니다! 미래 날짜는 선택할 수 없어 오늘로 돌아왔어요.</div>
-        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px;" id="selectedDateLabel">선택한 날짜 기록</div>
+        <div style="font-size:12.5px; font-weight:700; color:var(--cal-sub); margin-bottom:8px;" id="selectedDateLabel">선택한 날짜 기록</div>
       </div>
 
       <div class="list" id="entryList"></div>
@@ -8147,12 +8192,38 @@
         </div>`;
     }
 
+    // 주보 스크롤 박스 위치를 캐릭터별로 기억했다가 다시 그린 직후(화면 그리기 전) 되돌린다
+    function captureBossListScroll() {
+      const map = {};
+      document.querySelectorAll("#bossCharList .boss-acc").forEach(item => {
+        const cid = item.dataset.bcharId || "";
+        item.querySelectorAll(".boss-list").forEach((el, i) => {
+          map[`${cid}:${i}`] = { top: el.scrollTop, left: el.scrollLeft };
+        });
+      });
+      return map;
+    }
+
+    function restoreBossListScroll(map) {
+      if (!map) return;
+      document.querySelectorAll("#bossCharList .boss-acc").forEach(item => {
+        const cid = item.dataset.bcharId || "";
+        item.querySelectorAll(".boss-list").forEach((el, i) => {
+          const saved = map[`${cid}:${i}`];
+          if (!saved) return;
+          if (saved.top && el.scrollTop !== saved.top) el.scrollTop = saved.top;
+          if (saved.left && el.scrollLeft !== saved.left) el.scrollLeft = saved.left;
+        });
+      });
+    }
+
     function renderBoss() {
       const chars = loadChars();
       const noCharEl = document.getElementById("bossNoCharWarn");
       const listEl = document.getElementById("bossCharList");
       const labelEl = document.getElementById("bossCharLabel");
       const today = todayStr();
+      const scrollMap = captureBossListScroll();
 
       Array.from(bossExpanded).forEach(id => {
         if (!chars.some(c => c.id === id)) bossExpanded.delete(id);
@@ -8167,6 +8238,7 @@
       noCharEl.style.display = "none";
       labelEl.textContent = `캐릭터 ${chars.length}명`;
       listEl.innerHTML = chars.map(ch => bossAccHtml(ch, today)).join("");
+      restoreBossListScroll(scrollMap);
     }
 
     function toggleBossAcc(charId) {
