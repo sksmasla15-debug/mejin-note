@@ -526,7 +526,7 @@
       gap: 3px 8px;
       min-width: 0;
     }
-    /* 👀 오늘 · 누적 방문자 수 배지 — 상단 툴바는 다크/라이트 모두 짙은 남색이라 밝은 금빛 글씨를 쓴다 */
+    /* 👀 오늘 방문자 수 배지 — 상단 툴바는 다크/라이트 모두 짙은 남색이라 밝은 금빛 글씨를 쓴다 */
     .mt-visit-pill {
       display: none;
       align-items: center;
@@ -550,7 +550,6 @@
     .mt-visit-pill.show { display: inline-flex; }
     .mt-visit-pill .mt-visit-eye { font-size: 11px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
     .mt-visit-pill b { color: #fff6d6; font-weight: 900; }
-    .mt-visit-pill .mt-visit-sep { opacity: 0.55; margin: 0 1px; }
     /* 🏷️ 메진남 칭호 뱃지 + 돌의 정령 말풍선 */
     .mt-meta-row {
       display: flex;
@@ -4818,7 +4817,7 @@
         <div class="mt-headtext">
           <div class="mt-title-row">
             <h1 class="hero-title">메진남의 메소장부</h1>
-            <span class="mt-visit-pill" id="mtVisitPill" title="오늘·누적 방문자 수" hidden><span class="mt-visit-eye" aria-hidden="true">👀</span><span>오늘 <b id="mtVisitToday">0</b><span class="mt-visit-sep">·</span> 누적 <b id="mtVisitTotal">0</b></span></span>
+            <span class="mt-visit-pill" id="mtVisitPill" title="오늘 방문자 수" hidden><span class="mt-visit-eye" aria-hidden="true">👀</span><span>오늘 <b id="mtVisitToday">0</b></span></span>
           </div>
           <div class="mt-meta-row">
             <span class="mt-title-badge" id="mejinTitleBadge" title="메진남 칭호"><span class="sprite sp-title-bronzecoin" aria-hidden="true"></span><span>재획비 첫 모금</span></span>
@@ -11225,13 +11224,10 @@
           .then(data => {
             if (!data || data.ok !== true || data.configured !== true) return;
             const today = Number(data.today);
-            const total = Number(data.total);
-            if (!isFinite(today) || !isFinite(total)) return;
+            if (!isFinite(today)) return;
             const todayEl = document.getElementById("mtVisitToday");
-            const totalEl = document.getElementById("mtVisitTotal");
             if (todayEl) todayEl.textContent = today.toLocaleString("ko-KR");
-            if (totalEl) totalEl.textContent = total.toLocaleString("ko-KR");
-            pill.title = "오늘 " + today.toLocaleString("ko-KR") + "명 · 누적 " + total.toLocaleString("ko-KR") + "명 방문";
+            pill.title = "오늘 " + today.toLocaleString("ko-KR") + "명 방문";
             pill.hidden = false;
             pill.classList.add("show");
           })
