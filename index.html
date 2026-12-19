@@ -457,6 +457,7 @@
     .maple-toolbar.stuck .title-help-box,
     .maple-toolbar.stuck .mt-title-badge,
     .maple-toolbar.stuck .mt-title-help,
+    .maple-toolbar.stuck .mt-visit-pill,
     .maple-toolbar.stuck .hero-sub { display: none; }
     .maple-toolbar.stuck .hero-left { flex: 1 1 auto; gap: 6px; }
     .maple-toolbar.stuck .mt-headtext { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
@@ -518,6 +519,38 @@
       .mt-mascots .sp-rock, .mt-mascots .sp-shroom { animation: none; background-position: 0 0; }
     }
     .mt-headtext { min-width: 0; }
+    .mt-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 8px;
+      min-width: 0;
+    }
+    /* 👀 오늘 · 누적 방문자 수 배지 — 상단 툴바는 다크/라이트 모두 짙은 남색이라 밝은 금빛 글씨를 쓴다 */
+    .mt-visit-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+      padding: 2px 9px 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.5);
+      background: linear-gradient(180deg, rgba(255, 224, 138, 0.2), rgba(255, 190, 77, 0.08));
+      color: #ffe9b0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 3px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+    .mt-visit-pill.show { display: inline-flex; }
+    .mt-visit-pill .mt-visit-eye { font-size: 11px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+    .mt-visit-pill b { color: #fff6d6; font-weight: 900; }
+    .mt-visit-pill .mt-visit-sep { opacity: 0.55; margin: 0 1px; }
     /* 🏷️ 메진남 칭호 뱃지 + 돌의 정령 말풍선 */
     .mt-meta-row {
       display: flex;
@@ -893,6 +926,9 @@
       .mt-mascots .sp-rock { --w: 42px; --h: 45px; }
       .mt-mascots .sp-shroom { --w: 37px; --h: 40px; }
       .mt-meta-row { gap: 5px; margin-top: 4px; }
+      .mt-title-row { gap: 3px 6px; }
+      .mt-visit-pill { font-size: 10px; padding: 2px 7px 2px 5px; gap: 3px; }
+      .mt-visit-pill .mt-visit-eye { font-size: 10.5px; }
       .maple-toolbar .hero-sub { font-size: 11px; }
       .mt-title-badge { font-size: 10.5px; padding: 2px 8px; }
       .mt-title-help { width: 20px; height: 20px; min-width: 20px; font-size: 11px; }
@@ -4780,7 +4816,10 @@
           <span class="sprite sp-shroom"></span>
         </div>
         <div class="mt-headtext">
-          <h1 class="hero-title">메진남의 메소장부</h1>
+          <div class="mt-title-row">
+            <h1 class="hero-title">메진남의 메소장부</h1>
+            <span class="mt-visit-pill" id="mtVisitPill" title="오늘·누적 방문자 수" hidden><span class="mt-visit-eye" aria-hidden="true">👀</span><span>오늘 <b id="mtVisitToday">0</b><span class="mt-visit-sep">·</span> 누적 <b id="mtVisitTotal">0</b></span></span>
+          </div>
           <div class="mt-meta-row">
             <span class="mt-title-badge" id="mejinTitleBadge" title="메진남 칭호"><span class="sprite sp-title-bronzecoin" aria-hidden="true"></span><span>재획비 첫 모금</span></span>
             <button type="button" class="mt-title-help" id="titleHelpBtn" aria-expanded="false" aria-controls="titleHelpBox" aria-label="메진남 칭호 기준표 보기" title="칭호 기준표">?</button>
@@ -10473,6 +10512,7 @@
     const SYNC_BACKUP_KEY = "mlsync_backup_v1";
     const SYNC_FLASH_KEY = "ml_sync_flash";
     const WELCOME_DISMISSED_KEY = "ml_welcome_dismissed";
+    const VISIT_VID_KEY = "ml_vid_v1"; // 익명 브라우저 ID — 방문자 수 집계용, 클라우드 동기화에서 제외
     const SYNC_API_URL = "/api/sync";
     const SYNC_DEBOUNCE_MS = 1500;
 
@@ -10486,7 +10526,7 @@
     let syncSaving = false;
 
     function syncIsKey(k) {
-      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY;
+      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY && k !== VISIT_VID_KEY;
     }
 
     // 장부 상태(기록·캐릭터·대표 캐릭·보스 체크·분배 장부·설정·목표)를 통째로 모은다.
@@ -11128,6 +11168,74 @@
           // 오프라인이거나 미니앱 안이라 서버가 없어도 조용히 로컬 모드로 계속 동작
         }
         syncReady = true;
+      })();
+
+      // 👀 상단 방문자 수 카운터: 최상위 웹페이지(http/https)에서만 익명 ID로 하루 1회 집계한다.
+      // 미니앱 iframe·로컬 파일·/api/visit 이 없는 곳에서는 조용히 숨김 상태를 유지한다.
+      (function visitCounterBoot() {
+        const pill = document.getElementById("mtVisitPill");
+        if (!pill) return;
+        if (!welcomeEnvAllows()) return;
+        if (typeof fetch !== "function") return;
+
+        const VID_RE = /^[a-f0-9]{8,64}$/i;
+
+        function readStoredVid() {
+          try {
+            const v = localStorage.getItem(VISIT_VID_KEY) || "";
+            if (VID_RE.test(v)) return v;
+          } catch (_) {}
+          try {
+            const v = sessionStorage.getItem(VISIT_VID_KEY) || "";
+            if (VID_RE.test(v)) return v;
+          } catch (_) {}
+          return "";
+        }
+
+        function newVid() {
+          try {
+            const buf = new Uint8Array(16);
+            (window.crypto || window.msCrypto).getRandomValues(buf);
+            let out = "";
+            for (let i = 0; i < buf.length; i++) out += buf[i].toString(16).padStart(2, "0");
+            return out;
+          } catch (_) {
+            let out = "";
+            for (let i = 0; i < 32; i++) out += Math.floor(Math.random() * 16).toString(16);
+            return out;
+          }
+        }
+
+        let vid = readStoredVid();
+        if (!vid) {
+          vid = newVid();
+          try { localStorage.setItem(VISIT_VID_KEY, vid); } catch (_) {
+            try { sessionStorage.setItem(VISIT_VID_KEY, vid); } catch (_) {}
+          }
+        }
+
+        fetch("/api/visit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ vid }),
+          cache: "no-store",
+          credentials: "same-origin",
+        })
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(data => {
+            if (!data || data.ok !== true || data.configured !== true) return;
+            const today = Number(data.today);
+            const total = Number(data.total);
+            if (!isFinite(today) || !isFinite(total)) return;
+            const todayEl = document.getElementById("mtVisitToday");
+            const totalEl = document.getElementById("mtVisitTotal");
+            if (todayEl) todayEl.textContent = today.toLocaleString("ko-KR");
+            if (totalEl) totalEl.textContent = total.toLocaleString("ko-KR");
+            pill.title = "오늘 " + today.toLocaleString("ko-KR") + "명 · 누적 " + total.toLocaleString("ko-KR") + "명 방문";
+            pill.hidden = false;
+            pill.classList.add("show");
+          })
+          .catch(() => {});
       })();
     })();
   </script>
