@@ -1135,6 +1135,300 @@
       .sync-btn { font-size: 12px; padding: 9px 6px; }
     }
 
+    /* ===== ✨ 첫 방문 웰컴 팝업 (#welcomeModal) ===== */
+    .welcome-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 230;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(78% 58% at 50% 42%, rgba(104, 78, 210, 0.24), rgba(4, 7, 18, 0.64) 72%),
+        rgba(4, 7, 18, 0.56);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      animation: easterBackdropIn 0.22s ease both;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .welcome-modal[hidden] { display: none; }
+    .welcome-modal.is-closing { animation: welcomeBackdropOut 0.18s ease both; pointer-events: none; }
+    .welcome-card {
+      position: relative;
+      width: min(420px, 100%);
+      margin: auto;
+      padding: 26px 24px 20px;
+      border: 2px solid #f6c866;
+      border-radius: 26px;
+      background:
+        radial-gradient(120% 78% at 50% 0%, rgba(255, 214, 120, 0.2), transparent 56%),
+        radial-gradient(92% 60% at 50% 100%, rgba(124, 92, 232, 0.22), transparent 62%),
+        linear-gradient(180deg, #1c2750 0%, #121a36 56%, #0b1124 100%);
+      box-shadow:
+        0 0 0 5px rgba(246, 200, 102, 0.13),
+        0 26px 70px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f6f2e4;
+      text-align: center;
+      animation: easterCardPop 0.36s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 20px;
+      border: 1px dashed rgba(246, 200, 102, 0.18);
+      pointer-events: none;
+    }
+    .welcome-modal.is-closing .welcome-card { animation: welcomeCardOut 0.18s ease both; }
+    .welcome-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 200, 102, 0.42);
+      background: rgba(255, 224, 138, 0.1);
+      color: #ffe9b0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.12s ease;
+    }
+    .welcome-close::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+    }
+    .welcome-close:hover { border-color: #ffd77a; background: rgba(255, 224, 138, 0.22); }
+    .welcome-close:active { transform: scale(0.94); }
+    .welcome-close:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    .welcome-stage {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      height: 96px;
+      margin: 0 auto 6px;
+      pointer-events: none;
+    }
+    .welcome-glow {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 230px;
+      height: 150px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255, 208, 104, 0.42), rgba(138, 106, 255, 0.18) 58%, transparent 100%);
+      animation: welcomeGlowPulse 3.2s ease-in-out infinite;
+    }
+    .welcome-shroom {
+      position: relative;
+      --w: 60px;
+      --h: 65px;
+      background-position: 0 0;
+      background-size: calc(var(--w) * 3) var(--h);
+      animation: shroomWalk 0.48s linear infinite;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+    }
+    .welcome-treasure {
+      position: relative;
+      --w: 42px;
+      --h: 36px;
+      margin-left: -3px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 206, 92, 0.45));
+      animation: welcomeBob 1.8s ease-in-out infinite;
+    }
+    .welcome-leaf {
+      position: absolute;
+      --w: 17px;
+      --h: 19px;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+      animation: welcomeFloat 2.8s ease-in-out infinite;
+    }
+    .welcome-leaf.wl1 { left: calc(50% - 82px); top: 14px; animation-delay: -0.6s; }
+    .welcome-leaf.wl2 { left: calc(50% + 62px); top: 30px; animation-delay: -1.5s; }
+    .welcome-spark {
+      position: absolute;
+      color: #ffe9a8;
+      font-size: 15px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(255, 214, 110, 0.9);
+      animation: welcomeTwinkle 1.9s ease-in-out infinite;
+    }
+    .welcome-spark.wsp1 { left: calc(50% - 60px); top: 2px; animation-delay: -0.3s; }
+    .welcome-spark.wsp2 { left: calc(50% + 44px); top: 15px; font-size: 12px; animation-delay: -1s; }
+    .welcome-title {
+      margin: 0 0 6px;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 24px;
+      line-height: 1.28;
+      font-weight: 700;
+      color: #ffdf8a;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 0 rgba(112, 66, 0, 0.85), 0 0 20px rgba(255, 196, 84, 0.3);
+      word-break: keep-all;
+    }
+    .welcome-sub {
+      margin: 0 0 15px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #c9b8ff;
+      letter-spacing: -0.1px;
+      word-break: keep-all;
+    }
+    .welcome-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 13px 15px;
+      display: grid;
+      gap: 11px;
+      text-align: left;
+      border-radius: 16px;
+      border: 1px solid rgba(160, 180, 240, 0.24);
+      background: rgba(8, 12, 28, 0.46);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .welcome-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #e6ebfb;
+      word-break: keep-all;
+    }
+    .welcome-check {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin-top: 0.5px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ffe08a 0%, #f0a938 100%);
+      color: #3a2404;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 1px 0 rgba(157, 92, 8, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .welcome-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffe89c 0%, #f6c866 42%, #e09a2b 100%);
+      color: #2a1a00;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9d5c08, 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 20px rgba(138, 106, 255, 0.4);
+      animation: welcomeCtaGlow 2.6s ease-in-out infinite;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      touch-action: manipulation;
+    }
+    .welcome-cta:hover { filter: brightness(1.06); }
+    .welcome-cta:active { transform: translateY(3px); animation: none; box-shadow: 0 1px 0 #9d5c08, 0 4px 10px rgba(0, 0, 0, 0.35); }
+    .welcome-cta:focus-visible { outline: 2px solid #fff3c4; outline-offset: 3px; }
+    .welcome-skip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 7px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: #a9b4dd;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(169, 180, 221, 0.45);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+    .welcome-skip:hover { color: #e6ebfb; background: rgba(160, 180, 240, 0.08); }
+    .welcome-skip:active { transform: scale(0.985); }
+    .welcome-skip:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    @keyframes welcomeBackdropOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes welcomeCardOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.96); }
+    }
+    @keyframes welcomeGlowPulse {
+      0%, 100% { opacity: 0.78; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+    }
+    @keyframes welcomeBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    @keyframes welcomeFloat {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-6px) rotate(10deg); }
+    }
+    @keyframes welcomeTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes welcomeCtaGlow {
+      0%, 100% { box-shadow: 0 4px 0 #9d5c08, 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 16px rgba(255, 196, 84, 0.3); }
+      50% { box-shadow: 0 4px 0 #9d5c08, 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 26px rgba(150, 116, 255, 0.55); }
+    }
+    @media (max-width: 400px) {
+      .welcome-modal { padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+      .welcome-card { padding: 22px 16px 16px; border-radius: 22px; }
+      .welcome-card::before { inset: 5px; border-radius: 17px; }
+      .welcome-stage { height: 86px; margin-bottom: 4px; }
+      .welcome-shroom { --w: 52px; --h: 56px; }
+      .welcome-treasure { --w: 37px; --h: 32px; }
+      .welcome-title { font-size: 21px; }
+      .welcome-list { padding: 11px 12px; gap: 9px; margin-bottom: 15px; }
+      .welcome-list li { font-size: 12.5px; gap: 8px; }
+      .welcome-cta { min-height: 50px; font-size: 14.5px; }
+      .welcome-close { width: 34px; height: 34px; top: 10px; right: 10px; }
+    }
+    @media (max-width: 340px) {
+      .welcome-title { font-size: 19px; }
+      .welcome-list li { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-modal, .welcome-card, .welcome-glow, .welcome-shroom, .welcome-treasure,
+      .welcome-leaf, .welcome-spark, .welcome-cta,
+      .welcome-modal.is-closing, .welcome-modal.is-closing .welcome-card { animation: none; }
+    }
+
     /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
     .scroll-top-btn {
       position: fixed;
@@ -4876,6 +5170,30 @@
 
     <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
 
+  </div>
+
+  <div id="welcomeModal" class="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeSub" hidden>
+    <div class="welcome-card">
+      <button type="button" class="welcome-close" id="welcomeCloseBtn" aria-label="환영 팝업 닫기">✕</button>
+      <div class="welcome-stage" aria-hidden="true">
+        <span class="welcome-glow"></span>
+        <span class="sprite welcome-leaf wl1 sp-maple"></span>
+        <span class="sprite welcome-shroom sp-shroom"></span>
+        <span class="sprite welcome-treasure sp-title-treasure"></span>
+        <span class="sprite welcome-leaf wl2 sp-maple"></span>
+        <span class="welcome-spark wsp1">✨</span>
+        <span class="welcome-spark wsp2">✦</span>
+      </div>
+      <h2 class="welcome-title" id="welcomeTitle">✨ 메진남의 세계에 어서 와요!</h2>
+      <p class="welcome-sub" id="welcomeSub">재획 · 보스 · 분배 장부를 한곳에!</p>
+      <ul class="welcome-list">
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>이메일·인증 없이 3초 만에 가상 아이디 생성</span></li>
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>PC·폰 어디서든 장부 자동 저장 &amp; 이어쓰기</span></li>
+        <li><span class="welcome-check" aria-hidden="true">✓</span><span>대표 캐릭터까지 그대로 불러오기</span></li>
+      </ul>
+      <button type="button" class="welcome-cta" id="welcomeCreateBtn">✨ 3초 만에 아이디 만들기</button>
+      <button type="button" class="welcome-skip" id="welcomeSkipBtn">그냥 아이디 없이 진행하기</button>
+    </div>
   </div>
 
   <div id="syncModal" class="sync-modal" role="dialog" aria-modal="true" aria-labelledby="syncHeadTitle" hidden>
@@ -9713,6 +10031,7 @@
     const SYNC_UPDATED_KEY = "ml_sync_updated_at";
     const SYNC_BACKUP_KEY = "mlsync_backup_v1";
     const SYNC_FLASH_KEY = "ml_sync_flash";
+    const WELCOME_DISMISSED_KEY = "ml_welcome_dismissed";
     const SYNC_API_URL = "/api/sync";
     const SYNC_DEBOUNCE_MS = 1500;
 
@@ -9726,7 +10045,7 @@
     let syncSaving = false;
 
     function syncIsKey(k) {
-      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_");
+      return typeof k === "string" && k.startsWith("ml_") && !k.startsWith("ml_sync_") && k !== WELCOME_DISMISSED_KEY;
     }
 
     // 장부 상태(기록·캐릭터·대표 캐릭·보스 체크·분배 장부·설정·목표)를 통째로 모은다.
@@ -10026,8 +10345,12 @@
           syncReady = true;
           if (pwEl) pwEl.value = "";
           syncSetMsg(`✨ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 메진남의 세계에 입장할 수 있어요.`, "ok", "in");
+          welcomeMarkDismissed();
+          hideWelcomeModal(false);
           syncRenderPill();
           syncRenderModal();
+          closeSyncModal();
+          showToast(`✨ 새 아이디 완성! 이제 PC·폰 어디서든 '${r.id || id}'(으)로 이어져요!`, 3200);
         } else {
           syncSetMsg(syncErrMsg(r.error), "err", "out");
           syncRenderModal();
@@ -10071,6 +10394,8 @@
           syncDirty = false;
           syncReady = true;
           if (pwEl) pwEl.value = "";
+          welcomeMarkDismissed();
+          hideWelcomeModal(false);
           syncApplyCloudAndReload(r, `☁️ ${r.id || id} — 메진남의 세계 장부를 불러왔어요!`);
         } else {
           syncSetMsg(syncErrMsg(r.error), "err", "out");
@@ -10151,6 +10476,82 @@
       if (cf) cf.hidden = true;
     }
 
+    // ===== ✨ 첫 방문 웰컴 팝업 =====
+    let welcomeCloseTimer = null;
+
+    function welcomeIsDismissed() {
+      try { return !!localStorage.getItem(WELCOME_DISMISSED_KEY); } catch (_) { return true; }
+    }
+
+    function welcomeMarkDismissed() {
+      try { localStorage.setItem(WELCOME_DISMISSED_KEY, "1"); } catch (_) {}
+    }
+
+    // 웹사이트(http/https)의 최상위 창에서만 — 로컬 Pickle 미니앱 iframe 안에서는 절대 뜨지 않는다
+    function welcomeEnvAllows() {
+      if (!/^https?:$/.test(location.protocol)) return false;
+      try { if (window.self !== window.top) return false; } catch (_) { return false; }
+      return true;
+    }
+
+    function hideWelcomeModal(markDismissed, onDone) {
+      if (markDismissed) welcomeMarkDismissed();
+      const modal = document.getElementById("welcomeModal");
+      const finish = () => {
+        if (modal) {
+          try { if (document.activeElement && modal.contains(document.activeElement)) document.activeElement.blur(); } catch (_) {}
+        }
+        if (typeof onDone === "function") onDone();
+      };
+      if (!modal || modal.hidden || modal.classList.contains("is-closing")) { finish(); return; }
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { modal.hidden = true; finish(); return; }
+      modal.classList.add("is-closing");
+      if (welcomeCloseTimer) clearTimeout(welcomeCloseTimer);
+      welcomeCloseTimer = setTimeout(() => {
+        welcomeCloseTimer = null;
+        modal.hidden = true;
+        modal.classList.remove("is-closing");
+        finish();
+      }, 190);
+    }
+
+    function showWelcomeModal() {
+      const modal = document.getElementById("welcomeModal");
+      if (!modal || !modal.hidden) return;
+      modal.classList.remove("is-closing");
+      modal.hidden = false;
+      const cta = document.getElementById("welcomeCreateBtn");
+      if (cta) setTimeout(() => { try { cta.focus({ preventScroll: true }); } catch (_) {} }, 90);
+    }
+
+    function welcomeStartCreate() {
+      welcomeMarkDismissed();
+      hideWelcomeModal(false, openSyncModal);
+    }
+
+    function welcomeSkip() {
+      welcomeMarkDismissed();
+      hideWelcomeModal(false, () => showToast("위쪽 '✨ 메진남의 세계로'에서 언제든 만들 수 있어요!", 3200));
+    }
+
+    function welcomeMaybeShow() {
+      if (!welcomeEnvAllows()) return;
+      if (syncApiState !== "ok") return;
+      try {
+        if (localStorage.getItem(SYNC_TOKEN_KEY) || welcomeIsDismissed()) return;
+      } catch (_) { return; }
+      const modal = document.getElementById("welcomeModal");
+      if (!modal || !modal.hidden) return;
+      setTimeout(() => {
+        if (syncApiState !== "ok") return;
+        try {
+          if (localStorage.getItem(SYNC_TOKEN_KEY) || welcomeIsDismissed()) return;
+        } catch (_) { return; }
+        showWelcomeModal();
+      }, 220);
+    }
+
     (function initCloudSync() {
       // localStorage가 바뀔 때마다(추가·삭제 모두) 자동 저장 예약
       try {
@@ -10179,8 +10580,23 @@
       }
       const closeBtn = document.getElementById("syncCloseBtn");
       if (closeBtn) closeBtn.addEventListener("click", closeSyncModal);
+
+      // ✨ 웰컴 팝업 버튼·바깥 클릭·Esc
+      const welcomeModal = document.getElementById("welcomeModal");
+      if (welcomeModal) {
+        welcomeModal.addEventListener("click", e => { if (e.target === welcomeModal) hideWelcomeModal(true); });
+      }
+      const welcomeCloseBtn = document.getElementById("welcomeCloseBtn");
+      if (welcomeCloseBtn) welcomeCloseBtn.addEventListener("click", () => hideWelcomeModal(true));
+      const welcomeCreateBtn = document.getElementById("welcomeCreateBtn");
+      if (welcomeCreateBtn) welcomeCreateBtn.addEventListener("click", welcomeStartCreate);
+      const welcomeSkipBtn = document.getElementById("welcomeSkipBtn");
+      if (welcomeSkipBtn) welcomeSkipBtn.addEventListener("click", welcomeSkip);
+
       document.addEventListener("keydown", e => {
         if (e.key !== "Escape" && e.key !== "Esc") return;
+        const welcome = document.getElementById("welcomeModal");
+        if (welcome && !welcome.hidden && !welcome.classList.contains("is-closing")) { hideWelcomeModal(true); return; }
         if (modal && !modal.hidden) closeSyncModal();
       });
 
@@ -10224,6 +10640,13 @@
 
       syncRenderPill();
       syncRenderModal();
+
+      // 첫 방문 웰컴 팝업: 웹사이트 + GET /api/sync가 살아 있을 때만 (미니앱·오프라인에서는 안 뜸)
+      (function welcomeBoot() {
+        if (!welcomeEnvAllows()) return;
+        if (localStorage.getItem(SYNC_TOKEN_KEY) || welcomeIsDismissed()) return;
+        cloudCheckAvailable().then(() => welcomeMaybeShow());
+      })();
 
       // 로그인돼 있으면 페이지를 열 때 조용히 최신 클라우드 장부를 확인한다
       (async function cloudSyncBoot() {
