@@ -6552,6 +6552,8 @@
       const sumEl = document.getElementById("limitSummary");
       if (sumEl) sumEl.textContent = `Lv.${lv} · 최대 ${fmtMeso(actualMan)}`;
       updateTodayRemainLine();
+      // 상한을 이미 다 채운 상태에서 순메소 칸에 값이 들어 있으면 자동으로 비워 준다
+      clearMesoIfCapReached(true);
     }
 
     (function initSubCards() {
@@ -6630,6 +6632,7 @@
       document.getElementById("inMeso").value = mesoToFill;
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
       updatePreview();
+      clearMesoIfCapReached(true);
     });
 
     updateLimitUI();
@@ -6741,6 +6744,7 @@
       const expectedMan = calcExpectedMesoMan();
       document.getElementById("inMeso").value = expectedMan;
       updatePreview();
+      clearMesoIfCapReached(true);
     });
 
     renderMobChips(selectedPlace);
@@ -6761,7 +6765,27 @@
         .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
     }
 
+    // 오늘 일일 메소 상한이 이미 꽉 찼을 때(남은 상한 ≤ 0) 순메소 칸에 값이 들어오면
+    // 버튼을 누르지 않아도 바로 비우고, 왜 비워졌는지 경고문만 보여 준다.
+    function clearMesoIfCapReached(showWarn) {
+      const inp = document.getElementById("inMeso");
+      if (!inp || inp.value === "") return false;
+      const limitMan = getActualMesoLimitMan();
+      const alreadyMan = getDayMesoSavedMan(todayStr());
+      const remainMan = Math.max(0, limitMan - alreadyMan);
+      if (remainMan > 0) return false;   // 남은 상한이 있으면 사용자가 적은 값을 건드리지 않는다
+      inp.value = "";
+      updatePreview();
+      if (showWarn !== false) {
+        const warnEl = document.getElementById("mesoLimitBlockWarn");
+        warnEl.innerHTML = `<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div>`;
+        warnEl.style.display = "block";
+      }
+      return true;
+    }
+
     document.getElementById("inMeso").addEventListener("input", () => {
+      if (clearMesoIfCapReached(true)) return;   // 상한 도달 시 자동 비움 + 안내 유지
       document.getElementById("mesoLimitBlockWarn").style.display = "none";
     });
 
@@ -6793,13 +6817,11 @@
       }
 
       if (meso > 0 && alreadyMan >= limitMan) {
-        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div><button type="button" id="capFixBtn" class="cfg-btn" style="margin-top:8px; color:var(--ink);">순메소 0으로 비우기</button>`;
+        warnEl.innerHTML = `<div>⚠️ ${dayLabel} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 순메소는 비우고 조각만 기록해 주세요.</div>`;
         warnEl.style.display = "block";
-        document.getElementById("capFixBtn").addEventListener("click", () => {
-          document.getElementById("inMeso").value = "";
-          warnEl.style.display = "none";
-          updatePreview();
-        });
+        // 버튼 없이 순메소 칸을 바로 비워 준다 (경고문은 그대로 유지)
+        const inp = document.getElementById("inMeso");
+        if (inp && inp.value !== "") { inp.value = ""; updatePreview(); }
         try { warnEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
         return null;
       }
