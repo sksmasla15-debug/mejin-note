@@ -4604,6 +4604,42 @@
     .unit-hint.show { display: inline-flex; }
     .unit-hint::before { content: "💰"; margin-right: 4px; font-size: 11px; }
 
+    /* ===== 🪙 입력칸 안쪽 오른쪽에 붙는 실시간 단위 (470만 / 1억 2,000만) ===== */
+    .unit-input-wrap {
+      position: relative;
+      display: block;
+    }
+    .unit-input-wrap input[type="number"] {
+      padding-right: 62px;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .unit-input-wrap input[type="number"]::-webkit-inner-spin-button,
+    .unit-input-wrap input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .unit-inline-hint {
+      display: none;
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: calc(100% - 20px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      color: var(--gold-ink);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      text-align: right;
+    }
+    .unit-inline-hint.show { display: block; }
+
     /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
     .jackpot-modal {
       position: fixed;
@@ -5127,8 +5163,10 @@
         </div>
         <div class="field">
           <label for="inFragPrice">솔 에르다 조각 가격 (만 메소)</label>
-          <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
-          <div id="inFragPriceUnitHint" class="unit-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></div>
+          <div class="unit-input-wrap">
+            <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
+            <span id="inFragPriceUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></span>
+          </div>
         </div>
       </div>
 
@@ -5583,6 +5621,7 @@
       const p = getFragPrice();
       const el = document.getElementById("inFragPrice");
       if (el && el.value === "") el.value = p;
+      if (typeof updateUnitHints === "function") updateUnitHints();
     }
 
     // Format "만 메소" into readable 억 / 만
@@ -5658,10 +5697,12 @@
       const priceInp = document.getElementById("inFragPrice");
       const priceEl = document.getElementById("inFragPriceUnitHint");
       if (priceInp && priceEl) {
-        const txt = fmtUnitHintNumber(priceInp.value);
-        const full = txt ? `${txt} 메소` : "";
-        if (priceEl.textContent !== full) priceEl.textContent = full;
+        const n = Number(priceInp.value);
+        const txt = (Number.isFinite(n) && n > 0) ? fmtMeso(Math.round(n)) : "";
+        if (priceEl.textContent !== txt) priceEl.textContent = txt;
         priceEl.classList.toggle("show", !!txt);
+        // 적은 숫자가 오른쪽 단위 글자에 겹치지 않게 입력칸 오른쪽 여백을 글자 너비에 맞춰 비워 둔다
+        priceInp.style.paddingRight = txt ? `${Math.ceil(priceEl.offsetWidth + 11 + 9)}px` : "";
       }
     }
 
