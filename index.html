@@ -2083,6 +2083,161 @@
       .fm-modal, .fm-card, .fm-glow, .fm-leaf, .fm-erda { animation: none; }
     }
 
+    /* ===== 🖼️ 이달의 결산표 PNG 미리보기 (#summaryModal) ===== */
+    .sum-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+      background:
+        radial-gradient(78% 58% at 50% 42%, rgba(255, 206, 92, 0.16), rgba(4, 7, 18, 0.68) 72%),
+        rgba(4, 7, 18, 0.62);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      animation: easterBackdropIn 0.22s ease both;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .sum-modal[hidden] { display: none; }
+    .sum-card {
+      position: relative;
+      width: min(430px, 100%);
+      margin: auto;
+      padding: 14px 14px 12px;
+      border: 2px solid #f6c866;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 78% at 50% 0%, rgba(255, 214, 120, 0.16), transparent 56%),
+        linear-gradient(180deg, #1c2750 0%, #121a36 56%, #0b1124 100%);
+      box-shadow:
+        0 0 0 5px rgba(246, 200, 102, 0.13),
+        0 26px 70px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f6f2e4;
+      animation: easterCardPop 0.34s cubic-bezier(0.2, 1.35, 0.32, 1) both;
+    }
+    .sum-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1px dashed rgba(246, 200, 102, 0.18);
+      pointer-events: none;
+    }
+    .sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px 9px;
+      padding: 0 2px;
+      position: relative;
+      z-index: 1;
+    }
+    .sum-title {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffdf8a;
+      letter-spacing: -0.2px;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .sum-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 200, 102, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #c9d4f5;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-family: inherit;
+      flex: none;
+      touch-action: manipulation;
+    }
+    .sum-close-x:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .sum-close-x:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    .sum-preview {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(64vh, 640px);
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(246, 200, 102, 0.4);
+      background: #0a1024;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      -webkit-touch-callout: default;
+      user-select: none;
+    }
+    .sum-hint {
+      position: relative;
+      z-index: 1;
+      margin: 9px 0 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9aa7cc;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .sum-actions { position: relative; z-index: 1; display: flex; gap: 8px; }
+    .sum-save-btn,
+    .sum-close-btn {
+      flex: 1;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 12px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.2s cubic-bezier(.34, 1.56, .64, 1), filter 0.15s ease, background 0.15s ease;
+    }
+    .sum-save-btn {
+      flex: 1.35;
+      border: 1px solid rgba(255, 238, 180, 0.75);
+      background: linear-gradient(180deg, #ffd877 0%, #f0a938 100%);
+      color: #3b2400;
+      box-shadow: 0 4px 0 #9d5c08, 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+    .sum-save-btn:hover { filter: brightness(1.06); }
+    .sum-save-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9d5c08; }
+    .sum-save-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 2px; }
+    .sum-close-btn {
+      border: 1px solid rgba(246, 200, 102, 0.35);
+      background: rgba(255, 255, 255, 0.07);
+      color: #d7dff7;
+    }
+    .sum-close-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .sum-close-btn:active { transform: scale(0.97); }
+    .sum-close-btn:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
+    @media (max-width: 400px) {
+      .sum-modal { padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); }
+      .sum-card { padding: 12px 10px 10px; border-radius: 22px; }
+      .sum-preview { max-height: 58vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sum-modal, .sum-card { animation: none; }
+    }
+
     /* ===== ⬆️ 맨 위로 플로팅 버튼 ===== */
     .scroll-top-btn {
       position: fixed;
@@ -2874,17 +3029,38 @@
       color: var(--ink);
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
+    /* 📅 월 제목 정중앙 보정: [◀] | [제목] | [오늘 ▶] — 제목을 .cal-nav 정중앙에 절대 배치해
+       좌우 버튼 폭이 달라도(◀ vs 오늘+▶) 어떤 화면 폭에서도 제목 중심 = 카드 정중앙.
+       max-width로 양옆 버튼 자리(--cal-nav-side)를 비워 둬 좁은 폰에서도 겹치거나 잘리지 않게. */
     .cal-nav {
+      position: relative;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
       gap: 6px;
-      flex-wrap: nowrap;
+      min-height: 42px;
+      container-type: inline-size;
+    }
+    .cal-nav > #calPrevBtn { flex: none; }
+    .cal-nav-right {
+      flex: none;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-width: 0;
     }
     .cal-nav-arrow { padding: 6px 9px; line-height: 1.1; }
     .cal-title-btn {
-      flex: 1 1 auto;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: calc(100% - 176px); /* 양옆(◀ · 오늘+▶) 자리 88px씩 확보 */
       min-width: 0;
+      overflow: hidden;
       border: none;
       background: transparent;
       color: var(--ink);
@@ -2896,14 +3072,14 @@
     .cal-title-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
     .cal-month-title {
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: clamp(12.5px, 4.4cqw, 14.5px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .cal-month-sum {
       font-family: "JetBrains Mono", Pretendard, monospace;
-      font-size: 12px;
+      font-size: clamp(9px, 3.4cqw, 12px);
       color: var(--gold-ink);
       font-weight: 800;
       white-space: nowrap;
@@ -2941,6 +3117,86 @@
     .cal-today-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .cal-today-btn.is-current { opacity: 0.52; }
     .cal-today-btn.is-current:hover { opacity: 0.82; }
+
+    /* 캘린더 카드가 좁을 때(폰·태블릿 2열 등)는 내비 버튼도 슬림하게 — 뷰포트가 아니라 .cal-nav폭 기준 */
+    @container (max-width: 440px) {
+      .cal-nav-right { gap: 4px; }
+      .cal-nav-arrow { padding: 5px 7px; }
+      .cal-today-btn { padding: 4px 8px; font-size: 11px; }
+      .cal-title-btn { max-width: calc(100% - 140px); }
+    }
+    @container (max-width: 330px) {
+      .cal-nav-right { gap: 3px; }
+      .cal-nav-arrow { padding: 4px 5px; }
+      .cal-today-btn { padding: 3px 6px; font-size: 10px; }
+      .cal-title-btn { max-width: calc(100% - 120px); }
+    }
+
+    /* 사냥 기록 카드 헤드: [제목 + 스트릭 배지] ... [탭 + 결산표] (좁은 폰에선 자연스럽게 두 줄) */
+    .cal-card-head { flex-wrap: wrap; row-gap: 8px; }
+    .cal-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .cal-head-right { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+
+    /* 🔥 연속 재획 스트릭 배지 — 카드 제목 옆의 작은 앰버·오렌지 알약 */
+    .cal-streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex: none;
+      padding: 4px 10px 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 172, 72, 0.62);
+      background: linear-gradient(135deg, rgba(255, 176, 64, 0.26), rgba(240, 104, 28, 0.26));
+      color: #ffc470;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(255, 150, 50, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .cal-streak-badge[hidden] { display: none; }
+    :root[data-theme="light"] .cal-streak-badge {
+      border-color: rgba(214, 98, 16, 0.48);
+      background: linear-gradient(135deg, #ffe9c4, #ffd4a2);
+      color: #9a4500;
+      box-shadow: 0 1px 4px rgba(160, 80, 0, 0.18);
+    }
+
+    /* 🖼️ 이달의 결산표 버튼 — 캘린더·전체 목록 탭 옆의 작은 금빛 버튼 */
+    .cal-share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(246, 200, 102, 0.42);
+      background: linear-gradient(180deg, rgba(246, 200, 102, 0.20), rgba(246, 200, 102, 0.08));
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .cal-share-btn svg { width: 13px; height: 13px; flex: none; }
+    .cal-share-btn:hover { border-color: rgba(246, 200, 102, 0.75); background: linear-gradient(180deg, rgba(246, 200, 102, 0.30), rgba(246, 200, 102, 0.14)); }
+    .cal-share-btn:active { transform: scale(0.95); }
+    .cal-share-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    :root[data-theme="light"] .cal-share-btn {
+      border-color: rgba(217, 130, 24, 0.36);
+      background: rgba(255, 236, 200, 0.62);
+      color: #8a4c00;
+    }
+    :root[data-theme="light"] .cal-share-btn:hover { border-color: rgba(217, 130, 24, 0.62); background: rgba(255, 228, 178, 0.9); }
 
     /* 🎯 캘린더 상단 슬림 월간 목표(금빛 게이지 + 4칸 요약 칩) — 이번 달 목표 카드와 캘린더 통합 (A안) */
     .cal-goal {
@@ -3476,6 +3732,10 @@
       .cal-cell { border-radius: 8px; padding: 3px 0 2px; }
       .cal-line { font-size: 7.5px; font-size: clamp(7.4px, 22cqw, 9px); column-gap: 1px; }
       .cal-line .k { letter-spacing: -0.4px; }
+      /* 좁은 폰용 카드 헤드·뱃지·버튼은 슬림하게 (월 제목 내비는 위 @container가 좌우 폭에 맞춰 조절) */
+      .cal-card-head { row-gap: 7px; }
+      .cal-share-btn { padding: 5px 8px; font-size: 11px; }
+      .cal-streak-badge { font-size: 11.5px; padding: 3px 8px 3px 6px; }
     }
 
     /* 데스크톱: 칸이 넓어지는 만큼 날짜·요약 글씨·도트 스탬프를 키워 한눈에 또렷하게 */
@@ -7181,14 +7441,23 @@
     <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
     <div class="card cal-card has-pet maple-accent" id="calendarCard">
       <span class="sprite sp-slime card-pet" aria-hidden="true"></span>
-      <div class="card-head">
-        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
-          <span class="sprite sp-shroom-sm" aria-hidden="true"></span>
-          <span>사냥 기록</span>
-        </h2>
-        <div class="view-tabs">
-          <button type="button" class="view-tab active" id="tabCal">캘린더</button>
-          <button type="button" class="view-tab" id="tabList">전체 목록</button>
+      <div class="card-head cal-card-head">
+        <div class="cal-head-left">
+          <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+            <span class="sprite sp-shroom-sm" aria-hidden="true"></span>
+            <span>사냥 기록</span>
+          </h2>
+          <span id="huntStreakBadge" class="cal-streak-badge" hidden></span>
+        </div>
+        <div class="cal-head-right">
+          <div class="view-tabs">
+            <button type="button" class="view-tab active" id="tabCal">캘린더</button>
+            <button type="button" class="view-tab" id="tabList">전체 목록</button>
+          </div>
+          <button type="button" class="cal-share-btn" id="calShareBtn" title="이달의 결산표를 PNG 이미지로 저장" aria-label="이달의 결산표 PNG 저장">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 3v12M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>결산표</span>
+          </button>
         </div>
       </div>
 
@@ -7199,8 +7468,10 @@
             <div class="cal-month-title" id="calMonthTitle">2026년 12월 ▾</div>
             <div class="cal-month-sum" id="calMonthSum">이번 달 0만</div>
           </button>
-          <button type="button" class="cal-today-btn" id="calTodayBtn" title="이번 달·오늘로 돌아가기 (필터 해제)" aria-label="오늘로 돌아가기">오늘</button>
-          <button type="button" class="cfg-btn cal-nav-arrow" id="calNextBtn" aria-label="다음 달">▶</button>
+          <div class="cal-nav-right">
+            <button type="button" class="cal-today-btn" id="calTodayBtn" title="이번 달·오늘로 돌아가기 (필터 해제)" aria-label="오늘로 돌아가기">오늘</button>
+            <button type="button" class="cfg-btn cal-nav-arrow" id="calNextBtn" aria-label="다음 달">▶</button>
+          </div>
         </div>
         <div id="calMonthPicker" style="display:none; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -7570,6 +7841,25 @@
         <button type="button" class="fm-btn fm-btn-gold" id="fmSaveBtn">저장! (총 0만)</button>
       </div>
       <p class="fm-foot">엔터 한 번이면 저장 끝 · 모바일에선 딱 엄지 크기 카드 한 장</p>
+    </div>
+  </div>
+
+  <!-- 🖼️ 이달의 결산표 미리보기 + PNG 저장 -->
+  <div id="summaryModal" class="sum-modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle" hidden>
+    <div class="sum-card">
+      <div class="sum-head">
+        <h2 class="sum-title" id="summaryTitle">🖼️ 이달의 결산표</h2>
+        <button type="button" class="sum-close-x" id="summaryCloseX" aria-label="닫기">✕</button>
+      </div>
+      <img id="summaryPreviewImg" class="sum-preview" alt="이달의 결산표 미리보기" draggable="false">
+      <p class="sum-hint">💡 길게 눌러 저장 또는 버튼 클릭!</p>
+      <div class="sum-actions">
+        <a id="summarySaveLink" class="sum-save-btn" href="#" download="mejin-summary.png" role="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 3v12M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>PNG 저장</span>
+        </a>
+        <button type="button" class="sum-close-btn" id="summaryCloseBtn">닫기</button>
+      </div>
     </div>
   </div>
 
@@ -8056,6 +8346,32 @@
     let calYear = nowDate.getFullYear();
     let calMonth = nowDate.getMonth(); // 0-indexed
     let selectedDate = todayStr();
+    let lastCalSnapshot = null; // 🖼️ 이달의 결산표 PNG용 — 지금 화면에 보이는 달의 집계 스냅샷
+
+    // 🔥 연속 재획 스트릭: 사냥 기록(보스·물욕 제외)이 있는 날이 오늘까지 이어졌는지
+    //    오늘 아직 안 적었으면 어제까지 이어진 연속 일수를 센다 (아침 9시에 0일처럼 보이지 않게)
+    function computeHuntStreak(entries) {
+      const huntDays = new Set();
+      (entries || []).forEach(e => {
+        if (!e || !e.date) return;
+        if (e.type === "boss" || e.type === "drop") return;
+        huntDays.add(String(e.date));
+      });
+      if (!huntDays.size) return 0;
+      const dkey = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      const now = new Date();
+      const cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (!huntDays.has(dkey(cur))) {
+        cur.setDate(cur.getDate() - 1);
+        if (!huntDays.has(dkey(cur))) return 0;
+      }
+      let streak = 0;
+      while (huntDays.has(dkey(cur))) {
+        streak += 1;
+        cur.setDate(cur.getDate() - 1);
+      }
+      return streak;
+    }
 
     // 삭제 확인 중이면 빨간 [삭제 확인] 옆에 [취소]를 나란히 둔다
     function delActionsHtml(id, isConfirm) {
@@ -8182,6 +8498,7 @@
       const dayBossCount = {}; // 날짜별 주보·월보 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
       const dailyHours = {};
       const dayTotal = {};     // 날짜별 총수익(만) — 금빛 히트맵 단계 계산용
+      const dayHeat = {};      // 날짜별 히트맵 단계(1~4) — 결산표 PNG 캘린더에도 그대로 사용
       const addBossGroup = (date, kind, charName, amt) => {
         if (!dayBoss[date]) dayBoss[date] = { weekly: new Map(), monthly: new Map() };
         const bucket = kind === "monthly" ? dayBoss[date].monthly : dayBoss[date].weekly;
@@ -8305,6 +8622,7 @@
         const isToday = ds === today;
         const dow = new Date(calYear, calMonth, day).getDay();
         const heat = heatLevelOf(dayTotal[ds] || 0);
+        if (heat > 0) dayHeat[ds] = heat;
         const sumMap = (m) => { let s = 0; m.forEach(v => { s += v; }); return s; };
         // 줄 순서는 언제나 재획 → 물욕 → 주보 → 월보.
         // 같은 종류가 1건이면 닉네임 라벨(주보(광뿌)), 2건 이상이면 "주보 2건 64.6억"처럼 한 줄로 합친다.
@@ -8375,6 +8693,47 @@
         const onTodayNow = calYear === nowT.getFullYear() && calMonth === nowT.getMonth() && selectedDate === today && !calFilter;
         todayBtnEl.classList.toggle("is-current", onTodayNow);
       }
+
+      // 🔥 연속 재획 스트릭 배지 (2일 이상일 때만 표시, 0~1일이면 슬쩍 숨김)
+      const streak = computeHuntStreak(entries);
+      const streakEl = document.getElementById("huntStreakBadge");
+      if (streakEl) {
+        if (streak >= 2) {
+          streakEl.textContent = `🔥 ${streak}일 연속`;
+          streakEl.title = `연속 ${streak}일째 사냥 기록 중! (오늘 기록 시 유지/연장)`;
+          streakEl.hidden = false;
+        } else {
+          streakEl.hidden = true;
+          streakEl.textContent = "";
+          streakEl.removeAttribute("title");
+        }
+      }
+
+      // 🖼️ 이달의 결산표 PNG에 쓸 스냅샷 (지금 화면에 보이는 달 기준)
+      lastCalSnapshot = {
+        year: calYear,
+        month: calMonth,
+        ym,
+        monthSum,
+        monthHours,
+        monthJae,
+        huntMan: monthMesoMan + monthFragMan,
+        mesoMan: monthMesoMan,
+        fragMan: monthFragMan,
+        fragCount: monthFragCount,
+        weekMan: monthWeekMan,
+        monthMonthMan,
+        dropMan: monthDropMan,
+        goalEok,
+        goalMan,
+        pct,
+        heatByDay: dayHeat,
+        dayTotal,
+        daysInMonth,
+        firstDow,
+        today,
+        streak
+      };
       const selEntries = entries.filter(e => e.date === selectedDate && matchesCalFilter(e, calFilter));
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selMins = selEntries.reduce((acc, e) => acc + entryMins(e), 0);
@@ -8411,6 +8770,653 @@
         ? `${selDateTxt} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selMins > 0 ? ` · ${fmtDuration(0, selMins)}${selJae > 0 ? ` (${selJae}재획)` : ""}` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
         : (calFilter ? `${selDateTxt} 기록 · <span class="sel-breakdown">${selFilterTxt} 기록 없음</span>` : `${selDateTxt} 기록`);
     }
+
+    // ===== 🖼️ 이달의 결산표 PNG (순수 Canvas 2D · 외부 라이브러리·CORS 이미지 0) =====
+    const SUMMARY_W = 1080;
+    const SUMMARY_H = 1350;
+    const SUM_F_TITLE = 'Jua, "Noto Sans CJK KR", "Noto Sans KR", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    const SUM_F_BODY = 'Pretendard, "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    const SUM_F_MONO = '"JetBrains Mono", "Noto Sans Mono CJK KR", "Noto Sans CJK KR", Pretendard, monospace';
+
+    // 단풍잎 스프라이트(--sp-leaf, data URL) 미리 로드 — data URL 이미지는 캔버스를 오염시키지 않아 toBlob/toDataURL 안전
+    let sumLeafImg = null;
+    (function preloadSumLeaf() {
+      try {
+        const cssVal = getComputedStyle(document.documentElement).getPropertyValue("--sp-leaf") || "";
+        const m = cssVal.match(/url\(["']?(data:image\/[^"')]+)["']?\)/);
+        if (!m) return;
+        const img = new Image();
+        img.onload = () => { sumLeafImg = img; };
+        img.src = m[1];
+      } catch (_) {}
+    })();
+
+    function sumRoundRect(ctx, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function sumSetFont(ctx, weight, size, family) {
+      ctx.font = `${weight} ${size}px ${family}`;
+    }
+
+    // 글자가 maxWidth를 넘으면 폭에 맞게 폰트 크기를 줄인다
+    function sumFitFont(ctx, text, weight, size, family, maxWidth, minSize) {
+      let s = size;
+      sumSetFont(ctx, weight, s, family);
+      const floor = minSize || 12;
+      while (s > floor && ctx.measureText(text).width > maxWidth) {
+        s -= 1;
+        sumSetFont(ctx, weight, s, family);
+      }
+      return s;
+    }
+
+    function sumDrawLeaf(ctx, cx, cy, size, rot, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      if (sumLeafImg) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(sumLeafImg, -size / 2, -size / 2, size, size);
+      } else {
+        // 폴백: 단순 단풍잎 실루엣
+        const r = size / 2;
+        const pts = [[0,-1],[-0.16,-0.30],[-0.95,-0.44],[-0.60,0.02],[-0.92,0.36],[-0.34,0.30],[-0.44,0.80],[-0.10,0.56],[0,1.02],[0.10,0.56],[0.44,0.80],[0.34,0.30],[0.92,0.36],[0.60,0.02],[0.95,-0.44],[0.16,-0.30]];
+        ctx.beginPath();
+        pts.forEach((p, i) => { const px = p[0] * r, py = p[1] * r; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+        ctx.closePath();
+        ctx.fillStyle = "#e0573c";
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 알약(pill) 그리기. opts: { weight, fontSize, family, padX, bg, border, color, iconW, iconDraw(ctx, cx, cy) }
+    function sumDrawPill(ctx, x, y, h, text, opts) {
+      ctx.save();
+      sumSetFont(ctx, opts.weight || 800, opts.fontSize || 26, opts.family || SUM_F_BODY);
+      const tw = ctx.measureText(text).width;
+      const padX = opts.padX || 20;
+      const iconW = opts.iconW || 0;
+      const w = tw + padX * 2 + iconW;
+      sumRoundRect(ctx, x, y, w, h, h / 2);
+      ctx.fillStyle = opts.bg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = opts.border;
+      ctx.stroke();
+      if (opts.iconDraw) opts.iconDraw(ctx, x + padX, y + h / 2);
+      ctx.fillStyle = opts.color;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x + padX + iconW, y + h / 2 + 1);
+      ctx.restore();
+      return w;
+    }
+
+    // 이달의 결산표 카드 그리기 — 1080×1350 다크 네이비 + 골드 메이플 테마
+    function drawMonthlySummaryCanvas(snap) {
+      const W = SUMMARY_W;
+      const H = SUMMARY_H;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+
+      const monthNum = snap.month + 1;
+
+      // ── 1) 배경: 깊은 밤하늘 네이비 + 금빛·보랏빛·푸른빛 은은한 글로우
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, "#0b1228");
+      bg.addColorStop(0.52, "#111b3d");
+      bg.addColorStop(1, "#080d1e");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      let g1 = ctx.createRadialGradient(W / 2, 30, 0, W / 2, 30, 660);
+      g1.addColorStop(0, "rgba(255, 206, 102, 0.20)");
+      g1.addColorStop(0.55, "rgba(255, 206, 102, 0.05)");
+      g1.addColorStop(1, "rgba(255, 206, 102, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, 700);
+
+      let g2 = ctx.createRadialGradient(0, H, 0, 0, H, 640);
+      g2.addColorStop(0, "rgba(124, 92, 232, 0.22)");
+      g2.addColorStop(1, "rgba(124, 92, 232, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, H - 660, 680, 660);
+
+      let g3 = ctx.createRadialGradient(W, H * 0.42, 0, W, H * 0.42, 560);
+      g3.addColorStop(0, "rgba(72, 130, 255, 0.16)");
+      g3.addColorStop(1, "rgba(72, 130, 255, 0)");
+      ctx.fillStyle = g3;
+      ctx.fillRect(W - 620, 0, 620, H);
+
+      // 별가루 점 (고정 시드 → 매번 같은 배치)
+      let seed = 20261220;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let i = 0; i < 54; i++) {
+        const sx = rnd() * W, sy = rnd() * H, sr = 1 + rnd() * 2.1;
+        ctx.fillStyle = `rgba(255, 232, 170, ${0.05 + rnd() * 0.15})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 단풍잎 장식 (아주 은은하게)
+      sumDrawLeaf(ctx, W - 96, 74, 150, 0.55, 0.16);
+      sumDrawLeaf(ctx, 64, 652, 120, -0.5, 0.10);
+      sumDrawLeaf(ctx, W - 58, 1276, 100, 0.35, 0.10);
+      sumDrawLeaf(ctx, 86, 470, 86, -0.8, 0.07);
+
+      // ── 2) 골드 이중 프레임
+      ctx.strokeStyle = "rgba(246, 200, 102, 0.42)";
+      ctx.lineWidth = 3;
+      sumRoundRect(ctx, 22, 22, W - 44, H - 44, 40);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(246, 200, 102, 0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([10, 8]);
+      sumRoundRect(ctx, 34, 34, W - 68, H - 68, 32);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // ── 3) 헤더: 브랜드 + 월 결산 타이틀 + 캐릭터/스트릭 알약
+      const X0 = 60;
+      const X1 = W - 60;
+      sumDrawLeaf(ctx, 80, 94, 40, 0.18, 0.95);
+      sumSetFont(ctx, 700, 31, SUM_F_TITLE);
+      ctx.fillStyle = "#f6c866";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("메진남의 메소장부", 110, 95);
+
+      sumSetFont(ctx, 700, 26, SUM_F_MONO);
+      ctx.fillStyle = "rgba(246, 200, 102, 0.72)";
+      ctx.textAlign = "right";
+      ctx.fillText(`${snap.year}.${String(monthNum).padStart(2, "0")}`, X1, 95);
+
+      // 타이틀: "2026년 12월" (아이보리) + "결산" (골드 그라데이션)
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      sumSetFont(ctx, 700, 68, SUM_F_TITLE);
+      const tHead = `${snap.year}년 ${monthNum}월 `;
+      const wHead = ctx.measureText(tHead).width;
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = "#f7f3e6";
+      ctx.fillText(tHead, X0, 194);
+      ctx.restore();
+      const goldTitle = ctx.createLinearGradient(0, 130, 0, 200);
+      goldTitle.addColorStop(0, "#fff0b8");
+      goldTitle.addColorStop(0.5, "#ffcf66");
+      goldTitle.addColorStop(1, "#e79a1f");
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 4;
+      ctx.fillStyle = goldTitle;
+      ctx.fillText("결산", X0 + wHead, 194);
+      ctx.restore();
+
+      // 캐릭터 알약 + 스트릭 알약 (y 212~260)
+      let pillX = X0;
+      const pillY = 212;
+      const pillH = 48;
+      if (snap.charInfo && snap.charInfo.text) {
+        const cw = sumDrawPill(ctx, pillX, pillY, pillH, snap.charInfo.text, {
+          fontSize: 25,
+          family: SUM_F_BODY,
+          weight: 800,
+          padX: 20,
+          bg: "rgba(148, 174, 255, 0.13)",
+          border: "rgba(148, 174, 255, 0.42)",
+          color: "#dfe7ff",
+          iconW: 28,
+          iconDraw: (c, ix, iy) => {
+            c.fillStyle = "#a9bcff";
+            c.beginPath();
+            c.arc(ix + 7, iy - 7, 7, 0, Math.PI * 2);
+            c.fill();
+            c.beginPath();
+            c.arc(ix + 7, iy + 13, 12, Math.PI, Math.PI * 2);
+            c.fill();
+          }
+        });
+        pillX += cw + 12;
+      }
+      if (snap.streak >= 2) {
+        sumDrawPill(ctx, pillX, pillY, pillH, `🔥 ${snap.streak}일 연속`, {
+          fontSize: 26,
+          family: SUM_F_TITLE,
+          weight: 700,
+          padX: 18,
+          bg: "rgba(255, 140, 40, 0.24)",
+          border: "rgba(255, 176, 80, 0.72)",
+          color: "#ffc470"
+        });
+      }
+
+      // ── 4) 히어로 카드: 이번 달 총 수익 + 재획 + 목표 게이지
+      const heroX = X0, heroY = 272, heroW = X1 - X0, heroH = 288, heroR = 30;
+      let hg = ctx.createLinearGradient(0, heroY, 0, heroY + heroH);
+      hg.addColorStop(0, "rgba(246, 200, 102, 0.16)");
+      hg.addColorStop(0.5, "rgba(30, 40, 82, 0.72)");
+      hg.addColorStop(1, "rgba(14, 20, 44, 0.86)");
+      sumRoundRect(ctx, heroX, heroY, heroW, heroH, heroR);
+      ctx.fillStyle = hg;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "rgba(246, 200, 102, 0.48)";
+      ctx.stroke();
+
+      ctx.save();
+      sumRoundRect(ctx, heroX + 1, heroY + 1, heroW - 2, heroH - 2, heroR - 1);
+      ctx.clip();
+      const hglow = ctx.createRadialGradient(heroX + 130, heroY, 0, heroX + 130, heroY, 560);
+      hglow.addColorStop(0, "rgba(255, 214, 130, 0.20)");
+      hglow.addColorStop(1, "rgba(255, 214, 130, 0)");
+      ctx.fillStyle = hglow;
+      ctx.fillRect(heroX, heroY, heroW, heroH);
+      ctx.restore();
+
+      // 라벨
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      sumSetFont(ctx, 800, 27, SUM_F_BODY);
+      ctx.fillStyle = "rgba(246, 242, 228, 0.74)";
+      ctx.fillText("이번 달 총 수익", 92, heroY + 46);
+
+      // 재획 알약 (오른쪽 위)
+      const jaeTxt = `${Number(snap.monthJae || 0)}재획`;
+      sumSetFont(ctx, 700, 27, SUM_F_MONO);
+      const jaeW = ctx.measureText(jaeTxt).width + 36;
+      const jaeX = heroX + heroW - 32 - jaeW;
+      const jaeY = heroY + 20;
+      sumRoundRect(ctx, jaeX, jaeY, jaeW, 46, 23);
+      ctx.fillStyle = "rgba(246, 200, 102, 0.11)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(246, 200, 102, 0.42)";
+      ctx.stroke();
+      ctx.fillStyle = "#ffd166";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(jaeTxt, jaeX + jaeW / 2, jaeY + 24);
+
+      // 히어로 금액 (골드 그라데이션 + 자동 폭 맞춤)
+      const amountTxt = fmtMeso(snap.monthSum);
+      const amountSize = sumFitFont(ctx, amountTxt, 700, 108, SUM_F_TITLE, 880, 46);
+      const amountBase = heroY + 172;
+      const goldAmt = ctx.createLinearGradient(0, amountBase - amountSize * 0.82, 0, amountBase + amountSize * 0.14);
+      goldAmt.addColorStop(0, "#fff7d6");
+      goldAmt.addColorStop(0.45, "#ffd56e");
+      goldAmt.addColorStop(1, "#f0a12a");
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 170, 40, 0.28)";
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = goldAmt;
+      ctx.fillText(amountTxt, 92, amountBase);
+      ctx.restore();
+
+      // 목표 진행률 텍스트 + 게이지
+      const doneGoal = snap.pct >= 100;
+      sumSetFont(ctx, 800, 27, SUM_F_BODY);
+      ctx.fillStyle = doneGoal ? "#7be39f" : "#ffd166";
+      ctx.textAlign = "left";
+      ctx.fillText(`${monthNum}월 목표 · ${snap.pct}%`, 92, heroY + 220);
+      sumSetFont(ctx, 700, 25, SUM_F_MONO);
+      ctx.fillStyle = "rgba(190, 202, 232, 0.85)";
+      ctx.textAlign = "right";
+      ctx.fillText(`목표 ${Number(snap.goalEok).toLocaleString()}억`, heroX + heroW - 32, heroY + 220);
+
+      const barX = 92, barY = heroY + 234, barW = heroW - 64, barH = 22;
+      sumRoundRect(ctx, barX, barY, barW, barH, barH / 2);
+      ctx.fillStyle = "rgba(148, 174, 255, 0.16)";
+      ctx.fill();
+      const fillRatio = Math.max(0, Math.min(1, (Number(snap.pct) || 0) / 100));
+      const fillW = Math.round(barW * fillRatio);
+      if (fillW > 0) {
+        ctx.save();
+        sumRoundRect(ctx, barX, barY, barW, barH, barH / 2);
+        ctx.clip();
+        const fg = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+        fg.addColorStop(0, "#ffcf6b");
+        fg.addColorStop(0.45, "#ffbe4d");
+        fg.addColorStop(1, "#f0951c");
+        ctx.fillStyle = fg;
+        sumRoundRect(ctx, barX, barY, Math.max(fillW, barH), barH, barH / 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+        ctx.fillRect(barX, barY + 3, Math.max(fillW, barH), 4);
+        ctx.restore();
+      }
+
+      // ── 5) 4칸 수익 분해 타일: 사냥(조각) · 주보 · 월보 · 분배금
+      const tileY = 580, tileH = 140, tileGap = 14;
+      const tileW = (heroW - tileGap * 3) / 4;
+      const tiles = [
+        { label: "사냥", amt: snap.huntMan, sub: snap.fragCount > 0 ? `조각 ${Number(snap.fragCount).toLocaleString()}개` : "", c: "#b9caff", dot: "#8fa8ff", tint: "rgba(148, 174, 255, 0.14)", border: "rgba(148, 174, 255, 0.40)" },
+        { label: "주보", amt: snap.weekMan, sub: "", c: "#ffd978", dot: "#ffbe4d", tint: "rgba(255, 190, 77, 0.14)", border: "rgba(255, 190, 77, 0.38)" },
+        { label: "월보", amt: snap.monthMonthMan, sub: "", c: "#e3c8ff", dot: "#b18cff", tint: "rgba(168, 132, 255, 0.15)", border: "rgba(168, 132, 255, 0.40)" },
+        { label: "분배금", amt: snap.dropMan, sub: "", c: "#8ff5c2", dot: "#48d696", tint: "rgba(72, 214, 150, 0.14)", border: "rgba(72, 214, 150, 0.38)" }
+      ];
+      tiles.forEach((t, i) => {
+        const tx = X0 + i * (tileW + tileGap);
+        sumRoundRect(ctx, tx, tileY, tileW, tileH, 24);
+        ctx.fillStyle = "rgba(18, 26, 56, 0.80)";
+        ctx.fill();
+        ctx.save();
+        sumRoundRect(ctx, tx, tileY, tileW, tileH, 24);
+        ctx.clip();
+        const tg = ctx.createRadialGradient(tx + 30, tileY, 0, tx + 30, tileY, tileW * 1.05);
+        tg.addColorStop(0, t.tint);
+        tg.addColorStop(1, "rgba(18, 26, 56, 0)");
+        ctx.fillStyle = tg;
+        ctx.fillRect(tx, tileY, tileW, tileH);
+        ctx.restore();
+        sumRoundRect(ctx, tx, tileY, tileW, tileH, 24);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = t.border;
+        ctx.stroke();
+
+        // 라벨 점 + 글자
+        ctx.fillStyle = t.dot;
+        ctx.beginPath();
+        ctx.arc(tx + 24, tileY + 36, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        sumSetFont(ctx, 800, 24, SUM_F_BODY);
+        ctx.fillStyle = t.c;
+        ctx.fillText(t.label, tx + 40, tileY + 37);
+        if (t.sub) {
+          sumSetFont(ctx, 700, 18, SUM_F_BODY);
+          ctx.fillStyle = "rgba(200, 212, 240, 0.80)";
+          ctx.textAlign = "right";
+          ctx.fillText(t.sub, tx + tileW - 18, tileY + 37);
+        }
+        // 금액
+        const amtStr = fmtMeso(t.amt || 0);
+        sumFitFont(ctx, amtStr, 800, 42, SUM_F_BODY, tileW - 44, 20);
+        ctx.fillStyle = "#fff5dd";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(amtStr, tx + 22, tileY + 104);
+      });
+
+      // ── 6) 미니 금빛 히트맵 캘린더 (화면 달력의 data-heat 1~4단계를 그대로)
+      const calX = X0, calY = 738, calW = heroW, calH = 512, calR = 30;
+      sumRoundRect(ctx, calX, calY, calW, calH, calR);
+      const cg = ctx.createLinearGradient(0, calY, 0, calY + calH);
+      cg.addColorStop(0, "rgba(20, 29, 62, 0.82)");
+      cg.addColorStop(1, "rgba(10, 15, 36, 0.88)");
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(148, 174, 255, 0.22)";
+      ctx.stroke();
+
+      const innerX = calX + 22;
+      const innerW = calW - 44;
+
+      // 카드 타이틀 + 히트 범례
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      sumSetFont(ctx, 700, 25, SUM_F_TITLE);
+      ctx.fillStyle = "#ffd77a";
+      ctx.fillText(`${monthNum}월 기록 히트맵`, innerX + 4, calY + 40);
+
+      const heatStyles = [
+        null,
+        { a: "#4c3a22", b: "#34271a", line: "rgba(196, 152, 86, 0.35)" },
+        { a: "#6a4a1c", b: "#412e16", line: "rgba(232, 178, 86, 0.50)" },
+        { a: "#8a5a12", b: "#553812", line: "rgba(255, 200, 98, 0.66)" },
+        { a: "#b06e0e", b: "#5c3a0c", line: "rgba(255, 216, 120, 0.90)" }
+      ];
+      // 범례: 적음 [1][2][3][4] 많음
+      sumSetFont(ctx, 600, 18, SUM_F_BODY);
+      const lgW = ctx.measureText("적음").width;
+      const lgW2 = ctx.measureText("많음").width;
+      const sq = 16, sqGap = 5;
+      const legendW = lgW + 8 + sq * 4 + sqGap * 3 + 8 + lgW2;
+      let lx = innerX + innerW - legendW - 2;
+      const ly = calY + 40;
+      ctx.fillStyle = "rgba(170, 185, 220, 0.75)";
+      ctx.textAlign = "left";
+      ctx.fillText("적음", lx, ly);
+      lx += lgW + 8;
+      for (let k = 1; k <= 4; k++) {
+        sumRoundRect(ctx, lx, ly - sq / 2, sq, sq, 4);
+        ctx.fillStyle = heatStyles[k].a;
+        ctx.fill();
+        lx += sq + sqGap;
+      }
+      lx += 8 - sqGap;
+      ctx.fillStyle = "rgba(170, 185, 220, 0.75)";
+      ctx.fillText("많음", lx, ly);
+
+      // 요일 헤더
+      const dows = ["일", "월", "화", "수", "목", "금", "토"];
+      const gridGap = 10;
+      const cellW = (innerW - gridGap * 6) / 7;
+      const gridTop = calY + 108;
+      const gridH = calH - 108 - 22;
+      const rows = Math.max(1, Math.ceil((snap.firstDow + snap.daysInMonth) / 7));
+      const cellH = (gridH - gridGap * (rows - 1)) / rows;
+      const dowY = calY + 82;
+      dows.forEach((d, i) => {
+        sumSetFont(ctx, 800, 23, SUM_F_BODY);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = i === 0 ? "#ff8585" : i === 6 ? "#7db8ff" : "rgba(190, 202, 232, 0.80)";
+        ctx.fillText(d, innerX + i * (cellW + gridGap) + cellW / 2, dowY);
+      });
+
+      for (let day = 1; day <= snap.daysInMonth; day++) {
+        const idx = snap.firstDow + day - 1;
+        const r = Math.floor(idx / 7);
+        const c = idx % 7;
+        const cx = innerX + c * (cellW + gridGap);
+        const cy = gridTop + r * (cellH + gridGap);
+        const ds = `${snap.ym}-${String(day).padStart(2, "0")}`;
+        const heat = snap.heatByDay && snap.heatByDay[ds] ? snap.heatByDay[ds] : 0;
+        const total = (snap.dayTotal && snap.dayTotal[ds]) || 0;
+        const isToday = ds === snap.today;
+
+        // 칸 배경 (히트 단계 1~4 = 금빛 그라데이션, 기록 없음 = 어두운 남색)
+        if (heat > 0 && heatStyles[heat]) {
+          const hs = heatStyles[heat];
+          const hcg = ctx.createLinearGradient(cx, cy, cx + cellW, cy + cellH);
+          hcg.addColorStop(0, hs.a);
+          hcg.addColorStop(1, hs.b);
+          sumRoundRect(ctx, cx, cy, cellW, cellH, 14);
+          ctx.fillStyle = hcg;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = hs.line;
+          ctx.stroke();
+        } else {
+          sumRoundRect(ctx, cx, cy, cellW, cellH, 14);
+          ctx.fillStyle = "rgba(148, 174, 255, 0.07)";
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "rgba(148, 174, 255, 0.12)";
+          ctx.stroke();
+        }
+
+        // 오늘 금빛 링
+        if (isToday) {
+          ctx.save();
+          ctx.shadowColor = "rgba(255, 190, 77, 0.55)";
+          ctx.shadowBlur = 14;
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#ffd166";
+          sumRoundRect(ctx, cx + 1.5, cy + 1.5, cellW - 3, cellH - 3, 13);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 날짜 숫자
+        sumSetFont(ctx, 800, 23, SUM_F_BODY);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        let dayColor = "rgba(232, 238, 255, 0.88)";
+        if (c === 0) dayColor = heat >= 3 ? "#ffc9c9" : "#ff8f8f";
+        else if (c === 6) dayColor = heat >= 3 ? "#b8dbff" : "#8fc4ff";
+        if (isToday) dayColor = heat >= 3 ? "#fff0c2" : "#ffe099";
+        ctx.fillStyle = dayColor;
+        ctx.fillText(String(day), cx + 14, cy + 21);
+
+        // 수익 금액 (기록 있는 날만, 오른쪽 아래 작게)
+        if (total > 0) {
+          sumSetFont(ctx, 700, 18, SUM_F_MONO);
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "rgba(255, 240, 205, 0.92)";
+          ctx.fillText(fmtCalMeso(total), cx + cellW - 13, cy + cellH - 18);
+        }
+      }
+
+      // ── 7) 푸터 워터마크
+      const footY = 1294;
+      ctx.strokeStyle = "rgba(246, 200, 102, 0.18)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(innerX, 1268);
+      ctx.lineTo(innerX + innerW, 1268);
+      ctx.stroke();
+
+      const fLeft = "mejin-note.vercel.app";
+      const fRight = "Data based on NEXON Open API";
+      sumSetFont(ctx, 700, 22, SUM_F_MONO);
+      const wL = ctx.measureText(fLeft).width;
+      sumSetFont(ctx, 600, 20, SUM_F_BODY);
+      const wR = ctx.measureText(fRight).width;
+      const dotGap = 44;
+      let fx = (W - (wL + dotGap + wR)) / 2;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      sumSetFont(ctx, 700, 22, SUM_F_MONO);
+      ctx.fillStyle = "rgba(246, 200, 102, 0.68)";
+      ctx.fillText(fLeft, fx, footY);
+      ctx.fillStyle = "rgba(160, 175, 215, 0.60)";
+      ctx.textAlign = "center";
+      ctx.fillText("·", fx + wL + dotGap / 2, footY - 1);
+      ctx.textAlign = "left";
+      sumSetFont(ctx, 600, 20, SUM_F_BODY);
+      ctx.fillStyle = "rgba(160, 175, 215, 0.66)";
+      ctx.fillText(fRight, fx + wL + dotGap, footY);
+
+      return canvas;
+    }
+
+    // ===== 🖼️ 결산표 미리보기 모달 (#summaryModal) =====
+    let summaryBlobUrl = null;
+    let summaryLastFocus = null;
+
+    function getSummaryCharInfo() {
+      try {
+        const ch = (typeof getActiveChar === "function" ? getActiveChar() : null)
+          || (typeof getMainChar === "function" ? getMainChar() : null);
+        if (!ch) return null;
+        const parts = [];
+        if (ch.name) parts.push(String(ch.name));
+        const lvl = Number(ch.level);
+        if (Number.isFinite(lvl) && lvl >= 1) parts.push(`Lv.${Math.floor(lvl)}`);
+        if (ch.world) parts.push(String(ch.world));
+        return { text: parts.join(" · ") };
+      } catch (_) { return null; }
+    }
+
+    function closeSummaryModal() {
+      const modal = document.getElementById("summaryModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (summaryLastFocus && document.contains(summaryLastFocus)) {
+        try { summaryLastFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      summaryLastFocus = null;
+    }
+
+    function openSummaryModal() {
+      const snap = lastCalSnapshot;
+      if (!snap) return;
+      const canvas = drawMonthlySummaryCanvas(Object.assign({}, snap, { charInfo: getSummaryCharInfo() }));
+      if (!canvas) return;
+      const modal = document.getElementById("summaryModal");
+      const img = document.getElementById("summaryPreviewImg");
+      const link = document.getElementById("summarySaveLink");
+      if (!modal || !img || !link) return;
+
+      summaryLastFocus = document.activeElement;
+      const fileName = `mejin-${snap.year}-${String(snap.month + 1).padStart(2, "0")}-summary.png`;
+      link.setAttribute("download", fileName);
+      link.setAttribute("aria-label", `${snap.year}년 ${snap.month + 1}월 결산표 PNG 저장`);
+
+      const applyPreview = (url) => {
+        if (summaryBlobUrl && summaryBlobUrl.indexOf("blob:") === 0 && summaryBlobUrl !== url) {
+          try { URL.revokeObjectURL(summaryBlobUrl); } catch (_) {}
+        }
+        summaryBlobUrl = url;
+        img.src = url;
+        link.href = url;
+      };
+
+      let settled = false;
+      const applyOnce = (url) => {
+        if (settled) return;
+        settled = true;
+        applyPreview(url);
+      };
+
+      img.removeAttribute("src");
+      modal.hidden = false;
+
+      if (typeof canvas.toBlob === "function") {
+        canvas.toBlob((blob) => {
+          applyOnce(blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png"));
+        }, "image/png");
+        // 안전장치: toBlob 콜백이 오지 않으면 data URL로 직접 표시
+        setTimeout(() => {
+          if (!settled) { try { applyOnce(canvas.toDataURL("image/png")); } catch (_) {} }
+        }, 900);
+      } else {
+        applyOnce(canvas.toDataURL("image/png"));
+      }
+      requestAnimationFrame(() => {
+        const saveBtn = document.getElementById("summarySaveLink");
+        if (saveBtn) { try { saveBtn.focus({ preventScroll: true }); } catch (_) {} }
+      });
+    }
+
+    (function initSummaryModal() {
+      const shareBtn = document.getElementById("calShareBtn");
+      if (shareBtn) shareBtn.addEventListener("click", openSummaryModal);
+      const modal = document.getElementById("summaryModal");
+      if (!modal) return;
+      const closeBtn = document.getElementById("summaryCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeSummaryModal);
+      const closeX = document.getElementById("summaryCloseX");
+      if (closeX) closeX.addEventListener("click", closeSummaryModal);
+      modal.addEventListener("click", e => { if (e.target === modal) closeSummaryModal(); });
+      document.addEventListener("keydown", e => {
+        if ((e.key === "Escape" || e.key === "Esc") && !modal.hidden) closeSummaryModal();
+      });
+    })();
 
     function render() {
       const entries = loadEntries();
