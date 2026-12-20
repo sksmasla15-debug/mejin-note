@@ -8387,7 +8387,7 @@
           <button type="button" id="cornerPetToggle" class="corner-pet-bar is-on" role="switch" aria-checked="true" title="쪼꼬미 펫 켜기 / 끄기">
             <span class="cpt-switch" aria-hidden="true"></span>
             <span class="cpt-label">쪼꼬미 펫</span>
-            <span class="corner-pet-note" id="cornerPetNote">펫 ON · 캐릭터 떼거지가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!</span>
+            <span class="corner-pet-note" id="cornerPetNote">펫 ON · 캐릭터 떼거리가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!</span>
           </button>
           <div id="charList" class="char-list" style="margin-top:12px;"></div>
         </div>
@@ -8859,7 +8859,7 @@
         <ol class="dhb-steps">
           <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
-          <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에 자동 기록</span> 체크 시 <span class="dhb-key">내 캐릭 몫</span>이 <span class="dhb-key">'닉네임 물욕'</span>으로 달력에 반영)</span></li>
+          <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원의 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에 자동 기록</span> 체크 시 <span class="dhb-key">내 캐릭 몫</span>이 <span class="dhb-key">'닉네임 물욕'</span>으로 달력에 반영)</span></li>
           <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · 위 파티원 목록에서 멤버별 <span class="dhb-key">정산 완료</span>를 누르고, 목록 아래 <span class="dhb-key">총 미정산</span> 옆 <span class="dhb-key">정산 복사</span>로 파티 정산 내역을 한 번에 복사! (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span> 한 방!)</span></li>
         </ol>
       </div>
@@ -9748,11 +9748,11 @@
     function renderEntryCards(list) {
       if (list.length === 0) {
         if (viewMode === "cal" && calFilter) {
-          return `<div class="empty" style="padding:16px 8px;">용사님, 이날은 ${CAL_FILTER_LABELS[calFilter]} 기록이 없네요! 다른 칸을 콕 눌러볼까요?</div>`;
+          return `<div class="empty" style="padding:16px 8px;">용사님, 이날은 ${CAL_FILTER_LABELS[calFilter]} 기록이 없네요! 다른 칸을 콕 눌러 볼까요?</div>`;
         }
         return viewMode === "cal"
-          ? `<div class="empty" style="padding:16px 8px;">용사님, 이날은 완전 쉬었네요! 한 판 달려볼까요?</div>`
-          : `<div class="empty">용사님, 아직 장부가 텅 비었어요!<br>오늘 첫 재획 한 판 돌고 메소를 콕 찍어둬요!</div>`;
+          ? `<div class="empty" style="padding:16px 8px;">용사님, 이날은 완전 쉬었네요! 한 판 달려 볼까요?</div>`
+          : `<div class="empty">용사님, 아직 장부가 텅 비었어요!<br>오늘 첫 재획 한 판 돌고 메소를 콕 찍어 둬요!</div>`;
       }
       return list.map(e => {
         if (e.type === "boss") {
@@ -11358,9 +11358,9 @@
       const maxPerMob = Math.round(selectedMobLv * 9);
       document.getElementById("expectedHoursLabel").textContent = curMins > 0 ? fmtDurationWithJae(0, curMins) : "2시간 (1재획)";
       document.getElementById("mobBaseText").textContent = `기본 마리당 ${basePerMob.toLocaleString()} 메소`;
-      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨 × 6~9배</b> 사이에서 랜덤 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()}메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()}메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 메소를 계산해 봐요!`;
+      document.getElementById("mobMesoHelpBox").innerHTML = `메이플 몬스터는 마리당 <b>레벨의 6~9배</b> 사이에서 랜덤으로 드랍돼요.<br>현재 <b>Lv.${selectedMobLv}</b> 기준 <b>${minPerMob.toLocaleString()} ~ ${maxPerMob.toLocaleString()} 메소</b>가 랜덤으로 나오며, 계산기는 평균(<b>×7.5배 = ${basePerMob.toLocaleString()} 메소</b>)으로 계산해요.<br>용사님의 사냥터에 맞춰 예상 메소를 계산해 봐요!`;
       document.getElementById("expectedMesoText").textContent = `${fmtMeso(expectedMan)}`;
-      document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()}메소)`;
+      document.getElementById("expectedPerMobText").textContent = `(시간당 ${kills.toLocaleString()}마리 · 마리당 ${actualPerMob.toLocaleString()} 메소)`;
       const sumEl = document.getElementById("mobCalcSummary");
       if (sumEl) sumEl.textContent = `메획 ${rate}% · 예상 ${fmtMeso(expectedMan)}`;
     }
@@ -12802,7 +12802,7 @@
       const toastBody = saveMeso > 0
         ? `✦ ${fmtMeso(res.netMan)}${fragCount > 0 ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`) : ""}`
         : `✦ 조각 ${fragCount}개${fragValue > 0 ? ` (+${fmtMeso(fragValue)})` : ""}`;
-      showToast(`직전 사냥 그대로 찍어뒀어요! ${preset.region} ${fmtPresetDuration(preset)} · ${toastBody}`, 2800);
+      showToast(`직전 사냥 그대로 찍어 뒀어요! ${preset.region} ${fmtPresetDuration(preset)} · ${toastBody}`, 2800);
       const btn = document.getElementById("quickRepeatBtn");
       if (btn) spawnMesoShower("hunt", btn);
     }
@@ -14168,7 +14168,7 @@
       { min: 3000000, sp: "title-ingots", label: "메소로 해장하는 자" },  // 300억 금괴 더미
       { min: 1000000, sp: "title-treasure", label: "사냥터 주정뱅이" },   // 100억 금은보화
       { min: 500000, sp: "bag", label: "만취 재획 장인" },                // 50억 메소 주머니
-      { min: 100000, sp: "title-goldpouch", label: "재획비 반 병 째" },   // 10억 금화 주머니
+      { min: 100000, sp: "title-goldpouch", label: "재획비 반 병째" },   // 10억 금화 주머니
       { min: 10000, sp: "title-goldcoin", label: "알딸딸한 재획러" },   // 1억
       { min: 0, sp: "title-bronzecoin", label: "재획비 첫 모금" }
     ];
@@ -14431,7 +14431,7 @@
       // 🌐 활성 캐릭터가 다른 월드 그룹(g1↔g2)으로 바뀌면 통합 시세 알약도 새로 불러온다
       if (typeof refreshSharedFragIfGroupChanged === "function") refreshSharedFragIfGroupChanged();
       if (!chars.length) {
-        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">용사님, 아직 캐릭터가 한 명도 없어요!<br>위에 닉네임(예: 바싹)을 넣고 <b>불러오기</b>를 콕 눌러봐요!</div>`;
+        listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">용사님, 아직 캐릭터가 한 명도 없어요!<br>위에 닉네임(예: 바싹)을 넣고 <b>불러오기</b>를 콕 눌러 봐요!</div>`;
         return;
       }
       listEl.innerHTML = chars.map(ch => {
@@ -14727,7 +14727,7 @@
     // · 새 캐릭터를 불러오면 사이드 허공에 파란 포탈이 열리고 새 펫이 통통 떨어져 합류한다(끝나면 DOM 흔적 0).
     // · 우클릭 메뉴: 숨기기(펫 끄기). 내 캐릭터 카드의 '펫 ON/OFF' 알약으로 언제든 다시 켤 수 있다.
     const PET_ENABLED_KEY = "ml_pet_enabled_v1"; // 기기별 취향 — 클라우드 동기화에서 제외
-    const PET_ON_NOTE = "펫 ON · 캐릭터 떼거지가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!";
+    const PET_ON_NOTE = "펫 ON · 캐릭터 떼거리가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!";
     const PET_OFF_NOTE = "펫 OFF · 눌러서 다시 부르기!";
     const PET_MAX = 6;
     const PET_POKE_LINES = [
@@ -16879,7 +16879,7 @@
           petPets[0].state.pokingUntil = Date.now() + 2800;
           petShowBubble(petPets[0], PET_HELLO_LINE, 2400);
         }
-        if (typeof showToast === "function") showToast("쪼꼬미 펫 떼거지가 다시 나타났어요! 콕 찔러 보세요!", 2200);
+        if (typeof showToast === "function") showToast("쪼꼬미 펫 떼거리가 다시 나타났어요! 콕 찔러 보세요!", 2200);
       }
       if (on) petScheduleAutoBubble();
     }
@@ -19167,7 +19167,7 @@
       const ownerChar = getActiveDropChar();
       const allowMeToggle = !ownerChar; // 등록 캐릭이 소유한 파티는 1번 자리가 항상 그 캐릭
       if (!dropParty.length) {
-        listEl.innerHTML = `<div class="drop-empty">용사님, 파티원 자리가 비어 있어요!<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 콕 눌러봐요!</div>`;
+        listEl.innerHTML = `<div class="drop-empty">용사님, 파티원 자리가 비어 있어요!<br>위에 닉네임을 넣고 <b>파티원 추가</b>를 콕 눌러 봐요!</div>`;
         renderDropParticipants();
         updateDropCalc();
         return;
@@ -19881,7 +19881,7 @@
       if (!countEl || !listEl) return;
       countEl.textContent = `${dropLogs.length}건`;
       if (!dropLogs.length) {
-        listEl.innerHTML = `<div class="drop-log-empty">아직 분배·정산 내역이 없어요.<br>용사님의 첫 드랍을 야무지게 나눠보세요!</div>`;
+        listEl.innerHTML = `<div class="drop-log-empty">아직 분배·정산 내역이 없어요.<br>용사님의 첫 드랍을 야무지게 나눠 보세요!</div>`;
         return;
       }
       const fmtWhen = ts => {
