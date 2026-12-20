@@ -2162,70 +2162,97 @@
       .fm-modal, .fm-card, .fm-glow, .fm-leaf, .fm-erda { animation: none; }
     }
 
-    /* ===== 🪙 조각 저금통 바 (#fragBankBar) — #huntCard 맨 아래 초소형 스트립 ===== */
+    /* ===== 🪙 조각 저금통 바 (#fragBankBar) — #huntCard 맨 아래 보석 스트립 ===== */
     .frag-bank-bar {
-      margin-top: 10px;
-      padding: 7px 10px;
-      border: 1px dashed rgba(246, 200, 102, 0.42);
-      border-radius: 13px;
-      background: linear-gradient(180deg, rgba(38, 48, 92, 0.55), rgba(16, 22, 46, 0.55));
+      position: relative;
+      margin-top: 12px;
+      padding: 11px 12px 11px 10px;
+      min-height: 70px;
+      border: 1.5px solid rgba(245, 196, 81, 0.62);
+      border-radius: 16px;
+      background:
+        radial-gradient(120% 150% at 0% 0%, rgba(145, 108, 240, 0.30), rgba(145, 108, 240, 0) 58%),
+        linear-gradient(125deg, rgba(105, 74, 185, 0.34), rgba(34, 36, 62, 0.92) 55%, rgba(245, 196, 81, 0.20));
+      box-shadow: 0 6px 20px rgba(105, 74, 185, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
-      gap: 6px 8px;
+      gap: 8px 10px;
       flex-wrap: wrap;
       min-width: 0;
     }
     :root[data-theme="light"] .frag-bank-bar {
-      background: linear-gradient(180deg, #fffaf0, #fff3dc);
-      border-color: rgba(217, 130, 24, 0.42);
+      background:
+        radial-gradient(120% 150% at 0% 0%, rgba(145, 108, 240, 0.16), rgba(145, 108, 240, 0) 58%),
+        linear-gradient(125deg, #f4edff 0%, #fffaf0 55%, #ffefc2 100%);
+      border-color: rgba(206, 138, 22, 0.62);
+      box-shadow: 0 6px 18px rgba(120, 86, 200, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
-    .fb-main { display: flex; align-items: center; gap: 8px; flex: 1 1 230px; min-width: 0; }
-    .fb-ico { --w: 22px; --h: 24px; flex: none; filter: drop-shadow(0 0 5px rgba(150, 120, 255, 0.5)); }
-    .fb-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
-    .fb-line1 { display: flex; align-items: center; gap: 3px 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.3; }
+    .fb-main { display: flex; align-items: center; gap: 8px; flex: 1 1 240px; min-width: 0; }
+    .fb-ico-wrap {
+      flex: none; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+      background: radial-gradient(circle at 50% 48%, rgba(166, 132, 255, 0.52) 0%, rgba(124, 92, 235, 0.24) 46%, rgba(124, 92, 235, 0) 72%);
+    }
+    :root[data-theme="light"] .fb-ico-wrap { background: radial-gradient(circle at 50% 48%, rgba(140, 106, 235, 0.30) 0%, rgba(140, 106, 235, 0.12) 48%, rgba(140, 106, 235, 0) 72%); }
+    .fb-ico { --w: 32px; --h: 35px; flex: none; filter: drop-shadow(0 0 6px rgba(176, 146, 255, 0.9)) drop-shadow(0 2px 3px rgba(10, 8, 34, 0.5)); }
+    :root[data-theme="light"] .fb-ico { filter: drop-shadow(0 0 5px rgba(120, 88, 220, 0.5)) drop-shadow(0 1px 2px rgba(40, 28, 90, 0.25)); }
+    .fb-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .fb-line1 { display: flex; align-items: center; gap: 3px 5px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: #dfe5ff; line-height: 1.3; }
+    :root[data-theme="light"] .fb-line1 { color: #3c4160; }
+    .fb-badge {
+      display: inline-flex; align-items: center; flex: none;
+      padding: 1px 7px 2px; border-radius: 999px;
+      background: linear-gradient(135deg, #fff2c2 0%, #ffd166 48%, #e39d2a 100%);
+      border: 1px solid rgba(255, 244, 205, 0.85);
+      color: #3a2300; font-family: Jua, Pretendard, sans-serif; font-size: 11px; letter-spacing: 0.2px; line-height: 1.3;
+      box-shadow: 0 1px 6px rgba(245, 196, 81, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      white-space: nowrap;
+    }
     .fb-summary { white-space: nowrap; }
-    .fb-summary strong { color: var(--gold); font-family: "JetBrains Mono", Pretendard, monospace; font-size: 12.5px; font-weight: 900; }
-    :root[data-theme="light"] .fb-summary strong { color: var(--gold-ink); }
-    .fb-delta { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 900; line-height: 1.5; white-space: nowrap; letter-spacing: -0.1px; }
+    .fb-summary strong { color: #ffd05a; font-family: "JetBrains Mono", Pretendard, monospace; font-size: 14.5px; font-weight: 900; line-height: 1.15; letter-spacing: -0.2px; text-shadow: 0 0 10px rgba(255, 200, 90, 0.28); }
+    :root[data-theme="light"] .fb-summary strong { color: #9a4f00; text-shadow: none; }
+    .fb-delta { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 900; line-height: 1.5; white-space: nowrap; letter-spacing: -0.1px; }
     .fb-delta[hidden] { display: none; }
     .fb-delta.is-up { color: #8fe8a8; background: rgba(46, 160, 96, 0.18); border: 1px solid rgba(110, 230, 150, 0.4); }
     .fb-delta.is-down { color: #ff9a8c; background: rgba(190, 70, 60, 0.18); border: 1px solid rgba(255, 140, 120, 0.36); }
     :root[data-theme="light"] .fb-delta.is-up { color: #146c3a; background: #e7f6ed; border-color: rgba(30, 135, 75, 0.4); }
     :root[data-theme="light"] .fb-delta.is-down { color: #b3341f; background: #fdece9; border-color: rgba(201, 59, 43, 0.35); }
-    .fb-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); opacity: 0.82; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fb-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }
-    .fb-btn { height: 28px; min-width: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; transition: border-color 0.12s ease, transform 0.1s ease, filter 0.12s ease; }
+    .fb-sub { font-size: 11px; font-weight: 700; color: var(--muted); opacity: 0.9; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fb-actions { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; margin-left: auto; }
+    .fb-btn { height: 32px; min-width: 32px; padding: 0 10px; border: 1px solid rgba(246, 200, 102, 0.34); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; transition: border-color 0.12s ease, transform 0.1s ease, filter 0.12s ease; }
+    :root[data-theme="light"] .fb-btn { border-color: rgba(217, 130, 24, 0.35); }
     .fb-btn:hover { border-color: var(--gold); }
     .fb-btn:active { transform: scale(0.95); }
     .fb-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .fb-btn:disabled { opacity: 0.42; cursor: default; }
-    .fb-step { padding: 0; font-size: 15px; font-weight: 900; color: var(--gold); }
-    :root[data-theme="light"] .fb-step { color: var(--gold-ink); }
-    .fb-sell { padding: 0 11px; border-color: rgba(246, 200, 102, 0.72); background: linear-gradient(135deg, #ffe89c 0%, #f6c866 46%, #e09a2b 100%); color: #2a1a00; box-shadow: 0 2px 0 #9d5c08; }
-    .fb-sell:hover { filter: brightness(1.05); }
+    .fb-sell { padding: 0 14px; border-color: rgba(255, 228, 150, 0.9); background: linear-gradient(135deg, #fff1b8 0%, #ffd166 42%, #e79c24 100%); color: #2a1a00; font-size: 12.5px; font-weight: 900; box-shadow: 0 2px 0 #9d5c08, 0 4px 12px rgba(245, 196, 81, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .fb-sell:hover { filter: brightness(1.06); }
+    .fb-sell:active { transform: translateY(1px) scale(0.97); box-shadow: 0 1px 0 #9d5c08; }
     .frag-bank-bar.is-editing .fb-main, .frag-bank-bar.is-editing .fb-actions { display: none; }
     .fb-edit { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; flex-wrap: wrap; }
     .fb-edit[hidden] { display: none; }
     .fb-edit-label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
-    .fb-edit-input-wrap { position: relative; display: inline-flex; align-items: center; }
-    .fb-edit-input-wrap input { width: 86px; height: 30px; padding: 0 22px 0 8px; border: 1.5px solid rgba(246, 200, 102, 0.72); border-radius: 9px; background: rgba(8, 12, 28, 0.72); color: #ffe9a8; font-family: "JetBrains Mono", Pretendard, monospace; font-size: 14px; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; }
+    .fb-edit-input-wrap { position: relative; display: inline-flex; align-items: center; flex: 0 0 86px; width: 86px; }
+    .frag-bank-bar .fb-edit-input-wrap input { width: 86px; height: 32px; padding: 0 22px 0 8px; border: 1.5px solid rgba(246, 200, 102, 0.72); border-radius: 10px; background: rgba(8, 12, 28, 0.72); color: #ffe9a8; font-family: "JetBrains Mono", Pretendard, monospace; font-size: 14px; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; }
     .fb-edit-input-wrap input::-webkit-outer-spin-button, .fb-edit-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .fb-edit-input-wrap input:focus { border-color: #ffe08a; box-shadow: 0 0 0 3px rgba(255, 206, 92, 0.24); }
-    :root[data-theme="light"] .fb-edit-input-wrap input { background: #fff; color: #8a4c00; }
+    .frag-bank-bar .fb-edit-input-wrap input:focus { border-color: #ffe08a; box-shadow: 0 0 0 3px rgba(255, 206, 92, 0.24); }
+    :root[data-theme="light"] .frag-bank-bar .fb-edit-input-wrap input { background: #fff; color: #8a4c00; }
     .fb-edit-unit { position: absolute; right: 7px; font-size: 11px; font-weight: 800; color: var(--muted); pointer-events: none; }
     .fb-edit-check { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .fb-edit-check[hidden] { display: none; }
     .fb-edit-check input { width: 13px; height: 13px; margin: 0; accent-color: #f6c866; }
     .fb-edit-ok { border-color: rgba(246, 200, 102, 0.72); background: linear-gradient(135deg, #ffe89c 0%, #f6c866 46%, #e09a2b 100%); color: #2a1a00; padding: 0 11px; }
     @media (max-width: 430px) {
-      .frag-bank-bar { padding: 6px 8px; gap: 5px 6px; }
-      .fb-main { flex-basis: 100%; gap: 6px; }
-      .fb-line1 { font-size: 11.5px; gap: 2px 4px; }
-      .fb-summary strong { font-size: 12px; }
-      .fb-delta { font-size: 9.5px; padding: 0 6px; }
-      .fb-sub { font-size: 10px; }
+      .frag-bank-bar { padding: 10px 10px 10px 8px; gap: 8px; min-height: 0; border-radius: 15px; }
+      .fb-main { flex-basis: 100%; gap: 8px; }
+      .fb-ico-wrap { width: 42px; height: 42px; }
+      .fb-ico { --w: 30px; --h: 33px; }
+      .fb-line1 { font-size: 12px; gap: 3px 5px; }
+      .fb-badge { font-size: 11px; padding: 1px 7px 2px; }
+      .fb-summary strong { font-size: 14.5px; }
+      .fb-delta { font-size: 10px; padding: 0 6px; }
+      .fb-sub { font-size: 10.5px; }
       .fb-actions { flex: 1 1 100%; justify-content: flex-end; }
-      .fb-btn { height: 27px; }
+      .fb-btn { height: 34px; }
     }
 
     /* ===== 🪙 조각 판매·강화 사용 정산 팝업 (#fragSellModal) ===== */
@@ -8872,9 +8899,10 @@
       <!-- ④ 🪙 조각 저금통 — 안 판 조각 따로 세기 · 판매/강화 사용 정산 · 존버 손익 -->
       <div class="frag-bank-bar" id="fragBankBar" role="group" aria-label="솔 에르다 조각 저금통">
         <div class="fb-main">
-          <span class="sprite sp-erda fb-ico" aria-hidden="true"></span>
+          <span class="fb-ico-wrap" aria-hidden="true"><span class="sprite sp-erda fb-ico"></span></span>
           <div class="fb-text">
             <div class="fb-line1">
+              <span class="fb-badge">저금통</span>
               <span class="fb-summary" id="fragBankSummary">보유 조각 <strong>0개</strong> · 약 <strong>0만</strong></span>
               <span class="fb-delta" id="fragBankDelta" hidden></span>
             </div>
@@ -8882,8 +8910,6 @@
           </div>
         </div>
         <div class="fb-actions" id="fragBankActions">
-          <button type="button" class="fb-btn fb-step" id="fragBankMinusBtn" aria-label="조각 1개 빼기" title="1개 빼기">−</button>
-          <button type="button" class="fb-btn fb-step" id="fragBankPlusBtn" aria-label="조각 1개 더하기" title="1개 더하기">+</button>
           <button type="button" class="fb-btn" id="fragBankEditBtn" aria-label="보유 조각 수정">수정</button>
           <button type="button" class="fb-btn fb-sell" id="fragBankSellBtn" aria-label="조각 판매·강화 사용 정산 열기">판매</button>
         </div>
@@ -13285,8 +13311,6 @@
           sub.textContent = "사냥 기록의 조각은 여기 쌓여요 · 판매하면 그날 캘린더에 콕!";
         }
       }
-      const minusBtn = document.getElementById("fragBankMinusBtn");
-      if (minusBtn) minusBtn.disabled = bank.count <= 0;
       const sellBtn = document.getElementById("fragBankSellBtn");
       if (sellBtn) sellBtn.setAttribute("aria-label", `조각 판매·강화 사용 정산 열기 (보유 ${bank.count}개)`);
       const modal = document.getElementById("fragSellModal");
@@ -13327,6 +13351,8 @@
       const n = Number(raw);
       const count = (raw !== "" && Number.isFinite(n) && n > 0) ? Math.min(999999, Math.floor(n)) : 0;
       const bank = loadFragBank();
+      // 📜 잘못 초기화했을 때를 대비해 수정 직전 상태를 기억해 두고, 토스트의 '되돌리기'로 그대로 복구한다
+      const backup = { count: bank.count, avgPriceMan: bank.avgPriceMan, costCount: bank.costCount };
       bank.count = count;
       if (chk && chk.checked) {
         const ref = fragBankRefPrice();
@@ -13335,7 +13361,20 @@
       }
       saveFragBank(bank);
       exitFragBankEdit();
-      showToast(`보유 조각을 ${count.toLocaleString()}개로 맞췄어요!`, 2000);
+      showToast(`보유 조각을 ${count.toLocaleString()}개로 맞췄어요!`, 5000, {
+        label: "되돌리기",
+        onClick: () => restoreFragBankBackup(backup)
+      });
+    }
+
+    function restoreFragBankBackup(backup) {
+      if (!backup) return;
+      const bank = loadFragBank();
+      bank.count = backup.count;
+      bank.avgPriceMan = backup.avgPriceMan;
+      bank.costCount = backup.costCount;
+      saveFragBank(bank);
+      showToast(`되돌렸어요! 보유 조각 ${backup.count.toLocaleString()}개로 복구!`, 1800);
     }
 
     function setFragSellMode(mode) {
@@ -13628,17 +13667,6 @@
       const bar = document.getElementById("fragBankBar");
       const modal = document.getElementById("fragSellModal");
       if (!bar || !modal) return;
-      document.getElementById("fragBankPlusBtn").addEventListener("click", () => {
-        const bank = loadFragBank();
-        bank.count += 1;
-        saveFragBank(bank);
-      });
-      document.getElementById("fragBankMinusBtn").addEventListener("click", () => {
-        const bank = loadFragBank();
-        if (bank.count <= 0) { showToast("저금통이 이미 비었어요!", 1600); return; }
-        bank.count -= 1;
-        saveFragBank(bank);
-      });
       document.getElementById("fragBankEditBtn").addEventListener("click", enterFragBankEdit);
       document.getElementById("fragBankEditCancel").addEventListener("click", exitFragBankEdit);
       document.getElementById("fragBankEditOk").addEventListener("click", applyFragBankEdit);
