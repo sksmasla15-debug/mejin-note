@@ -916,14 +916,26 @@
     .mt-btn .sp-crystal-w { --w: 17px; --h: 21px; }
     .mt-btn .sp-bag { --w: 17px; --h: 19px; }
     .mt-btn .sp-wealth-potion { --w: 17px; --h: 17px; }
-    /* ↑ 맨 위 — 빠른 이동 버튼 줄 옆의 컴팩트 필 버튼 */
+    /* ↑ 맨 위 — 빠른 이동 버튼 줄 옆의 컴팩트 필 버튼 (맨 위에선 숨기고 스크롤해서 툴바가 stuck 되면 부드럽게 나타남) */
     .mt-top-btn {
+      display: none;
       border-radius: 999px;
       padding-left: 9px;
       padding-right: 12px;
       background: linear-gradient(180deg, rgba(214, 230, 255, 0.20), rgba(140, 165, 240, 0.10));
       border-color: rgba(190, 210, 255, 0.55);
       color: #f0f4ff;
+    }
+    .maple-toolbar.stuck .mt-top-btn {
+      display: inline-flex;
+      animation: mtTopBtnIn 0.22s ease backwards;
+    }
+    @keyframes mtTopBtnIn {
+      from { opacity: 0; transform: translateY(3px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .maple-toolbar.stuck .mt-top-btn { animation: none; }
     }
     .mt-top-btn:hover {
       border-color: #ffffff;
@@ -971,7 +983,8 @@
     @media (max-width: 640px) {
       .maple-toolbar { padding: 9px 11px; gap: 7px; }
       .maple-toolbar .hero-title { font-size: 19px; }
-      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
+      .mt-nav { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; }
+      .maple-toolbar.stuck .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
       .maple-toolbar.stuck { padding: 6px 8px; gap: 5px 8px; }
       .mt-btn.mt-theme-btn { width: 36px; min-width: 36px; min-height: 44px; padding: 0; }
       .maple-toolbar.stuck .mt-btn.mt-theme-btn { min-height: 34px; padding: 0; }
@@ -1268,7 +1281,8 @@
     .sync-btn-help { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: #9aa7d4; }
     .sync-btn-help b { color: #ffe9b0; }
     @media (max-width: 640px) {
-      .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
+      .mt-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) 40px; }
+      .maple-toolbar.stuck .mt-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; }
       .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
       .mt-sync-btn .sync-pill-label { max-width: 100%; }
       .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
@@ -3798,6 +3812,54 @@
     .cal-cell.dense .cal-lines { gap: 1px; }
 
     /* Character Card — 대형 세로형 포트레이트 카드 */
+    /* 캐릭터 카드 내부: 캐릭터 그리드(왼쪽) + 누적 메소·총 사냥 요약 스트립 */
+    .char-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .char-main-col { min-width: 0; }
+    .char-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      min-width: 0;
+      order: -1; /* 모바일: 헤더 바로 아래 2칸 요약 스트립 (예전 상단 누적 카드 자리) */
+    }
+    .char-stat-strip .stat {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(160deg, rgba(255, 190, 77, 0.08), rgba(255, 190, 77, 0) 58%), var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .char-stat-strip .stat::before { content: none; }
+    .char-stat-strip .stat-label { margin-bottom: 4px; }
+    .char-stat-strip .stat-val { font-size: 20px; }
+    @media (min-width: 860px) {
+      .char-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .char-stat-strip {
+        order: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 1fr;
+        gap: 10px;
+      }
+      .char-stat-strip .stat { padding: 14px 18px; }
+      .char-stat-strip .stat-label { font-size: 12px; margin-bottom: 5px; }
+      .char-stat-strip .stat-val { font-size: 22px; }
+      .char-stat-strip .stat-sub { font-size: 11.5px; margin-top: 4px; }
+    }
     #charCard .card-head.char-head {
       justify-content: flex-start;
       flex-wrap: wrap;
@@ -4822,6 +4884,26 @@
     /* ===== 💎 Boss Drop Distribution Ledger ===== */
     #dropCard { padding: 16px 18px; }
     #dropCard .card-head { margin-bottom: 11px; }
+    /* 전체 폭 드랍 장부: 넓은 화면에선 파티원(왼쪽) | 드랍·판매·분배(오른쪽) 2열, 모바일은 예전처럼 1열 */
+    .drop-layout { min-width: 0; }
+    .drop-col { min-width: 0; }
+    @media (min-width: 960px) {
+      .drop-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 24px;
+        align-items: start;
+      }
+      .drop-col-right {
+        border-left: 1px dashed var(--line);
+        padding-left: 24px;
+      }
+      .drop-col > .drop-section:first-child {
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0;
+      }
+    }
     .drop-head-count {
       font-size: 11.5px;
       color: var(--muted);
@@ -4832,11 +4914,6 @@
       border-top: 1px dashed var(--line);
       padding-top: 12px;
       margin-top: 12px;
-    }
-    .drop-section:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
     }
     .drop-sec-head {
       display: flex;
@@ -7096,21 +7173,7 @@
   </div>
 
   <div class="wrap">
-    <!-- Summary -->
-    <div class="summary-grid span-2">
-      <div class="stat">
-        <div class="stat-label"><span class="sprite sp-meso" aria-hidden="true"></span>누적 메소</div>
-        <div class="stat-val gold" id="sumTotal">0만</div>
-        <div class="stat-sub" id="sumCount">0일 기록</div>
-      </div>
-      <div class="stat">
-        <div class="stat-label"><span class="sprite sp-leaf" aria-hidden="true"></span>총 사냥</div>
-        <div class="stat-val" id="sumHours">0분</div>
-        <div class="stat-sub" id="sumJaehoek">0재획</div>
-      </div>
-    </div>
-
-    <!-- Character Card -->
+    <!-- Character Card (캐릭터 그리드 + 누적 메소·총 사냥 요약 스트립) -->
     <div class="card span-2 maple-accent" id="charCard">
       <div class="card-head char-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px; flex:none;">
@@ -7120,12 +7183,29 @@
         <span id="charSearchMsg" class="char-msg" role="status" aria-live="polite" aria-atomic="true"></span>
         <span id="charCountLabel" class="char-count">0명</span>
       </div>
-      <div style="display:flex; gap:8px; align-items:stretch;">
-        <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
-        <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
+      <div class="char-layout">
+        <div class="char-main-col">
+          <div style="display:flex; gap:8px; align-items:stretch;">
+            <input type="text" id="charSearchInput" maxlength="30" placeholder="캐릭터 닉네임 (예: 바싹)" style="flex:1; min-width:0;" />
+            <button type="button" id="charSearchBtn" class="cfg-btn" style="flex:0 0 auto; background:var(--gold-bg); border-color:var(--gold); color:var(--gold-ink); padding:10px 14px; font-weight:800; font-size:13px;">불러오기</button>
+          </div>
+          <div class="char-jump-hint" id="charJumpHint">💡 용사님, 캐릭터를 누르면 보스 결정석으로 바로 이동해요!</div>
+          <div id="charList" class="char-list" style="margin-top:12px;"></div>
+        </div>
+        <!-- 누적 메소 · 총 사냥 요약 스트립 (넓은 화면에선 오른쪽 컬럼) -->
+        <div class="char-stat-strip" id="statStrip" role="group" aria-label="누적 요약">
+          <div class="stat">
+            <div class="stat-label"><span class="sprite sp-meso" aria-hidden="true"></span>누적 메소</div>
+            <div class="stat-val gold" id="sumTotal">0만</div>
+            <div class="stat-sub" id="sumCount">0일 기록</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span class="sprite sp-leaf" aria-hidden="true"></span>총 사냥</div>
+            <div class="stat-val" id="sumHours">0분</div>
+            <div class="stat-sub" id="sumJaehoek">0재획</div>
+          </div>
+        </div>
       </div>
-      <div class="char-jump-hint" id="charJumpHint">💡 용사님, 캐릭터를 누르면 보스 결정석으로 바로 이동해요!</div>
-      <div id="charList" class="char-list" style="margin-top:12px;"></div>
     </div>
 
     <!-- Left Column: Hunting Form + Boss Crystals -->
@@ -7555,9 +7635,10 @@
 
       <div class="list" id="entryList"></div>
     </div>
+    </div>
 
-    <!-- 💎 Boss Drop Distribution Ledger -->
-    <div class="card has-pet maple-accent" id="dropCard">
+    <!-- 💎 Boss Drop Distribution Ledger — 2열 아래 .wrap 전체 폭 -->
+    <div class="card span-2 has-pet maple-accent" id="dropCard">
       <span class="sprite sp-pinkbean card-pet" aria-hidden="true"></span>
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
@@ -7584,6 +7665,8 @@
         </ol>
       </div>
 
+      <div class="drop-layout">
+      <div class="drop-col drop-col-left">
       <!-- Party members -->
       <div class="drop-section">
         <div class="drop-sec-head">
@@ -7624,7 +7707,9 @@
         </div>
         <pre id="dropCopyPreview" class="drop-copy-preview" aria-live="polite"></pre>
       </div>
+      </div>
 
+      <div class="drop-col drop-col-right">
       <!-- Drop item -->
       <div class="drop-section">
         <div class="drop-sec-head">
@@ -7702,6 +7787,8 @@
         </button>
         <div id="dropCalcMsg" class="drop-msg"></div>
       </div>
+      </div>
+      </div>
 
       <!-- Recent split / settlement logs -->
       <details class="drop-log-wrap" id="dropLogWrap">
@@ -7712,7 +7799,6 @@
         </summary>
         <div id="dropLogList" class="drop-log-list"></div>
       </details>
-    </div>
     </div>
 
     <footer class="site-footer">Data based on NEXON Open API · 비영리 팬 제작</footer>
