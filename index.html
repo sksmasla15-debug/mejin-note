@@ -4097,7 +4097,8 @@
       align-items: center;
       gap: 9px;
       min-width: 0;
-      flex: 1;
+      /* 왼쪽(이름·서버·레벨)과 오른쪽(날짜·요약)이 한 줄에 안 들어가면 오른쪽이 깔끔하게 다음 줄로 내려간다 */
+      flex: 1 1 210px;
     }
     .boss-acc .char-thumb-wrap {
       width: 36px;
@@ -4128,14 +4129,38 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .boss-acc-right { gap: 6px; margin-left: auto; }
+    .boss-acc-right {
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      row-gap: 4px;
+      max-width: 100%;
+    }
+    .boss-acc-date {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(148, 174, 255, 0.12);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
     .boss-acc-summary {
       font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
     }
-    .boss-acc-summary.full { color: var(--red); }
-    .boss-acc-summary.month { color: var(--violet); }
+    .boss-acc-summary .ba-sep { margin: 0 3px; color: var(--muted); font-weight: 700; }
+    .boss-acc-summary .ba-week { color: var(--gold-ink); }
+    .boss-acc-summary .ba-week.full { color: var(--red); }
+    .boss-acc-summary .ba-month { color: var(--violet); }
+    .boss-acc-summary .ba-total { color: var(--ink); }
     .boss-acc-body { display: none; border-top: 1px dashed var(--line); }
     .boss-acc.open .boss-acc-body {
       display: block;
@@ -4265,6 +4290,54 @@
       font-family: inherit;
       white-space: nowrap;
     }
+    .boss-summary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .boss-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid rgba(255, 190, 77, 0.45);
+      background: var(--surface);
+      color: var(--gold-ink);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .boss-filter-chip::before { content: "✓"; font-weight: 900; opacity: 0.4; }
+    .boss-filter-chip:hover { border-color: var(--gold); }
+    .boss-filter-chip[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #1b1204;
+      box-shadow: 0 0 0 2px rgba(255, 190, 77, 0.22);
+    }
+    .boss-filter-chip[aria-pressed="true"]::before { opacity: 1; }
+    .boss-filter-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .boss-filter-empty {
+      padding: 9px 11px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: rgba(148, 174, 255, 0.07);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .boss-filter-empty[hidden] { display: none; }
+    .boss-row.boss-filter-hidden { display: none; }
     .boss-list {
       display: grid;
       gap: 7px;
@@ -4279,6 +4352,11 @@
       overscroll-behavior: contain;
       /* 다시 그린 뒤 스크롤 위치를 직접 되돌리므로 브라우저 스크롤 앵커링은 끈다 */
       overflow-anchor: none;
+    }
+    /* '체크한 보스만' 필터가 켜지면 높이 제한을 풀어 체크된 보스만 스크롤 없이 한 번에 보여 준다 */
+    .boss-kind-block:not(.monthly) > .boss-list.boss-only-list {
+      max-height: none;
+      overflow: visible;
     }
     .boss-row {
       position: relative;
@@ -12386,6 +12464,7 @@
     // ===== Weekly Boss Crystal Checklist (one collapsible bar per character) =====
     const bossExpanded = new Set();   // charIds currently expanded; empty on load = all collapsed
     const bossSellDates = {};         // charId -> chosen sell date (YYYY-MM-DD)
+    const bossFilterOnly = {};        // charId -> true면 '체크한 보스만' 필터 켜짐 (주보 목록)
     const bossWarnState = {};         // charId -> warning HTML currently shown
     const bossWarnTimers = {};        // charId -> hide timer
     let bossResetConfirmKey = null;   // "<charId>:weekly" | "<charId>:monthly"
@@ -12433,7 +12512,8 @@
       return out;
     }
 
-    // 주보(주 단위)와 월보(월 단위)는 따로 저장하고 따로 초기화한다
+    // 주보·월보 체크(보스·난이도·파티 인원)는 목요일·매월 1일이 지나도 그대로 고정 유지한다.
+    // 사용자가 직접 고치거나 '주보 싹 비우기'·'월보 싹 비우기'를 누를 때만 바뀐다.
     function loadBossState(charId) {
       const out = emptyBossState();
       if (!charId) return out;
@@ -12442,15 +12522,14 @@
       if (!st || typeof st !== "object") return out;
 
       const legacy = !st.month && !st.monthlyChecks;   // 예전 저장: 주보·월보가 한 통에 들어 있음
-      const sameWeek = st.week === out.week;
-      const sameMonth = st.month ? st.month === out.month : sameWeek;
       const src = (st.checks && typeof st.checks === "object") ? st.checks : {};
 
-      if (sameWeek) out.checks = normalizeBossChecks(src, false);
+      // 주·월이 바뀌어도 체크 목록을 자동으로 지우지 않고 그대로 살려 둔다
+      out.checks = normalizeBossChecks(src, false);
       if (legacy) {
-        if (sameMonth) out.monthlyChecks = normalizeBossChecks(src, true);
+        out.monthlyChecks = normalizeBossChecks(src, true);
         saveBossState(charId, out);   // 한 번만 새 모양으로 옮겨 둔다
-      } else if (sameMonth) {
+      } else {
         out.monthlyChecks = normalizeBossChecks(st.monthlyChecks, true);
       }
       return out;
@@ -12531,7 +12610,7 @@
           { kind: "yesterday", label: "어제", active: val === q.yesterday },
           { kind: "daybefore", label: "그저께", active: val === q.dayBefore }
         ],
-        cal: calShown ? { date: selectedDate, label: `캘린더(${selectedDate.slice(5)})`, active: val === selectedDate } : null
+        cal: calShown ? { date: selectedDate, label: `캘린더(${fmtDateMdWd(selectedDate)})`, active: val === selectedDate } : null
       };
     }
 
@@ -12558,6 +12637,11 @@
         const inp = item.querySelector("[data-bosssell]");
         const shown = (inp && isDateStr(inp.value)) ? inp.value : (bossSellDates[id] || today);
         const st = bossDateChipState(shown, today);
+        // 헤더의 판매 날짜 알약과 날짜 줄 힌트도 같은 12/20(일) 표기로 맞춘다
+        const accDate = item.querySelector("[data-bossaccdate]");
+        if (accDate) accDate.textContent = fmtDateMdWd(st.val);
+        const dateHint = item.querySelector("[data-bossdatehint]");
+        if (dateHint) dateHint.textContent = `${fmtDateMdWd(st.val)} · 주보·월보 한 번에!`;
         wrap.querySelectorAll("[data-bossquick]").forEach(btn => {
           const kind = btn.dataset.bossquick;
           if (kind === "cal") {
@@ -12643,6 +12727,14 @@
           </div>`;
     }
 
+    // 접힌 아코디언 헤더 오른쪽 요약: 주보/월보 마릿수 + 합친 합계 금액
+    function bossAccSummaryHtml(weeklyCount, monthlyCount, total, full) {
+      let html = `<span class="ba-week${full ? " full" : ""}">주보 ${weeklyCount}/12</span>`;
+      if (monthlyCount > 0) html += `<span class="ba-sep" aria-hidden="true">·</span><span class="ba-month">월보 ${monthlyCount}</span>`;
+      if (weeklyCount + monthlyCount > 0) html += `<span class="ba-sep" aria-hidden="true">·</span><span class="ba-total">합 ${fmtShortMeso(total)}</span>`;
+      return html;
+    }
+
     function bossAccHtml(ch, today) {
       const st = loadBossState(ch.id);
       const weekly = getCheckedBosses(st, "weekly");
@@ -12651,6 +12743,9 @@
       const weeklyTotal = weekly.reduce((s, x) => s + x.share, 0);
       const monthlyTotal = monthly.reduce((s, x) => s + x.share, 0);
       const full = weeklyCount >= 12;
+      const onlyChecked = !!bossFilterOnly[ch.id];
+      const filterActive = onlyChecked && weeklyCount > 0;   // 체크된 보스가 0마리면 전체를 그대로 보여 준다
+      const filterEmpty = onlyChecked && weeklyCount === 0;
       const isOpen = bossExpanded.has(ch.id);
       let dateVal = bossSellDates[ch.id] || today;
       if (dateVal > today) dateVal = today;
@@ -12675,7 +12770,7 @@
           ? `<img class="boss-bg-illus" src="${BOSS_ILLUS[b.id]}" alt="" aria-hidden="true" draggable="false">`
           : "";
         return `
-          <div class="boss-row ${c ? "checked" : ""}" data-bossrow="${b.id}" style="--il-pos:${BOSS_ILLUS_POS[b.id] || "4%"}">
+          <div class="boss-row ${c ? "checked" : ""}${filterActive && !b.monthly && !c ? " boss-filter-hidden" : ""}" data-bossrow="${b.id}" style="--il-pos:${BOSS_ILLUS_POS[b.id] || "4%"}">
             ${bgIllus}
             <div class="boss-head">
               <span class="boss-name">${escapeHtml(b.name)}${b.monthly ? `<span class="boss-badge">월간</span>` : ""}</span>
@@ -12703,8 +12798,8 @@
               </span>
             </span>
             <span class="sub-toggle-right boss-acc-right">
-              <span class="boss-acc-summary ${full ? "full" : ""}">주보 ${weeklyCount}/12마리${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}</span>
-              ${monthly.length ? `<span class="boss-acc-summary month">월보 ${monthly.length}마리 · ${fmtShortMeso(monthlyTotal)}</span>` : ""}
+              <span class="boss-acc-date" data-bossaccdate="${cid}" title="결정석 판 날">${escapeHtml(fmtDateMdWd(dateVal))}</span>
+              <span class="boss-acc-summary" data-bossaccsum="${cid}">${bossAccSummaryHtml(weeklyCount, monthly.length, weeklyTotal + monthlyTotal, full)}</span>
               <span class="arrow">▾</span>
             </span>
           </button>
@@ -12716,9 +12811,13 @@
                     <div class="boss-count-badge"${full ? ` style="color:var(--red);"` : ""}>이번 주 주보 ${weeklyCount}/12마리${full ? " · 만석!" : ""}</div>
                     <div class="boss-total-text">주보 총액 ${fmtMeso(weeklyTotal)}</div>
                   </div>
-                  <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
+                  <div class="boss-summary-actions">
+                    <button type="button" class="boss-filter-chip" data-bossfilter="${cid}" aria-pressed="${onlyChecked ? "true" : "false"}" title="체크한 보스만 모아서 보기">체크한 보스만</button>
+                    <button type="button" class="boss-reset-btn" data-bossreset="${cid}" data-bosskind="weekly">${weeklyResetLabel}</button>
+                  </div>
                 </div>
-                <div class="boss-list">${weeklyHtml}</div>
+                <div class="boss-filter-empty" data-bossfilterempty="${cid}"${filterEmpty ? "" : " hidden"}>체크된 보스가 없어요! 하나 체크하면 여기에 딱 모여요.</div>
+                <div class="boss-list${filterActive ? " boss-only-list" : ""}">${weeklyHtml}</div>
                 <button type="button" class="btn-primary boss-save-btn" data-bosssave="${cid}" data-bosskind="weekly">
                   <span class="btn-item"><span class="sprite sp-crystal-w" aria-hidden="true"></span></span>
                   <span>주보 결정석 야무지게 환전!</span>
@@ -12741,13 +12840,13 @@
                 <div class="boss-daterow">
                   <label for="bossSellDate_${cid}">결정석 판 날</label>
                   <input type="date" id="bossSellDate_${cid}" data-bosssell="${cid}" value="${escapeHtml(dateVal)}" max="${escapeHtml(today)}" />
-                  <span class="boss-daterow-hint">주보·월보 한 번에!</span>
+                  <span class="boss-daterow-hint" data-bossdatehint="${cid}">${escapeHtml(fmtDateMdWd(dateVal))} · 주보·월보 한 번에!</span>
                   ${bossDateChipsHtml(cid, dateVal, today)}
                 </div>
               </div>
 
               <div class="boss-warn ${warnHtml ? "show" : ""}" data-bosswarn="${cid}">${warnHtml}</div>
-              <div class="boss-note">용사님, 주보는 매주 목요일 00:00에, 월보(검은 마법사)는 매월 1일 00:00에 싹 새로 시작해요! 주보 12마리 제한과 계산은 월보와 따로 놀고, 캘린더에도 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
+              <div class="boss-note">용사님, 한 번 설정한 보스·난이도·파티 인원은 목요일·매월 1일이 지나도 그대로 고정 유지돼요! 바꾸고 싶을 때만 직접 고치거나 '싹 비우기'를 누르면 되고, 캘린더에는 <b>주보</b>·<b>월보</b>로 나눠서 야무지게 찍혀요!</div>
             </div>
           </div>
         </div>`;
@@ -12770,26 +12869,21 @@
       const full = weeklyCount >= 12;
       const map = {};
       weekly.concat(monthly).forEach(x => { map[x.boss.id] = x; });
+      const onlyChecked = !!bossFilterOnly[ch.id];
+      const filterActive = onlyChecked && weeklyCount > 0;
+      const filterEmpty = onlyChecked && weeklyCount === 0;
 
-      // 접힌 헤더의 요약 줄
+      // 접힌 헤더의 요약 줄: 판매 날짜 + 주보·월보 합친 마릿수·합계 금액
       const right = item.querySelector(".boss-acc-right");
       if (right) {
-        const weekSum = right.querySelector(".boss-acc-summary:not(.month)");
-        if (weekSum) {
-          weekSum.textContent = `주보 ${weeklyCount}/12마리${weeklyCount ? ` · ${fmtShortMeso(weeklyTotal)}` : ""}`;
-          weekSum.classList.toggle("full", full);
-        }
-        let monthSum = right.querySelector(".boss-acc-summary.month");
-        if (monthly.length) {
-          if (!monthSum) {
-            monthSum = document.createElement("span");
-            monthSum.className = "boss-acc-summary month";
-            const arrow = right.querySelector(".arrow");
-            if (arrow) right.insertBefore(monthSum, arrow); else right.appendChild(monthSum);
-          }
-          monthSum.textContent = `월보 ${monthly.length}마리 · ${fmtShortMeso(monthlyTotal)}`;
-        } else if (monthSum) {
-          monthSum.remove();
+        const sumEl = right.querySelector("[data-bossaccsum]");
+        if (sumEl) sumEl.innerHTML = bossAccSummaryHtml(weeklyCount, monthly.length, weeklyTotal + monthlyTotal, full);
+        const dateEl = right.querySelector("[data-bossaccdate]");
+        if (dateEl) {
+          const dateInp = item.querySelector("[data-bosssell]");
+          let shownDate = (dateInp && isDateStr(dateInp.value)) ? dateInp.value : (bossSellDates[ch.id] || todayStr());
+          if (!isDateStr(shownDate) || shownDate > todayStr()) shownDate = todayStr();
+          dateEl.textContent = fmtDateMdWd(shownDate);
         }
       }
 
@@ -12800,6 +12894,7 @@
         if (!boss) return;
         const c = map[bossId] || null;
         row.classList.toggle("checked", !!c);
+        row.classList.toggle("boss-filter-hidden", filterActive && !boss.monthly && !c);
         const activeDiff = c ? c.diffIndex : -1;
         row.querySelectorAll("[data-bossdiff]").forEach(btn => {
           const on = Number(btn.dataset.diff) === activeDiff;
@@ -12844,6 +12939,12 @@
         if (totalEl) totalEl.textContent = `주보 총액 ${fmtMeso(weeklyTotal)}`;
         const resetBtn = weekBlock.querySelector("[data-bossreset]");
         if (resetBtn) resetBtn.textContent = bossResetConfirmKey === `${ch.id}:weekly` ? "한 번 더 누르면 싹 비워요!" : "주보 싹 비우기";
+        const filterBtn = weekBlock.querySelector("[data-bossfilter]");
+        if (filterBtn) filterBtn.setAttribute("aria-pressed", onlyChecked ? "true" : "false");
+        const filterEmptyEl = weekBlock.querySelector("[data-bossfilterempty]");
+        if (filterEmptyEl) filterEmptyEl.hidden = !filterEmpty;
+        const weekList = weekBlock.querySelector(".boss-list");
+        if (weekList) weekList.classList.toggle("boss-only-list", filterActive);
       }
       const monthBlock = item.querySelector(".boss-kind-block.monthly");
       if (monthBlock) {
@@ -12891,6 +12992,9 @@
 
       Array.from(bossExpanded).forEach(id => {
         if (!chars.some(c => c.id === id)) bossExpanded.delete(id);
+      });
+      Object.keys(bossFilterOnly).forEach(id => {
+        if (!chars.some(c => c.id === id)) delete bossFilterOnly[id];
       });
 
       if (!chars.length) {
@@ -13014,6 +13118,16 @@
         saveBossState(ch.id, st);
         clearBossWarn(ch.id);
         syncBossAccDom(ch.id);
+        return;
+      }
+
+      const filterBtn = e.target.closest("[data-bossfilter]");
+      if (filterBtn) {
+        const charId = filterBtn.dataset.bossfilter;
+        const ch = loadChars().find(c => c.id === charId);
+        if (!ch) return;
+        bossFilterOnly[charId] = !bossFilterOnly[charId];
+        syncBossAccDom(charId);
         return;
       }
 
