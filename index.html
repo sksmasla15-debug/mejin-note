@@ -12812,7 +12812,7 @@
         if (grid) grid.classList.remove("has-repeat");
         return;
       }
-      sumEl.textContent = `${p.region} · ${fmtPresetDuration(p)} · +${fmtMeso(p.netMan)}`;
+      sumEl.textContent = `${p.region} · ${fmtPresetDuration(p)} · ${p.netMan > 0 ? `+${fmtMeso(p.netMan)}` : (p.solErda > 0 ? `조각 ${p.solErda}개` : "+0만")}`;
       btn.style.display = "flex";
       if (grid) grid.classList.add("has-repeat");
     }
@@ -12929,7 +12929,7 @@
       const price = fmReadPrice();
       const fragValue = Math.round(count * price);
       if (count > 0 && price > 0) {
-        sub.textContent = isRepeat
+        sub.textContent = (isRepeat && baseMeso > 0)
           ? `메소 ${fmtMeso(baseMeso)} 기록 + 조각 ${count}개는 저금통으로! (약 ${fmtMeso(fragValue)})`
           : `조각 ${count}개는 저금통으로! (약 ${fmtMeso(fragValue)})`;
         sub.classList.remove("is-hint");
