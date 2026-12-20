@@ -41,8 +41,17 @@
 | `final_slime_idle.png` | 슬라임 (Slime, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 210100 `stand` 0~2 | 3프레임 34×24 = 102×24 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-slime` |
 | `final_pinkbean_idle.png` | 핑크빈 (Pink Bean, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 8820001 `stand` 0~5 | 6프레임 34×26 = 204×26 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-pinkbean` |
 | `final_yeti_move.png` | 예티 (Yeti, 몬스터) — 카드 모서리 미니 몬스터 | maplestory.io KMS 389 6300000 `move` 0~3 | 4프레임 34×31 = 136×31 | 카드 모서리용 34px 가로 시트. 프레임별 알파 무게중심 정렬 후 LANCZOS 축소. `--sp-yeti` |
+| `final_ui_bulb.png` | 노란 퀘스트 알림 전구 (UI) | maplestory.io WZ KMS 389 `UI/UIWindow2.img/Quest/icon/0` | 13×14 | 화면 UI 이모지 💡 대체. `--sp-ui-bulb` · `.sp-ui-bulb` |
+| `final_ui_crown.png` | 반짝반짝 크라운 (모자) | maplestory.io KMS 389 `1005068` | 38×37 | 화면 UI 이모지 👑 대체(대표 캐릭터 뱃지·대표 버튼). `--sp-ui-crown` |
+| `final_ui_gem.png` | 다이아몬드 (광석) | maplestory.io KMS 389 `4021007` | 26×26 | 화면 UI 이모지 💎 대체(분배 장부 헤더·적립 버튼·분배 내역). `--sp-ui-gem` |
+| `final_ui_flame.png` | 강력한 환생의 불꽃 | maplestory.io KMS 389 `2048716` | 28×33 | 화면 UI 이모지 🔥 대체(연속 재획 스트릭·100억 잭팟). `--sp-ui-flame` |
+| `final_ui_star.png` | 반짝 별 머리띠 | maplestory.io KMS 389 `1005542` | 35×34 | 화면 UI 이모지 ✨ 대체(메진남의 세계로·웰컴 팝업·싱크 모달). `--sp-ui-star` |
+| `final_ui_moon.png` | 블루 문 (귀고리) | maplestory.io KMS 389 `1032011` | 31×28 | 화면 UI 이모지 🌙 대체(라이트 모드일 때 다크 전환 버튼). `--sp-ui-moon` |
+| `final_ui_sun.png` | 이글거리는 태양 | maplestory.io KMS 389 `3994870` | 30×31 | 화면 UI 이모지 ☀️ 대체(다크 모드일 때 라이트 전환 버튼). `--sp-ui-sun` |
+| `final_title_medal.png` | 메이플 월드의 구원자 훈장 (기존 파일 재사용) | maplestory.io KMS 380 `1142804` | 27×32 | 화면 UI 이모지 🏷️ 대체(메진남 칭호 기준표 헤더). `--sp-medal` · `.sp-ui-medal` |
 
 ## 참고
+- 2026-12-20: 화면 곳곳의 일반 유니코드 이모지(💡👑💎🔥✨🌙☀️🏷️ 등)를 KMS 389 인게임 도트로 교체하고, 공통 `.sp-ui` 스프라이트 클래스(`--w`/`--h`, `image-rendering: pixelated`)를 추가했습니다. 토스트·안내 문구의 이모지는 `✦`·`✓` 같은 텍스트 기호로 정리했고, 클립보드 정산 요약은 이모지 없는 실용 형식으로 유지했습니다.
 - 2026-12-18에 카드 모서리 미니 몬스터 3종(슬라임·핑크빈·예티)과 달력 도트 스탬프를 추가했습니다. 달력 스탬프는 새 그림을 만들지 않고 기존 인게임 아이콘 별칭(`--sp-potion`=`--sp-wealth-potion`, `--sp-crystal`=`--sp-crystal-w`, `--sp-mcrystal`=`--sp-crystal-m`, 물욕=`--sp-title-treasure`, 단풍잎 장식 `--sp-maple`=`--sp-leaf`)을 12~13px로 표시합니다. 슬라임 ID(100100)는 달팽이였으므로 KMS 389 이름을 확인해 `210100`(슬라임)을 사용했습니다. 예티는 `6300000`(예티), 핑크빈은 `8820001`(핑크빈)입니다.
 
 - maplestory.io에는 KMS 389까지만 데이터가 있어 그랜드 어센틱심볼(탈라하트·기어드락, 2024-09 추가)이 없습니다. 두 심볼 아이콘은 넥슨 공식 오픈 API 아이콘 주소(`https://open.api.nexon.com/static/maplestory/item/icon/{code}`)에서 직접 받았습니다.
