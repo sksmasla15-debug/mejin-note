@@ -20957,11 +20957,105 @@
       updateDropCalc();
     }
 
+    // 정산에 들어간(아직 미정산으로 남아 있는) 분배 아이템을 로그에서 재구성한다.
+    // 분배 적립은 파티원 미정산에 누적되고, 정산 완료는 그 파티원의 미정산을 통째로 0으로 만든다.
+    // 그래서 로그를 오래된 순서로 훑어 분배 lot을 쌓고, 정산 로그 금액만큼 오래된 lot부터 차감하면
+    // 지금 남은 미정산에 실제로 포함된 분배 아이템만 골라낼 수 있다.
+    function collectPendingDropSplits(party, logs) {
+      const empty = { splits: [], unlogged: 0 };
+      if (!party) return empty;
+      const pending = party.members.filter(m => Math.round(Number(m.balance) || 0) > 0);
+      if (!pending.length) return empty;
+      const relevant = (Array.isArray(logs) ? logs : [])
+        .filter(l => l && (!l.partyId || l.partyId === party.id))
+        .slice()
+        .reverse(); // 오래된 → 최신
+      const lotsByKey = new Map(); // 파티원 key → [{ log, remaining }]
+      const nameToKey = new Map(); // 닉네임 → key (id가 바뀐 옛 로그를 이름으로 보정)
+      const resolveKey = (id, name) => {
+        const idKey = id ? "id:" + id : "";
+        if (idKey && lotsByKey.has(idKey)) return idKey;
+        const byName = name ? nameToKey.get(String(name)) : "";
+        if (byName && lotsByKey.has(byName)) return byName;
+        return idKey || (name ? "name:" + name : "");
+      };
+      relevant.forEach(log => {
+        if (log.kind === "settle") {
+          const lots = lotsByKey.get(resolveKey(log.memberId, log.memberName));
+          if (!lots) return;
+          let rem = Math.max(0, Math.round(Number(log.amount) || 0));
+          for (let i = 0; i < lots.length && rem > 0; i++) {
+            const take = Math.min(lots[i].remaining, rem);
+            lots[i].remaining -= take;
+            rem -= take;
+          }
+          return;
+        }
+        if (log.kind !== "split") return;
+        const members = Array.isArray(log.members) ? log.members : [];
+        members.forEach(lm => {
+          if (!lm) return;
+          const name = String(lm.name || "");
+          const key = lm.id ? "id:" + lm.id : (nameToKey.get(name) || (name ? "name:" + name : ""));
+          if (!key) return;
+          if (!lotsByKey.has(key)) lotsByKey.set(key, []);
+          if (name) nameToKey.set(name, key);
+          const amount = Math.max(0, Math.round(Number(lm.amount) || Number(log.perPerson) || 0));
+          if (amount > 0) lotsByKey.get(key).push({ log: log, remaining: amount });
+        });
+      });
+      const pendingIds = new Set();
+      let unlogged = 0;
+      pending.forEach(m => {
+        const lots = lotsByKey.get(resolveKey(m.id, m.name)) || [];
+        let budget = Math.round(Number(m.balance) || 0);
+        for (let i = 0; i < lots.length && budget > 0; i++) {
+          const take = Math.min(lots[i].remaining, budget);
+          if (take <= 0) continue;
+          pendingIds.add(lots[i].log.id || "split:" + lots[i].log.createdAt);
+          budget -= take;
+        }
+        if (budget > 0) unlogged += budget;
+      });
+      const splits = relevant
+        .filter(l => l.kind === "split" && pendingIds.has(l.id || "split:" + l.createdAt))
+        .reverse(); // 최신 → 오래된 (분배·정산 내역과 같은 순서)
+      return { splits: splits, unlogged: unlogged };
+    }
+
+    function fmtDropSplitDate(log) {
+      if (log && log.date) return fmtDateMdWd(log.date);
+      const d = new Date(Number(log && log.createdAt) || Date.now());
+      return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
+    }
+
     function buildPartySummaryText(party, logs) {
       if (!party) return "";
       const pending = party.members.filter(m => Math.round(Number(m.balance) || 0) > 0);
       if (!pending.length) return "";
       const lines = [`[메진남 보스 분배 정산 · ${party.name}]`];
+      // 정산(미정산)에 들어간 분배 아이템을 하나도 빠짐없이 줄줄이 보여 준다
+      const pendingSplits = collectPendingDropSplits(party, logs);
+      if (pendingSplits.splits.length || pendingSplits.unlogged > 0) {
+        if (pendingSplits.splits.length) {
+          lines.push(`◆ 정산 아이템 (${pendingSplits.splits.length}건)`);
+          pendingSplits.splits.forEach(log => {
+            const feeRate = Number(log.fee) === 0.03 ? 0.03 : 0.05;
+            const feeLabel = feeRate === 0.03 ? "MVP 3%" : "일반 5%";
+            const priceMan = Math.max(0, Math.round(Number(log.priceMan) || 0));
+            const receivedMan = Math.max(0, Math.round(Number(log.receivedMan) || (priceMan ? Math.floor(priceMan * (1 - feeRate)) : 0)));
+            const perPerson = Math.max(0, Math.round(Number(log.perPerson) || 0));
+            const headCnt = Array.isArray(log.members) ? log.members.length : 0;
+            const parts = [`${log.item || "보스 드랍"} — ${fmtMeso(priceMan)} (${feeLabel} · 실수령 ${fmtMeso(receivedMan)})`];
+            if (headCnt > 0) parts.push(`${headCnt}명 분배`);
+            if (perPerson > 0) parts.push(`1인당 ${fmtMeso(perPerson)}`);
+            parts.push(fmtDropSplitDate(log));
+            lines.push(`· ${parts.join(" · ")}`);
+          });
+        }
+        if (pendingSplits.unlogged > 0) lines.push(`· 이전 분배 합계: ${fmtMeso(pendingSplits.unlogged)} (남아 있는 분배 기록 없음)`);
+        lines.push("");
+      }
       let total = 0;
       pending.forEach(m => {
         const bal = Math.round(Number(m.balance) || 0);
@@ -20969,11 +21063,6 @@
         lines.push(`· ${m.name}: ${fmtMeso(bal)}`);
       });
       lines.push(`총 미정산: ${fmtMeso(total)}`);
-      const lastSplit = (logs || []).find(l => l && l.kind === "split" && (!l.partyId || l.partyId === party.id));
-      if (lastSplit) {
-        const feeLabel = Number(lastSplit.fee) === 0.03 ? "MVP 3%" : "일반 5%";
-        lines.push(`(최근: ${lastSplit.item || "보스 드랍"} ${fmtMeso(Number(lastSplit.priceMan) || 0)} · ${feeLabel})`);
-      }
       return lines.join("\n");
     }
 
