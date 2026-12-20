@@ -3035,6 +3035,34 @@
     .cal-goal-chip.month .v { color: var(--cal-month); }
     .cal-goal-chip.drop .k::before { background: var(--cal-drop); }
     .cal-goal-chip.drop .v { color: var(--cal-drop); }
+    /* 🎯 4칸 미니 칩 = 달력 필터 버튼: hover/active 테두리 글로우는 각 칩 색과 같은 계열 */
+    .cal-goal-chip {
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, transform 0.08s ease;
+    }
+    .cal-goal-chip.hunt { --chip-c: var(--cal-hunt-k); --chip-bg: rgba(148, 174, 255, 0.17); --chip-glow: rgba(148, 174, 255, 0.38); }
+    .cal-goal-chip.week { --chip-c: var(--cal-week); --chip-bg: rgba(255, 190, 77, 0.17); --chip-glow: rgba(255, 190, 77, 0.38); }
+    .cal-goal-chip.month { --chip-c: var(--cal-month); --chip-bg: rgba(168, 132, 255, 0.20); --chip-glow: rgba(168, 132, 255, 0.40); }
+    .cal-goal-chip.drop { --chip-c: var(--cal-drop); --chip-bg: rgba(72, 214, 150, 0.17); --chip-glow: rgba(72, 214, 150, 0.36); }
+    :root[data-theme="light"] .cal-goal-chip.hunt { --chip-bg: rgba(60, 74, 112, 0.09); --chip-glow: rgba(60, 74, 112, 0.20); }
+    :root[data-theme="light"] .cal-goal-chip.week { --chip-bg: rgba(217, 130, 24, 0.13); --chip-glow: rgba(217, 130, 24, 0.26); }
+    :root[data-theme="light"] .cal-goal-chip.month { --chip-bg: rgba(94, 53, 177, 0.11); --chip-glow: rgba(94, 53, 177, 0.24); }
+    :root[data-theme="light"] .cal-goal-chip.drop { --chip-bg: rgba(20, 108, 58, 0.11); --chip-glow: rgba(20, 108, 58, 0.22); }
+    .cal-goal-chip:hover { border-color: var(--chip-c); box-shadow: 0 0 0 1px var(--chip-c), 0 0 10px var(--chip-glow); }
+    .cal-goal-chip:active { transform: scale(0.985); }
+    .cal-goal-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .cal-goal-chip.is-active {
+      border-color: var(--chip-c);
+      background: var(--chip-bg);
+      box-shadow: 0 0 0 1.5px var(--chip-c), 0 0 14px var(--chip-glow);
+    }
+    .cal-goal-chip.is-active .k { color: var(--ink); }
     .cal-goal-editrow {
       display: flex;
       align-items: center;
@@ -3071,20 +3099,21 @@
       border: 1px solid transparent;
       background: var(--surface-2);
       border-radius: 10px;
-      min-height: 64px;
-      padding: 4px 1px 3px;
+      min-height: 52px;
+      padding: 3px 0 2px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
       justify-content: flex-start;
       align-self: stretch;
       text-align: center;
-      gap: 3px;
+      gap: 2px;
       cursor: pointer;
       min-width: 0;
       overflow: hidden;
       font-family: inherit;
       container-type: inline-size;
+      transition: opacity 0.18s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
     .cal-cell.empty-cell {
       background: transparent;
@@ -3117,6 +3146,21 @@
     .cal-cell.today .cal-day {
       color: var(--gold);
     }
+    /* 🎯 4칸 미니 칩 필터: 고른 종류의 기록이 있는 날만 또렷하게 남기고 나머지 날은 가볍게 흐리게 */
+    .cal-grid.has-cal-filter .cal-cell:not(.is-filter-match) { opacity: 0.28; }
+    .cal-grid.has-cal-filter .cal-cell.is-filter-match {
+      border-color: var(--cal-fc);
+      box-shadow: 0 0 0 1.6px var(--cal-fc), 0 0 16px var(--cal-fglow);
+    }
+    .cal-grid.has-cal-filter .cal-cell.is-filter-match .cal-line:not(.is-fmatch) { opacity: 0.5; }
+    .cal-grid[data-cal-filter="hunt"] { --cal-fc: var(--cal-hunt-k); --cal-fglow: rgba(148, 174, 255, 0.42); }
+    .cal-grid[data-cal-filter="week"] { --cal-fc: var(--cal-week); --cal-fglow: rgba(255, 190, 77, 0.42); }
+    .cal-grid[data-cal-filter="month"] { --cal-fc: var(--cal-month); --cal-fglow: rgba(168, 132, 255, 0.45); }
+    .cal-grid[data-cal-filter="drop"] { --cal-fc: var(--cal-drop); --cal-fglow: rgba(72, 214, 150, 0.42); }
+    :root[data-theme="light"] .cal-grid[data-cal-filter="hunt"] { --cal-fglow: rgba(60, 74, 112, 0.22); }
+    :root[data-theme="light"] .cal-grid[data-cal-filter="week"] { --cal-fglow: rgba(217, 130, 24, 0.28); }
+    :root[data-theme="light"] .cal-grid[data-cal-filter="month"] { --cal-fglow: rgba(94, 53, 177, 0.26); }
+    :root[data-theme="light"] .cal-grid[data-cal-filter="drop"] { --cal-fglow: rgba(20, 108, 58, 0.24); }
     @keyframes goalShimmer {
       0% { filter: brightness(1); }
       50% { filter: brightness(1.25); }
@@ -3211,11 +3255,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
       width: 100%;
       min-width: 0;
       flex: 1;
-      padding-bottom: 1px;
+      padding-bottom: 0;
     }
     .cal-line {
       display: flex;
@@ -3228,7 +3272,7 @@
       font-size: 8.5px;
       /* 칸 폭에 맞춰 요약 글씨 크기가 따라 커진다 (좁은 칸은 잘리지 않게, 넓은 칸은 또렷하게) */
       font-size: clamp(7.6px, 22cqw, 12px);
-      line-height: 1.16;
+      line-height: 1.08;
       text-shadow: var(--cal-shadow);
     }
     .cal-line .k {
@@ -3294,23 +3338,37 @@
     @media (max-width: 430px) {
       .cal-card { padding-left: 11px; padding-right: 11px; }
       .cal-grid { gap: 3px; }
-      .cal-cell { border-radius: 8px; padding: 4px 0 3px; }
+      .cal-cell { border-radius: 8px; padding: 3px 0 2px; }
       .cal-line { font-size: 7.5px; font-size: clamp(7.4px, 22cqw, 9px); column-gap: 1px; }
       .cal-line .k { letter-spacing: -0.4px; }
     }
 
     /* 데스크톱: 칸이 넓어지는 만큼 날짜·요약 글씨·도트 스탬프를 키워 한눈에 또렷하게 */
     @media (min-width: 960px) {
-      .cal-cell { min-height: 78px; padding: 5px 1px 4px; gap: 4px; }
+      .cal-cell { min-height: 60px; padding: 4px 1px 3px; gap: 2px; }
       .cal-day { font-size: 13px; }
-      .cal-lines { gap: 3px; }
-      .cal-line { font-size: 11px; font-size: clamp(11px, 22cqw, 12px); line-height: 1.18; }
+      .cal-lines { gap: 1.5px; }
+      .cal-line { font-size: 11px; font-size: clamp(11px, 22cqw, 12px); line-height: 1.08; }
     }
     @media (min-width: 1140px) {
-      .cal-cell { min-height: 84px; }
+      .cal-cell { min-height: 64px; }
       .cal-day { font-size: 13.5px; }
       .cal-line { font-size: 12px; }
     }
+    /* 기록이 3줄 이상인 빡센 날: 라벨·숫자를 살짝 조여 대부분 한 줄에 들어가게 (높이 슬림화)
+       폰처럼 칸이 좁을 땐 원래 글씨 크기(clamp)를 넘지 않게 min()으로 묶는다 */
+    .cal-cell.dense .cal-line {
+      font-size: min(10px, clamp(7.4px, 22cqw, 12px));
+      line-height: 1.05;
+      column-gap: 1px;
+      letter-spacing: -0.35px;
+    }
+    @media (min-width: 960px) {
+      .cal-cell.dense .cal-line { column-gap: 2px; }
+    }
+    .cal-cell.dense .cal-line .k,
+    .cal-cell.dense .cal-line .v { letter-spacing: -0.35px; }
+    .cal-cell.dense .cal-lines { gap: 1px; }
 
     /* Character Card — 대형 세로형 포트레이트 카드 */
     #charCard .card-head.char-head {
@@ -7413,6 +7471,17 @@
       return `${y}-${m}-${day}`;
     }
 
+    // 🗓️ 공용 날짜 표기: "2026-12-20" → "12/20(일)" (기록 날짜 약·선택일 헤더·기록 카드가 같은 요일 표기를 쓰도록 한 곳에서 만든다)
+    const KO_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+    function fmtDateMdWd(dateStr) {
+      const s = String(dateStr == null ? "" : dateStr);
+      const p = s.split("-");
+      if (p.length !== 3) return s;
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (isNaN(dt.getTime())) return s;
+      return `${p[1]}/${p[2]}(${KO_WEEKDAYS[dt.getDay()] || ""})`;
+    }
+
     function getFragPrice() {
       const el = document.getElementById("inFragPrice");
       if (el && el.value !== "") {
@@ -7836,6 +7905,17 @@
 
     let pendingDeleteId = null;
     let viewMode = "cal"; // "cal" | "list"
+    let calFilter = null;  // null | "hunt" | "week" | "month" | "drop" — 4칸 미니 칩 달력 필터
+    const CAL_FILTER_LABELS = { hunt: "사냥", week: "주보", month: "월보", drop: "분배금" };
+    // 기록 하나가 지금 켜진 필터에 해당하는지 (null = 전체)
+    function matchesCalFilter(e, filter) {
+      if (!filter) return true;
+      if (filter === "hunt") return e.type !== "boss" && e.type !== "drop";
+      if (filter === "week") return e.type === "boss" && entryBossKind(e) !== "monthly";
+      if (filter === "month") return e.type === "boss" && entryBossKind(e) === "monthly";
+      if (filter === "drop") return e.type === "drop";
+      return true;
+    }
     const nowDate = new Date();
     let calYear = nowDate.getFullYear();
     let calMonth = nowDate.getMonth(); // 0-indexed
@@ -7853,6 +7933,9 @@
 
     function renderEntryCards(list) {
       if (list.length === 0) {
+        if (viewMode === "cal" && calFilter) {
+          return `<div class="empty" style="padding:16px 8px;">용사님, 이 날엔 ${CAL_FILTER_LABELS[calFilter]} 기록이 없어요.</div>`;
+        }
         return viewMode === "cal"
           ? `<div class="empty" style="padding:16px 8px;">용사님, 이 날엔 아직 기록이 없어요.</div>`
           : `<div class="empty">용사님, 아직 기록이 없어요.<br>오늘 첫 재획 돌린 뒤에 바로 남겨보세요!</div>`;
@@ -7876,7 +7959,7 @@
                     <span class="entry-kind ${kind === "monthly" ? "month" : "week"}">${kindLabel}</span>
                     <span>${escapeHtml(e.charName || "캐릭터")} · ${count}마리</span>
                   </div>
-                  <div class="entry-date">${escapeHtml(e.date)} · ${kind === "monthly" ? "월간 보스" : "주간 보스"} 결정석 판매</div>
+                  <div class="entry-date">${escapeHtml(fmtDateMdWd(e.date))} · ${kind === "monthly" ? "월간 보스" : "주간 보스"} 결정석 판매</div>
                 </div>
                 <div class="entry-net">
                   <div class="entry-meso">${fmtMeso(net)}</div>
@@ -7904,7 +7987,7 @@
                     <span class="entry-kind drop">물욕</span>
                     <span>${escapeHtml(dropMember)} 물욕</span>
                   </div>
-                  <div class="entry-date">${escapeHtml(e.date)} · ${escapeHtml(itemLabel)}${e.dropPartyName ? ` · ${escapeHtml(e.dropPartyName)}` : ""}</div>
+                  <div class="entry-date">${escapeHtml(fmtDateMdWd(e.date))} · ${escapeHtml(itemLabel)}${e.dropPartyName ? ` · ${escapeHtml(e.dropPartyName)}` : ""}</div>
                 </div>
                 <div class="entry-net">
                   <div class="entry-meso">${fmtMeso(net)}</div>
@@ -7935,7 +8018,7 @@
             <div class="entry-top">
               <div>
                 <div class="entry-place">${escapeHtml(e.place || "사냥터 미입력")}</div>
-                <div class="entry-date">${escapeHtml(e.date)} · ${durTxt}${jaeTxt ? ` ${jaeTxt}` : ""}</div>
+                <div class="entry-date">${escapeHtml(fmtDateMdWd(e.date))} · ${durTxt}${jaeTxt ? ` ${jaeTxt}` : ""}</div>
               </div>
               <div class="entry-net">
                 <div class="entry-meso">${fmtMeso(net)}</div>
@@ -8037,7 +8120,9 @@
         const huntMonthMan = monthMesoMan + monthFragMan;
         const chip = (cls, label, amt, sub) => {
           const txt = fmtMeso(amt);
-          return `<div class="cal-goal-chip ${cls}"><span class="k">${label}${sub ? `<span class="sub">${sub}</span>` : ""}</span><b class="v" title="${txt}">${txt}</b></div>`;
+          const active = calFilter === cls;
+          const hint = `${CAL_FILTER_LABELS[cls]} 기록만 달력에 보기 (다시 누르면 전체)`;
+          return `<button type="button" class="cal-goal-chip ${cls}${active ? " is-active" : ""}" data-calfilter="${cls}" aria-pressed="${active}" title="${hint}"><span class="k">${label}${sub ? `<span class="sub">${sub}</span>` : ""}</span><b class="v" title="${txt}">${txt}</b></button>`;
         };
         const fragSub = monthFragCount > 0 ? `조각 ${monthFragCount.toLocaleString()}개` : "";
         splitEl.innerHTML = chip("hunt", "사냥", huntMonthMan, fragSub)
@@ -8068,36 +8153,47 @@
         const sumMap = (m) => { let s = 0; m.forEach(v => { s += v; }); return s; };
         // 줄 순서는 언제나 재획 → 물욕 → 주보 → 월보.
         // 같은 종류가 1건이면 닉네임 라벨(주보(광뿌)), 2건 이상이면 "주보 2건 64.6억"처럼 한 줄로 합친다.
+        const fCls = (kind) => (calFilter === kind ? " is-fmatch" : "");
         const lines = [];
-        if (hunt !== undefined) lines.push(`<span class="cal-line hunt"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
+        if (hunt !== undefined) lines.push(`<span class="cal-line hunt${fCls("hunt")}"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
         if (dropMap) {
           if (dropCount >= 2) {
-            lines.push(`<span class="cal-line drop"><b class="k">물욕 ${dropCount}건</b><i class="v">${fmtCalMeso(sumMap(dropMap))}</i></span>`);
+            lines.push(`<span class="cal-line drop${fCls("drop")}"><b class="k">물욕 ${dropCount}건</b><i class="v">${fmtCalMeso(sumMap(dropMap))}</i></span>`);
           } else {
             dropMap.forEach((amt, name) => {
               const label = name ? `${escapeHtml(name)} 물욕` : "물욕";
-              lines.push(`<span class="cal-line drop"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+              lines.push(`<span class="cal-line drop${fCls("drop")}"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
             });
           }
         }
         if (bossBucket) {
           if (bossCount.weekly >= 2) {
-            lines.push(`<span class="cal-line week"><b class="k">주보 ${bossCount.weekly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.weekly))}</i></span>`);
+            lines.push(`<span class="cal-line week${fCls("week")}"><b class="k">주보 ${bossCount.weekly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.weekly))}</i></span>`);
           } else {
             bossBucket.weekly.forEach((amt, name) => {
               const label = name ? `주보(${escapeHtml(name)})` : "주보";
-              lines.push(`<span class="cal-line week"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+              lines.push(`<span class="cal-line week${fCls("week")}"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
             });
           }
           if (bossCount.monthly >= 2) {
-            lines.push(`<span class="cal-line month"><b class="k">월보 ${bossCount.monthly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.monthly))}</i></span>`);
+            lines.push(`<span class="cal-line month${fCls("month")}"><b class="k">월보 ${bossCount.monthly}건</b><i class="v">${fmtCalMeso(sumMap(bossBucket.monthly))}</i></span>`);
           } else {
             bossBucket.monthly.forEach((amt, name) => {
               const label = name ? `월보(${escapeHtml(name)})` : "월보";
-              lines.push(`<span class="cal-line month"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
+              lines.push(`<span class="cal-line month${fCls("month")}"><b class="k">${label}</b><i class="v">${fmtCalMeso(amt)}</i></span>`);
             });
           }
         }
+        // 🎯 4칸 칩 필터: 이 날에 고른 종류의 기록(재획·물욕·주보·월보)이 있는지
+        const dayHas = {
+          hunt: hunt !== undefined,
+          drop: !!(dropMap && dropMap.size),
+          week: !!(bossBucket && bossBucket.weekly.size),
+          month: !!(bossBucket && bossBucket.monthly.size)
+        };
+        const filterMatch = !!calFilter && !!dayHas[calFilter];
+        const filterDim = !!calFilter && !filterMatch;
+        const isDense = lines.length >= 3;
         // 📅 기록 종류별 미니 도트 스탬프: 재획=물약 · 주보=주간 결정 · 월보=월간 결정 · 물욕=보물상자
         const stamps = [];
         if (hunt !== undefined) stamps.push(`<span class="sprite sp-potion cal-stamp" aria-hidden="true"></span>`);
@@ -8105,15 +8201,19 @@
         if (bossBucket && bossBucket.weekly.size) stamps.push(`<span class="sprite sp-crystal cal-stamp" aria-hidden="true"></span>`);
         if (bossBucket && bossBucket.monthly.size) stamps.push(`<span class="sprite sp-mcrystal cal-stamp" aria-hidden="true"></span>`);
         html += `
-          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}" data-calday="${ds}" aria-label="${ds}${hasData ? " 기록" : ""}">
+          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}${filterMatch ? " is-filter-match" : ""}${filterDim ? " is-filter-dim" : ""}${isDense ? " dense" : ""}" data-calday="${ds}" aria-label="${ds}${hasData ? " 기록" : ""}">
             <span class="cal-day">${day}</span>
             ${stamps.length ? `<span class="cal-stamps${stamps.length >= 4 ? " many" : ""}">${stamps.join("")}</span>` : ""}
             <span class="cal-lines">${lines.join("")}</span>
           </button>
         `;
       }
-      document.getElementById("calGrid").innerHTML = html;
-      const selEntries = entries.filter(e => e.date === selectedDate);
+      const gridEl = document.getElementById("calGrid");
+      gridEl.innerHTML = html;
+      gridEl.classList.toggle("has-cal-filter", !!calFilter);
+      if (calFilter) gridEl.setAttribute("data-cal-filter", calFilter);
+      else gridEl.removeAttribute("data-cal-filter");
+      const selEntries = entries.filter(e => e.date === selectedDate && matchesCalFilter(e, calFilter));
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selMins = selEntries.reduce((acc, e) => acc + entryMins(e), 0);
       const selJae = Number((selMins / 120).toFixed(1));
@@ -8143,9 +8243,11 @@
       selMonthGroups.forEach((amt, name) => {
         if (amt) selParts.push(`${name ? `월보(${escapeHtml(name)})` : "월보"} ${fmtMeso(amt)}`);
       });
+      const selDateTxt = fmtDateMdWd(selectedDate);
+      const selFilterTxt = calFilter ? CAL_FILTER_LABELS[calFilter] : "";
       document.getElementById("selectedDateLabel").innerHTML = selEntries.length
-        ? `${selectedDate} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selMins > 0 ? ` · ${fmtDuration(0, selMins)}${selJae > 0 ? ` (${selJae}재획)` : ""}` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
-        : `${selectedDate} 기록`;
+        ? `${selDateTxt} 기록 · <span style="color:var(--gold);">총 ${fmtMeso(selNet)}</span>${selMins > 0 ? ` · ${fmtDuration(0, selMins)}${selJae > 0 ? ` (${selJae}재획)` : ""}` : ""}${selParts.length ? `<br><span class="sel-breakdown">${selParts.join(" · ")}</span>` : ""}`
+        : (calFilter ? `${selDateTxt} 기록 · <span class="sel-breakdown">${selFilterTxt} 기록 없음</span>` : `${selDateTxt} 기록`);
     }
 
     function render() {
@@ -8182,7 +8284,7 @@
       // 전체 목록 탭에서도 이번 달 목표·결산이 바로 갱신되도록 항상 캘린더도 다시 그린다
       renderCalendar(entries);
       if (viewMode === "cal") {
-        const dayEntries = entries.filter(e => e.date === selectedDate);
+        const dayEntries = entries.filter(e => e.date === selectedDate && matchesCalFilter(e, calFilter));
         listEl.innerHTML = renderEntryCards(dayEntries);
       } else {
         listEl.innerHTML = renderEntryCards(entries);
@@ -8983,19 +9085,20 @@
       const today = todayStr();
       const d = getSelectedHuntDate();
       const isCustom = d !== today;
-      const p = d.split("-");
-      if (p.length !== 3) return;
-      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-      const wd = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()] || "";
-      const mmdd = `${p[1]}/${p[2]}`;
+      const mdWd = fmtDateMdWd(d);
+      if (mdWd === d) return;
+      const parenAt = mdWd.indexOf("(");
+      const mmdd = mdWd.slice(0, parenAt);
+      const wdPart = mdWd.slice(parenAt); // (일)
+      const wd = wdPart.replace(/[()]/g, "");
       const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
       const isMidnight = !isCustom && kstHour >= 0 && kstHour < 5;
-      const html = `${mmdd}<span class="hrd-wd">(${wd})</span> 기록`;
+      const html = `${mmdd}<span class="hrd-wd">${wdPart}</span> 기록`;
       if (el.innerHTML !== html) el.innerHTML = html;
       el.classList.toggle("is-midnight", isMidnight);
       el.classList.toggle("is-custom", isCustom);
       el.title = isCustom
-        ? `지금 저장하면 ${mmdd}(${wd}) 날짜로 기록돼요 · 눌러서 날짜 변경`
+        ? `지금 저장하면 ${mdWd} 날짜로 기록돼요 · 눌러서 날짜 변경`
         : (isMidnight
           ? `자정 사냥 중! 지금 저장하면 오늘(${mmdd}) 날짜로 기록돼요 · 눌러서 날짜 변경`
           : "지금 저장하면 이 날짜로 기록돼요 · 눌러서 날짜 변경");
@@ -9572,6 +9675,7 @@
       if (typeof shareSharedFragPrice === "function") shareSharedFragPrice(fragPrice);
 
       viewMode = "cal";
+      calFilter = null;
       selectedDate = date;
       const parts = date.split("-");
       if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
@@ -9974,6 +10078,16 @@
     });
     document.getElementById("tabList").addEventListener("click", () => {
       viewMode = "list";
+      calFilter = null; // 전체 목록으로 넘어가면 달력 필터는 자연스럽게 해제
+      render();
+    });
+
+    // 🎯 4칸 미니 칩(사냥 · 주보 · 월보 · 분배금) 클릭 = 달력 필터 on/off
+    document.getElementById("monthSplitSummary").addEventListener("click", e => {
+      const btn = e.target.closest("[data-calfilter]");
+      if (!btn) return;
+      const f = btn.dataset.calfilter;
+      calFilter = calFilter === f ? null : f;
       render();
     });
 
@@ -11809,6 +11923,7 @@
         localStorage.setItem(PREFIX + id, JSON.stringify(entry));
         clearBossWarn(ch.id);
         viewMode = "cal";
+        calFilter = null;
         selectedDate = date;
         const parts = date.split("-");
         if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
@@ -13150,6 +13265,7 @@
       updateDropCalc();
       if (entryId) {
         viewMode = "cal";
+        calFilter = null;
         render();
       }
       showToast(`💎 분배 완료! 1인당 ${fmtMeso(perPerson)} 적립!`);
