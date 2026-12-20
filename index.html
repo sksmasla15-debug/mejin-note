@@ -3221,6 +3221,145 @@
       box-shadow: 0 1px 4px rgba(160, 80, 0, 0.18);
     }
 
+    /* ===== 🍃 도원경 사계절 캘린더 테마 (3~5월 춘 · 6~8월 하 · 9~11월 추 · 12~2월 동) =====
+       달을 뒤집으면 캘린더 카드의 은은한 기운(분위기·테두리·뱃지)만 살랑 바뀐다.
+       날짜 숫자·요일 색·금빛 히트맵 칸은 그대로 쨍하게 유지! */
+    .cal-season-wash {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background-color: var(--season-wash, rgba(255, 160, 60, 0.09));
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 38%, rgba(0, 0, 0, 0) 72%);
+      transition: background-color 0.45s ease;
+    }
+    #calendarCard > .card-head,
+    #calendarCard > #calSection,
+    #calendarCard > #entryList { position: relative; z-index: 1; }
+    #calendarCard {
+      --season-border: rgba(255, 190, 90, 0.56);
+      --season-wash: rgba(255, 160, 60, 0.09);
+      --season-badge-bg: rgba(120, 78, 20, 0.62);
+      --season-badge-bd: rgba(255, 200, 110, 0.55);
+      --season-badge-ink: #ffe2a8;
+      --season-accent: #f6b04a;
+      --season-glow: rgba(255, 170, 60, 0.26);
+      transition: box-shadow 0.45s ease;
+      box-shadow: var(--shadow), inset 0 2px 0 0 var(--season-accent), 0 0 30px -14px var(--season-glow);
+    }
+    #calendarCard::before {
+      background: var(--season-border);
+      transition: background-color 0.45s ease;
+    }
+    #calendarCard[data-season="spring"] {
+      --season-border: rgba(255, 158, 196, 0.58);
+      --season-wash: rgba(255, 138, 180, 0.11);
+      --season-badge-bg: rgba(118, 48, 80, 0.60);
+      --season-badge-bd: rgba(255, 176, 208, 0.55);
+      --season-badge-ink: #ffd6e6;
+      --season-accent: #ffa8c8;
+      --season-glow: rgba(255, 140, 185, 0.30);
+    }
+    :root[data-theme="light"] #calendarCard[data-season="spring"] {
+      --season-border: rgba(214, 82, 136, 0.46);
+      --season-wash: rgba(255, 146, 184, 0.16);
+      --season-badge-bg: #ffe6f0;
+      --season-badge-bd: rgba(214, 82, 136, 0.40);
+      --season-badge-ink: #a52a5c;
+      --season-accent: #e4679a;
+      --season-glow: rgba(228, 103, 154, 0.24);
+    }
+    #calendarCard[data-season="summer"] {
+      --season-border: rgba(86, 222, 174, 0.52);
+      --season-wash: rgba(52, 206, 158, 0.10);
+      --season-badge-bg: rgba(22, 96, 72, 0.62);
+      --season-badge-bd: rgba(110, 236, 190, 0.50);
+      --season-badge-ink: #b9ffe2;
+      --season-accent: #62e0b0;
+      --season-glow: rgba(70, 214, 164, 0.28);
+    }
+    :root[data-theme="light"] #calendarCard[data-season="summer"] {
+      --season-border: rgba(16, 146, 98, 0.44);
+      --season-wash: rgba(74, 214, 166, 0.15);
+      --season-badge-bg: #dff8ec;
+      --season-badge-bd: rgba(16, 146, 98, 0.36);
+      --season-badge-ink: #0e6a48;
+      --season-accent: #1d9a6c;
+      --season-glow: rgba(29, 154, 108, 0.22);
+    }
+    #calendarCard[data-season="autumn"] {
+      --season-border: rgba(255, 190, 90, 0.56);
+      --season-wash: rgba(255, 160, 60, 0.09);
+      --season-badge-bg: rgba(120, 78, 20, 0.62);
+      --season-badge-bd: rgba(255, 200, 110, 0.55);
+      --season-badge-ink: #ffe2a8;
+      --season-accent: #f6b04a;
+      --season-glow: rgba(255, 170, 60, 0.26);
+    }
+    :root[data-theme="light"] #calendarCard[data-season="autumn"] {
+      --season-border: rgba(208, 128, 24, 0.46);
+      --season-wash: rgba(255, 190, 90, 0.15);
+      --season-badge-bg: #fff0d4;
+      --season-badge-bd: rgba(208, 128, 24, 0.40);
+      --season-badge-ink: #8a4c00;
+      --season-accent: #d98218;
+      --season-glow: rgba(217, 130, 24, 0.22);
+    }
+    #calendarCard[data-season="winter"] {
+      --season-border: rgba(128, 198, 255, 0.56);
+      --season-wash: rgba(104, 178, 255, 0.11);
+      --season-badge-bg: rgba(44, 88, 150, 0.62);
+      --season-badge-bd: rgba(152, 212, 255, 0.55);
+      --season-badge-ink: #d2ebff;
+      --season-accent: #9bd3ff;
+      --season-glow: rgba(110, 186, 255, 0.30);
+    }
+    :root[data-theme="light"] #calendarCard[data-season="winter"] {
+      --season-border: rgba(48, 128, 206, 0.44);
+      --season-wash: rgba(120, 188, 255, 0.15);
+      --season-badge-bg: #e4f3ff;
+      --season-badge-bd: rgba(48, 128, 206, 0.36);
+      --season-badge-ink: #1a5a96;
+      --season-accent: #3f8fd8;
+      --season-glow: rgba(63, 143, 216, 0.24);
+    }
+    .cal-season-row {
+      display: flex;
+      justify-content: center;
+      margin: -2px 0 10px;
+    }
+    .cal-season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--season-badge-bd, rgba(255, 200, 110, 0.55));
+      background: var(--season-badge-bg, rgba(120, 78, 20, 0.62));
+      color: var(--season-badge-ink, #ffe2a8);
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+    }
+    .cal-season-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex: none;
+      background: var(--season-accent, #f6b04a);
+      box-shadow: 0 0 6px var(--season-glow, rgba(255, 170, 60, 0.26));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cal-season-wash, .cal-season-badge, #calendarCard, #calendarCard::before { transition: none; }
+    }
+
     /* 🖼️ 이달의 결산표 버튼 — 캘린더·전체 목록 탭 옆의 작은 금빛 버튼 */
     .cal-share-btn {
       display: inline-flex;
@@ -3731,7 +3870,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
-      z-index: 99;
+      z-index: 245;
       max-width: calc(100vw - 32px);
       text-align: center;
       line-height: 1.4;
@@ -4160,6 +4299,37 @@
       border: 1px solid rgba(255, 122, 107, 0.4);
       opacity: 1;
     }
+    /* ↻ 캐릭터별 최신 코디·레벨 새로고침 — 삭제 × 버튼 바로 왼쪽 */
+    .char-refresh {
+      position: absolute;
+      top: 6px;
+      right: 36px;
+      width: 26px;
+      height: 26px;
+      display: inline-grid;
+      place-items: center;
+      border: none;
+      background: rgba(120, 140, 210, 0.10);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      opacity: 0.75;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+    .char-refresh .char-refresh-ico { display: inline-block; line-height: 1; }
+    .char-refresh:hover { background: var(--gold-bg); color: var(--gold-ink); opacity: 1; }
+    .char-refresh:active { transform: scale(0.94); }
+    .char-refresh:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .char-refresh.is-loading { background: var(--gold-bg); color: var(--gold-ink); opacity: 1; cursor: wait; }
+    .char-refresh.is-loading .char-refresh-ico { animation: charRefreshSpin 0.7s linear infinite; }
+    @keyframes charRefreshSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .char-foot {
       display: flex;
       align-items: center;
@@ -4269,6 +4439,7 @@
       .char-lv { font-size: 11px; }
       .char-meta { font-size: 10.5px; }
       .char-del { top: 4px; right: 4px; width: 24px; height: 24px; font-size: 13px; }
+      .char-refresh { top: 4px; right: 32px; width: 24px; height: 24px; font-size: 14px; }
       .char-main-btn { min-height: 28px; font-size: 10.5px; }
     }
 
@@ -7292,6 +7463,9 @@
       transition: border-color 0.15s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
+    .base-meso-text { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; }
+    .base-meso-main { font-size: 11.5px; font-weight: 800; }
+    .base-meso-sub { font-size: 9.5px; font-weight: 800; letter-spacing: -0.2px; color: var(--gold-ink); opacity: 0.82; }
     .base-meso-pill .sp-ui-bulb { --w: 15px; --h: 15px; }
     .base-meso-pill:hover { border-color: var(--gold); filter: brightness(1.06); transform: translateY(-1px); }
     .base-meso-pill:active { transform: scale(0.95); }
@@ -7331,6 +7505,14 @@
     .bmc-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .bmc-close:focus-visible { outline: 2px solid #ffd77a; outline-offset: 2px; }
     .bmc-head { position: relative; display: flex; align-items: center; gap: 10px; padding-right: 30px; margin-bottom: 10px; }
+    .bmc-title-row { display: flex; align-items: center; gap: 5px 8px; flex-wrap: wrap; }
+    .bmc-helper-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 8px 4px; border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.55);
+      background: rgba(246, 200, 102, 0.16);
+      color: #ffe7a8; font-size: 10.5px; font-weight: 800; line-height: 1.1; letter-spacing: -0.2px; white-space: nowrap;
+    }
     .bmc-ico { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; border: 1.5px solid rgba(246, 200, 102, 0.55); background: radial-gradient(circle at 50% 30%, rgba(255, 214, 120, 0.32), rgba(28, 39, 80, 0.9) 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35); }
     .bmc-ico .sprite { --w: 27px; --h: 29px; }
     .bmc-title { margin: 0; font-family: Jua, Pretendard, sans-serif; font-size: 21px; line-height: 1.2; font-weight: 700; color: #ffdf8a; letter-spacing: -0.2px; text-shadow: 0 2px 0 rgba(112, 66, 0, 0.85), 0 0 18px rgba(255, 196, 84, 0.3); }
@@ -7395,6 +7577,9 @@
     @media (prefers-reduced-motion: reduce) {
       .bmc-modal, .bmc-card { animation: none; }
       .base-meso-pill, .bmc-btn { transition: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .char-refresh.is-loading .char-refresh-ico { animation: none; }
     }
 
     /* ===== 🐾 쪼꼬미 펫 떼거지 (콕 · 흔들기 · 말풍선 · 자율 산책/졸기/점프/더블점프/댄스/엎드려쉬기/인사 · 카드 발판 · 허공 포탈 드랍) ===== */
@@ -7659,6 +7844,133 @@
       45% { transform: scale(0.94, 1.07); }
       72% { transform: scale(1.03, 0.98); }
       100% { transform: scale(1, 1); }
+    }
+    /* 🌤️ 하늘 낙하 오프닝 · 🧗 줄타기 등반 · 🐛 좁은 틈 납작 기어가기 · 🪂 높은 곳 점프 낙하 · 🪦 철푸덕 착지 */
+    .corner-pet-actor.is-sky-wait { visibility: hidden; }
+    .corner-pet-actor.is-sky-drop .corner-pet-crop,
+    .corner-pet-actor.is-climbing .corner-pet-crop,
+    .corner-pet-actor.is-crawling .corner-pet-crop,
+    .corner-pet-actor.is-jumping-down .corner-pet-crop,
+    .corner-pet-actor.is-splat .corner-pet-crop { animation: none; }
+    .corner-pet-actor.is-sky-drop .corner-pet-shadow { opacity: 0.25; }
+    .corner-pet-actor.is-climbing .corner-pet-shadow { opacity: 0.22; }
+    .corner-pet-actor.is-crawling .corner-pet-shadow { opacity: 0.34; }
+    .corner-pet-actor.is-crawling .corner-pet-body { transform-origin: 50% 100%; will-change: transform; }
+    @media (max-width: 639px) {
+      /* 좁은 폰에선 줄타기 등반 중 펫을 살짝 작게 + 바깥쪽 모서리 기준으로 붙여 카드 내용을 가리지 않게 */
+      .corner-pet-actor.is-climbing .corner-pet-btn { transform: scale(0.62); }
+      .corner-pet-actor.is-climbing-left .corner-pet-btn { transform-origin: 0% 100%; }
+      .corner-pet-actor.is-climbing-right .corner-pet-btn { transform-origin: 100% 100%; }
+    }
+    .corner-pet-actor.is-splat .corner-pet-body { animation: petSplatSquish 1.25s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+    @keyframes petSplatSquish {
+      0% { transform: scale(1, 1); }
+      12% { transform: scale(1.30, 0.64); }
+      16% { transform: scale(1.32, 0.62); }
+      24% { transform: scale(1.24, 0.70) rotate(-2.2deg); }
+      33% { transform: scale(1.31, 0.63) rotate(2deg); }
+      42% { transform: scale(1.27, 0.67) rotate(-1.6deg); }
+      53% { transform: scale(1.30, 0.64) rotate(0.6deg); }
+      71% { transform: scale(0.92, 1.12); }
+      84% { transform: scale(1.05, 0.96); }
+      93% { transform: scale(0.995, 1.005); }
+      100% { transform: scale(1, 1); }
+    }
+    .pet-dust-puff {
+      position: absolute;
+      bottom: 2px;
+      width: 16px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 7px rgba(210, 232, 255, 0.8);
+      pointer-events: none;
+      opacity: 0;
+      animation: petDustPuff 0.62s ease-out both;
+      animation-delay: var(--d, 0s);
+    }
+    .pet-dust-puff.left { left: 2%; --dx: -14px; }
+    .pet-dust-puff.right { right: 2%; --dx: 14px; }
+    .pet-dust-puff.far { width: 12px; height: 8px; bottom: 5px; }
+    @keyframes petDustPuff {
+      0% { opacity: 0; transform: translateX(0) scale(0.3); }
+      22% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateX(var(--dx, -10px)) scale(1.55); }
+    }
+    /* 🪦 캐릭터 삭제 이스터에그 — 메이플 비석이 쿵! 떨어져 철푸덕 */
+    .char-tomb {
+      position: fixed;
+      z-index: 92;
+      width: 72px;
+      height: 84px;
+      margin: 0;
+      pointer-events: none;
+      transform: translate(-50%, -100%);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 8px 10px rgba(4, 7, 20, 0.55));
+    }
+    .char-tomb .pt-stone { display: block; width: 100%; height: 100%; }
+    .char-tomb.is-slam { animation: charTombSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+    @keyframes charTombSlam {
+      0% { transform: translate(-50%, -100%) translateY(0) scale(1.08, 0.86); }
+      20% { transform: translate(-50%, -100%) translateY(-6px) scale(0.96, 1.05) rotate(-2deg); }
+      42% { transform: translate(-50%, -100%) translateY(1px) scale(1.04, 0.97) rotate(2deg); }
+      62% { transform: translate(-50%, -100%) translateY(0) scale(0.995, 1.005) rotate(-1.2deg); }
+      82% { transform: translate(-50%, -100%) translateY(0) scale(1.005, 0.995) rotate(0.8deg); }
+      100% { transform: translate(-50%, -100%) translateY(0) scale(1, 1) rotate(0deg); }
+    }
+    .char-tomb.is-leaving { opacity: 0; transition: opacity 0.34s ease; }
+    .char-tomb.is-still { opacity: 1; }
+    .char-tomb .pt-bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      padding: 5px 10px 6px;
+      background: #fff8e6;
+      color: #1b2140;
+      border: 2px solid #121626;
+      border-radius: 12px;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.15;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 rgba(6, 10, 26, 0.4);
+      opacity: 0;
+      animation: tombBubbleIn 0.28s ease 0.36s both;
+    }
+    @keyframes tombBubbleIn {
+      0% { opacity: 0; transform: translate(-50%, 5px) scale(0.7); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .char-tomb .pt-dust {
+      position: absolute;
+      bottom: -2px;
+      width: 22px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 8px rgba(210, 232, 255, 0.8);
+      pointer-events: none;
+      opacity: 0;
+      animation: tombDust 0.66s ease-out 0.36s both;
+    }
+    .char-tomb .pt-dust-l { left: -8px; --dx: -18px; }
+    .char-tomb .pt-dust-r { right: -8px; --dx: 18px; }
+    @keyframes tombDust {
+      0% { opacity: 0; transform: translateX(0) scale(0.35); }
+      22% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateX(var(--dx, -14px)) scale(1.6); }
+    }
+    .corner-pet-dock.is-tomb-shake { animation: petDockShake 0.36s ease both; }
+    @keyframes petDockShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-3px, 1px); }
+      32% { transform: translate(3px, -1px); }
+      50% { transform: translate(-2px, 0); }
+      70% { transform: translate(2px, 0); }
+      85% { transform: translate(-1px, 0); }
     }
     .corner-pet-actor.is-dizzy .corner-pet-body { animation: petDizzyWobble 0.42s ease-in-out infinite; }
     @keyframes petDizzyWobble {
@@ -7949,6 +8261,8 @@
       .corner-pet-flip, .corner-pet-bubble, .corner-pet-dock, .corner-pet-bar, .corner-pet-bar.is-on .cpt-switch::after, .cpt-switch::after { transition: none !important; }
       .char-portal-layer, .pet-portal-layer { display: none !important; }
       .char-item.char-portal-pop { animation: none !important; }
+      .char-tomb, .char-tomb.is-slam, .char-tomb .pt-bubble, .char-tomb .pt-dust, .corner-pet-dock.is-tomb-shake { animation: none !important; }
+      .char-tomb .pt-bubble { opacity: 1; }
     }
   </style>
 </head>
@@ -8293,7 +8607,7 @@
         <div class="field">
           <div class="field-head-row">
             <label for="inMeso"><span class="sprite sp-meso" style="--w:28px; --h:30px;" aria-hidden="true"></span>메소 (만 단위)</label>
-            <button type="button" id="baseMesoCalcBtn" class="base-meso-pill" title="인벤토리 메소 툴팁의 금일 획득 기본 메소로 이번 판 순수익을 역산해요!" aria-haspopup="dialog" aria-controls="baseMesoCalcModal"><span class="sprite sp-ui sp-ui-bulb" aria-hidden="true"></span><span>기본 메소 역산</span></button>
+            <button type="button" id="baseMesoCalcBtn" class="base-meso-pill" title="시작 메소 모를 땐 여기! 인벤토리 메소 툴팁의 금일 획득 기본 메소로 이번 판 순수익을 역산해요!" aria-haspopup="dialog" aria-controls="baseMesoCalcModal"><span class="sprite sp-ui sp-ui-bulb" aria-hidden="true"></span><span class="base-meso-text"><span class="base-meso-main">기본 메소 역산</span><span class="base-meso-sub">시작 메소 모를 땐 여기!</span></span></button>
           </div>
           <div class="unit-input-wrap">
             <input type="number" id="inMeso" inputmode="numeric" placeholder="예: 12000 (= 1억 2,000만)" />
@@ -8378,7 +8692,8 @@
     </div>
 
     <!-- Tier 2 · 오른쪽: 사냥 기록 캘린더 -->
-    <div class="card cal-card has-pet maple-accent" id="calendarCard">
+    <div class="card cal-card has-pet maple-accent" id="calendarCard" data-season="winter">
+      <span class="cal-season-wash" aria-hidden="true"></span>
       <span class="sprite sp-slime card-pet" aria-hidden="true"></span>
       <div class="card-head cal-card-head">
         <div class="cal-head-left">
@@ -8412,6 +8727,7 @@
             <button type="button" class="cfg-btn cal-nav-arrow" id="calNextBtn" aria-label="다음 달">▶</button>
           </div>
         </div>
+        <div class="cal-season-row"><span id="calSeasonBadge" class="cal-season-badge" aria-live="polite">도원경 · 동</span></div>
         <div id="calMonthPicker" style="display:none; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <button type="button" class="cfg-btn" id="calYearPrev">◀</button>
@@ -8811,7 +9127,10 @@
       <div class="bmc-head">
         <span class="bmc-ico" aria-hidden="true"><span class="sprite sp-meso"></span></span>
         <div>
-          <h2 class="bmc-title" id="bmcTitle">기본 메소 역산</h2>
+          <div class="bmc-title-row">
+            <h2 class="bmc-title" id="bmcTitle">기본 메소 역산</h2>
+            <span class="bmc-helper-badge">시작 메소 모를 땐 여기!</span>
+          </div>
           <p class="bmc-sub" id="bmcSub">인벤토리 툴팁의 <b>금일 필드에서 획득한 기본 메소</b>만 넣으면 이번 판 순수익이 뙇!</p>
         </div>
       </div>
@@ -8847,7 +9166,7 @@
         <button type="button" class="sum-close-x" id="summaryCloseX" aria-label="닫기">✕</button>
       </div>
       <img id="summaryPreviewImg" class="sum-preview" alt="이달의 결산표 미리보기" draggable="false">
-      <p class="sum-hint"><span class="sprite sp-ui sp-ui-bulb" aria-hidden="true"></span> 길게 눌러 저장하거나 아래 버튼을 콕 눌러요!</p>
+      <p class="sum-hint"><span class="sprite sp-ui sp-ui-bulb" aria-hidden="true"></span> PC에선 열자마자 클립보드에 자동 복사돼서 Ctrl+V 한 방! (모바일은 길게 눌러 저장)</p>
       <div class="sum-actions">
         <a id="summarySaveLink" class="sum-save-btn" href="#" download="mejin-summary.png" role="button">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 3v12M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -9491,6 +9810,21 @@
     function renderCalendar(entries) {
       const ym = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
       document.getElementById("calMonthTitle").textContent = `${calYear}년 ${calMonth + 1}월 ▾`;
+      // 🍃 도원경 사계절: 보는 달에 따라 캘린더 카드의 은은한 기운·테두리·계절 뱃지만 살랑 바뀐다
+      const season = (calMonth >= 2 && calMonth <= 4) ? "spring"
+        : (calMonth >= 5 && calMonth <= 7) ? "summer"
+        : (calMonth >= 8 && calMonth <= 10) ? "autumn" : "winter";
+      const calCardEl = document.getElementById("calendarCard");
+      if (calCardEl) calCardEl.setAttribute("data-season", season);
+      const seasonBadgeEl = document.getElementById("calSeasonBadge");
+      if (seasonBadgeEl) {
+        const seasonInfo = season === "spring" ? { label: "도원경 · 춘", range: "3~5월" }
+          : season === "summer" ? { label: "도원경 · 하", range: "6~8월" }
+          : season === "autumn" ? { label: "도원경 · 추", range: "9~11월" }
+          : { label: "도원경 · 동", range: "12~2월" };
+        seasonBadgeEl.textContent = seasonInfo.label;
+        seasonBadgeEl.title = `${seasonInfo.range} · 도원경 사계절 기운이 캘린더에 살랑 어려요!`;
+      }
 
       const dayHunt = {};      // 재획(사냥) 순수익
       const dayDrop = {};      // 날짜별 물욕(보스 드랍 분배) 수익: Map<닉네임, 금액(만)>
@@ -10409,6 +10743,31 @@
       summaryLastFocus = null;
     }
 
+    function tryCopySummaryBlob(blob, attempt) {
+      if (attempt) attempt.done = true;
+      const canClip = !!(navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof window.ClipboardItem === "function");
+      const fallbackMsg = "아래 버튼이나 이미지를 길게 눌러 저장해 주세요!";
+      const okMsg = "✦ 결산표가 클립보드에 쏙 복사됐어요! PC에선 Ctrl+V 한 방!";
+      if (!blob || !canClip) {
+        if (typeof showToast === "function") showToast(fallbackMsg, 2600);
+        return;
+      }
+      try {
+        const item = new ClipboardItem({ "image/png": blob });
+        const p = navigator.clipboard.write([item]);
+        if (p && typeof p.then === "function") {
+          p.then(
+            function () { if (typeof showToast === "function") showToast(okMsg, 2800); },
+            function () { if (typeof showToast === "function") showToast(fallbackMsg, 2600); }
+          );
+        } else if (typeof showToast === "function") {
+          showToast(okMsg, 2800);
+        }
+      } catch (_) {
+        if (typeof showToast === "function") showToast(fallbackMsg, 2600);
+      }
+    }
+
     function openSummaryModal() {
       const snap = lastCalSnapshot;
       if (!snap) return;
@@ -10442,17 +10801,21 @@
 
       img.removeAttribute("src");
       modal.hidden = false;
+      const copyAttempt = { done: false };
 
       if (typeof canvas.toBlob === "function") {
         canvas.toBlob((blob) => {
           applyOnce(blob ? URL.createObjectURL(blob) : canvas.toDataURL("image/png"));
+          if (!copyAttempt.done) tryCopySummaryBlob(blob || null, copyAttempt);
         }, "image/png");
         // 안전장치: toBlob 콜백이 오지 않으면 data URL로 직접 표시
         setTimeout(() => {
           if (!settled) { try { applyOnce(canvas.toDataURL("image/png")); } catch (_) {} }
+          if (!copyAttempt.done) tryCopySummaryBlob(null, copyAttempt);
         }, 900);
       } else {
         applyOnce(canvas.toDataURL("image/png"));
+        if (!copyAttempt.done) tryCopySummaryBlob(null, copyAttempt);
       }
       requestAnimationFrame(() => {
         const saveBtn = document.getElementById("summarySaveLink");
@@ -13974,7 +14337,7 @@
         isNewChar = true;
       }
       ch.name = name;
-      ["level", "job", "world", "image", "ocid"].forEach(k => {
+      ["level", "job", "world", "image", "ocid", "guild", "combatPower"].forEach(k => {
         const v = data[k];
         if (v !== undefined && v !== null && v !== "") ch[k] = v;
       });
@@ -14037,6 +14400,7 @@
         const metaParts = [];
         if (ch.world) metaParts.push(ch.world);
         if (ch.job) metaParts.push(ch.job);
+        if (ch.guild) metaParts.push(ch.guild);
         const meta = metaParts.length ? metaParts.join(" · ") : (ch.manual ? "직접 입력 캐릭터" : "");
         return `
           <div class="char-item ${active ? "active" : ""}" data-char-card-id="${escapeHtml(ch.id)}">
@@ -14047,6 +14411,7 @@
                 <span class="char-meta" title="${escapeHtml(meta)}">${escapeHtml(meta)}</span>
               </span>
             </button>
+            <button type="button" class="char-refresh" data-refreshchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 최신 코디·레벨로 새로고침" title="최신 코디·레벨로 슥 새로고침"><span class="char-refresh-ico" aria-hidden="true">↻</span></button>
             <button type="button" class="char-del ${isConfirm ? "confirm" : ""}" data-delchar="${escapeHtml(ch.id)}" aria-label="${escapeHtml(ch.name)} 삭제" title="캐릭터 삭제">${isConfirm ? "삭제?" : "×"}</button>
             <div class="char-foot">
               <button type="button" class="char-main-btn ${isMain ? "active" : ""}" data-mainchar="${escapeHtml(ch.id)}" aria-pressed="${isMain}" title="대표 캐릭터로 지정"><span class="sprite sp-ui sp-ui-crown" aria-hidden="true"></span> 대표</button>
@@ -14076,6 +14441,8 @@
         e.stopPropagation();
         const id = delBtn.dataset.delchar;
         if (pendingCharDelId === id) {
+          // 🪦 삭제 확인! 비석이 떨어질 자리(펫 위치 또는 카드 중앙)를 지우기 전에 미리 잡아 둔다
+          const tombAnchor = (typeof petTombstoneAnchor === "function") ? petTombstoneAnchor(id) : null;
           const chars = loadChars().filter(c => c.id !== id);
           saveChars(chars);
           localStorage.removeItem(BOSS_STATE_PREFIX + id);
@@ -14089,11 +14456,20 @@
           if (next) syncLevelFromChar(next);
           renderChars();
           renderBoss();
+          if (tombAnchor && typeof spawnCharTombstone === "function") spawnCharTombstone(tombAnchor);
           showToast("캐릭터를 장부에서 슥 지웠어요! 다시 불러오면 언제든 복귀!");
         } else {
           pendingCharDelId = id;
           renderChars();
         }
+        return;
+      }
+      // ↻ 캐릭터별 최신 코디·레벨 새로고침 (그 캐릭터만 콕 찍어 /api/maple 조회 · 보스 카드 점프 없음!)
+      const refreshBtn = e.target.closest("[data-refreshchar]");
+      if (refreshBtn) {
+        e.stopPropagation();
+        e.preventDefault();
+        refreshCharacter(refreshBtn.dataset.refreshchar, refreshBtn);
         return;
       }
       // 카드 어디를 눌러도(대표·삭제 버튼 제외) 그 캐릭터를 활성으로 바꾸고
@@ -14201,6 +14577,8 @@
           level: c.level,
           job: c.job,
           world: c.world,
+          guild: c.guild || "",
+          combatPower: c.combatPower || "",
           image: c.image || "",
           ocid: c.ocid || "",
           manual: false
@@ -14236,6 +14614,66 @@
     document.getElementById("charSearchInput").addEventListener("keydown", e => {
       if (e.key === "Enter") { e.preventDefault(); searchCharacter(); }
     });
+
+    // ===== ↻ 캐릭터별 최신 코디·레벨 새로고침 (그 캐릭터 하나만 /api/maple?name=... 조회 · 자동 일괄 폴링 0) =====
+    const charRefreshBusy = {};
+    async function refreshCharacter(charId, btn) {
+      if (!charId || charRefreshBusy[charId]) return;
+      const ch = loadChars().find(c => c.id === charId);
+      if (!ch) return;
+      const name = String(ch.name || "").trim();
+      if (!name) return;
+      charRefreshBusy[charId] = true;
+      if (btn) {
+        btn.classList.add("is-loading");
+        btn.setAttribute("aria-busy", "true");
+      }
+      try {
+        const res = await fetch("api/maple?name=" + encodeURIComponent(name));
+        let data = null;
+        try { data = await res.json(); } catch (_) {}
+        if (!res.ok || !data || data.ok === false) {
+          const code = data && data.error ? String(data.error) : ("HTTP " + res.status);
+          let msg = "새로고침이 삐끗했어요 (" + escapeHtml(code) + "). 잠시 후 다시 눌러 주세요!";
+          if (code === "RATE_LIMITED") msg = "넥슨 API 호출 한도를 초과했어요. 잠시 후 다시 눌러 주세요!";
+          else if (code === "CHARACTER_NOT_FOUND") msg = "캐릭터를 찾지 못했어요. 닉네임을 확인해 주세요!";
+          else if (code === "NEXON_API_KEY_NOT_SET") msg = "넥슨 오픈API 키가 아직 설정되지 않았어요!";
+          showToast(msg, 2600);
+          return;
+        }
+        const c = data.character || {};
+        if (!c.name) {
+          showToast("캐릭터 정보를 받지 못했어요. 잠시 후 다시 눌러 주세요!", 2400);
+          return;
+        }
+        const chars = loadChars();
+        const target = chars.find(x => x.id === charId) || chars.find(x => x.name === name);
+        if (!target) return;
+        if (c.level !== undefined && c.level !== null && c.level !== "") target.level = c.level;
+        if (c.job) target.job = c.job;
+        if (c.world) target.world = c.world;
+        if (c.guild !== undefined && c.guild !== null) target.guild = c.guild;
+        if (c.combatPower !== undefined && c.combatPower !== null && c.combatPower !== "") target.combatPower = c.combatPower;
+        if (c.image) target.image = c.image;
+        if (c.ocid) target.ocid = c.ocid;
+        target.manual = false;
+        saveChars(chars);
+        syncLevelFromChar(getActiveChar() || target);
+        renderChars();
+        renderBoss();
+        if (typeof updateLimitUI === "function") updateLimitUI();
+        showToast(`✦ ${c.name || target.name} 최신 코디·레벨로 슥 새로고침 완료!`, 2600);
+      } catch (err) {
+        showToast("캐릭터 조회 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요!", 2800);
+      } finally {
+        charRefreshBusy[charId] = false;
+        const fresh = document.querySelector(`#charList [data-refreshchar="${charId}"]`);
+        if (fresh) {
+          fresh.classList.remove("is-loading");
+          fresh.removeAttribute("aria-busy");
+        }
+      }
+    }
 
     // ===== 🐾 쪼꼬미 펫 떼거지 (등록 캐릭터 전원 · 콕/흔들기/말풍선 · 자율 산책·카드 발판·브리지·포탈 드랍) =====
     // · 등록한 캐릭터 전원(대표 우선, 최대 6마리 · 없으면 슬라임 1마리)을 3배 도트 줌으로 각자 독립적으로 띄운다.
@@ -14307,6 +14745,10 @@
     let petDropArm = false;       // 불러오기 직후 "새 캐릭터 포탈 드랍" 예약 플래그
     let petPendingDropId = null;  // 포탈에서 떨어질 새 캐릭터 id
     let petDrop = null;           // 진행 중인 포탈 드랍 { layer, pet, timers, raf, landX, landY }
+    let petSkyDrops = [];         // 🌤️ 페이지 첫 오픈 하늘 낙하 { p, raf, timer, landX, landY, lastT }
+    let petSkyOpeningPlayed = false;
+    const PET_SPLAT_LINES = ["철푸덕!", "아이고 엉덩이야!"];
+    let petLastSplatBubbleAt = 0;
 
     function petDockLeft() {
       if (petDockEl) {
@@ -14551,6 +14993,7 @@
         state: {
           hover: false, focus: false, dragging: false, dizzy: false, walking: false,
           dropping: false, pendingDrop: false, greeting: false, lounging: false,
+          splatting: false, splatTimer: 0,
           pokingUntil: 0, bubbleVisible: false,
           bubbleTimer: 0, bubbleFadeTimer: 0, pokeTimer: 0, fxTimer: 0,
           dropTimer: 0, landTimer: 0, sparkleTimer: 0, patrolTimer: 0, actionTimer: 0,
@@ -14615,6 +15058,7 @@
     }
 
     function petDestroyModel(p) {
+      petSkyDropCancel(p, false);
       petCancelMotion(p);
       petStopDizzy(p);
       petHideBubbleNow(p);
@@ -14775,6 +15219,184 @@
       }, 360);
     }
 
+    // ---------- 🪦 철푸덕! (높은 곳에서 점프해 내려오거나 하늘 낙하 오프닝을 마쳤을 때) ----------
+    function petSplatLand(p) {
+      if (!p || !p.el || !p.el.actor) return;
+      petSetTilt(p, 0);
+      p.el.actor.classList.remove("is-landing", "is-poked");
+      if (p.state.landTimer) { clearTimeout(p.state.landTimer); p.state.landTimer = 0; }
+      if (p.state.pokeTimer) { clearTimeout(p.state.pokeTimer); p.state.pokeTimer = 0; }
+      p.state.splatting = true;
+      p.el.actor.classList.remove("is-splat");
+      void p.el.body.offsetWidth;
+      p.el.actor.classList.add("is-splat");
+      if (p.state.splatTimer) clearTimeout(p.state.splatTimer);
+      p.state.splatTimer = setTimeout(function () {
+        p.state.splatTimer = 0;
+        p.state.splatting = false;
+        if (p.el.actor) p.el.actor.classList.remove("is-splat");
+        if (!petReady || !petIsEnabled() || petSuppressed || document.hidden) return;
+        petScheduleNext(p, 900 + Math.random() * 1100);
+      }, 1250);
+      if (!petPrefersReducedMotion() && p.el.fx) {
+        petClearFx(p);
+        for (let i = 0; i < 4; i++) {
+          const d = document.createElement("span");
+          d.className = "pet-dust-puff " + (i < 2 ? "left" : "right") + (i % 2 ? " far" : "");
+          d.style.setProperty("--d", (i % 2 ? 0.07 : 0).toFixed(2) + "s");
+          p.el.fx.appendChild(d);
+        }
+        petClearFxLater(p, 950);
+      }
+      const now = Date.now();
+      if (!petPrefersReducedMotion() && now - petLastSplatBubbleAt > 4000 && !p.state.bubbleVisible && Math.random() < 0.7) {
+        petLastSplatBubbleAt = now;
+        petShowBubble(p, PET_SPLAT_LINES[Math.floor(Math.random() * PET_SPLAT_LINES.length)], 1600);
+      }
+    }
+
+    // ---------- 🌤️ 페이지 첫 오픈: 하늘에서 사뿐 낙하해 1~2번 콩콩 착지 후 철푸덕! ----------
+    function petSkyDropCancel(p, settle) {
+      for (let i = petSkyDrops.length - 1; i >= 0; i--) {
+        const d = petSkyDrops[i];
+        if (p && d.p !== p) continue;
+        petSkyDrops.splice(i, 1);
+        if (d.raf) cancelAnimationFrame(d.raf);
+        if (d.timer) clearTimeout(d.timer);
+        const pp = d.p;
+        if (!pp || !pp.el || !pp.el.actor) continue;
+        pp.el.actor.classList.remove("is-sky-drop", "is-sky-wait", "is-sky-falling");
+        pp.el.actor.style.opacity = "";
+        pp.state.dropping = false;
+        if (settle) {
+          petSetTilt(pp, 0);
+          const g = petBuildPlatforms();
+          const pf = g.map[pp.platform] || g.map.floor;
+          const b = petPlatBounds(pf, g);
+          pp.state.posX = Math.round(petClamp(d.landX, b.minX, b.maxX));
+          if (pf.kind === "card") {
+            pp.state.posY = 0;
+            petApplyActor(pp, pp.state.posX, b.y);
+          } else {
+            pp.state.posY = pf.kind === "floor" ? 0 : Math.round(petClamp(d.landY, b.minY, b.maxY));
+            petApplyActor(pp, pp.state.posX, pp.state.posY);
+          }
+          petScheduleNext(pp, 1200 + Math.random() * 1200);
+        }
+      }
+    }
+    function petSkyDropCancelAll(settle) { petSkyDropCancel(null, settle); }
+    function petStartSkyDrop(p, delay, g) {
+      const pf = g.map[p.platform] || g.map.floor;
+      const b = petPlatBounds(pf, g);
+      const landX = Math.round(petClamp(p.state.posX, b.minX, b.maxX));
+      const landY = pf.kind === "card" ? b.y : (pf.kind === "floor" ? 0 : Math.round(petClamp(p.state.posY, b.minY, b.maxY)));
+      petCancelMotion(p);
+      petStopDizzy(p);
+      petHideBubbleNow(p);
+      petClearFx(p);
+      p.state.dropping = true;
+      p.state.posX = landX;
+      p.state.posY = pf.kind === "card" ? 0 : landY;
+      p.el.actor.style.transition = "none";
+      p.el.actor.classList.add("is-sky-drop", "is-sky-wait");
+      petApplyActor(p, landX, landY);
+      petSetTilt(p, 0);
+      const d = { p: p, raf: 0, timer: 0, landX: landX, landY: landY, lastT: 0 };
+      petSkyDrops.push(d);
+      const fallStartY = landY - (petVH() + petSize() * 0.4);
+      d.timer = setTimeout(function () {
+        d.timer = 0;
+        if (petSkyDrops.indexOf(d) < 0) return;
+        petApplyActor(p, landX, fallStartY);
+        p.el.actor.classList.remove("is-sky-wait");
+        p.el.actor.classList.add("is-sky-falling");
+        let y = fallStartY;
+        let vy = 30;
+        let bounces = 0;
+        const G = 3000;
+        const t0 = petNowMs();
+        d.lastT = t0;
+        function finishSky() {
+          const idx = petSkyDrops.indexOf(d);
+          if (idx >= 0) petSkyDrops.splice(idx, 1);
+          p.state.dropping = false;
+          p.el.actor.classList.remove("is-sky-drop", "is-sky-wait", "is-sky-falling");
+          petSetTilt(p, 0);
+          const gNow = petBuildPlatforms();
+          const pfNow = gNow.map[p.platform] || gNow.map.floor;
+          const bNow = petPlatBounds(pfNow, gNow);
+          const fx = Math.round(petClamp(landX, bNow.minX, bNow.maxX));
+          p.state.posX = fx;
+          if (pfNow.kind === "card") {
+            p.state.posY = 0;
+            petApplyActor(p, fx, bNow.y);
+          } else {
+            const fy = pfNow.kind === "floor" ? 0 : Math.round(petClamp(landY, bNow.minY, bNow.maxY));
+            p.state.posY = fy;
+            petApplyActor(p, fx, fy);
+          }
+          petPeekName(p, 1800);
+          petSplatLand(p);
+        }
+        function frame() {
+          if (petSkyDrops.indexOf(d) < 0) return;
+          const now = petNowMs();
+          const dt = Math.min(0.034, Math.max(0.001, (now - (d.lastT || now)) / 1000));
+          d.lastT = now;
+          const t = (now - t0) / 1000;
+          const gNow = petBuildPlatforms();
+          const pfNow = gNow.map[p.platform] || gNow.map.floor;
+          let tgtY = landY;
+          if (pfNow.kind === "card") {
+            const cg = petCardGeom(pfNow, gNow);
+            if (cg) tgtY = cg.y;
+          } else if (pfNow.kind === "floor") {
+            tgtY = 0;
+          } else {
+            const bNow = petPlatBounds(pfNow, gNow);
+            tgtY = Math.round(petClamp(landY, bNow.minY, bNow.maxY));
+          }
+          const fallP = Math.min(1, t / 0.55);
+          const x = landX + Math.sin(t * 11) * 7 * Math.max(0, 1 - fallP);
+          vy += G * dt;
+          y += vy * dt;
+          if (y >= tgtY) {
+            y = tgtY;
+            if (bounces < 2 && Math.abs(vy) > 420) {
+              bounces++;
+              vy = -vy * 0.34;
+              petApplyActor(p, landX + Math.sin(t * 11) * 3, y);
+              petSetTilt(p, 0);
+              petLandBounce(p);
+              petWindRing(p);
+              if (bounces === 1) petStarPop(p);
+              d.raf = requestAnimationFrame(frame);
+              return;
+            }
+            petApplyActor(p, landX, y);
+            finishSky();
+            return;
+          }
+          petApplyActor(p, x, y);
+          petSetTilt(p, Math.sin(t * 12.5) * 9 * Math.max(0, 1 - fallP));
+          d.raf = requestAnimationFrame(frame);
+        }
+        d.raf = requestAnimationFrame(frame);
+      }, delay);
+    }
+    function petStartSkyOpening() {
+      if (petSkyOpeningPlayed || !petReady || !petIsEnabled() || petPrefersReducedMotion() || petSuppressed) return;
+      if (document.hidden) return;
+      if (petAnyModalOpen()) return;
+      if (!petPets.length) return;
+      petSkyOpeningPlayed = true;
+      const g = petBuildPlatforms();
+      for (let i = 0; i < petPets.length; i++) {
+        petStartSkyDrop(petPets[i], 240 + i * 180, g);
+      }
+    }
+
     // ---------- 콕! (찌부 + 충격선 + 랜덤 멘트) ----------
     function petDoPoke(p) {
       if (!p || p.state.dragging || p.state.dropping || p.state.pendingDrop) return;
@@ -14837,7 +15459,7 @@
     // ---------- 자율 행동 스케줄러 ----------
     function petCanWander(p) {
       if (!petReady || !petIsEnabled() || petSuppressed) return false;
-      if (p.state.dragging || p.state.dizzy || p.state.walking || p.state.dropping || p.state.pendingDrop) return false;
+      if (p.state.dragging || p.state.dizzy || p.state.walking || p.state.dropping || p.state.pendingDrop || p.state.splatting) return false;
       if (p.state.hover || p.state.focus) return false;
       if (Date.now() < p.state.pokingUntil) return false;
       if (p.state.bubbleVisible) return false;
@@ -14846,6 +15468,11 @@
       return true;
     }
     function petCancelMotion(p) {
+      if (p.state.splatting) {
+        p.state.splatting = false;
+        if (p.state.splatTimer) { clearTimeout(p.state.splatTimer); p.state.splatTimer = 0; }
+        if (p.el.actor) p.el.actor.classList.remove("is-splat", "is-landing");
+      }
       if (p.state.patrolTimer) { clearTimeout(p.state.patrolTimer); p.state.patrolTimer = 0; }
       if (p.state.actionTimer) { clearTimeout(p.state.actionTimer); p.state.actionTimer = 0; }
       if (p.state.patrolRaf) { cancelAnimationFrame(p.state.patrolRaf); p.state.patrolRaf = 0; }
@@ -14854,7 +15481,7 @@
       p.state.walking = false;
       p.state.greeting = false;
       p.state.lounging = false;
-      p.el.actor.classList.remove("is-walking", "is-napping", "is-peeking", "is-lounging", "is-dancing");
+      p.el.actor.classList.remove("is-walking", "is-napping", "is-peeking", "is-lounging", "is-dancing", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling", "is-jumping-down");
       if (p.el.fx) {
         const z = p.el.fx.querySelectorAll(".pet-zzz");
         for (let i = 0; i < z.length; i++) if (z[i].parentNode) z[i].parentNode.removeChild(z[i]);
@@ -14882,7 +15509,7 @@
     function petScheduleNext(p, delay) {
       if (p.state.patrolTimer) { clearTimeout(p.state.patrolTimer); p.state.patrolTimer = 0; }
       if (!petReady) return;
-      if (!petIsEnabled() || petSuppressed || p.state.dragging || p.state.hover || p.state.focus || p.state.dropping || p.state.pendingDrop || document.hidden || petPrefersReducedMotion()) return;
+      if (!petIsEnabled() || petSuppressed || p.state.dragging || p.state.hover || p.state.focus || p.state.dropping || p.state.pendingDrop || p.state.splatting || document.hidden || petPrefersReducedMotion()) return;
       const wait = Math.max(400, delay == null ? (2400 + Math.random() * 2600) : delay);
       p.state.patrolTimer = setTimeout(function () {
         p.state.patrolTimer = 0;
@@ -14909,7 +15536,7 @@
       }
     }
     function petGreetable(p, now) {
-      if (p.state.greeting || p.state.dragging || p.state.dizzy || p.state.dropping || p.state.pendingDrop || p.state.lounging) return false;
+      if (p.state.greeting || p.state.dragging || p.state.dizzy || p.state.dropping || p.state.pendingDrop || p.state.lounging || p.state.splatting) return false;
       if (p.state.bubbleVisible || p.state.hover || p.state.focus) return false;
       if (p.el.actor.classList.contains("is-napping") || p.el.actor.classList.contains("is-peeking")) return false;
       if (now < p.state.greetCooldownUntil) return false;
@@ -15115,12 +15742,33 @@
       else if (targetPf.kind === "floor") ty = 0;
       else ty = Math.round(petClamp(y0 + (Math.random() * 24 - 12), tgtB.minY, tgtB.maxY));
       const dx = tx - x0;
-      const dist = Math.sqrt(dx * dx + Math.pow(ty - y0, 2));
-      const bridgeHop = targetPf.kind === "card" && curPf.kind === "card" && Math.abs(ty - y0) < 26 && Math.abs(dx) < 280;
-      const dur = bridgeHop ? Math.max(440, Math.min(700, 360 + Math.abs(dx) * 1.35))
-                            : Math.min(1500, Math.max(620, 420 + dist * 0.9));
-      const hops = bridgeHop ? 1 : Math.max(1, Math.min(3, Math.round(dist / 140)));
-      const hopH = bridgeHop ? 22 : (dist > 320 ? 34 : 18 + Math.min(12, dist * 0.03));
+      const dy = ty - y0;            // +면 아래로 낙하, -면 위로 등반
+
+      // 1) 같은 줄 좁은 틈(헌트↔캘린더 브리지): 건너뛰지 않고 납작 엎드려 스물스물 기어가기
+      const bridgeHop = targetPf.kind === "card" && curPf.kind === "card" && Math.abs(dy) < 26 && Math.abs(dx) < 280;
+      if (bridgeHop) {
+        petStartCrawlAcross(p, curPf, targetPf, tx, ty, g);
+        return;
+      }
+
+      // 2) 높은 발판(카드 윗테두리·사이드 허공)에서 120px 넘게 내려갈 땐 점프 낙하 + 철푸덕!
+      const fromHigh = curPf.kind === "card" || curPf.kind === "side";
+      if (fromHigh && dy >= 120) {
+        petStartJumpDown(p, curPf, curB, targetPf, tgtB, tx, ty, g);
+        return;
+      }
+
+      // 3) 카드 세로 테두리를 줄타고 오르내리기 (올라가기 60px 이상 · 내려가기 60~120px)
+      const hasCard = curPf.kind === "card" || targetPf.kind === "card";
+      if (hasCard && Math.abs(dy) >= 60) {
+        if (petStartRopeClimb(p, curPf, curB, targetPf, tgtB, tx, ty, g)) return;
+      }
+
+      // 4) 그 외엔 짧은 통통 홉 (브리지 외 가까운 플랫폼 전환)
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const dur = Math.min(1500, Math.max(620, 420 + dist * 0.9));
+      const hops = Math.max(1, Math.min(3, Math.round(dist / 140)));
+      const hopH = dist > 320 ? 34 : 18 + Math.min(12, dist * 0.03);
       if (Math.abs(dx) > 4) petSetFacing(p, dx >= 0 ? 1 : -1);
       petCancelMotion(p);
       petTravel(p, {
@@ -15129,6 +15777,203 @@
         tiltAmp: 8, tiltDir: dx >= 0 ? 1 : -1
       });
     }
+
+    // 🐛 좁은 틈 잇기 — 통통 건너뛰기 대신 납작 엎드려 한 칸씩 스물스물 기어가기
+    function petStartCrawlAcross(p, curPf, targetPf, tx, ty, g) {
+      const x0 = p.state.posX;
+      const dx = tx - x0;
+      if (Math.abs(dx) > 4) petSetFacing(p, dx >= 0 ? 1 : -1);
+      const dist = Math.abs(dx);
+      const cycles = Math.max(3, Math.min(7, Math.round(dist / 30)));
+      const dur = Math.round(petClamp(dist * 9.5 + 560, 1150, 1950));
+      petCancelMotion(p);
+      petTravel(p, {
+        tx: tx, ty: ty, targetPlatformId: targetPf.id,
+        dur: dur, steps: cycles, gait: "crawl"
+      });
+    }
+
+    // 🧗 카드 세로 테두리 줄타기 등반 — 바닥/옆면 ↔ 카드 윗테두리 세로 이동
+    function petRopeGeom(p, curPf, curB, targetPf, tgtB, tx, ty, g) {
+      const ropeEl = targetPf.kind === "card" ? targetPf.el : (curPf.kind === "card" ? curPf.el : null);
+      if (!ropeEl) return null;
+      const r = ropeEl.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      const curCenter = g.dockLeft + p.state.posX + g.petW / 2;
+      const wantCenter = targetPf.kind === "card" ? (g.dockLeft + tx + g.petW / 2) : curCenter;
+      const dLeft = Math.abs(curCenter - r.left) + (targetPf.kind === "card" ? Math.abs(wantCenter - r.left) * 0.55 : 0);
+      const dRight = Math.abs(curCenter - r.right) + (targetPf.kind === "card" ? Math.abs(wantCenter - r.right) * 0.55 : 0);
+      const side = dLeft <= dRight ? "left" : "right";
+      const borderX = side === "left" ? r.left : r.right;
+      const rawX = side === "left"
+        ? borderX - g.petW * 0.80 - g.dockLeft
+        : borderX - g.petW * 0.20 - g.dockLeft;
+      const ropeX = Math.round(petClamp(rawX, 4 - g.dockLeft, g.vw - g.petW - 4 - g.dockLeft));
+      return { side: side, ropeX: ropeX, cardEl: ropeEl };
+    }
+    function petStartClimbStage(p, rope, fromY, toY, onDone) {
+      const token = ++p.state.walkToken;
+      const dur = Math.round(petClamp(Math.abs(toY - fromY) * 2.9, 1200, 1600));
+      const startT = petNowMs();
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking", "is-climbing", "is-climbing-" + rope.side);
+      p.el.actor.style.transition = "none";
+      petSetFacing(p, rope.side === "left" ? 1 : -1);
+      petSetTilt(p, 0);
+      function frame() {
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        const e = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
+        const yCur = fromY + (toY - fromY) * e;
+        const phase = pr * (dur / 1000) * Math.PI * 2 * 1.25;
+        const bob = Math.abs(Math.sin(phase)) * 2.4;
+        const tilt = Math.sin(phase) * 5;
+        petApplyActor(p, rope.ropeX, yCur - bob);
+        petSetTilt(p, tilt);
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right");
+        petSetTilt(p, 0);
+        petApplyActor(p, rope.ropeX, toY);
+        if (typeof onDone === "function") onDone();
+      }
+      p.state.patrolRaf = requestAnimationFrame(frame);
+    }
+    function petStartRopeClimb(p, curPf, curB, targetPf, tgtB, tx, ty, g) {
+      const rope = petRopeGeom(p, curPf, curB, targetPf, tgtB, tx, ty, g);
+      if (!rope) return false;
+      const x0 = p.state.posX;
+      const y0 = curPf.kind === "card" ? curB.y : p.state.posY;
+      petCancelMotion(p);
+      petStopDizzy(p);
+      petHideBubbleNow(p);
+      petClearFx(p);
+      const finish = function () {
+        const gNow = petBuildPlatforms();
+        const pfNow = gNow.map[targetPf.id] || targetPf;
+        const bNow = petPlatBounds(pfNow, gNow);
+        p.platform = pfNow.id;
+        const fx = Math.round(petClamp(p.state.posX, bNow.minX, bNow.maxX));
+        p.state.posX = fx;
+        if (pfNow.kind === "card") {
+          p.state.posY = 0;
+          petApplyActor(p, fx, bNow.y);
+        } else {
+          const fy = pfNow.kind === "floor" ? 0 : Math.round(petClamp(ty, bNow.minY, bNow.maxY));
+          p.state.posY = fy;
+          petApplyActor(p, fx, fy);
+        }
+        p.state.walking = false;
+        petSetTilt(p, 0);
+        p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling");
+        petLandBounce(p);
+        petScheduleNext(p, 1900 + Math.random() * 2200);
+      };
+      const finalWaddle = function () {
+        let landTx = Math.round(petClamp(tx, tgtB.minX, tgtB.maxX));
+        if (targetPf.kind === "card") {
+          if (Math.abs(landTx - rope.ropeX) < 14) {
+            const inward = rope.side === "left" ? 28 : -28;
+            landTx = Math.round(petClamp(rope.ropeX + inward, tgtB.minX, tgtB.maxX));
+          }
+          p.platform = targetPf.id;
+          p.state.posY = 0;
+        } else {
+          p.platform = targetPf.id;
+          p.state.posY = ty;
+        }
+        p.state.posX = rope.ropeX;
+        const dist = Math.abs(landTx - rope.ropeX);
+        if (dist < 4) {
+          petApplyActor(p, landTx, ty);
+          finish();
+          return;
+        }
+        const steps = Math.max(2, Math.min(8, Math.round(dist / 26)));
+        const dur = Math.min(1500, Math.max(380, dist * 6.2 + 280));
+        petTravel(p, {
+          tx: landTx, ty: ty, targetPlatformId: targetPf.id,
+          dur: dur, steps: steps, gait: "waddle", stepBob: 1.7, tiltAmp: 3.2,
+          onDone: finish
+        });
+      };
+      const startClimb = function () {
+        petSetFacing(p, rope.side === "left" ? 1 : -1);
+        petStartClimbStage(p, rope, y0, ty, finalWaddle);
+      };
+      const approachDist = Math.abs(rope.ropeX - x0);
+      if (approachDist > 6) {
+        const steps = Math.max(2, Math.min(9, Math.round(approachDist / 26)));
+        const dur = Math.min(1400, Math.max(380, approachDist * 5.6 + 240));
+        petTravel(p, {
+          tx: rope.ropeX, ty: y0,
+          targetPlatformId: null,
+          dur: dur, steps: steps, gait: "waddle", stepBob: 1.6, tiltAmp: 3.2,
+          onDone: startClimb
+        });
+      } else {
+        p.state.posX = rope.ropeX;
+        petApplyActor(p, rope.ropeX, y0);
+        startClimb();
+      }
+      return true;
+    }
+
+    // 🪂 높은 발판에서 점프해 내려오기 — 착지하면 철푸덕!
+    function petStartJumpDown(p, curPf, curB, targetPf, tgtB, tx, ty, g) {
+      const x0 = p.state.posX;
+      const y0 = curPf.kind === "card" ? curB.y : p.state.posY;
+      const drop = Math.max(40, ty - y0);
+      if (Math.abs(tx - x0) > 4) petSetFacing(p, tx >= x0 ? 1 : -1);
+      petCancelMotion(p);
+      petStopDizzy(p);
+      petHideBubbleNow(p);
+      petClearFx(p);
+      const token = ++p.state.walkToken;
+      const G = 2900;
+      const vy0 = -560;
+      const tLand = (-vy0 + Math.sqrt(vy0 * vy0 + 2 * G * drop)) / G;
+      const dur = Math.round(petClamp(tLand * 1000, 520, 1180));
+      const startT = petNowMs();
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking", "is-jumping-down");
+      p.el.actor.style.transition = "none";
+      petSetTilt(p, 0);
+      petWindRing(p);
+      function frame() {
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        const t = (pr * dur) / 1000;
+        const ex = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
+        const x = x0 + (tx - x0) * ex;
+        const y = Math.min(ty, y0 + vy0 * t + 0.5 * G * t * t);
+        petApplyActor(p, x, y);
+        petSetTilt(p, Math.sin(pr * Math.PI * 2) * 7 * (1 - pr));
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.actor.classList.remove("is-walking", "is-jumping-down");
+        petSetTilt(p, 0);
+        const gNow = petBuildPlatforms();
+        const pfNow = gNow.map[targetPf.id] || targetPf;
+        const bNow = petPlatBounds(pfNow, gNow);
+        p.platform = pfNow.id;
+        const fx = Math.round(petClamp(tx, bNow.minX, bNow.maxX));
+        p.state.posX = fx;
+        if (pfNow.kind === "card") {
+          p.state.posY = 0;
+          petApplyActor(p, fx, bNow.y);
+        } else {
+          const fy = pfNow.kind === "floor" ? 0 : Math.round(petClamp(ty, bNow.minY, bNow.maxY));
+          p.state.posY = fy;
+          petApplyActor(p, fx, fy);
+        }
+        petSplatLand(p);
+      }
+      p.state.patrolRaf = requestAnimationFrame(frame);
+    }
+
     function petRelocateToHome(p, g, instant) {
       const homeId = petHomePlatformId(p, g);
       const home = g.map[homeId] || g.map.floor;
@@ -15176,12 +16021,12 @@
       const dx = tx - p.state.posX;
       petSetFacing(p, dx >= 0 ? 1 : -1);
       const dist = Math.abs(dx);
-      const hops = Math.max(1, Math.min(6, Math.round(dist / 42)));
-      const dur = Math.min(2300, Math.max(900, dist * 6.4 + 600));
-      const hopH = Math.min(19, 9 + dist * 0.04) + Math.random() * 2.5;
+      // 바닥 위를 조용히 뒤뚱뒤뚱 — 1~2px 발걸음 톡톡 + 좌우 ±3° 와들와들 (콩콩 호핑 X)
+      const steps = Math.max(2, Math.min(10, Math.round(dist / 28)));
+      const dur = Math.min(2400, Math.max(900, dist * 6.6 + 640));
       petTravel(p, {
         tx: tx, ty: b.y, targetPlatformId: pf.kind === "card" ? pf.id : null,
-        dur: dur, hops: hops, hopH: hopH, tiltAmp: 8, tiltDir: dx >= 0 ? 1 : -1
+        dur: dur, steps: steps, gait: "waddle", stepBob: 1.6, tiltAmp: 3.2
       });
     }
     function petStartRoam(p, pf, b) {
@@ -15195,11 +16040,11 @@
         const dx = tx - p.state.posX;
         petSetFacing(p, dx >= 0 ? 1 : -1);
         const dist = Math.abs(dx);
-        const hops = Math.max(2, Math.min(5, Math.round(dist / 60) + 1));
+        const steps = Math.max(3, Math.min(11, Math.round(dist / 30) + 1));
         const dur = Math.min(2700, Math.max(1100, dist * 6.2 + 700));
         petTravel(p, {
           tx: tx, ty: b.y, targetPlatformId: pf.id,
-          dur: dur, hops: hops, hopH: 12 + Math.random() * 7, tiltAmp: 9, tiltDir: dx >= 0 ? 1 : -1
+          dur: dur, steps: steps, gait: "waddle", stepBob: 1.8, tiltAmp: 3.2
         });
         return;
       }
@@ -15227,12 +16072,11 @@
       }
       if (Math.abs(dx) > 8) petSetFacing(p, dx > 0 ? 1 : -1);
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const hops = Math.max(2, Math.min(5, Math.round(dist / 70) + 1));
+      const steps = Math.max(3, Math.min(11, Math.round(dist / 30) + 1));
       const dur = Math.min(2700, Math.max(1150, dist * 6.4 + 720));
-      const hopH = 13 + Math.random() * 8;
       petTravel(p, {
         tx: tx, ty: ty, targetPlatformId: null,
-        dur: dur, hops: hops, hopH: hopH, tiltAmp: 9, tiltDir: dx >= 0 ? 1 : -1
+        dur: dur, steps: steps, gait: "waddle", stepBob: 1.8, tiltAmp: 3.2
       });
     }
     function petTravel(p, o) {
@@ -15246,14 +16090,18 @@
       const targetPlatId = o.targetPlatformId || null;
       const targetPf = targetPlatId ? g0.map[targetPlatId] : null;
       const targetCard = !!(targetPf && targetPf.kind === "card");
+      const gait = (o.gait === "waddle" || o.gait === "crawl") ? o.gait : "hop";
       const dur = Math.max(300, o.dur || 1000);
       const hops = Math.max(1, o.hops || 1);
+      const steps = Math.max(1, o.steps != null ? o.steps : hops);
       const hopH = o.hopH == null ? 12 : o.hopH;
+      const stepBob = o.stepBob == null ? 1.6 : o.stepBob;
       const tiltAmp = o.tiltAmp == null ? 8 : o.tiltAmp;
       const tiltDir = o.tiltDir || 1;
       const startT = petNowMs();
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
+      if (gait === "crawl") p.el.actor.classList.add("is-crawling");
       p.el.actor.style.transition = "none";
       petSetTilt(p, 0);
       function frame() {
@@ -15268,15 +16116,32 @@
         }
         const x = x0 + (tx - x0) * e;
         const yBase = y0 + (ty - y0) * e;
-        const phase = e * hops * Math.PI;
-        const hop = Math.abs(Math.sin(phase)) * hopH;
-        const tilt = tiltAmp * Math.sin(phase) * Math.cos(phase) * tiltDir;
-        petApplyActor(p, x, yBase - hop);
-        petSetTilt(p, tilt);
+        if (gait === "waddle") {
+          // 🚶 바닥 산책: 1~2px 발걸음 톡톡 + 좌우 ±3° 와들와들
+          const phase = e * steps * Math.PI;
+          const hop = Math.abs(Math.sin(phase)) * stepBob;
+          const tilt = Math.sin(phase) * tiltAmp;
+          petApplyActor(p, x, yBase - hop);
+          petSetTilt(p, tilt);
+        } else if (gait === "crawl") {
+          // 🐛 좁은 틈 납작 기어가기: scaleY(0.55) scaleX(1.22) 인치웜 스트레치-스쿼시
+          const phase = e * steps * Math.PI * 2;
+          const wave = Math.sin(phase);
+          const sy = 0.55 + 0.07 * wave;
+          const sx = 1.22 - 0.09 * wave;
+          p.el.body.style.transform = "scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
+          petApplyActor(p, x, yBase - 0.5);
+        } else {
+          const phase = e * hops * Math.PI;
+          const hop = Math.abs(Math.sin(phase)) * hopH;
+          const tilt = tiltAmp * Math.sin(phase) * Math.cos(phase) * tiltDir;
+          petApplyActor(p, x, yBase - hop);
+          petSetTilt(p, tilt);
+        }
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
-        p.el.actor.classList.remove("is-walking");
+        p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling", "is-jumping-down");
         petSetTilt(p, 0);
         if (targetPf) p.platform = targetPf.id;
         p.state.posX = Math.round(tx);
@@ -15298,7 +16163,9 @@
           p.state.posY = ty;
         }
         petApplyActor(p, p.state.posX, finalY);
-        petLandBounce(p);
+        if (typeof o.onDone === "function") { o.onDone(); return; }
+        if (gait === "crawl") petLandBounce(p);
+        else if (gait !== "waddle") petLandBounce(p);
         petScheduleNext(p, 2300 + Math.random() * 2600);
       }
       p.state.patrolRaf = requestAnimationFrame(frame);
@@ -15464,7 +16331,7 @@
       if (!petReady || !petIsEnabled() || petPrefersReducedMotion()) return;
       p.state.sparkleTimer = setTimeout(function () {
         p.state.sparkleTimer = 0;
-        if (petIsEnabled() && !petSuppressed && !p.state.dragging && !p.state.dizzy && !p.state.hover && !document.hidden && !p.state.bubbleVisible && !p.state.walking && !p.state.dropping && !p.state.pendingDrop) {
+        if (petIsEnabled() && !petSuppressed && !p.state.dragging && !p.state.dizzy && !p.state.hover && !document.hidden && !p.state.bubbleVisible && !p.state.walking && !p.state.dropping && !p.state.pendingDrop && !p.state.splatting) {
           petSparkleNow(p);
         }
         petScheduleSparkle(p);
@@ -15546,12 +16413,14 @@
         if (petActiveDrag) petFinishPointer(null, true);
         petCloseCtxMenu();
         petDropCleanup(true);
+        petSkyDropCancelAll(true);
         for (let i = 0; i < petPets.length; i++) {
           petCancelMotion(petPets[i]);
           petStopDizzy(petPets[i]);
           petHideBubbleNow(petPets[i]);
         }
       } else if (was) {
+        if (!petSkyOpeningPlayed) petStartSkyOpening();
         for (let i = 0; i < petPets.length; i++) {
           petScheduleNext(petPets[i], 1400 + Math.random() * 1400 + i * 220);
           petScheduleSparkle(petPets[i], 2600 + Math.random() * 2600);
@@ -15578,6 +16447,7 @@
       if (!on) {
         petCloseCtxMenu();
         petDropCleanup(true);
+        petSkyDropCancelAll(true);
         for (let i = 0; i < petPets.length; i++) {
           const p = petPets[i];
           petCancelMotion(p);
@@ -16040,6 +16910,7 @@
       let p = null;
       for (let i = 0; i < petPets.length; i++) if (petPets[i].id === id) { p = petPets[i]; break; }
       if (!p) { petPendingDropId = null; return; }
+      petSkyDropCancel(p, true);
       if (petDrop) petDropCleanup(true);
       const canDrop = petReady && petIsEnabled() && !petPrefersReducedMotion() && !petAnyModalOpen() && !petSuppressed;
       if (!canDrop) { petPendingDropId = null; petFinishPendingDrop(p); return; }
@@ -16110,6 +16981,130 @@
       d.timers.push(setTimeout(function () {
         if (petDrop === d) petDropCleanup(true);
       }, 3200));
+    }
+
+    // ===== 🪦 캐릭터 삭제 이스터에그 — 메이플 비석이 하늘에서 쿵! =====
+    let petTombNode = null;
+    let petTombTimers = [];
+    let petTombRaf = 0;
+    function cleanupCharTombstone() {
+      if (petTombRaf) { cancelAnimationFrame(petTombRaf); petTombRaf = 0; }
+      for (let i = 0; i < petTombTimers.length; i++) clearTimeout(petTombTimers[i]);
+      petTombTimers = [];
+      if (petTombNode && petTombNode.parentNode) petTombNode.parentNode.removeChild(petTombNode);
+      petTombNode = null;
+    }
+    function petTombstoneAnchor(charId) {
+      // 삭제될 캐릭터의 쪼꼬미 펫이 화면에 있으면 그 자리에서, 아니면 카드 중앙에서 비석이 떨어진다
+      try {
+        if (petIsEnabled() && petReady && !petSuppressed) {
+          for (let i = 0; i < petPets.length; i++) {
+            const p = petPets[i];
+            if (p.id === charId && !p.state.dropping && !p.state.pendingDrop) {
+              const x = petDockLeft() + p.state.visualX + petSize() / 2;
+              const feetY = petVH() + p.state.visualY;
+              return { x: Math.round(petClamp(x, 44, petVW() - 44)), y: Math.round(petClamp(feetY, 120, petVH() - 10)) };
+            }
+          }
+        }
+      } catch (_) {}
+      const card = document.querySelector(`#charList .char-item[data-char-card-id="${charId}"]`);
+      if (card && card.getBoundingClientRect) {
+        const r = card.getBoundingClientRect();
+        if (r.width && r.height) {
+          return {
+            x: Math.round(petClamp(r.left + r.width / 2, 44, petVW() - 44)),
+            y: Math.round(petClamp(r.top + r.height * 0.72, 100, petVH() - 10))
+          };
+        }
+      }
+      return { x: Math.round(petVW() / 2), y: Math.round(petVH() * 0.62) };
+    }
+    function petTombstoneSvg() {
+      return '<svg class="pt-stone" viewBox="0 0 68 80" width="72" height="84" shape-rendering="crispEdges" aria-hidden="true">' +
+        '<rect x="22" y="4" width="24" height="4" fill="#262b3d"/>' +
+        '<rect x="18" y="8" width="32" height="4" fill="#262b3d"/>' +
+        '<rect x="14" y="12" width="40" height="4" fill="#262b3d"/>' +
+        '<rect x="10" y="16" width="48" height="4" fill="#262b3d"/>' +
+        '<rect x="10" y="20" width="48" height="48" fill="#262b3d"/>' +
+        '<rect x="26" y="8" width="16" height="4" fill="#909ab0"/>' +
+        '<rect x="22" y="12" width="24" height="4" fill="#909ab0"/>' +
+        '<rect x="18" y="16" width="32" height="4" fill="#909ab0"/>' +
+        '<rect x="14" y="20" width="40" height="44" fill="#909ab0"/>' +
+        '<rect x="26" y="8" width="10" height="4" fill="#b9c3d8"/>' +
+        '<rect x="22" y="12" width="8" height="4" fill="#b9c3d8"/>' +
+        '<rect x="18" y="16" width="6" height="4" fill="#b9c3d8"/>' +
+        '<rect x="14" y="20" width="4" height="40" fill="#b9c3d8"/>' +
+        '<rect x="42" y="12" width="4" height="4" fill="#697389"/>' +
+        '<rect x="46" y="16" width="4" height="4" fill="#697389"/>' +
+        '<rect x="50" y="20" width="4" height="44" fill="#697389"/>' +
+        '<rect x="14" y="60" width="40" height="4" fill="#697389"/>' +
+        '<rect x="31" y="20" width="6" height="20" fill="#f2c14e"/>' +
+        '<rect x="24" y="27" width="20" height="6" fill="#f2c14e"/>' +
+        '<rect x="31" y="20" width="2" height="20" fill="#ffe59a"/>' +
+        '<rect x="24" y="27" width="20" height="2" fill="#ffe59a"/>' +
+        '<rect x="35" y="22" width="2" height="16" fill="#c98f26"/>' +
+        '<path d="M45 18l-3 6 3 4-2 6" fill="none" stroke="#3a4054" stroke-width="2"/>' +
+        '<text x="34" y="55" text-anchor="middle" font-family="JetBrains Mono, Pretendard, monospace" font-size="7" font-weight="900" fill="#343a4f" letter-spacing="0.5">R.I.P</text>' +
+        '<rect x="12" y="63" width="44" height="4" fill="#3a2e2a"/>' +
+        '<rect x="4" y="67" width="60" height="6" fill="#3a2e2a"/>' +
+        '<rect x="10" y="73" width="48" height="6" fill="#2f2522"/>' +
+        '<rect x="8" y="66" width="12" height="3" fill="#579a52"/>' +
+        '<rect x="28" y="67" width="10" height="2" fill="#579a52"/>' +
+        '<rect x="46" y="66" width="14" height="3" fill="#579a52"/>' +
+      '</svg>';
+    }
+    function spawnCharTombstone(anchor) {
+      cleanupCharTombstone();
+      if (!anchor || !document.body) return;
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const node = document.createElement("div");
+      node.className = "char-tomb";
+      node.setAttribute("aria-hidden", "true");
+      node.style.left = anchor.x + "px";
+      node.style.top = anchor.y + "px";
+      const line = Math.random() < 0.5 ? "바이바이..." : "부활하러 갑니다...";
+      node.innerHTML = petTombstoneSvg() +
+        '<span class="pt-dust pt-dust-l"></span><span class="pt-dust pt-dust-r"></span>' +
+        '<span class="pt-bubble">' + line + '</span>';
+      document.body.appendChild(node);
+      petTombNode = node;
+      if (reduce) {
+        node.classList.add("is-still");
+        petTombTimers.push(setTimeout(function () {
+          if (!petTombNode) return;
+          node.classList.add("is-leaving");
+          petTombTimers.push(setTimeout(function () { cleanupCharTombstone(); }, 340));
+        }, 1200));
+        return;
+      }
+      const drop = anchor.y + 110;
+      const G = 5200;
+      const dur = Math.max(280, Math.sqrt((2 * drop) / G) * 1000);
+      let start = 0;
+      function frame(now) {
+        if (petTombNode !== node) return;
+        if (!start) start = now;
+        const pr = Math.min(1, (now - start) / dur);
+        const fallY = drop * (pr * pr);
+        node.style.transform = "translate(-50%, -100%) translateY(" + (-drop + fallY).toFixed(1) + "px)";
+        if (pr < 1) { petTombRaf = requestAnimationFrame(frame); return; }
+        petTombRaf = 0;
+        node.style.transform = "translate(-50%, -100%) translateY(0)";
+        node.classList.add("is-slam");
+        if (petDockEl && !petSuppressed) {
+          petDockEl.classList.remove("is-tomb-shake");
+          void petDockEl.offsetWidth;
+          petDockEl.classList.add("is-tomb-shake");
+          petTombTimers.push(setTimeout(function () { if (petDockEl) petDockEl.classList.remove("is-tomb-shake"); }, 420));
+        }
+        petTombTimers.push(setTimeout(function () {
+          if (petTombNode !== node) return;
+          node.classList.add("is-leaving");
+          petTombTimers.push(setTimeout(function () { cleanupCharTombstone(); }, 360));
+        }, 1280));
+      }
+      petTombRaf = requestAnimationFrame(frame);
     }
 
     // ---------- 🌌 새 캐릭터 파란 포탈 (카드 하이라이트, 1회성, 끝나면 DOM 흔적 0) ----------
@@ -16184,6 +17179,7 @@
     function petOnResize() {
       if (!petReady) return;
       if (petDrop) petDropCleanup(true);
+      petSkyDropCancelAll(true);
       if (petActiveDrag) petFinishPointer(null, true);
       const g = petBuildPlatforms();
       for (let i = 0; i < petPets.length; i++) {
@@ -16219,6 +17215,7 @@
       applyCornerPetEnabledUI();
       initCornerPetModalWatch();
       updateCornerPet();
+      if (petIsEnabled()) petStartSkyOpening();
       petScheduleAutoBubble();
       petScheduleGreetTick();
 
