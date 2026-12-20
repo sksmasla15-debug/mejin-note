@@ -3013,6 +3013,27 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    /* 되돌리기 같은 동작 버튼이 붙은 토스트: 버튼을 누를 수 있게 클릭을 통과시킨다 */
+    .save-toast.has-action { pointer-events: auto; }
+    .save-toast .toast-action {
+      margin-left: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 220, 140, 0.78);
+      background: rgba(255, 190, 77, 0.2);
+      color: #ffe7a8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      vertical-align: middle;
+    }
+    .save-toast .toast-action:hover { filter: brightness(1.1); }
+    .save-toast .toast-action:active { transform: scale(0.95); }
+    .save-toast .toast-action:focus-visible { outline: 2px solid #ffe7a8; outline-offset: 2px; }
     /* Calendar cell lines: 재획 / 주보 / 월보, always in that vertical order */
     .cal-lines {
       display: flex;
@@ -5212,7 +5233,9 @@
       gap: 8px;
       margin: -4px 2px 10px;
       min-width: 0;
+      position: relative;
     }
+    .hunt-save-date-wrap { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 0; }
     .hunt-record-date {
       flex: none;
       display: inline-flex;
@@ -5222,11 +5245,20 @@
       background: var(--surface-2);
       border: 1px solid var(--line);
       color: var(--muted);
+      font-family: inherit;
       font-size: 11.5px;
       font-weight: 800;
       line-height: 1.25;
       white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      transition: border-color 0.12s ease, transform 0.1s ease;
     }
+    .hunt-record-date:hover { border-color: var(--gold); }
+    .hunt-record-date:active { transform: scale(0.96); }
+    .hunt-record-date:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .hunt-record-date .hrd-wd { color: var(--gold); font-weight: 900; }
     :root[data-theme="light"] .hunt-record-date .hrd-wd { color: var(--gold-ink); }
     /* 자정~새벽 5시 전: 날짜를 한 번 더 보게 금빛으로 살짝 강조 */
@@ -5236,6 +5268,47 @@
       color: var(--gold-ink);
     }
     .hunt-record-date.is-midnight .hrd-wd { color: var(--gold-ink); }
+    /* 다른 날짜(과거)를 골랐을 때: 기록 날짜 약을 은은하게 금빛으로 강조 */
+    .hunt-record-date.is-custom {
+      background: var(--gold-bg);
+      border-color: rgba(246, 200, 102, 0.62);
+      color: var(--gold-ink);
+    }
+    .hunt-record-date.is-custom .hrd-wd { color: var(--gold-ink); }
+    .hunt-date-reset {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+    .hunt-date-reset[hidden] { display: none; }
+    .hunt-date-reset:hover { border-color: var(--gold); color: var(--gold-ink); }
+    .hunt-date-reset:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .hunt-date-input {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
     .today-hunt-summary {
       display: flex;
       align-items: center;
@@ -6039,6 +6112,64 @@
       .frag-egg-hint:not([hidden]) { animation: none; }
     }
 
+    /* ===== 🌐 월드 통합 공유 조각 시세 알약 (A안 — 조각 가격 라벨 옆) ===== */
+    .frag-row .field label .shared-frag-pill {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 190, 77, 0.55);
+      background: rgba(255, 190, 77, 0.14);
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.25px;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: filter 0.12s ease, transform 0.1s ease, border-color 0.12s ease;
+    }
+    .frag-row .field label .shared-frag-pill[hidden] { display: none; }
+    .frag-row .field label .shared-frag-pill .sfp-price {
+      color: var(--gold);
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      margin-left: 3px;
+    }
+    .frag-row .field label .shared-frag-pill .sfp-sep { margin: 0 3px; opacity: 0.85; }
+    .frag-row .field label .shared-frag-pill .sfp-time { opacity: 0.92; }
+    .frag-row .field label .shared-frag-pill:hover { filter: brightness(1.08); border-color: rgba(255, 207, 112, 0.85); }
+    .frag-row .field label .shared-frag-pill:active { transform: scale(0.95); }
+    .frag-row .field label .shared-frag-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .frag-row .field label .shared-frag-pill.is-flash { animation: sfpFlash 0.45s ease; }
+    @keyframes sfpFlash {
+      0% { box-shadow: 0 0 0 0 rgba(255, 190, 77, 0.65); filter: brightness(1.35); }
+      100% { box-shadow: 0 0 0 8px rgba(255, 190, 77, 0); filter: brightness(1); }
+    }
+    :root[data-theme="light"] .frag-row .field label .shared-frag-pill {
+      background: var(--gold-bg);
+      border-color: rgba(217, 130, 24, 0.5);
+      color: var(--gold-ink);
+    }
+    :root[data-theme="light"] .frag-row .field label .shared-frag-pill .sfp-price { color: var(--gold-ink); }
+    :root[data-theme="light"] .frag-row .field label .shared-frag-pill:hover { border-color: var(--gold); filter: none; background: #ffe8bf; }
+    /* 좁은 화면(<=480px)과 2열 레이아웃에서 사냥 카드가 좁아지는 720~880px: '통합'·'전'을 줄여 470만·12분 형태로 — 두 칸 입력 수평 정렬은 그대로 */
+    @media (max-width: 480px), (min-width: 720px) and (max-width: 880px) {
+      .frag-row .field .frag-price-label { gap: 4px; }
+      .frag-row .field label .shared-frag-pill { padding: 2px 6px; font-size: 9.5px; letter-spacing: -0.3px; }
+      .frag-row .field label .shared-frag-pill .sfp-prefix,
+      .frag-row .field label .shared-frag-pill .sfp-ago { display: none; }
+      .frag-row .field label .shared-frag-pill .sfp-price { margin-left: 0; }
+      .frag-row .field label .shared-frag-pill .sfp-sep { margin: 0 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .frag-row .field label .shared-frag-pill.is-flash { animation: none; }
+    }
+
     /* ===== 🎉 100억+ 잭팟 축하 팝업 ===== */
     .jackpot-modal {
       position: fixed;
@@ -6596,7 +6727,7 @@
             </div>
           </div>
           <div class="field">
-            <label for="inFragPrice">조각 가격</label>
+            <label for="inFragPrice" class="frag-price-label">조각 가격 <button type="button" id="sharedFragPill" class="shared-frag-pill" hidden aria-label="월드 통합 조각 시세" title="월드 통합 조각 시세"></button></label>
             <div class="unit-input-wrap">
               <input type="number" id="inFragPrice" inputmode="numeric" placeholder="470" />
               <span id="inFragPriceUnitHint" class="unit-inline-hint" aria-live="polite" aria-label="조각 가격 한글 단위 변환"></span>
@@ -6640,8 +6771,12 @@
       </div>
 
       <div class="hunt-save-meta">
-        <span id="huntRecordDatePill" class="hunt-record-date" title="지금 저장하면 이 날짜로 기록돼요"></span>
+        <span class="hunt-save-date-wrap">
+          <button type="button" id="huntRecordDatePill" class="hunt-record-date" title="눌러서 기록할 날짜를 바꿔요"></button>
+          <button type="button" id="huntDateResetBtn" class="hunt-date-reset" hidden title="오늘 날짜로 되돌리기">오늘</button>
+        </span>
         <span id="todayHuntSummaryLine" class="today-hunt-summary" style="display:none;"></span>
+        <input type="date" id="inHuntDate" class="hunt-date-input" aria-label="사냥 기록 날짜 선택" tabindex="-1" />
       </div>
 
       <div style="display:flex; gap:8px; align-items:stretch;">
@@ -7292,6 +7427,217 @@
         if (egg.textContent !== txt) egg.textContent = txt;
       }
       egg.hidden = !show;
+    }
+
+    // ===== 🌐 월드 통합 공유 조각 시세 (A안 — 조각 가격 라벨 옆 알약) =====
+    // 공식 2026-12-17 KMS 월드 통합 기준 두 그룹(1그룹/2그룹)으로 나눠 최근 7일 표본의 중앙값을 공유한다.
+    // 운영 사이트(https://mejin-note.vercel.app)에서만 동작하고, 미니앱·로컬·프리뷰에서는 조용히 숨겨 둔다.
+    const SHARED_FRAG_API = "/api/frag-price";
+    const SHARED_FRAG_VID_KEY = "ml_vid_v1";
+    const SHARED_FRAG_VID_RE = /^[a-z0-9]{8,64}$/i;
+    const FRAG_GROUP2_WORLDS = ["에오스", "핼리오스", "챌린저스4"];
+    const SHARED_FRAG_TICK_MS = 60000;
+
+    let sharedFragState = { group: null, price: null, count: 0, updatedAt: null, loaded: false, lastFetch: 0 };
+    let sharedFragReqSeq = 0;
+    let sharedFragBooted = false;
+
+    function sharedFragGroupForWorld(world) {
+      const w = String(world == null ? "" : world).replace(/\s+/g, "");
+      return FRAG_GROUP2_WORLDS.indexOf(w) >= 0 ? "g2" : "g1";
+    }
+
+    function sharedFragActiveGroup() {
+      let ch = null;
+      try { if (typeof getActiveChar === "function") ch = getActiveChar(); } catch (_) {}
+      return sharedFragGroupForWorld(ch && ch.world);
+    }
+
+    function sharedFragGroupLabel(group) {
+      return group === "g2" ? "2그룹" : "1그룹";
+    }
+
+    function sharedFragEnvAllows() {
+      if (typeof fetch !== "function") return false;
+      try {
+        return location.protocol === "https:" && location.hostname === "mejin-note.vercel.app";
+      } catch (_) { return false; }
+    }
+
+    function sharedFragReadVid() {
+      const read = (store) => {
+        try {
+          const v = store.getItem(SHARED_FRAG_VID_KEY) || "";
+          if (SHARED_FRAG_VID_RE.test(v)) return v;
+        } catch (_) {}
+        return "";
+      };
+      let vid = read(localStorage) || read(sessionStorage);
+      if (vid) return vid;
+      try {
+        const buf = new Uint8Array(16);
+        (window.crypto || window.msCrypto).getRandomValues(buf);
+        let out = "";
+        for (let i = 0; i < buf.length; i++) out += buf[i].toString(16).padStart(2, "0");
+        vid = out;
+      } catch (_) {
+        vid = "";
+        for (let i = 0; i < 32; i++) vid += Math.floor(Math.random() * 16).toString(16);
+      }
+      try { localStorage.setItem(SHARED_FRAG_VID_KEY, vid); } catch (_) {
+        try { sessionStorage.setItem(SHARED_FRAG_VID_KEY, vid); } catch (_) {}
+      }
+      return vid;
+    }
+
+    function sharedFragAgoText(ts) {
+      const t = Number(ts);
+      if (!Number.isFinite(t) || t <= 0) return { main: "", ago: false };
+      const diff = Math.max(0, Date.now() - t);
+      const min = Math.floor(diff / 60000);
+      if (min < 1) return { main: "방금", ago: true };
+      if (min < 60) return { main: `${min}분`, ago: true };
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return { main: `${hr}시간`, ago: true };
+      return { main: `${Math.floor(hr / 24)}일`, ago: true };
+    }
+
+    function sharedFragPillEl() {
+      return document.getElementById("sharedFragPill");
+    }
+
+    function renderSharedFragPill() {
+      const pill = sharedFragPillEl();
+      if (!pill) return;
+      const st = sharedFragState;
+      const group = sharedFragActiveGroup();
+      const show = !!(st.loaded && st.price !== null && st.group === group && st.count > 0);
+      if (!show) {
+        pill.hidden = true;
+        pill.textContent = "";
+        return;
+      }
+      const ago = sharedFragAgoText(st.updatedAt);
+      const price = Math.round(Number(st.price));
+      pill.innerHTML =
+        `<span class="sfp-prefix">통합 </span>` +
+        `<span class="sfp-price">${price}만</span>` +
+        `<span class="sfp-sep" aria-hidden="true">·</span>` +
+        `<span class="sfp-time">${escapeHtml(ago.main)}${ago.ago ? `<span class="sfp-ago"> 전</span>` : ""}</span>`;
+      const label = `${sharedFragGroupLabel(group)} 통합 시세 ${price}만`;
+      const tip = `${label} · ${st.count}명 표본 · 눌러서 조각 가격에 적용`;
+      pill.setAttribute("aria-label", tip);
+      pill.title = tip;
+      pill.hidden = false;
+    }
+
+    function applySharedFragToInput() {
+      const st = sharedFragState;
+      if (!st.loaded || st.price === null) return;
+      const inp = document.getElementById("inFragPrice");
+      const price = Math.round(Number(st.price));
+      if (inp) inp.value = String(price);
+      try { localStorage.setItem(CFG_FRAG, String(price)); } catch (_) {}
+      if (typeof updatePreview === "function") updatePreview();
+      if (typeof updateUnitHints === "function") updateUnitHints();
+      const pill = sharedFragPillEl();
+      if (pill) {
+        pill.classList.remove("is-flash");
+        void pill.offsetWidth;
+        pill.classList.add("is-flash");
+      }
+      if (typeof showToast === "function") showToast(`🌐 ${sharedFragGroupLabel(st.group)} 통합 시세 ${price}만 적용!`, 1800);
+    }
+
+    function refreshSharedFragPrice() {
+      if (!sharedFragEnvAllows()) { renderSharedFragPill(); return; }
+      const group = sharedFragActiveGroup();
+      const seq = ++sharedFragReqSeq;
+      if (sharedFragState.group !== group) {
+        sharedFragState.group = group;
+        sharedFragState.price = null;
+        sharedFragState.count = 0;
+        sharedFragState.updatedAt = null;
+        sharedFragState.loaded = false;
+        renderSharedFragPill();
+      }
+      fetch(`${SHARED_FRAG_API}?group=${encodeURIComponent(group)}`, { cache: "no-store", credentials: "same-origin" })
+        .then(r => (r && r.ok ? r.json() : null))
+        .then(data => {
+          if (seq !== sharedFragReqSeq) return;
+          if (!data || data.ok !== true || data.group !== group) return;
+          const price = Number(data.price);
+          sharedFragState = {
+            group,
+            price: Number.isFinite(price) && price > 0 ? Math.round(price) : null,
+            count: Number(data.count) || 0,
+            updatedAt: Number(data.updatedAt) || null,
+            loaded: true,
+            lastFetch: Date.now(),
+          };
+          renderSharedFragPill();
+        })
+        .catch(() => {});
+    }
+
+    function refreshSharedFragIfGroupChanged() {
+      if (!sharedFragBooted) return;
+      if (sharedFragState.group !== sharedFragActiveGroup()) refreshSharedFragPrice();
+    }
+
+    // 저장 성공 시 100~999만(정상 시세)만 조용히 공유한다 — 1000만 이상 이스터에그 값은 절대 올리지 않는다.
+    function shareSharedFragPrice(price) {
+      const p = Number(price);
+      if (!Number.isInteger(p) || p < 100 || p > 999) return false;
+      if (!sharedFragEnvAllows()) return false;
+      const group = sharedFragActiveGroup();
+      const vid = sharedFragReadVid();
+      if (!vid) return false;
+      fetch(SHARED_FRAG_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ group, price: p, vid }),
+        cache: "no-store",
+        credentials: "same-origin",
+        keepalive: true,
+      })
+        .then(r => (r && r.ok ? r.json() : null))
+        .then(data => {
+          if (!data || data.ok !== true || data.group !== group) return;
+          if (sharedFragActiveGroup() !== group) return;
+          const med = Number(data.price);
+          sharedFragState = {
+            group,
+            price: Number.isFinite(med) && med > 0 ? Math.round(med) : p,
+            count: Number(data.count) || 0,
+            updatedAt: Number(data.updatedAt) || Date.now(),
+            loaded: true,
+            lastFetch: Date.now(),
+          };
+          renderSharedFragPill();
+        })
+        .catch(() => {});
+      return true;
+    }
+
+    function initSharedFragPill() {
+      const pill = sharedFragPillEl();
+      if (!pill) return;
+      pill.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        applySharedFragToInput();
+      });
+      sharedFragBooted = true;
+      refreshSharedFragPrice();
+      setInterval(() => {
+        if (sharedFragState.loaded && sharedFragState.price !== null) renderSharedFragPill();
+      }, SHARED_FRAG_TICK_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        if (!sharedFragBooted) return;
+        if (Date.now() - (sharedFragState.lastFetch || 0) > 120000) refreshSharedFragPrice();
+      });
     }
 
     function fmtShortMeso(man) {
@@ -8363,10 +8709,57 @@
       return Math.round(baseMan * (1 + rate / 100));
     }
 
+    // 🗓️ 직접 입력 저장 날짜 — 기본은 오늘(todayStr). 저장 버튼 위 날짜 약을 눌러 바꾸면 그 날짜로 기록된다.
+    let selectedHuntDate = "";   // "" = 오늘 (자정이 지나도 자동으로 새 오늘)
+    function getSelectedHuntDate() {
+      const today = todayStr();
+      const v = selectedHuntDate;
+      return (v && isDateStr(v) && v <= today) ? v : today;
+    }
+    function fmtHuntDateLabel(dateStr) {
+      const p = String(dateStr || "").split("-");
+      if (p.length !== 3) return "";
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (isNaN(dt.getTime())) return "";
+      const wd = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()] || "";
+      return `${p[1]}/${p[2]}(${wd})`;
+    }
+    function setHuntRecordDate(dateStr) {
+      const today = todayStr();
+      let v = String(dateStr == null ? "" : dateStr).trim();
+      let clamped = false;
+      if (v && (!isDateStr(v) || v > today)) { v = today; clamped = true; }
+      selectedHuntDate = (v && v !== today) ? v : "";
+      const mesoEl = document.getElementById("inMeso");
+      const beforeMeso = mesoEl ? mesoEl.value : "";
+      updateTodayRemainLine();
+      clampMesoToRemaining(false);
+      if (beforeMeso !== "" && mesoEl && mesoEl.value !== beforeMeso) {
+        showToast(`📏 ${fmtHuntDateLabel(getSelectedHuntDate())} 남은 상한에 맞춰 메소를 조정했어요`, 1900);
+      } else if (clamped) {
+        showToast("📅 오늘 이후 날짜는 기록할 수 없어요! 오늘로 맞췄어요.");
+      }
+      return selectedHuntDate;
+    }
+    function openHuntDatePicker() {
+      const inp = document.getElementById("inHuntDate");
+      if (!inp) return;
+      inp.value = getSelectedHuntDate();
+      inp.max = todayStr();
+      try {
+        if (typeof inp.showPicker === "function") { inp.showPicker(); return; }
+      } catch (_) {}
+      try { inp.focus({ preventScroll: true }); } catch (_) {}
+      try { inp.click(); } catch (_) {}
+    }
+
     function updateTodayRemainLine() {
       const el = document.getElementById("todayRemainLine");
       if (!el) return;
-      const d = todayStr();
+      const today = todayStr();
+      const d = getSelectedHuntDate();
+      const isToday = d === today;
+      const dayTxt = isToday ? "오늘" : fmtHuntDateLabel(d);
       const lv = getLimitCharLv();
       const limitMan = getActualMesoLimitMan();
       const savedMan = getDayMesoSavedMan(d);
@@ -8376,49 +8769,63 @@
       } else {
         el.innerHTML = `남은 <b style="color:var(--ink);">${fmtMeso(remainMan)}</b> · Lv.${lv}`;
       }
+      el.title = isToday ? "" : `${dayTxt} 기준 남은 일일 메소 상한`;
       // ③ 직접 입력 머리줄은 한 줄로 짧게 두고, 상한을 다 채웠을 때의 자세한 안내는 #inMeso 아래에 붙인다
       const capNote = document.getElementById("todayCapNote");
       if (capNote) {
         if (remainMan <= 0) {
-          capNote.innerHTML = `✅ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>) 완료! 솔 에르다 조각만 기록 가능해요`;
+          capNote.innerHTML = `✅ ${dayTxt} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>) 완료! 솔 에르다 조각만 기록 가능해요`;
           capNote.hidden = false;
         } else {
           capNote.hidden = true;
           capNote.innerHTML = "";
         }
       }
-      updateFullMesoBtn(remainMan);
+      // 풀메제 1탭 버튼은 오늘 기준으로 동작하므로, 과거 날짜를 골랐을 때는 오늘 남은 상한을 그대로 보여 준다
+      updateFullMesoBtn(isToday ? remainMan : undefined);
       if (typeof updateTodayHuntSummaryLine === "function") updateTodayHuntSummaryLine();
       if (typeof updateHuntRecordDatePill === "function") updateHuntRecordDatePill();
     }
 
-    // 🗓️ 저장 버튼 바로 위 기록 날짜 약 — 저장 버튼은 항상 오늘(todayStr) 날짜로 기록된다.
-    //    자정~새벽 5시 전(00:00~04:59 KST)에는 날짜를 한 번 더 보게 금빛으로 강조한다.
+    // 🗓️ 저장 버튼 바로 위 기록 날짜 약 — 눌러서 다른 날짜(과거)를 고르면 그 날짜로 기록된다. 기본은 오늘.
+    //    자정~새벽 5시 전(00:00~04:59 KST)에는 오늘 날짜를 한 번 더 보게 금빛으로 강조한다.
     function updateHuntRecordDatePill() {
       const el = document.getElementById("huntRecordDatePill");
       if (!el) return;
-      const d = todayStr();
+      const today = todayStr();
+      const d = getSelectedHuntDate();
+      const isCustom = d !== today;
       const p = d.split("-");
       if (p.length !== 3) return;
       const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
       const wd = ["일", "월", "화", "수", "목", "금", "토"][dt.getDay()] || "";
       const mmdd = `${p[1]}/${p[2]}`;
       const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
-      const isMidnight = kstHour >= 0 && kstHour < 5;
+      const isMidnight = !isCustom && kstHour >= 0 && kstHour < 5;
       const html = `${mmdd}<span class="hrd-wd">(${wd})</span> 기록`;
       if (el.innerHTML !== html) el.innerHTML = html;
       el.classList.toggle("is-midnight", isMidnight);
-      el.title = isMidnight
-        ? `자정 사냥 중! 지금 저장하면 오늘(${mmdd}) 날짜로 기록돼요`
-        : "지금 저장하면 이 날짜로 기록돼요";
-      el.setAttribute("aria-label", `${d} ${wd}요일 기록일`);
+      el.classList.toggle("is-custom", isCustom);
+      el.title = isCustom
+        ? `지금 저장하면 ${mmdd}(${wd}) 날짜로 기록돼요 · 눌러서 날짜 변경`
+        : (isMidnight
+          ? `자정 사냥 중! 지금 저장하면 오늘(${mmdd}) 날짜로 기록돼요 · 눌러서 날짜 변경`
+          : "지금 저장하면 이 날짜로 기록돼요 · 눌러서 날짜 변경");
+      el.setAttribute("aria-label", isCustom
+        ? `${d} ${wd}요일로 기록하기 · 눌러서 날짜 바꾸기`
+        : `${d} ${wd}요일 기록일 · 눌러서 날짜 바꾸기`);
+      const resetBtn = document.getElementById("huntDateResetBtn");
+      if (resetBtn) resetBtn.hidden = !isCustom;
+      const inp = document.getElementById("inHuntDate");
+      if (inp) inp.max = today;
     }
 
-    // 🧾 오늘 누적 한 줄 — 오늘 저장된 사냥 기록(주보·물욕 제외, 남은 상한과 같은 범위)의 시간·조각 합계. 기록이 없으면 숨긴다.
+    // 🧾 누적 한 줄 — 고른 기록 날짜(기본 오늘)에 저장된 사냥 기록(주보·물욕 제외)의 시간·조각 합계. 기록이 없으면 숨긴다.
     function updateTodayHuntSummaryLine() {
       const el = document.getElementById("todayHuntSummaryLine");
       if (!el) return;
-      const d = todayStr();
+      const d = getSelectedHuntDate();
+      const isToday = d === todayStr();
       const todays = loadEntries().filter(e => e && e.date === d && e.type !== "boss" && e.type !== "drop");
       if (!todays.length) {
         if (el.innerHTML) el.innerHTML = "";
@@ -8431,7 +8838,8 @@
       if (totalMins > 0) parts.push(fmtDuration(0, totalMins));
       if (totalFrag > 0) parts.push(`조각 ${totalFrag.toLocaleString()}개`);
       const body = parts.length ? parts.join(" · ") : `기록 ${todays.length}건`;
-      el.innerHTML = `<span class="ths-label">오늘 누적:</span><span class="ths-val">${body}</span>`;
+      const dayLabel = isToday ? "오늘" : fmtHuntDateLabel(d).replace(/\(.+\)$/, "");
+      el.innerHTML = `<span class="ths-label">${dayLabel} 누적:</span><span class="ths-val">${body}</span>`;
       el.style.display = "flex";
     }
 
@@ -8733,14 +9141,62 @@
     updateRegionRecommendBadge();
 
     document.getElementById("resetFormBtn").addEventListener("click", () => {
+      // 📜 이노센트 전에 입력칸·사냥 시간 상태를 기억해 두고, 토스트의 '되돌리기'로 그대로 복구한다
+      lastInnocentBackup = {
+        inMeso: document.getElementById("inMeso").value,
+        inFrag: document.getElementById("inFrag").value,
+        autoTimeMode,
+        manualHuntMins
+      };
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
       hideMesoLimitBlockWarn({ clear: true });
       resetHuntTimeAuto();
       updateMobCalcUI({ skipLimit: true });
       updatePreview();
-      showToast("📜 이노센트 성공! 입력칸이 말끔히 초기화됐어요!");
+      showToast("📜 이노센트 성공! 입력칸이 말끔히 초기화됐어요!", 5000, {
+        label: "되돌리기",
+        onClick: restoreInnocentBackup
+      });
     });
+
+    let lastInnocentBackup = null;
+    function restoreInnocentBackup() {
+      const b = lastInnocentBackup;
+      if (!b) return;
+      const mesoEl = document.getElementById("inMeso");
+      const fragEl = document.getElementById("inFrag");
+      if (mesoEl) mesoEl.value = b.inMeso;
+      if (fragEl) fragEl.value = b.inFrag;
+      autoTimeMode = b.autoTimeMode;
+      manualHuntMins = b.manualHuntMins;
+      closeHuntTimeEditor(false);
+      hideMesoLimitBlockWarn({ clear: true });
+      updateMobCalcUI({ skipLimit: true });
+      if (typeof updatePreview === "function") updatePreview();
+      if (typeof updateUnitHints === "function") updateUnitHints();
+      showToast("📜 이노센트 되돌리기! 입력칸을 그대로 복구했어요!", 1800);
+    }
+
+    (function initHuntDatePicker() {
+      const pill = document.getElementById("huntRecordDatePill");
+      const inp = document.getElementById("inHuntDate");
+      const resetBtn = document.getElementById("huntDateResetBtn");
+      if (pill) pill.addEventListener("click", openHuntDatePicker);
+      if (resetBtn) resetBtn.addEventListener("click", () => {
+        setHuntRecordDate("");
+        showToast("📅 기록 날짜를 오늘로 되돌렸어요!", 1600);
+      });
+      if (inp) {
+        inp.max = todayStr();
+        inp.addEventListener("change", () => {
+          const v = String(inp.value || "").trim();
+          if (!v) { setHuntRecordDate(""); return; }
+          if (!isDateStr(v)) return;
+          setHuntRecordDate(v);
+        });
+      }
+    })();
 
     function getDayMesoSavedMan(dateStr) {
       // Boss crystal sales and boss drop shares do NOT count toward the daily hunting meso cap
@@ -8793,27 +9249,31 @@
     function clearMesoIfCapReached(showWarn) {
       const inp = document.getElementById("inMeso");
       if (!inp || inp.value === "") return false;
+      const d = getSelectedHuntDate();
+      const dayTxt = d === todayStr() ? "오늘" : fmtHuntDateLabel(d);
       const limitMan = getActualMesoLimitMan();
-      const alreadyMan = getDayMesoSavedMan(todayStr());
+      const alreadyMan = getDayMesoSavedMan(d);
       const remainMan = Math.max(0, limitMan - alreadyMan);
       if (remainMan > 0) return false;   // 남은 상한이 있으면 사용자가 적은 값을 건드리지 않는다
       inp.value = "";
       updatePreview();
       if (showWarn !== false) {
-        showMesoLimitBlockWarn(`<div>⚠️ 오늘 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`);
+        showMesoLimitBlockWarn(`<div>⚠️ ${dayTxt} 일일 메소 상한(<b>${fmtMeso(limitMan)}</b>)에 이미 도달했어요! 메소는 비우고 조각만 기록해 주세요.</div>`);
         const capNote = document.getElementById("todayCapNote");
         if (capNote) capNote.hidden = true;
       }
       return true;
     }
 
-    // 순메소 입력값이 오늘 남은 일일 메소 상한을 넘으면 남은 상한까지만 바로 잘라 준다.
+    // 순메소 입력값이 (고른 기록 날짜의) 남은 일일 메소 상한을 넘으면 남은 상한까지만 바로 잘라 준다.
     // 남은 상한이 0이면 clearMesoIfCapReached()가 빈칸으로 비우고 기존 안내를 띄운다.
     function clampMesoToRemaining(showWarn) {
       const inp = document.getElementById("inMeso");
       if (!inp || inp.value === "") return false;
+      const d = getSelectedHuntDate();
+      const dayTxt = d === todayStr() ? "오늘" : fmtHuntDateLabel(d);
       const limitMan = getActualMesoLimitMan();
-      const alreadyMan = getDayMesoSavedMan(todayStr());
+      const alreadyMan = getDayMesoSavedMan(d);
       const remainMan = Math.max(0, limitMan - alreadyMan);
       if (remainMan <= 0) return clearMesoIfCapReached(showWarn);
       const val = Number(inp.value);
@@ -8828,7 +9288,7 @@
       inp.value = String(remainMan);
       updatePreview();
       if (showWarn !== false) {
-        showMesoLimitBlockWarn(`<div>⚠️ 용사님, 오늘 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`);
+        showMesoLimitBlockWarn(`<div>⚠️ 용사님, ${dayTxt} 남은 상한(<b>${fmtMeso(remainMan)}</b>)까지만 입력돼요!</div>`);
       }
       return true;
     }
@@ -8862,7 +9322,7 @@
       const fragPrice = (opts.fragPrice !== undefined && opts.fragPrice !== null && Number.isFinite(Number(opts.fragPrice)))
         ? Number(opts.fragPrice)
         : getFragPrice();
-      const dayLabel = date === today ? "오늘" : date;
+      const dayLabel = date === today ? "오늘" : (typeof fmtHuntDateLabel === "function" ? fmtHuntDateLabel(date) : date);
 
       const limitMan = getActualMesoLimitMan();
       const alreadyMan = getDayMesoSavedMan(date);
@@ -8920,6 +9380,8 @@
         savedAt: Date.now()
       };
       try { localStorage.setItem(LAST_HUNT_KEY, JSON.stringify(preset)); } catch (_) {}
+      // 🌐 정상 시세(100~999만)면 월드 통합 공유 시세에도 조용히 반영 (비동기·실패해도 저장엔 영향 없음)
+      if (typeof shareSharedFragPrice === "function") shareSharedFragPrice(fragPrice);
 
       viewMode = "cal";
       selectedDate = date;
@@ -9033,7 +9495,9 @@
     }
 
     document.getElementById("saveBtn").addEventListener("click", () => {
-      const date = todayStr();
+      const today = todayStr();
+      const date = getSelectedHuntDate();
+      const isPastDate = date !== today;
       const mins = syncHuntTimeState();
       const hours = mins > 0 ? Number((mins / 60).toFixed(4)) : 0;
       const place = selectedPlace || "기어드락";
@@ -9048,12 +9512,18 @@
       if (!res) return;
       document.getElementById("inMeso").value = "";
       document.getElementById("inFrag").value = "";
+      // 과거 날짜 저장 후에는 기록 날짜를 오늘로 자동 복귀 (다음 사냥이 실수로 그 날에 쌓이는 걸 방지)
+      if (isPastDate) setHuntRecordDate("");
       resetHuntTimeAuto();
       updateMobCalcUI({ skipLimit: true });
       updatePreview();
-      showToast(mins > 0
-        ? `🪙 ${fmtDuration(0, mins)} 사냥 완료! 창고에 야무지게 저장됐어요!`
-        : "🪙 창고에 야무지게 저장됐어요!");
+      if (isPastDate) {
+        showToast(`🪙 ${fmtHuntDateLabel(date)} 기록 저장 완료! 기록 날짜는 오늘로 돌아왔어요`, 2800);
+      } else {
+        showToast(mins > 0
+          ? `🪙 ${fmtDuration(0, mins)} 사냥 완료! 창고에 야무지게 저장됐어요!`
+          : "🪙 창고에 야무지게 저장됐어요!");
+      }
       spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
 
@@ -9586,13 +10056,32 @@
 
     // ===== Toast =====
     let toastTimer = null;
-    function showToast(msg, ms) {
+    function showToast(msg, ms, action) {
       const el = document.getElementById("saveToast");
       if (!el) return;
       el.textContent = msg || "🪙 창고에 야무지게 저장됐어요!";
+      el.classList.remove("has-action");
+      if (action && action.label) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "toast-action";
+        btn.textContent = action.label;
+        btn.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+          el.classList.remove("show", "has-action");
+          if (typeof action.onClick === "function") action.onClick();
+        });
+        el.appendChild(btn);
+        el.classList.add("has-action");
+      }
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), ms || 2000);
+      toastTimer = setTimeout(() => {
+        toastTimer = null;
+        el.classList.remove("show", "has-action");
+      }, ms || 2000);
     }
 
     // ===== 🪙 저장 축하: 인게임 메소 도트 샤워 (진짜 포물선 중력 낙하 + 바닥 바운스) =====
@@ -10224,6 +10713,8 @@
       updateMainCharHeader();
       if (typeof updateRegionRecommendBadge === "function") updateRegionRecommendBadge();
       if (typeof syncDropAfterCharsChange === "function") syncDropAfterCharsChange();
+      // 🌐 활성 캐릭터가 다른 월드 그룹(g1↔g2)으로 바뀌면 통합 시세 알약도 새로 불러온다
+      if (typeof refreshSharedFragIfGroupChanged === "function") refreshSharedFragIfGroupChanged();
       if (!chars.length) {
         listEl.innerHTML = `<div class="empty" style="padding:14px 8px; grid-column:1/-1;">용사님, 아직 등록된 캐릭터가 없어요.<br>위에 닉네임을 입력해서 불러와 보세요!</div>`;
         return;
@@ -13813,6 +14304,9 @@
           .catch(() => {});
       })();
     })();
+
+    // 🌐 월드 통합 공유 조각 시세 알약 부팅 (운영 사이트에서만 표시·공유)
+    initSharedFragPill();
   </script>
 </body>
 </html>
