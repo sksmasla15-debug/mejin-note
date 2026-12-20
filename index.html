@@ -429,9 +429,9 @@
     .sp-ui {
       display: inline-block;
       flex-shrink: 0;
-      width: var(--w, 16px);
-      height: var(--h, 16px);
-      vertical-align: -3px;
+      width: var(--w, 20px);
+      height: var(--h, 20px);
+      vertical-align: -4px;
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
@@ -449,21 +449,21 @@
     .sp-ui-sun { background-image: var(--sp-ui-sun); }
     .sp-ui-medal { background-image: var(--sp-medal); }
     .char-jump-hint .sp-ui { --w: 16px; --h: 16px; margin-top: 1px; }
-    .hunt-time-caption .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    .sum-hint .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    .drop-log-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    /* 작은 알약 배지(대표·내 캐릭·연속 재획)는 13px 도트로 통일 */
-    .cal-streak-badge .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; }
+    .hunt-time-caption .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    .sum-hint .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    .drop-log-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    /* 작은 알약 배지(대표·내 캐릭·연속 재획)는 17px 도트로 통일 */
+    .cal-streak-badge .sp-ui { --w: 17px; --h: 17px; vertical-align: -3px; }
     .jackpot-headline .sp-ui { --w: 24px; --h: 24px; vertical-align: -3px; }
-    .thb-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    #dropCard .card-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    .drop-help-box .dhb-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
-    .drop-accrue-btn .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.55)); }
-    .char-main-btn .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; }
-    .dm-me-btn .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; margin-right: 2px; }
+    .thb-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    #dropCard .card-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    .drop-help-box .dhb-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
+    .drop-accrue-btn .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.55)); }
+    .char-main-btn .sp-ui { --w: 17px; --h: 17px; vertical-align: -3px; }
+    .dm-me-btn .sp-ui { --w: 17px; --h: 17px; vertical-align: -3px; margin-right: 2px; }
     .welcome-title .sp-ui { --w: 21px; --h: 21px; vertical-align: -3px; }
-    .welcome-cta .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.45)); }
-    .sync-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    .welcome-cta .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.45)); }
+    .sync-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -4px; }
     /* 📅 달력 도트 스탬프: 재획=물약 · 주보=주간 결정 · 월보=월간 결정 · 물욕=보물상자 */
     .sp-potion { background-image: var(--sp-potion); width: var(--w, 13px); height: var(--h, 13px); }
     .sp-crystal { background-image: var(--sp-crystal); width: var(--w, 11px); height: var(--h, 13px); }
@@ -548,7 +548,7 @@
     .maple-toolbar.stuck .mt-main-initial { font-size: 14px; }
     .maple-toolbar.stuck .mt-main-name { font-size: 11.5px; max-width: 110px; }
     .maple-toolbar.stuck .mt-main-meta { display: none; }
-    .maple-toolbar.stuck .mt-main-crown { --w: 13px; --h: 13px; }
+    .maple-toolbar.stuck .mt-main-crown { --w: 17px; --h: 17px; }
     .maple-toolbar.stuck .mt-nav { gap: 5px; }
     .maple-toolbar.stuck .mt-btn { min-height: 36px; padding: 6px 10px; font-size: 11.5px; gap: 4px; }
     @media (prefers-reduced-motion: reduce) {
@@ -1098,7 +1098,7 @@
       .mt-main-initial { font-size: 17px; }
       .mt-main-name { font-size: 12px; max-width: 96px; }
       .mt-main-meta { font-size: 10px; }
-      .mt-main-crown { --w: 16px; --h: 16px; }
+      .mt-main-crown { --w: 20px; --h: 20px; }
       .thb-range { font-size: 10px; }
       .thb-next-top { font-size: 10.5px; }
       .thb-remain { font-size: 12px; }
@@ -1170,7 +1170,7 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 110, 0), 0 0 10px rgba(255, 200, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
       50% { box-shadow: 0 0 0 4px rgba(255, 214, 110, 0.18), 0 0 17px rgba(255, 200, 90, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
     }
-    .mt-sync-btn .sync-cloud { width: 16px; height: 16px; position: relative; z-index: 1; }
+    .mt-sync-btn .sync-cloud { width: 20px; height: 20px; position: relative; z-index: 1; }
     .mt-sync-btn .sync-pill-label {
       position: relative;
       z-index: 1;
@@ -1362,7 +1362,7 @@
       .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
       .mt-sync-btn .sync-pill-label { max-width: 100%; }
       .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
-      .maple-toolbar.stuck .mt-btn .sync-cloud { width: 13px; height: 13px; }
+      .maple-toolbar.stuck .mt-btn .sync-cloud { width: 17px; height: 17px; }
       .sync-card { padding: 16px 14px 14px; }
       .sync-btn { font-size: 12px; padding: 9px 6px; }
     }
@@ -3691,7 +3691,8 @@
       z-index: 90;
       contain: strict;
     }
-    .meso-shower .ms-bit {
+    .meso-shower .ms-bit,
+    .jp-coin-rain .ms-bit {
       position: absolute;
       left: 0;
       top: 0;
@@ -3702,7 +3703,8 @@
       transform-origin: 50% 50%;
       backface-visibility: hidden;
     }
-    .meso-shower .ms-spark {
+    .meso-shower .ms-spark,
+    .jp-coin-rain .ms-spark {
       position: absolute;
       left: 0;
       top: 0;
@@ -3714,8 +3716,28 @@
       will-change: transform, opacity;
       backface-visibility: hidden;
     }
+    /* ✨ 대표 지정 · 정산 완료: 1회성 젤리 바운스 (끝나면 클래스가 자동 제거된다) */
+    @keyframes jellyBounce {
+      0% { transform: scale(1, 1); }
+      22% { transform: scale(1.13, 0.87); }
+      44% { transform: scale(0.94, 1.08); }
+      66% { transform: scale(1.045, 0.965); }
+      84% { transform: scale(0.985, 1.015); }
+      100% { transform: scale(1, 1); }
+    }
+    .jelly-bounce { animation: jellyBounce 0.52s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+    /* 🪙 잭팟 금화 비: 모달 backdrop 위·카드 아래에 깔리는 전용 레이어 */
+    .jp-coin-rain {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      contain: strict;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .meso-shower { display: none; }
+      .meso-shower, .jp-coin-rain { display: none; }
+      .jelly-bounce { animation: none; }
     }
     .save-toast {
       position: fixed;
@@ -6111,6 +6133,7 @@
       position: relative;
       width: 48px;
       height: 48px;
+      transition: width 0.18s ease, height 0.18s ease, box-shadow 0.18s ease;
       border-radius: 50%;
       overflow: hidden;
       display: grid;
@@ -6137,7 +6160,37 @@
     .mt-main-avatar:not(.no-img) .mt-main-initial { display: none; }
     .mt-main-name { font-weight: 900; font-size: 13px; color: #ffe7a8; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
     .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
-    .mt-main-crown { --w: 16px; --h: 16px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
+    .mt-main-crown { --w: 20px; --h: 20px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
+    .mt-main-char, .mt-main-initial, .mt-main-name { transition: padding 0.18s ease, gap 0.18s ease, font-size 0.18s ease; }
+    /* 접힌 컴팩트 바의 구름 도트는 어느 폭에서도 17px */
+    .maple-toolbar.stuck .mt-sync-btn .sync-cloud { width: 17px; height: 17px; }
+    /* 📱 640px 이하(폰): 펼친 상태에서도 컴팩트 38px (기본 48px 규칙보다 뒤에 선언해 확실히 덮는다) */
+    @media (max-width: 640px) {
+      .mt-main-avatar { width: 38px; height: 38px; }
+      .mt-main-initial { font-size: 17px; }
+    }
+    /* 📱 641~719px(태블릿 세로): 펼친 상태에서도 컴팩트하게 42px */
+    @media (min-width: 641px) and (max-width: 719px) {
+      .mt-main-avatar { width: 42px; height: 42px; }
+      .mt-main-initial { font-size: 20px; }
+    }
+    /* 💻 720px 이상 펼친 툴바: 대표 캐릭터 초상화를 72px로 시원하게 (스크롤로 stuck 되면 위 컴팩트 30px 규칙으로 돌아간다) */
+    @media (min-width: 720px) {
+      .maple-toolbar:not(.stuck) .mt-main-char { padding: 5px 16px 5px 6px; gap: 10px; }
+      .maple-toolbar:not(.stuck) .mt-main-avatar {
+        width: 72px;
+        height: 72px;
+        border-width: 2.5px;
+        box-shadow: 0 0 0 3px rgba(22, 17, 48, 0.55), 0 0 16px rgba(255, 196, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+      .maple-toolbar:not(.stuck) .mt-main-initial { font-size: 31px; }
+      .maple-toolbar:not(.stuck) .mt-main-name { font-size: 14px; max-width: 140px; }
+      .maple-toolbar:not(.stuck) .mt-main-meta { font-size: 11.5px; }
+      .maple-toolbar:not(.stuck) .mt-main-crown { --w: 24px; --h: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mt-main-avatar, .mt-main-char, .mt-main-initial, .mt-main-name { transition: none; }
+    }
 
     /* 캐릭터 카드(세로형) 스타일은 위 Character Card 블록으로 옮겼어요 */
 
@@ -12060,6 +12113,645 @@
       window.setTimeout(cleanup, 8000);
     }
 
+    // ===== ✨ 1회성 동적 도트 이펙트 (결정석 샤워 · 보석 폭발 · 별가루 젤리팝 · 잭팟 금화 비) =====
+    // 기존 spawnMesoShower와 같은 rAF/transform/opacity 경량 엔진을 재사용한다.
+    // 레이어는 pointer-events:none, prefers-reduced-motion이면 그리지 않고,
+    // 애니메이션이 끝나거나 모달이 닫히면 DOM 노드를 즉시 제거한다.
+    function _fxOrigin(originEl, fallbackY) {
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      let ox = vw / 2;
+      let oy = vh * (fallbackY || 0.72);
+      let rect = null;
+      if (originEl) rect = originEl.getBoundingClientRect ? originEl.getBoundingClientRect() : originEl;
+      if (rect && rect.width != null) {
+        ox = rect.left + rect.width / 2;
+        oy = rect.top + rect.height / 2;
+      } else if (rect && typeof rect.x === "number") {
+        ox = rect.x;
+        oy = rect.y;
+      }
+      ox = Math.min(vw - 14, Math.max(14, ox));
+      oy = Math.min(vh - 14, Math.max(14, oy));
+      return { ox: ox, oy: oy, vw: vw, vh: vh, rect: rect };
+    }
+
+    function _fxClickOrigin(ev, el) {
+      if (ev && typeof ev.clientX === "number" && typeof ev.clientY === "number" && (ev.clientX || ev.clientY)) {
+        return { left: ev.clientX - 1, top: ev.clientY - 1, width: 2, height: 2 };
+      }
+      return el || null;
+    }
+
+    function _fxClearMesoLayers() {
+      document.querySelectorAll(".meso-shower").forEach(n => {
+        n.__msDone = true;
+        if (n.parentNode) n.parentNode.removeChild(n);
+      });
+    }
+
+    // 1) 주보·월보 환전 → 결정석 샤워 (버튼에서 위로 솟아 중력 낙하 + 1~2번 가볍게 바운스)
+    // kind: "weekly"(주보) | "monthly"(월보)
+    function spawnCrystalShower(kind, originEl) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!document.body) return;
+      const isMonthly = kind === "monthly";
+      const o = _fxOrigin(originEl, 0.68);
+      const vw = o.vw, vh = o.vh, ox = o.ox, oy = o.oy;
+      const baseY = (o.rect && typeof o.rect.top === "number") ? (o.rect.top + (o.rect.height || 0) / 2) : oy;
+      _fxClearMesoLayers();
+
+      const layer = document.createElement("div");
+      layer.className = "meso-shower ms-crystal-shower";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+
+      const count = 12 + Math.floor(Math.random() * 5); // 12~16개
+      const G = 0.72;
+      const BOUNCE = 0.42;
+      const FRICTION = 0.8;
+      const parts = [];
+      const sparks = [];
+      const sparkBg = isMonthly
+        ? "radial-gradient(circle, #f7eaff 0%, #c79bff 44%, rgba(160, 110, 255, 0) 74%)"
+        : "radial-gradient(circle, #fff6c8 0%, #ffd76a 42%, rgba(255, 190, 77, 0) 72%)";
+
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement("span");
+        const depth = 0.85 + Math.random() * 0.45;
+        const size = Math.round((13 + Math.random() * 8) * depth); // 대략 11~26px
+        bit.className = "sprite ms-bit " + (isMonthly ? "sp-mcrystal" : "sp-crystal");
+        bit.style.setProperty("--w", size + "px");
+        bit.style.setProperty("--h", Math.round(size * 1.24) + "px");
+        bit.style.transform = "translate3d(" + Math.round(ox) + "px, " + Math.round(oy) + "px, 0) translate(-50%, -50%) scale(" + depth.toFixed(2) + ")";
+        bit.style.opacity = "0";
+        layer.appendChild(bit);
+        const spreadX = (Math.random() * 2 - 1) * (o.rect && o.rect.width ? Math.min(o.rect.width * 0.32, 64) : 16);
+        parts.push({
+          el: bit,
+          x: ox + spreadX,
+          y: oy + (Math.random() * 2 - 1) * 8,
+          vx: (Math.random() * 2 - 1) * 3.6,
+          vy: -(8.2 + Math.random() * 5.4),
+          rot: (Math.random() * 2 - 1) * 22,
+          vr: (Math.random() * 2 - 1) * 12,
+          size: size,
+          depth: depth,
+          floorY: Math.min(vh - size * 0.62 - 2, baseY + 40 + Math.random() * 28),
+          age: 0,
+          life: 60 + Math.random() * 10, // 1.0~1.17초
+          bounces: 0,
+          squash: 0,
+          dead: false
+        });
+      }
+
+      function addSpark(x, y, vx, vy, size, max) {
+        const sp = document.createElement("span");
+        sp.className = "ms-spark";
+        sp.style.background = sparkBg;
+        sp.style.width = size + "px";
+        sp.style.height = size + "px";
+        sp.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0) translate(-50%, -50%) scale(1)";
+        sp.style.opacity = "1";
+        layer.appendChild(sp);
+        sparks.push({ el: sp, x: x, y: y, vx: vx, vy: vy, life: 0, max: max });
+      }
+      // 시작하자마자 톡 터지는 금빛(주보)·보랏빛(월보) 반짝이
+      for (let k = 0; k < 6; k++) {
+        const a = -Math.PI * (0.12 + Math.random() * 0.76);
+        const spd = 1.4 + Math.random() * 2.2;
+        addSpark(ox + (Math.random() * 2 - 1) * 10, oy + (Math.random() * 2 - 1) * 6, Math.cos(a) * spd, Math.sin(a) * spd - 1.2, 4 + Math.random() * 3, 18 + Math.random() * 12);
+      }
+
+      let last = 0, rafId = 0, finished = false;
+      function cleanup() {
+        if (finished) return;
+        finished = true;
+        layer.__msDone = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }
+      function frame(now) {
+        if (finished) return;
+        if (!layer.isConnected || layer.__msDone) { cleanup(); return; }
+        if (!last) last = now;
+        const dt = Math.min(2.5, Math.max(0.25, (now - last) / 16.667));
+        last = now;
+        let alive = 0;
+
+        for (const p of parts) {
+          if (p.dead) continue;
+          p.age += dt;
+          p.vy += G * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          if (p.squash > 0) p.squash -= dt;
+          if (p.x < p.size * 0.5) { p.x = p.size * 0.5; p.vx = Math.abs(p.vx) * 0.5; }
+          else if (p.x > vw - p.size * 0.5) { p.x = vw - p.size * 0.5; p.vx = -Math.abs(p.vx) * 0.5; }
+          if (p.y >= p.floorY && p.vy > 0) {
+            p.y = p.floorY;
+            if (p.bounces < 2 && p.vy > 2.2) {
+              p.bounces++;
+              p.vy = -p.vy * BOUNCE;
+              p.vx *= FRICTION;
+              p.vr *= 0.72;
+              p.squash = 3.2;
+              if (Math.random() < 0.75) {
+                addSpark(p.x + (Math.random() * 2 - 1) * p.size * 0.3, p.y + p.size * 0.32, (Math.random() * 2 - 1) * 1.6, -(1.0 + Math.random() * 1.4), 3.5 + Math.random() * 2.5, 13 + Math.random() * 10);
+              }
+            } else {
+              p.vy = 0;
+              p.vx *= 0.5;
+            }
+          }
+          const fadeSpan = 26;
+          let alpha = Math.min(1, p.age / 3.5);
+          if (p.age > p.life - fadeSpan) alpha *= Math.max(0, (p.life - p.age) / fadeSpan);
+          if (alpha <= 0.01 || p.age >= p.life) {
+            p.dead = true;
+            if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+            continue;
+          }
+          alive++;
+          const stretch = Math.min(0.14, Math.abs(p.vy) * 0.01);
+          let sx = p.depth * (1 - stretch * 0.45);
+          let sy = p.depth * (1 + stretch);
+          if (p.squash > 0) { sx *= 1.2; sy *= 0.82; }
+          p.el.style.opacity = alpha.toFixed(3);
+          p.el.style.transform = "translate3d(" + p.x.toFixed(1) + "px, " + p.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + sx.toFixed(3) + ", " + sy.toFixed(3) + ") rotate(" + (p.rot % 360).toFixed(1) + "deg)";
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.life += dt;
+          if (sp.life >= sp.max) {
+            if (sp.el.parentNode) sp.el.parentNode.removeChild(sp.el);
+            sparks.splice(i, 1);
+            continue;
+          }
+          sp.vy += G * 0.4 * dt;
+          sp.vx *= 0.93;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          const k = sp.life / sp.max;
+          sp.el.style.opacity = Math.max(0, 1 - k).toFixed(3);
+          sp.el.style.transform = "translate3d(" + sp.x.toFixed(1) + "px, " + sp.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + (1.1 - k * 0.8).toFixed(2) + ")";
+        }
+
+        if (alive <= 0 && sparks.length === 0) { cleanup(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+      window.setTimeout(cleanup, 5000);
+    }
+
+    // 2) 분배 장부에 적립 → 다이아 + 금화 반짝 폭발 (버튼에서 사방으로 아치를 그리며 퍼져나감)
+    function spawnGemBurst(originEl) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!document.body) return;
+      const o = _fxOrigin(originEl, 0.72);
+      const vw = o.vw, vh = o.vh, ox = o.ox, oy = o.oy;
+      _fxClearMesoLayers();
+
+      const layer = document.createElement("div");
+      layer.className = "meso-shower ms-gem-burst";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+
+      const count = 12 + Math.floor(Math.random() * 5); // 12~16개
+      const G = 0.24;
+      const parts = [];
+      const sparks = [];
+      for (let i = 0; i < count; i++) {
+        const isCoin = i % 2 === 1;
+        const bit = document.createElement("span");
+        const depth = 0.85 + Math.random() * 0.45;
+        const size = Math.round((isCoin ? 14 + Math.random() * 7 : 14 + Math.random() * 8) * depth);
+        bit.className = "sprite ms-bit " + (isCoin ? "sp-title-goldcoin" : "sp-ui sp-ui-gem");
+        bit.style.setProperty("--w", size + "px");
+        bit.style.setProperty("--h", Math.round(size * (isCoin ? 0.96 : 1.0)) + "px");
+        bit.style.transform = "translate3d(" + Math.round(ox) + "px, " + Math.round(oy) + "px, 0) translate(-50%, -50%) scale(" + depth.toFixed(2) + ")";
+        bit.style.opacity = "0";
+        layer.appendChild(bit);
+        const a = (i / count) * Math.PI * 2 + (Math.random() * 2 - 1) * 0.32;
+        const spd = 4.0 + Math.random() * 3.6;
+        parts.push({
+          el: bit,
+          x: ox + Math.cos(a) * (3 + Math.random() * 5),
+          y: oy + Math.sin(a) * (3 + Math.random() * 5),
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 2.2,
+          rot: (Math.random() * 2 - 1) * 30,
+          vr: (Math.random() * 2 - 1) * 16,
+          size: size,
+          depth: depth,
+          age: 0,
+          life: 58 + Math.random() * 12, // 0.97~1.17초
+          dead: false
+        });
+      }
+      for (let k = 0; k < 8; k++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 1.6 + Math.random() * 2.6;
+        const sp = document.createElement("span");
+        sp.className = "ms-spark";
+        const sz = 3.5 + Math.random() * 2.5;
+        sp.style.width = sz + "px";
+        sp.style.height = sz + "px";
+        sp.style.transform = "translate3d(" + Math.round(ox) + "px, " + Math.round(oy) + "px, 0) translate(-50%, -50%) scale(1)";
+        sp.style.opacity = "1";
+        layer.appendChild(sp);
+        sparks.push({ el: sp, x: ox, y: oy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 1.0, life: 0, max: 20 + Math.random() * 14 });
+      }
+
+      let last = 0, rafId = 0, finished = false;
+      function cleanup() {
+        if (finished) return;
+        finished = true;
+        layer.__msDone = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }
+      function frame(now) {
+        if (finished) return;
+        if (!layer.isConnected || layer.__msDone) { cleanup(); return; }
+        if (!last) last = now;
+        const dt = Math.min(2.5, Math.max(0.25, (now - last) / 16.667));
+        last = now;
+        let alive = 0;
+
+        for (const p of parts) {
+          if (p.dead) continue;
+          p.age += dt;
+          p.vx *= 0.972;
+          p.vy = p.vy * 0.972 + G * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          if (p.x < p.size * 0.5) { p.x = p.size * 0.5; p.vx = Math.abs(p.vx) * 0.4; }
+          else if (p.x > vw - p.size * 0.5) { p.x = vw - p.size * 0.5; p.vx = -Math.abs(p.vx) * 0.4; }
+          if (p.y < p.size * 0.5) { p.y = p.size * 0.5; p.vy = Math.abs(p.vy) * 0.4; }
+          const fadeSpan = 22;
+          let alpha = Math.min(1, p.age / 3);
+          if (p.age > p.life - fadeSpan) alpha *= Math.max(0, (p.life - p.age) / fadeSpan);
+          if (alpha <= 0.01 || p.age >= p.life) {
+            p.dead = true;
+            if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+            continue;
+          }
+          alive++;
+          const k = p.age / p.life;
+          const sc = p.depth * (0.72 + 0.28 * Math.min(1, p.age / 4)) * (1 - 0.12 * k);
+          p.el.style.opacity = alpha.toFixed(3);
+          p.el.style.transform = "translate3d(" + p.x.toFixed(1) + "px, " + p.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + sc.toFixed(3) + ") rotate(" + (p.rot % 360).toFixed(1) + "deg)";
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.life += dt;
+          if (sp.life >= sp.max) {
+            if (sp.el.parentNode) sp.el.parentNode.removeChild(sp.el);
+            sparks.splice(i, 1);
+            continue;
+          }
+          sp.vx *= 0.94;
+          sp.vy = sp.vy * 0.94 + 0.05 * dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          const k = sp.life / sp.max;
+          sp.el.style.opacity = Math.max(0, 1 - k).toFixed(3);
+          sp.el.style.transform = "translate3d(" + sp.x.toFixed(1) + "px, " + sp.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + (1.15 - k * 0.85).toFixed(2) + ")";
+        }
+
+        if (alive <= 0 && sparks.length === 0) { cleanup(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+      window.setTimeout(cleanup, 5000);
+    }
+
+    // 3) 대표 지정 · 정산 완료 → 골드 별가루 팝 + 젤리 바운스
+    function applyJellyBounce(el) {
+      if (!el || !el.classList) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      el.classList.remove("jelly-bounce");
+      void el.offsetWidth; // 강제 리플로우로 연타해도 매번 다시 튕기게
+      el.classList.add("jelly-bounce");
+      const done = () => {
+        el.classList.remove("jelly-bounce");
+        el.removeEventListener("animationend", done);
+      };
+      el.addEventListener("animationend", done);
+      window.setTimeout(done, 900);
+    }
+
+    function spawnGoldStarPop(originEl) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!document.body) return;
+      const o = _fxOrigin(originEl, 0.5);
+      const vw = o.vw, vh = o.vh, ox = o.ox, oy = o.oy;
+      _fxClearMesoLayers();
+
+      const layer = document.createElement("div");
+      layer.className = "meso-shower ms-star-pop";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+
+      const count = 6 + Math.floor(Math.random() * 3); // 6~8개
+      const parts = [];
+      const sparks = [];
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("span");
+        const depth = 0.85 + Math.random() * 0.35;
+        const size = Math.round((9 + Math.random() * 5) * depth);
+        star.className = "sprite ms-bit sp-ui sp-ui-star";
+        star.style.setProperty("--w", size + "px");
+        star.style.setProperty("--h", size + "px");
+        star.style.transform = "translate3d(" + Math.round(ox) + "px, " + Math.round(oy) + "px, 0) translate(-50%, -50%)";
+        star.style.opacity = "0";
+        layer.appendChild(star);
+        const a = (i / count) * Math.PI * 2 + (Math.random() * 2 - 1) * 0.5 - Math.PI / 2;
+        const spd = 1.7 + Math.random() * 2.0;
+        parts.push({
+          el: star,
+          x: ox + Math.cos(a) * 3,
+          y: oy + Math.sin(a) * 3,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 0.8,
+          rot: (Math.random() * 2 - 1) * 20,
+          vr: (Math.random() * 2 - 1) * 14,
+          size: size,
+          depth: depth,
+          age: 0,
+          life: 36 + Math.random() * 10, // 0.6~0.77초
+          dead: false
+        });
+      }
+      for (let k = 0; k < 5; k++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * 2.0;
+        const sp = document.createElement("span");
+        sp.className = "ms-spark";
+        const sz = 3.5 + Math.random() * 2.5;
+        sp.style.width = sz + "px";
+        sp.style.height = sz + "px";
+        sp.style.transform = "translate3d(" + Math.round(ox) + "px, " + Math.round(oy) + "px, 0) translate(-50%, -50%) scale(1)";
+        sp.style.opacity = "1";
+        layer.appendChild(sp);
+        sparks.push({ el: sp, x: ox, y: oy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.6, life: 0, max: 16 + Math.random() * 12 });
+      }
+
+      let last = 0, rafId = 0, finished = false;
+      function cleanup() {
+        if (finished) return;
+        finished = true;
+        layer.__msDone = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }
+      function frame(now) {
+        if (finished) return;
+        if (!layer.isConnected || layer.__msDone) { cleanup(); return; }
+        if (!last) last = now;
+        const dt = Math.min(2.5, Math.max(0.25, (now - last) / 16.667));
+        last = now;
+        let alive = 0;
+
+        for (const p of parts) {
+          if (p.dead) continue;
+          p.age += dt;
+          p.vx *= 0.9;
+          p.vy = p.vy * 0.9 + 0.04 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          if (p.x < p.size * 0.5) { p.x = p.size * 0.5; p.vx = Math.abs(p.vx) * 0.4; }
+          else if (p.x > vw - p.size * 0.5) { p.x = vw - p.size * 0.5; p.vx = -Math.abs(p.vx) * 0.4; }
+          const fadeSpan = 18;
+          let alpha = Math.min(1, p.age / 2);
+          if (p.age > p.life - fadeSpan) alpha *= Math.max(0, (p.life - p.age) / fadeSpan);
+          if (alpha <= 0.01 || p.age >= p.life) {
+            p.dead = true;
+            if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+            continue;
+          }
+          alive++;
+          const k = p.age / p.life;
+          const sc = p.depth * (0.55 + 0.45 * Math.min(1, p.age / 3)) * (1 - 0.1 * k);
+          p.el.style.opacity = alpha.toFixed(3);
+          p.el.style.transform = "translate3d(" + p.x.toFixed(1) + "px, " + p.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + sc.toFixed(3) + ") rotate(" + (p.rot % 360).toFixed(1) + "deg)";
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.life += dt;
+          if (sp.life >= sp.max) {
+            if (sp.el.parentNode) sp.el.parentNode.removeChild(sp.el);
+            sparks.splice(i, 1);
+            continue;
+          }
+          sp.vx *= 0.92;
+          sp.vy = sp.vy * 0.92 + 0.03 * dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          const k = sp.life / sp.max;
+          sp.el.style.opacity = Math.max(0, 1 - k).toFixed(3);
+          sp.el.style.transform = "translate3d(" + sp.x.toFixed(1) + "px, " + sp.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + (1.1 - k * 0.8).toFixed(2) + ")";
+        }
+
+        if (alive <= 0 && sparks.length === 0) { cleanup(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+      window.setTimeout(cleanup, 5000);
+    }
+
+    // 4) 🎉 100억+ 잭팟 모달 금화 비 — 모달이 열려 있는 동안 ~3초간 연속으로 쏟아지고,
+    //    모달이 닫히면 stopJackpotCoinRain()이 rAF·타이머·DOM을 즉시 정리한다.
+    let jackpotCoinRain = null;
+    function stopJackpotCoinRain() {
+      if (!jackpotCoinRain) return;
+      const st = jackpotCoinRain;
+      jackpotCoinRain = null;
+      st.stop();
+    }
+    function spawnJackpotCoinRain() {
+      stopJackpotCoinRain();
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const modal = document.getElementById("jackpotModal");
+      if (!modal || !document.body) return;
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+
+      const layer = document.createElement("div");
+      layer.className = "jp-coin-rain";
+      layer.setAttribute("aria-hidden", "true");
+      modal.insertBefore(layer, modal.firstChild);
+
+      const G = 0.085;           // 금화가 살짝 가속하며 떨어지는 중력
+      const BOUNCE = 0.36;       // 바닥 가벼운 바운스
+      const WAVE_FRAMES = 180;   // 3.0초 동안 연속으로 금화가 쏟아진다
+      const parts = [];
+      const sparks = [];
+      let waveAge = 0;
+      let spawnAcc = 0;
+      let nextSpawn = 1;
+      let sparkAcc = 0;
+      let nextSpark = 5;
+      let last = 0, rafId = 0, finished = false, safetyTimer = 0;
+
+      function spawnSpark(x, y, vx, vy, size, max) {
+        const sp = document.createElement("span");
+        sp.className = "ms-spark";
+        sp.style.width = size + "px";
+        sp.style.height = size + "px";
+        sp.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0) translate(-50%, -50%) scale(1)";
+        sp.style.opacity = "1";
+        layer.appendChild(sp);
+        sparks.push({ el: sp, x: x, y: y, vx: vx, vy: vy, life: 0, max: max, age: 0 });
+      }
+      function spawnCoin(yStart) {
+        const bit = document.createElement("span");
+        const depth = 0.72 + Math.random() * 0.6;
+        const size = Math.round((17 + Math.random() * 11) * depth); // 12~28px
+        bit.className = "sprite ms-bit sp-title-goldcoin";
+        bit.style.setProperty("--w", size + "px");
+        bit.style.setProperty("--h", Math.round(size * 0.96) + "px");
+        const x = 14 + Math.random() * Math.max(1, vw - 28);
+        const y = typeof yStart === "number" ? yStart : (-size - Math.random() * 34);
+        bit.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0) translate(-50%, -50%) scale(" + depth.toFixed(2) + ")";
+        bit.style.opacity = "0";
+        layer.appendChild(bit);
+        parts.push({
+          el: bit,
+          x: x,
+          y: y,
+          vx: (Math.random() * 2 - 1) * 0.85,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: (Math.random() * 2 - 1) * 30,
+          vr: (Math.random() * 2 - 1) * 9,
+          size: size,
+          depth: depth,
+          floorY: vh - size * 0.5 - 3,
+          age: 0,
+          bounces: 0,
+          rest: 0,
+          squash: 0,
+          dead: false
+        });
+      }
+
+      function stop() {
+        if (finished) return;
+        finished = true;
+        layer.__jpDone = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (safetyTimer) clearTimeout(safetyTimer);
+        parts.length = 0;
+        sparks.length = 0;
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+      }
+      jackpotCoinRain = { stop: stop, layer: layer };
+
+      function frame(now) {
+        if (finished) return;
+        if (!layer.isConnected || layer.__jpDone || !modal || modal.hidden) { stopJackpotCoinRain(); return; }
+        if (!last) last = now;
+        const dt = Math.min(2.5, Math.max(0.25, (now - last) / 16.667));
+        last = now;
+        waveAge += dt;
+
+        // 3초 파도: 금화가 3.4~5.8프레임 간격으로 쏟아지고, 이따금 2개씩 또는 반짝이가 섞인다
+        if (waveAge < WAVE_FRAMES) {
+          spawnAcc += dt;
+          while (spawnAcc >= nextSpawn) {
+            spawnAcc -= nextSpawn;
+            nextSpawn = 3.4 + Math.random() * 2.4;
+            spawnCoin();
+            if (Math.random() < 0.45) spawnCoin();
+          }
+          sparkAcc += dt;
+          while (sparkAcc >= nextSpark) {
+            sparkAcc -= nextSpark;
+            nextSpark = 6 + Math.random() * 7;
+            spawnSpark(Math.random() * vw, -6 - Math.random() * 30, (Math.random() * 2 - 1) * 0.7, 1.2 + Math.random() * 2.2, 3.5 + Math.random() * 3.5, 34 + Math.random() * 26);
+          }
+        }
+        let alive = 0;
+
+        for (const p of parts) {
+          if (p.dead) continue;
+          p.age += dt;
+          p.vy += G * dt;
+          p.vx += Math.sin(p.age * 0.06 + p.x * 0.02) * 0.004 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vr * dt;
+          if (p.squash > 0) p.squash -= dt;
+          if (p.x < p.size * 0.5) { p.x = p.size * 0.5; p.vx = Math.abs(p.vx) * 0.5; }
+          else if (p.x > vw - p.size * 0.5) { p.x = vw - p.size * 0.5; p.vx = -Math.abs(p.vx) * 0.5; }
+          if (p.y >= p.floorY && p.vy > 0) {
+            p.y = p.floorY;
+            if (p.bounces < 1 && p.vy > 1.9) {
+              p.bounces++;
+              p.vy = -p.vy * BOUNCE;
+              p.vx *= 0.6;
+              p.vr *= 0.55;
+              p.squash = 3.5;
+              for (let k = 0; k < 2; k++) {
+                spawnSpark(p.x + (Math.random() * 2 - 1) * p.size * 0.4, p.y + p.size * 0.3, (Math.random() * 2 - 1) * 1.4, -(1.0 + Math.random() * 1.6), 3.5 + Math.random() * 2.5, 16 + Math.random() * 12);
+              }
+            } else {
+              p.vy = 0;
+              p.vx *= 0.5;
+            }
+          }
+          if (p.y >= p.floorY - 0.5 && Math.abs(p.vy) < 0.8) p.rest += dt;
+          let alpha = Math.min(1, p.age / 4);
+          if (p.rest > 0) alpha *= Math.max(0, 1 - p.rest / 22);
+          if (p.y > vh + p.size) alpha = 0;
+          if (alpha <= 0.01) {
+            p.dead = true;
+            if (p.el.parentNode) p.el.parentNode.removeChild(p.el);
+            continue;
+          }
+          alive++;
+          const stretch = Math.min(0.12, Math.abs(p.vy) * 0.01);
+          let sx = p.depth * (1 - stretch * 0.4);
+          let sy = p.depth * (1 + stretch * 0.7);
+          if (p.squash > 0) { sx *= 1.2; sy *= 0.82; }
+          p.el.style.opacity = alpha.toFixed(3);
+          p.el.style.transform = "translate3d(" + p.x.toFixed(1) + "px, " + p.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + sx.toFixed(3) + ", " + sy.toFixed(3) + ") rotate(" + (p.rot % 360).toFixed(1) + "deg)";
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.life += dt;
+          if (sp.life >= sp.max) {
+            if (sp.el.parentNode) sp.el.parentNode.removeChild(sp.el);
+            sparks.splice(i, 1);
+            continue;
+          }
+          sp.vx *= 0.97;
+          sp.vy += 0.03 * dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          const k = sp.life / sp.max;
+          sp.el.style.opacity = Math.max(0, Math.min(1, (1 - k) * 1.4)).toFixed(3);
+          sp.el.style.transform = "translate3d(" + sp.x.toFixed(1) + "px, " + sp.y.toFixed(1) + "px, 0) translate(-50%, -50%) scale(" + (1.15 - k * 0.85).toFixed(2) + ")";
+        }
+
+        if (waveAge >= WAVE_FRAMES && alive <= 0 && sparks.length === 0) { stopJackpotCoinRain(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      // 첫 프레임부터 화면이 훅 채워지도록 금화 10개를 세로로 미리 뿌려 둔다
+      for (let k = 0; k < 10; k++) spawnCoin(-24 - Math.random() * 40 - k * 26);
+      rafId = requestAnimationFrame(frame);
+      safetyTimer = window.setTimeout(stopJackpotCoinRain, 9000);
+    }
+
     // ===== Characters (NEXON Open API lookup) =====
     const CHARS_KEY = "ml_chars";
     const ACTIVE_CHAR_KEY = "ml_active_char";
@@ -12532,8 +13224,15 @@
       if (mainBtn) {
         e.stopPropagation();
         const id = mainBtn.dataset.mainchar;
+        const fxPoint = _fxClickOrigin(e, mainBtn);
         if (getMainCharId() !== id) setMainChar(id);
         else showToast("이미 대표 캐릭터로 반짝반짝 빛나고 있어요!");
+        let freshBtn = mainBtn;
+        if (!freshBtn.isConnected) {
+          freshBtn = Array.prototype.slice.call(document.querySelectorAll("#charList [data-mainchar]")).filter(b => b.dataset.mainchar === id)[0] || null;
+        }
+        if (freshBtn && typeof applyJellyBounce === "function") applyJellyBounce(freshBtn);
+        if (typeof spawnGoldStarPop === "function") spawnGoldStarPop(fxPoint);
         return;
       }
       const delBtn = e.target.closest("[data-delchar]");
@@ -13466,7 +14165,8 @@
         showToast(kind === "monthly"
           ? `${ch.name} 월보 결정석 야무지게 환전 완료! 캘린더에 콕!`
           : `${ch.name} 주보 결정석 야무지게 환전 완료! 캘린더에 콕!`);
-        spawnMesoShower(kind === "monthly" ? "monthly" : "boss", showerRect);
+        if (typeof spawnCrystalShower === "function") spawnCrystalShower(kind === "monthly" ? "monthly" : "weekly", showerRect);
+        else spawnMesoShower(kind === "monthly" ? "monthly" : "boss", showerRect);
         return;
       }
     });
@@ -14624,17 +15324,18 @@
 
     function settleDropMember(id) {
       const party = getActiveDropParty();
-      if (!party) return;
+      if (!party) return 0;
       const m = party.members.find(x => x.id === id);
-      if (!m) return;
+      if (!m) return 0;
       const amount = settlePartyMember(party.id, id);
-      if (amount <= 0) return;
+      if (amount <= 0) return 0;
       pendingDropMemberDelId = null;
       syncSave();
       renderDropParty();
       renderDropLogs();
       updateDropCalc();
       showToast(`✓ ${m.name} 정산 완료! ${fmtMeso(amount)} 받았어요!`);
+      return amount;
     }
 
 
@@ -14819,7 +15520,8 @@
         showToast(`분배 완료! 1인당 ${fmtMeso(perPerson)} 야무지게 적립!`);
       }
       const btn = document.getElementById("dropAccrueBtn");
-      if (typeof spawnMesoShower === "function") spawnMesoShower("boss", btn);
+      if (typeof spawnGemBurst === "function") spawnGemBurst(btn);
+      else if (typeof spawnMesoShower === "function") spawnMesoShower("boss", btn);
       // 🎉 1인당 100억 돌파 잭팟 이스터에그!
       if (perPerson >= DROP_JACKPOT_THRESHOLD) {
         triggerDropJackpot(perPerson, itemName, partyName);
@@ -14849,6 +15551,7 @@
       jackpotLastFocus = document.activeElement && typeof document.activeElement.focus === "function"
         ? document.activeElement : null;
       modal.hidden = false;
+      if (typeof spawnJackpotCoinRain === "function") spawnJackpotCoinRain();
       const closeBtn = document.getElementById("jackpotCloseBtn");
       if (closeBtn) {
         try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); }
@@ -14859,6 +15562,7 @@
       const modal = document.getElementById("jackpotModal");
       if (!modal || modal.hidden) return;
       modal.hidden = true;
+      if (typeof stopJackpotCoinRain === "function") stopJackpotCoinRain();
       if (jackpotLastFocus && document.contains(jackpotLastFocus)) {
         try { jackpotLastFocus.focus({ preventScroll: true }); } catch (_) {}
       }
@@ -15123,7 +15827,18 @@
       const meBtn = e.target.closest("[data-dropme]");
       if (meBtn) { toggleDropMe(meBtn.dataset.dropme); return; }
       const settleBtn = e.target.closest("[data-dropsettle]");
-      if (settleBtn) { settleDropMember(settleBtn.dataset.dropsettle); return; }
+      if (settleBtn) {
+        const sid = settleBtn.dataset.dropsettle;
+        const fxPoint = _fxClickOrigin(e, settleBtn);
+        const settledAmount = settleDropMember(sid);
+        if (settledAmount > 0) {
+          const freshBtn = Array.prototype.slice.call(document.querySelectorAll("#partyList [data-dropsettle]")).filter(b => b.dataset.dropsettle === sid)[0] || null;
+          const bounceEl = (freshBtn && freshBtn.closest(".drop-member")) || freshBtn || null;
+          if (bounceEl && typeof applyJellyBounce === "function") applyJellyBounce(bounceEl);
+          if (typeof spawnGoldStarPop === "function") spawnGoldStarPop(fxPoint);
+        }
+        return;
+      }
       const delBtn = e.target.closest("[data-dropdelmember]");
       if (delBtn) {
         const id = delBtn.dataset.dropdelmember;
