@@ -11,31 +11,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="shortcut icon" href="favicon.png">
-  <link rel="apple-touch-icon" href="/icon-192.png">
-  <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#121626">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <title>메진남의 메소장부</title>
-  <meta name="description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="메진남의 메소장부">
-  <meta property="og:locale" content="ko_KR">
-  <meta property="og:url" content="https://mejin-note.vercel.app/">
-  <meta property="og:title" content="메진남의 메소장부">
-  <meta property="og:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
-  <meta property="og:image" content="https://mejin-note.vercel.app/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="메진남의 메소장부 — 사냥 · 보스 결정석 · 드랍 분배 · 월간 결산표">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="메진남의 메소장부">
-  <meta name="twitter:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
-  <meta name="twitter:image" content="https://mejin-note.vercel.app/og-image.png">
   <style>
     /* 기본 테마 = 다크. html[data-theme="light"] 일 때만 라이트 변수로 바뀐다. */
     :root,
@@ -7421,13 +7397,13 @@
       .base-meso-pill, .bmc-btn { transition: none; }
     }
 
-    /* ===== 🐧 하단 쪼꼬미 펫 (콕 · 흔들기 · 말풍선 · 자율 산책/졸기/점프) ===== */
+    /* ===== 🐾 쪼꼬미 펫 떼거지 (콕 · 흔들기 · 말풍선 · 자율 산책/졸기/점프/더블점프/댄스/엎드려쉬기/인사 · 카드 발판 · 허공 포탈 드랍) ===== */
     .corner-pet-dock {
       --pet-size: 72px;
       position: fixed;
       left: 16px;
       bottom: 0;
-      z-index: 44;
+      z-index: 30; /* 스티키 툴바(40)·맨 위로 버튼(45) 아래, 카드 내용물(<=20) 위 — 카드 윗테두리에서 툴바 뒤로 사뿐히 지나간다 */
       width: var(--pet-size);
       height: var(--pet-size);
       pointer-events: none;
@@ -7440,12 +7416,15 @@
     .corner-pet-dock.is-off { display: none; }
     .corner-pet-dock.is-suppressed { opacity: 0; visibility: hidden; pointer-events: none !important; }
     .corner-pet-actor {
-      position: relative;
+      position: absolute;
+      left: 0;
+      top: 0;
       width: var(--pet-size);
       height: var(--pet-size);
       pointer-events: none;
       will-change: transform;
     }
+    .corner-pet-actor.is-pending-drop { visibility: hidden; }
     .corner-pet-btn {
       position: relative;
       display: block;
@@ -7461,11 +7440,12 @@
       pointer-events: auto;
       touch-action: none;
       -webkit-user-drag: none;
+      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
     .corner-pet-btn:active { cursor: grabbing; }
     .corner-pet-btn:focus-visible { outline: 2px solid #ffe099; outline-offset: 3px; }
-    .corner-pet-dock.is-dragging .corner-pet-btn { cursor: grabbing; }
+    .corner-pet-actor.is-dragging .corner-pet-btn { cursor: grabbing; }
     .corner-pet-shadow {
       position: absolute;
       left: 50%;
@@ -7478,8 +7458,9 @@
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
-    .corner-pet-dock.is-dragging .corner-pet-shadow,
-    .corner-pet-dock.is-walking .corner-pet-shadow { opacity: 0.35; }
+    .corner-pet-actor.is-dragging .corner-pet-shadow,
+    .corner-pet-actor.is-walking .corner-pet-shadow,
+    .corner-pet-actor.is-dropping .corner-pet-shadow { opacity: 0.3; }
     .corner-pet-body {
       position: absolute;
       inset: 0;
@@ -7502,11 +7483,13 @@
       transform-origin: 50% 100%;
       animation: petIdleBob 2.9s ease-in-out infinite;
     }
-    .corner-pet-dock.is-dragging .corner-pet-crop,
-    .corner-pet-dock.is-walking .corner-pet-crop,
-    .corner-pet-dock.is-dizzy .corner-pet-crop,
-    .corner-pet-dock.is-poked .corner-pet-crop,
-    .corner-pet-dock.is-landing .corner-pet-crop { animation: none; }
+    .corner-pet-actor.is-dragging .corner-pet-crop,
+    .corner-pet-actor.is-walking .corner-pet-crop,
+    .corner-pet-actor.is-dizzy .corner-pet-crop,
+    .corner-pet-actor.is-poked .corner-pet-crop,
+    .corner-pet-actor.is-landing .corner-pet-crop,
+    .corner-pet-actor.is-lounging .corner-pet-crop,
+    .corner-pet-actor.is-dropping .corner-pet-crop { animation: none; }
     @keyframes petIdleBob {
       0%, 100% { transform: translateY(0) scaleY(1); }
       50% { transform: translateY(-2.5px) scaleY(1.015); }
@@ -7540,32 +7523,35 @@
       filter: drop-shadow(0 2px 2px rgba(4, 7, 20, 0.5));
       pointer-events: none;
     }
-    .corner-pet-hide {
+    /* 펫 이름표 (호버·포커스·콕 할 때 살짝) */
+    .corner-pet-name {
       position: absolute;
-      top: -2px;
-      left: -13px;
-      z-index: 5;
-      width: 21px;
-      height: 21px;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 1.5px solid rgba(160, 184, 255, 0.5);
-      background: rgba(13, 17, 29, 0.86);
-      color: #c9d4f5;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1;
-      cursor: pointer;
-      pointer-events: auto;
-      opacity: 0.68;
-      transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
+      left: 50%;
+      top: -14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px 3px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 224, 138, 0.66);
+      background: rgba(13, 17, 29, 0.93);
+      color: #fff3cf;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.15;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 4px) scale(0.9);
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
-    .corner-pet-hide:hover, .corner-pet-hide:focus-visible { opacity: 1; background: #ff7a6b; color: #fff; border-color: #ffc4bb; transform: scale(1.1); outline: none; }
+    .corner-pet-name .sp-ui { --w: 11px; --h: 11px; }
+    .corner-pet-actor.is-hover .corner-pet-name,
+    .corner-pet-actor.is-focus .corner-pet-name,
+    .corner-pet-actor.is-name-peek .corner-pet-name { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    .corner-pet-actor.has-bubble .corner-pet-name { opacity: 0 !important; }
     /* 말풍선 (흰 크림색 + 검은 테두리, 꼬리는 --tail-x 로 펫을 가리킨다) */
     .corner-pet-bubble {
       position: absolute;
@@ -7657,8 +7643,8 @@
     .pd-t1 { left: -30px; top: 32px; animation: pdTear 0.62s ease-in infinite; }
     .pd-t2 { left: 26px; top: 26px; animation: pdTear 0.72s ease-in 0.18s infinite; }
     @keyframes pdTear { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 22% { opacity: 0.95; } 100% { transform: translateY(17px) scale(1); opacity: 0; } }
-    /* 찌부(콕) · 착지 · 멀미 · 꾸벅꾸벅 · 기웃기웃 */
-    .corner-pet-dock.is-poked .corner-pet-body { animation: petPokeSquash 0.46s cubic-bezier(0.25, 0.9, 0.3, 1) both; }
+    /* 찌부(콕) · 착지 · 멀미 · 꾸벅꾸벅 · 기웃기웃 · 엎드려쉬기 · 포탈에서 톡 */
+    .corner-pet-actor.is-poked .corner-pet-body { animation: petPokeSquash 0.46s cubic-bezier(0.25, 0.9, 0.3, 1) both; }
     @keyframes petPokeSquash {
       0% { transform: scale(1, 1); }
       16% { transform: scale(1.22, 0.78); }
@@ -7667,14 +7653,14 @@
       78% { transform: scale(0.98, 1.02); }
       100% { transform: scale(1, 1); }
     }
-    .corner-pet-dock.is-landing .corner-pet-body { animation: petLandSquash 0.34s cubic-bezier(0.25, 0.9, 0.3, 1) both; }
+    .corner-pet-actor.is-landing .corner-pet-body { animation: petLandSquash 0.34s cubic-bezier(0.25, 0.9, 0.3, 1) both; }
     @keyframes petLandSquash {
       0% { transform: scale(1.16, 0.8); }
       45% { transform: scale(0.94, 1.07); }
       72% { transform: scale(1.03, 0.98); }
       100% { transform: scale(1, 1); }
     }
-    .corner-pet-dock.is-dizzy .corner-pet-body { animation: petDizzyWobble 0.42s ease-in-out infinite; }
+    .corner-pet-actor.is-dizzy .corner-pet-body { animation: petDizzyWobble 0.42s ease-in-out infinite; }
     @keyframes petDizzyWobble {
       0% { transform: rotate(-15deg); }
       25% { transform: rotate(14deg) translateY(-2px); }
@@ -7682,13 +7668,13 @@
       75% { transform: rotate(15deg) translateY(-2px); }
       100% { transform: rotate(-15deg); }
     }
-    .corner-pet-dock.is-napping .corner-pet-body { animation: petNapSquish 0.42s cubic-bezier(0.3, 1.2, 0.4, 1) both; }
+    .corner-pet-actor.is-napping .corner-pet-body { animation: petNapSquish 0.42s cubic-bezier(0.3, 1.2, 0.4, 1) both; }
     @keyframes petNapSquish {
       0% { transform: scale(1, 1); }
       55% { transform: scale(1.1, 0.87); }
       100% { transform: scale(1.07, 0.85); }
     }
-    .corner-pet-dock.is-peeking .corner-pet-body { animation: petPeekTilt 1.72s ease-in-out both; }
+    .corner-pet-actor.is-peeking .corner-pet-body { animation: petPeekTilt 1.72s ease-in-out both; }
     @keyframes petPeekTilt {
       0% { transform: rotate(0deg); }
       14% { transform: rotate(11deg) translateY(-1px); }
@@ -7697,6 +7683,18 @@
       62% { transform: rotate(-6deg); }
       78% { transform: rotate(9deg); }
       100% { transform: rotate(0deg); }
+    }
+    .corner-pet-actor.is-lounging .corner-pet-body { animation: petLoungeSquish 0.34s cubic-bezier(0.3, 1.2, 0.4, 1) both; }
+    @keyframes petLoungeSquish {
+      0% { transform: scale(1, 1); }
+      55% { transform: scale(1.1, 0.8); }
+      100% { transform: scale(1.13, 0.76); }
+    }
+    .corner-pet-actor.is-emerging .corner-pet-body { animation: petPortalEmerge 0.34s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    @keyframes petPortalEmerge {
+      0% { transform: scale(0.22) rotate(-24deg); opacity: 0; }
+      58% { transform: scale(1.14) rotate(7deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
     /* 꾸벅꾸벅 z Z */
     .pet-zzz { position: absolute; left: 50%; top: -18px; z-index: 4; width: 0; height: 0; pointer-events: none; }
@@ -7709,7 +7707,7 @@
       25% { opacity: 1; }
       100% { opacity: 0; transform: translate(17px, -27px) rotate(8deg) scale(1.05); }
     }
-    /* 평소 반짝이·음표, 신난 점프 별가루 */
+    /* 평소 반짝이·음표, 신난 점프 별가루, 더블점프 바람 고리, 펫끼리 인사 하트 */
     .pet-note { position: absolute; z-index: 2; font-family: Jua, Pretendard, sans-serif; font-size: 16px; line-height: 1; color: #ffd166; text-shadow: 0 1px 0 #121626, 0 0 6px rgba(255, 190, 77, 0.65); animation: petNoteFloat 1.75s ease-out both; }
     .pet-sparkle { position: absolute; z-index: 2; --w: 12px; --h: 12px; filter: drop-shadow(0 0 4px rgba(255, 224, 138, 0.85)); animation: petNoteFloat 1.75s ease-out both; }
     @keyframes petNoteFloat {
@@ -7733,6 +7731,46 @@
       0% { opacity: 0; transform: translate(-50%, -50%) translate(0, 0) scale(0.3) rotate(0deg); }
       20% { opacity: 1; }
       100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -34px)) scale(1.05) rotate(var(--r, 120deg)); }
+    }
+    .pet-wind-ring {
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 24px;
+      height: 20px;
+      margin-left: -12px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 0 8px rgba(180, 220, 255, 0.85), inset 0 0 5px rgba(180, 220, 255, 0.5);
+      pointer-events: none;
+      box-sizing: border-box;
+      animation: petWindRing 0.46s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+    }
+    @keyframes petWindRing {
+      0% { opacity: 0; transform: scale(0.3); }
+      25% { opacity: 0.95; }
+      100% { opacity: 0; transform: scale(2.15); }
+    }
+    .pet-heart {
+      position: absolute;
+      left: 50%;
+      top: 4%;
+      z-index: 4;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 17px;
+      line-height: 1;
+      color: #ff7d9c;
+      text-shadow: 0 1px 0 #121626, 0 0 7px rgba(255, 125, 156, 0.82);
+      pointer-events: none;
+      animation: petHeartFloat 1.15s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+      animation-delay: var(--d, 0s);
+    }
+    .pet-heart.is-spark { color: #ffe08a; text-shadow: 0 1px 0 #121626, 0 0 7px rgba(255, 224, 138, 0.85); font-size: 15px; }
+    @keyframes petHeartFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.4); }
+      22% { opacity: 1; transform: translate(-50%, -4px) scale(1.14); }
+      55% { opacity: 1; transform: translate(-50%, -14px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(0.9) rotate(var(--r, 0deg)); }
     }
     /* 내 캐릭터 카드: 쪼꼬미 펫 ON/OFF 알약 + 한 줄 설명 */
     .corner-pet-bar {
@@ -7764,6 +7802,37 @@
     .corner-pet-bar.is-on .cpt-label { color: var(--gold-ink); }
     .corner-pet-note { min-width: 0; flex: 1; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
     .corner-pet-bar.is-on .corner-pet-note { color: var(--gold-ink); }
+
+    /* ===== 🖱️ 펫 우클릭 미니 메뉴 (숨기기) ===== */
+    .pet-ctx-menu {
+      position: fixed;
+      z-index: 72;
+      min-width: 150px;
+      padding: 6px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 224, 138, 0.55);
+      background: #121626;
+      box-shadow: 0 10px 26px rgba(4, 7, 20, 0.62), inset 0 1px 0 rgba(255, 240, 190, 0.12);
+    }
+    .pet-ctx-menu[hidden] { display: none !important; }
+    .pet-ctx-item {
+      display: block;
+      width: 100%;
+      padding: 9px 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #ffe7b0;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.25;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pet-ctx-item:hover, .pet-ctx-item:focus-visible { background: rgba(255, 208, 112, 0.18); outline: none; }
+    .pet-ctx-item:active { background: rgba(255, 208, 112, 0.3); }
 
     /* ===== 🌌 새 캐릭터 등장 — 메이플 파란 포탈 연출 (~1.1s, 1회성) ===== */
     .char-item.char-portal-pop { animation: charPortalPop 0.66s cubic-bezier(0.22, 1.4, 0.36, 1) 0.12s both; z-index: 3; }
@@ -7816,22 +7885,69 @@
       100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -40px)) scale(0.9) rotate(var(--r, 140deg)); }
     }
 
+    /* ===== 🌌 사이드 허공 파란 포탈 (새 캐릭터 펫 드랍 등장 — 끝나면 DOM 흔적 0) ===== */
+    .pet-portal-layer {
+      position: fixed;
+      z-index: 47;
+      width: 104px;
+      height: 104px;
+      margin: -52px 0 0 -52px;
+      pointer-events: none;
+      overflow: visible;
+      contain: layout style;
+    }
+    .pet-portal-layer span { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+    .pet-portal-layer.is-opening { animation: ppLayerOpen 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    .pet-portal-layer.is-closing { animation: ppLayerClose 0.42s cubic-bezier(0.4, 0, 0.6, 1) both; }
+    @keyframes ppLayerOpen { 0% { opacity: 0; transform: scale(0.2) rotate(-40deg); } 100% { opacity: 1; transform: scale(1) rotate(0deg); } }
+    @keyframes ppLayerClose { 0% { opacity: 1; transform: scale(1) rotate(0deg); } 100% { opacity: 0; transform: scale(0.28) rotate(35deg); } }
+    .pp-glow {
+      width: 128%; height: 128%; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(120, 200, 255, 0) 40%, rgba(96, 176, 255, 0.34) 60%, rgba(255, 224, 138, 0.42) 78%, rgba(96, 176, 255, 0) 100%);
+      animation: ppGlow 1.5s ease-in-out infinite;
+    }
+    @keyframes ppGlow { 0%, 100% { opacity: 0.62; transform: translate(-50%, -50%) scale(0.82); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
+    .pp-vortex {
+      width: 96%; height: 112%; border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(255, 255, 255, 0) 0deg 28deg, rgba(255, 255, 255, 0.92) 50deg, rgba(120, 200, 255, 0.88) 84deg, rgba(90, 160, 255, 0) 126deg 174deg, rgba(255, 224, 138, 0.95) 210deg, rgba(120, 200, 255, 0.9) 248deg, rgba(90, 160, 255, 0) 300deg 360deg);
+      -webkit-mask: radial-gradient(closest-side, transparent 60%, #000 68%, #000 84%, transparent 92%);
+      mask: radial-gradient(closest-side, transparent 60%, #000 68%, #000 84%, transparent 92%);
+      animation: ppSpin 1.15s linear infinite;
+    }
+    @keyframes ppSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    .pp-oval {
+      width: 68%; height: 88%; border-radius: 50%;
+      border: 3.5px solid #b9e6ff;
+      background: radial-gradient(closest-side, #f2fbff 0%, #a8dcff 34%, #3f8bff 66%, #17357f 100%);
+      box-shadow: 0 0 20px 5px rgba(86, 166, 255, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.7), inset 0 0 8px rgba(12, 32, 96, 0.6);
+      animation: ppOvalPulse 1.5s ease-in-out infinite;
+    }
+    .pp-oval-rim {
+      width: 78%; height: 97%; border-radius: 50%;
+      border: 2.5px dashed rgba(255, 224, 138, 0.92);
+      box-shadow: 0 0 12px rgba(255, 224, 138, 0.65);
+      animation: ppSpinRev 2.6s linear infinite;
+    }
+    @keyframes ppSpinRev { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+    @keyframes ppOvalPulse { 0%, 100% { transform: translate(-50%, -50%) scale(1, 1); } 50% { transform: translate(-50%, -50%) scale(1.06, 1.03); } }
+
     @media (max-width: 639px) {
       .corner-pet-dock { --pet-size: 54px; left: 12px; }
       .corner-pet-bubble { font-size: 12.5px; padding: 6px 11px 7px; border-width: 2px; border-radius: 13px; bottom: calc(100% + 9px); }
       .corner-pet-bubble::before { left: calc(var(--tail-x, 50%) - 9px); border-width: 11px 9px 0 9px; margin-top: 1.5px; }
       .corner-pet-bubble::after { left: calc(var(--tail-x, 50%) - 6.5px); border-width: 8.5px 6.5px 0 6.5px; }
-      .corner-pet-hide { width: 19px; height: 19px; left: -10px; font-size: 11px; }
       .corner-pet-slime { --w: 42px; --h: 30px; bottom: 4px; }
       .pet-kok { right: -12px; top: -9px; width: 48px; height: 48px; }
       .pd-star { font-size: 14px; }
+      .corner-pet-name { font-size: 10.5px; padding: 1.5px 7px 2px; top: -12px; }
       .corner-pet-bar { padding: 5px 9px 5px 5px; gap: 6px; }
       .corner-pet-note { font-size: 11px; }
+      .pet-portal-layer { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .corner-pet-crop, .corner-pet-body, .corner-pet-bubble, .corner-pet-fx * { animation: none !important; }
       .corner-pet-flip, .corner-pet-bubble, .corner-pet-dock, .corner-pet-bar, .corner-pet-bar.is-on .cpt-switch::after, .cpt-switch::after { transition: none !important; }
-      .char-portal-layer { display: none !important; }
+      .char-portal-layer, .pet-portal-layer { display: none !important; }
       .char-item.char-portal-pop { animation: none !important; }
     }
   </style>
@@ -7915,7 +8031,7 @@
           <button type="button" id="cornerPetToggle" class="corner-pet-bar is-on" role="switch" aria-checked="true" title="쪼꼬미 펫 켜기 / 끄기">
             <span class="cpt-switch" aria-hidden="true"></span>
             <span class="cpt-label">쪼꼬미 펫</span>
-            <span class="corner-pet-note" id="cornerPetNote">펫 ON · 화면 아래에서 아장아장! 콕 찌르거나 휙 흔들어 보세요!</span>
+            <span class="corner-pet-note" id="cornerPetNote">펫 ON · 캐릭터 떼거지가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!</span>
           </button>
           <div id="charList" class="char-list" style="margin-top:12px;"></div>
         </div>
@@ -8744,24 +8860,10 @@
 
   <div id="saveToast" class="save-toast">창고에 야무지게 저장됐어요!</div>
 
-  <!-- 🐧 하단 쪼꼬미 펫 (콕 · 흔들기 · 말풍선 · 자율 산책) -->
-  <div id="cornerPetDock" class="corner-pet-dock">
-    <div id="cornerPetActor" class="corner-pet-actor">
-      <div id="cornerPetBubble" class="corner-pet-bubble" role="status" aria-live="polite" hidden></div>
-      <div id="cornerPetFx" class="corner-pet-fx" aria-hidden="true"></div>
-      <button type="button" id="cornerPetBtn" class="corner-pet-btn" aria-label="대표 캐릭터 쪼꼬미 펫 — 콕! 누르거나 끌어서 흔들어 보세요" title="콕! 끌어서 흔들어도 돼요">
-        <span class="corner-pet-shadow" aria-hidden="true"></span>
-        <span class="corner-pet-body" id="cornerPetBody">
-          <span class="corner-pet-flip" id="cornerPetFlip">
-            <span class="corner-pet-crop" id="cornerPetCrop">
-              <img id="cornerPetImg" class="corner-pet-img" alt="" draggable="false" hidden />
-              <span id="cornerPetSlime" class="sprite sp-slime corner-pet-slime" aria-hidden="true"></span>
-            </span>
-          </span>
-        </span>
-      </button>
-      <button type="button" id="cornerPetHideBtn" class="corner-pet-hide" aria-label="쪼꼬미 펫 숨기기" title="쪼꼬미 펫 숨기기 (내 캐릭터 카드에서 다시 켤 수 있어요)">×</button>
-    </div>
+  <!-- 🐾 쪼꼬미 펫 떼거지 (등록 캐릭터 전원 · 콕/흔들기/말풍선 · 카드 발판 산책 · 우클릭 메뉴) -->
+  <div id="cornerPetDock" class="corner-pet-dock" aria-label="쪼꼬미 펫들"></div>
+  <div id="petCtxMenu" class="pet-ctx-menu" role="menu" aria-label="쪼꼬미 펫 메뉴" hidden>
+    <button type="button" id="petCtxHide" class="pet-ctx-item" role="menuitem">숨기기 (펫 끄기)</button>
   </div>
 
   <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="맨 위로 이동" title="맨 위로">
@@ -14093,6 +14195,7 @@
           showCharMsg("캐릭터 정보를 받지 못했어요. 잠시 후 다시 불러와 주세요.", "warn");
           return;
         }
+        if (typeof petArmDrop === "function") petArmDrop();
         const addedChar = addOrUpdateChar({
           name: c.name,
           level: c.level,
@@ -14112,6 +14215,7 @@
               if (cards[i].dataset && cards[i].dataset.charCardId === addedChar.id) { newCard = cards[i]; break; }
             }
             if (newCard) spawnCharPortal(newCard);
+            if (typeof petPortalDropSpawn === "function") petPortalDropSpawn(addedChar);
           });
         }
         const lvText = c.level !== null && c.level !== undefined && c.level !== ""
@@ -14133,16 +14237,20 @@
       if (e.key === "Enter") { e.preventDefault(); searchCharacter(); }
     });
 
-    // ===== 🐧 하단 쪼꼬미 펫 (콕 · 흔들기 · 말풍선 · 자율 산책/졸기/점프/기웃) =====
-    // 대표 캐릭터를 3배 도트 줌으로 잘라 화면 왼쪽 아래에 띄운다.
-    //  · 콕 누르면 찌부 + 노란 충격선 + 랜덤 멘트 / 끌어서 흔들면 멀미 별·눈물 + "으아아 멀미 나! ㅠ"
-    //  · 놓으면 바닥으로 사뿐히 내려앉고(착지 찌부) 자율 행동이 다시 이어진다.
-    //  · 넓은 데스크톱(>=1320px)에서는 .wrap 양옆 여백만 골라 둥실 산책한다(장부 카드를 절대 가리지 않음).
-    //  · 설정은 localStorage ml_pet_enabled_v1 (기본 ON, 클라우드 동기화 제외) — 내 캐릭터 카드 알약으로 ON/OFF.
+    // ===== 🐾 쪼꼬미 펫 떼거지 (등록 캐릭터 전원 · 콕/흔들기/말풍선 · 자율 산책·카드 발판·브리지·포탈 드랍) =====
+    // · 등록한 캐릭터 전원(대표 우선, 최대 6마리 · 없으면 슬라임 1마리)을 3배 도트 줌으로 각자 독립적으로 띄운다.
+    // · 각 펫은 바닥(좁은 화면) · 넓은 데스크톱 양옆 여백 · 카드(#charCard #huntCard #calendarCard #bossCard #dropCard) 윗 테두리 발판을
+    //   자유롭게 오가며 아장아장 걷는다. #huntCard ↔ #calendarCard 사이 좁은 틈은 통통 뛰어 건너는 '브리지'!
+    // · 콕 누르면 찌부 + 충격선 + 랜덤 멘트 / 끌어서 흔들면 멀미 별·눈물 / 놓으면 가까운 발판 위로 사뿐 착지.
+    // · 자율 행동: 걷기·산책·점프·더블점프·댄스·기웃·졸기·엎드려쉬기·반짝이 + 가까이 스치면 펫끼리 인사(하트).
+    // · 10~18초마다 한 마리만 골라 짧은 자율 멘트(화면에 말풍선은 한 번에 1개만).
+    // · 새 캐릭터를 불러오면 사이드 허공에 파란 포탈이 열리고 새 펫이 통통 떨어져 합류한다(끝나면 DOM 흔적 0).
+    // · 우클릭 메뉴: 숨기기(펫 끄기). 내 캐릭터 카드의 '펫 ON/OFF' 알약으로 언제든 다시 켤 수 있다.
     const PET_ENABLED_KEY = "ml_pet_enabled_v1"; // 기기별 취향 — 클라우드 동기화에서 제외
-    const PET_ON_NOTE = "펫 ON · 화면 아래에서 아장아장! 콕 찌르거나 휙 흔들어 보세요!";
+    const PET_ON_NOTE = "펫 ON · 캐릭터 떼거지가 화면 곳곳을 아장아장! 콕 찌르거나 휙 흔들어 보세요!";
     const PET_OFF_NOTE = "펫 OFF · 눌러서 다시 부르기!";
-    const PET_LINES = [
+    const PET_MAX = 6;
+    const PET_POKE_LINES = [
       "아얏! 재획이나 더 해!",
       "오늘 풀메제 했어?",
       "조각 시세 봤어?",
@@ -14150,8 +14258,24 @@
       "주보 12마리 다 깼어?",
       "손목 스트레칭 한 번!"
     ];
+    // 10~18초마다 한 마리씩 조용히 속삭이는 자율 멘트 (한 번에 말풍선 1개만)
+    const PET_AUTO_LINES = [
+      "오늘 조각 시세 좋던데?",
+      "재획비 한 잔 할 사람~",
+      "심심해! 콕 찔러 봐",
+      "물욕 언제 뜨냐...",
+      "주보 12마리 다 깼어?",
+      "오늘 풀메제 했어?",
+      "손목 스트레칭 한 번!",
+      "배고프다...",
+      "아얏! 재획이나 더 해!",
+      "물욕 뜨면 분배 장부!"
+    ];
     const PET_DIZZY_LINE = "으아아 멀미 나! ㅠ";
     const PET_HELLO_LINE = "다시 만나서 반가워! 콕 눌러 봐!";
+    const PET_WELCOME_LINE = "짠! 새 친구 합류 완료!";
+    const PET_CARD_IDS = ["charCard", "huntCard", "calendarCard", "bossCard", "dropCard"];
+    let petLastAutoLineIdx = -1;
 
     function petPrefersReducedMotion() {
       return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -14160,49 +14284,83 @@
     function petNowMs() {
       return (window.performance && performance.now) ? performance.now() : Date.now();
     }
-
-    const petDom = { ready: false };
-    const petState = {
-      suppressed: false, hover: false, focus: false,
-      dragging: false, dizzy: false, walking: false,
-      pokingUntil: 0, bubbleVisible: false,
-      bubbleTimer: 0, bubbleFadeTimer: 0, pokeTimer: 0, fxTimer: 0,
-      dropTimer: 0, landTimer: 0, sparkleTimer: 0, patrolTimer: 0, actionTimer: 0,
-      patrolRaf: 0,
-      posX: 0, posY: 0,          // 머무는 위치(도크 왼쪽 아래 기준 px · y는 0 또는 음수)
-      visualX: 0, visualY: 0,    // 지금 화면에 그려진 위치
-      facing: 1
-    };
-
+    function petVW() { return window.innerWidth || document.documentElement.clientWidth || 360; }
+    function petVH() { return window.innerHeight || document.documentElement.clientHeight || 640; }
     function petIsEnabled() {
       try { return localStorage.getItem(PET_ENABLED_KEY) !== "0"; } catch (_) { return true; }
     }
 
-    function petApplyActor(x, y) {
-      petState.visualX = x;
-      petState.visualY = y;
-      if (petDom.actor) petDom.actor.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
-    }
-    function petSetTilt(deg) {
-      if (!petDom.body) return;
-      petDom.body.style.transform = deg ? "rotate(" + deg.toFixed(2) + "deg)" : "";
-    }
-    function petSetFacing(dir) {
-      petState.facing = dir < 0 ? -1 : 1;
-      if (petDom.flip) petDom.flip.style.transform = petState.facing < 0 ? "scaleX(-1)" : "scaleX(1)";
-    }
+    let petReady = false;
+    let petSuppressed = false;
+    let petPets = [];
+    let petActiveDrag = null;
+    let petLastSig = null;
+    let petDockEl = null;
+    let petToggleEl = null;
+    let petNoteEl = null;
+    let petCtxEl = null;
+    let petCtxHideEl = null;
+    let petCtxFor = null;
+    let petAutoTimer = 0;
+    let petGreetTimer = 0;
+    let petScrollRaf = 0;
+    let petDropArm = false;       // 불러오기 직후 "새 캐릭터 포탈 드랍" 예약 플래그
+    let petPendingDropId = null;  // 포탈에서 떨어질 새 캐릭터 id
+    let petDrop = null;           // 진행 중인 포탈 드랍 { layer, pet, timers, raf, landX, landY }
+
     function petDockLeft() {
-      const v = parseFloat(window.getComputedStyle(petDom.dock).left);
-      return isFinite(v) ? v : 16;
+      if (petDockEl) {
+        const v = parseFloat(window.getComputedStyle(petDockEl).left);
+        if (isFinite(v)) return v;
+      }
+      return petVW() <= 639 ? 12 : 16;
+    }
+    function petSize() {
+      if (petDockEl) {
+        const v = parseFloat(window.getComputedStyle(petDockEl).getPropertyValue("--pet-size"));
+        if (isFinite(v) && v > 0) return v;
+      }
+      return petVW() <= 639 ? 54 : 72;
+    }
+    function petToolbarBottom() {
+      const t = document.getElementById("stickyToolbar");
+      if (!t) return 0;
+      const r = t.getBoundingClientRect();
+      return r.height > 0 ? Math.max(0, r.bottom) : 0;
     }
 
-    // 안전 구역 계산: 좁은 화면은 바닥 한 줄, 넓은 데스크톱(>=1320px + 양옆 여백 확보)은 .wrap 카드 밖 여백만.
-    // .wrap 은 최대 1180px 중앙 정렬이라 넓은 화면일수록 양옆에 빈 여백이 생긴다(1320px에서도 여백이 96px 미만이면 바닥 전용).
-    function petZones() {
-      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
-      const dockLeft = petDockLeft();
-      const petW = (petDom.actor && petDom.actor.offsetWidth) || 72;
+    // ---------- 발판(플랫폼) 기하 ----------
+    //  · floor: 화면 맨 아래 바닥 한 줄(좁은 화면 · #scrollTopBtn 자리 비움)
+    //  · left/right: 넓은 데스크톱(vw>=1320 + 양옆 여백 96px 이상)에서 .wrap 카드 바깥 여백
+    //  · card:<id>: 카드 윗 테두리 발판 — 발이 카드 top에 딱 닿고 몸은 테두리 위에 산다(카드 내용물 안 가림)
+    function petCardGeom(pf, g) {
+      if (!pf || pf.kind !== "card" || !pf.el) return null;
+      const r = pf.el.getBoundingClientRect();
+      if (!r.width || r.height < 20) return null;
+      const petW = g ? g.petW : petSize();
+      const dockLeft = g ? g.dockLeft : petDockLeft();
+      const vh = g ? g.vh : petVH();
+      const tb = petToolbarBottom();
+      const hasPet = !!pf.el.querySelector(".card-pet");
+      const padLeft = 18;
+      const padRight = hasPet ? 52 : 22; // 모서리 슬라임/핑크빈 스프라이트 자리는 비워 둔다
+      return {
+        top: r.top, left: r.left, right: r.right,
+        minX: Math.ceil(r.left + padLeft - dockLeft),
+        maxX: Math.floor(r.right - padRight - petW - dockLeft),
+        y: r.top - vh,
+        // 스티키 툴바에 가리지 않고(펫 몸 높이까지 여유) 화면 안에 있을 때만 발판으로 쓴다
+        visible: r.top >= tb + 12 && r.top <= vh - 10
+      };
+    }
+    function petCardLiveY(pf, fallback) {
+      if (!pf || pf.kind !== "card" || !pf.el) return fallback;
+      const r = pf.el.getBoundingClientRect();
+      if (!r.width) return fallback;
+      return r.top - petVH();
+    }
+    function petBuildPlatforms() {
+      const vw = petVW(), vh = petVH(), dockLeft = petDockLeft(), petW = petSize();
       let wrapLeft = 0, wrapRight = vw, padL = 0, padR = 0;
       const wrap = document.querySelector(".wrap");
       if (wrap && wrap.getBoundingClientRect) {
@@ -14216,65 +14374,277 @@
       }
       const leftMargin = wrapLeft;
       const rightMargin = vw - wrapRight;
+      const contentLeft = wrapLeft + padL;
+      const contentRight = wrapRight - padR;
       const btnZone = 76; // 맨 위로 버튼(48) + 오른쪽 여백(16) + 간격(12)
       const bottomMaxX = Math.max(0, Math.floor(vw - petW - btnZone - dockLeft));
-      const bottomZone = { id: "bottom", minX: 0, maxX: bottomMaxX, minY: 0, maxY: 0 };
-      const sideMin = 96; // 72px 펫 + 좌우 여유가 들어갈 최소 여백
+      const map = { floor: { id: "floor", kind: "floor", minX: 0, maxX: bottomMaxX, minY: 0, maxY: 0 } };
+      const order = ["floor"];
+      const sideMin = 96;
       const wide = vw >= 1320 && (leftMargin >= sideMin || rightMargin >= sideMin);
-      if (!wide) return { vw: vw, vh: vh, dockLeft: dockLeft, petW: petW, wide: false, zones: [bottomZone] };
-      const contentLeft = wrapLeft + padL;   // .wrap 안쪽 카드 영역의 왼·오른 경계
-      const contentRight = wrapRight - padR;
-      const topY = -Math.max(160, Math.min(430, Math.round(vh * 0.55)));
-      const zones = [];
-      const leftMaxX = Math.floor(contentLeft - petW - 8 - dockLeft);
-      if (leftMargin >= sideMin && leftMaxX >= 12) zones.push({ id: "left", minX: 0, maxX: leftMaxX, minY: topY, maxY: 0 });
-      const rightMinX = Math.ceil(contentRight + 8 - dockLeft);
-      const rightMaxX = Math.floor(vw - petW - 8 - dockLeft);
-      // 오른쪽 여백은 아래쪽에 맨 위로 버튼이 있으므로 버튼 위 높이(-84px)까지만 내려온다
-      if (rightMargin >= sideMin && rightMaxX - rightMinX >= 12) zones.push({ id: "right", minX: rightMinX, maxX: rightMaxX, minY: topY, maxY: Math.min(-84, Math.round(-vh * 0.08)) });
-      if (!zones.length) return { vw: vw, vh: vh, dockLeft: dockLeft, petW: petW, wide: false, zones: [bottomZone] };
-      return { vw: vw, vh: vh, dockLeft: dockLeft, petW: petW, wide: true, zones: zones };
-    }
-    function petZoneFor(g, x, y) {
-      if (!g.wide || g.zones.length === 1) return g.zones[0];
-      let best = g.zones[0], bestD = Infinity;
-      for (let i = 0; i < g.zones.length; i++) {
-        const z = g.zones[i];
-        let d;
-        if (y < -6) d = Math.abs(x - (z.minX + z.maxX) / 2);
-        else d = x < z.minX ? z.minX - x : (x > z.maxX ? x - z.maxX : 0);
-        if (d < bestD) { bestD = d; best = z; }
+      if (wide) {
+        const topY = -Math.max(160, Math.min(430, Math.round(vh * 0.55)));
+        const leftMaxX = Math.floor(contentLeft - petW - 8 - dockLeft);
+        if (leftMargin >= sideMin && leftMaxX >= 12) {
+          map.left = { id: "left", kind: "side", minX: 0, maxX: leftMaxX, minY: topY, maxY: 0 };
+          order.push("left");
+        }
+        const rightMinX = Math.ceil(contentRight + 8 - dockLeft);
+        const rightMaxX = Math.floor(vw - petW - 8 - dockLeft);
+        // 오른쪽 여백은 아래쪽에 맨 위로 버튼이 있으므로 버튼 위 높이(-84px)까지만 내려온다
+        if (rightMargin >= sideMin && rightMaxX - rightMinX >= 12) {
+          map.right = { id: "right", kind: "side", minX: rightMinX, maxX: rightMaxX, minY: topY, maxY: Math.min(-84, Math.round(-vh * 0.08)) };
+          order.push("right");
+        }
       }
-      return best;
-    }
-    // 드래그를 놓으면 이 위치로 사뿐히 내려앉는다 (좌/우 여백 중 가까운 안전 구역의 바닥 · 오른쪽 여백은 버튼 위 높이)
-    function petDropTarget(x, g) {
-      const geo = g || petZones();
-      if (!geo.wide) {
-        const z = geo.zones[0];
-        return { x: Math.round(petClamp(x, z.minX, z.maxX)), y: 0 };
+      for (let i = 0; i < PET_CARD_IDS.length; i++) {
+        const el = document.getElementById(PET_CARD_IDS[i]);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.height < 20) continue;
+        const hasPet = !!el.querySelector(".card-pet");
+        const padLeft = 18;
+        const padRight = hasPet ? 52 : 22;
+        const minX = Math.ceil(r.left + padLeft - dockLeft);
+        const maxX = Math.floor(r.right - padRight - petW - dockLeft);
+        if (maxX - minX < 12) continue;
+        map["card:" + PET_CARD_IDS[i]] = { id: "card:" + PET_CARD_IDS[i], kind: "card", el: el, cardId: PET_CARD_IDS[i], minX: minX, maxX: maxX };
+        order.push("card:" + PET_CARD_IDS[i]);
       }
-      let left = null, right = null;
-      for (let i = 0; i < geo.zones.length; i++) {
-        if (geo.zones[i].id === "left") left = geo.zones[i];
-        if (geo.zones[i].id === "right") right = geo.zones[i];
-      }
-      if (!left && right) return { x: Math.round(petClamp(x, right.minX, right.maxX)), y: right.maxY };
-      if (!right && left) return { x: Math.round(petClamp(x, left.minX, left.maxX)), y: 0 };
-      const midX = (geo.vw / 2) - geo.dockLeft - geo.petW / 2;
-      const z = (x > midX) ? right : left;
       return {
-        x: Math.round(petClamp(x, z.minX, z.maxX)),
-        y: (z.id === "right") ? z.maxY : 0
+        vw: vw, vh: vh, dockLeft: dockLeft, petW: petW, wide: wide,
+        topY: wide ? -Math.max(160, Math.min(430, Math.round(vh * 0.55))) : 0,
+        map: map, order: order
       };
+    }
+    function petPlatBounds(pf, g) {
+      if (!pf) return { minX: 0, maxX: 0, minY: 0, maxY: 0, y: 0, visible: false };
+      if (pf.kind === "card") {
+        const cg = petCardGeom(pf, g);
+        if (!cg || cg.maxX < cg.minX) return { minX: pf.minX, maxX: Math.max(pf.minX, pf.maxX), minY: 0, maxY: 0, y: 0, visible: false };
+        return { minX: cg.minX, maxX: cg.maxX, minY: cg.y, maxY: cg.y, y: cg.y, visible: cg.visible };
+      }
+      return { minX: pf.minX, maxX: pf.maxX, minY: pf.minY, maxY: pf.maxY, y: pf.kind === "floor" ? 0 : pf.maxY, visible: true };
+    }
+    function petLiveY(p, g) {
+      const pf = g ? g.map[p.platform] : null;
+      if (pf && pf.kind === "card") {
+        const cg = petCardGeom(pf, g);
+        if (cg) return cg.y;
+      }
+      return p.state.posY || 0;
+    }
+    function petVisibleCardIds(g) {
+      const out = [];
+      for (let i = 0; i < g.order.length; i++) {
+        const id = g.order[i];
+        if (id.indexOf("card:") !== 0) continue;
+        const pf = g.map[id];
+        if (!pf) continue;
+        const cg = petCardGeom(pf, g);
+        if (cg && cg.visible && cg.maxX - cg.minX >= 12) out.push(id);
+      }
+      return out;
+    }
+    function petHomePlatformId(p, g) {
+      if (g.wide && (g.map.left || g.map.right)) {
+        const want = p.homeSide === "right" ? "right" : "left";
+        if (g.map[want]) return want;
+        if (g.map.left) return "left";
+        if (g.map.right) return "right";
+      }
+      return "floor";
+    }
+
+    // ---------- 펫 모델 ----------
+    function petApplyActor(p, x, y) {
+      p.state.visualX = x;
+      p.state.visualY = y;
+      if (p.el.actor) p.el.actor.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
+    }
+    function petSetTilt(p, deg) {
+      if (!p.el.body) return;
+      p.el.body.style.transform = deg ? "rotate(" + deg.toFixed(2) + "deg)" : "";
+    }
+    function petSetFacing(p, dir) {
+      p.state.facing = dir < 0 ? -1 : 1;
+      if (p.el.flip) p.el.flip.style.transform = p.state.facing < 0 ? "scaleX(-1)" : "scaleX(1)";
+    }
+
+    function petPlaceAtInitialSlot(p, g, idx, total, silent) {
+      const petW = g.petW;
+      let platformId = "floor", x = 0, y = 0;
+      if (g.wide && (g.map.left || g.map.right)) {
+        let side = (idx % 2 === 0) ? "left" : "right";
+        if (p.homeSide === "right" && g.map.right) side = "right";
+        else if (p.homeSide !== "right" && g.map.left) side = "left";
+        if (!g.map[side]) side = g.map.left ? "left" : "right";
+        const z = g.map[side];
+        const k = Math.floor(idx / 2);
+        const spanX = z.maxX - z.minX;
+        platformId = side;
+        x = Math.round(petClamp(z.minX + ((k % 2 === 0) ? 0 : spanX * 0.55), z.minX, z.maxX));
+        y = Math.round(petClamp(z.maxY - k * Math.round(petSize() * 0.92), z.minY, z.maxY));
+      } else {
+        const z = g.map.floor;
+        const n = Math.max(1, total);
+        const span = z.maxX - z.minX;
+        const step = n > 1 ? Math.min(petW + 8, span / (n - 1)) : 0;
+        const startX = n > 1 ? z.minX + Math.max(0, (span - step * (n - 1)) / 2) : z.minX;
+        platformId = "floor";
+        x = Math.round(petClamp(startX + step * idx, z.minX, z.maxX));
+        y = 0;
+      }
+      p.platform = platformId;
+      p.state.posX = x;
+      p.state.posY = y;
+      if (!silent) {
+        petSetFacing(p, 1);
+        petSetTilt(p, 0);
+        p.el.actor.style.transition = "none";
+        petApplyActor(p, x, y);
+      }
+    }
+
+    function petCreateModel(item, idx) {
+      const actor = document.createElement("div");
+      actor.className = "corner-pet-actor";
+      actor.dataset.petId = item.id;
+      actor.innerHTML =
+        '<div class="corner-pet-bubble" role="status" aria-live="polite" hidden></div>' +
+        '<div class="corner-pet-fx" aria-hidden="true"></div>' +
+        '<button type="button" class="corner-pet-btn" aria-label="" title="">' +
+          '<span class="corner-pet-shadow" aria-hidden="true"></span>' +
+          '<span class="corner-pet-body">' +
+            '<span class="corner-pet-flip">' +
+              '<span class="corner-pet-crop">' +
+                '<img class="corner-pet-img" alt="" draggable="false" hidden />' +
+                '<span class="sprite sp-slime corner-pet-slime" aria-hidden="true"></span>' +
+              '</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>' +
+        '<span class="corner-pet-name" aria-hidden="true"><span class="sprite sp-ui sp-ui-crown corner-pet-name-crown" hidden></span><span class="corner-pet-name-text"></span></span>';
+      const p = {
+        id: item.id,
+        name: item.name,
+        isMain: item.isMain,
+        src: item.src,
+        appliedSrc: null,
+        homeSide: (idx % 2 === 0) ? "left" : "right",
+        slotIndex: idx,
+        platform: "floor",
+        el: {
+          actor: actor,
+          bubble: actor.querySelector(".corner-pet-bubble"),
+          fx: actor.querySelector(".corner-pet-fx"),
+          btn: actor.querySelector(".corner-pet-btn"),
+          body: actor.querySelector(".corner-pet-body"),
+          flip: actor.querySelector(".corner-pet-flip"),
+          crop: actor.querySelector(".corner-pet-crop"),
+          img: actor.querySelector(".corner-pet-img"),
+          slime: actor.querySelector(".corner-pet-slime"),
+          name: actor.querySelector(".corner-pet-name"),
+          nameText: actor.querySelector(".corner-pet-name-text"),
+          crown: actor.querySelector(".corner-pet-name-crown")
+        },
+        state: {
+          hover: false, focus: false, dragging: false, dizzy: false, walking: false,
+          dropping: false, pendingDrop: false, greeting: false, lounging: false,
+          pokingUntil: 0, bubbleVisible: false,
+          bubbleTimer: 0, bubbleFadeTimer: 0, pokeTimer: 0, fxTimer: 0,
+          dropTimer: 0, landTimer: 0, sparkleTimer: 0, patrolTimer: 0, actionTimer: 0,
+          patrolRaf: 0, walkToken: 0,
+          posX: 0, posY: 0, visualX: 0, visualY: 0, facing: 1,
+          nameTimer: 0, greetCooldownUntil: 0
+        },
+        drag: null
+      };
+      petBindPetEvents(p);
+      petUpdateModel(p, item, idx);
+      if (petDockEl) petDockEl.appendChild(actor);
+      return p;
+    }
+
+    function petUpdateModel(p, item, idx) {
+      p.name = item.name;
+      p.isMain = item.isMain;
+      p.src = item.src;
+      p.slotIndex = idx;
+      if (p.el.nameText) p.el.nameText.textContent = item.name;
+      if (p.el.crown) p.el.crown.hidden = !item.isMain;
+      p.el.actor.classList.toggle("is-main", !!item.isMain);
+      const slimeLabel = "쪼꼬미 슬라임 펫 — 캐릭터를 불러오면 캐릭터가 펫으로 나와요! 콕! 눌러 보세요";
+      const slimeTitle = "쪼꼬미 슬라임 펫 · 콕! 끌어서 흔들어도 돼요 · 우클릭 메뉴";
+      const imgLabel = item.src
+        ? ((item.isMain ? "대표 캐릭터 " : "캐릭터 ") + item.name + " 쪼꼬미 펫 — 콕! 누르거나 끌어서 흔들어 보세요")
+        : slimeLabel;
+      const imgTitle = item.src
+        ? (item.name + " 쪼꼬미 펫 · 콕! 끌어서 흔들어도 돼요 · 우클릭 메뉴")
+        : slimeTitle;
+      p.el.btn.setAttribute("aria-label", imgLabel);
+      p.el.btn.title = imgTitle;
+      if (item.src !== p.appliedSrc) {
+        p.appliedSrc = item.src;
+        if (item.src && p.el.img) {
+          p.el.img.onload = function () {
+            p.el.img.hidden = false;
+            if (p.el.slime) p.el.slime.hidden = true;
+            p.el.crop.classList.remove("no-img");
+          };
+          p.el.img.onerror = function () {
+            p.el.img.hidden = true;
+            if (p.el.slime) p.el.slime.hidden = false;
+            p.el.crop.classList.add("no-img");
+          };
+          p.el.img.hidden = false;
+          if (p.el.slime) p.el.slime.hidden = true;
+          p.el.crop.classList.remove("no-img");
+          p.el.img.setAttribute("data-src", item.src);
+          p.el.img.src = item.src;
+        } else if (p.el.img) {
+          p.el.img.onload = null;
+          p.el.img.onerror = null;
+          p.el.img.removeAttribute("data-src");
+          p.el.img.removeAttribute("src");
+          p.el.img.hidden = true;
+          if (p.el.slime) p.el.slime.hidden = false;
+          p.el.crop.classList.add("no-img");
+        }
+      }
+    }
+
+    function petDestroyModel(p) {
+      petCancelMotion(p);
+      petStopDizzy(p);
+      petHideBubbleNow(p);
+      petClearFx(p);
+      if (p.state.landTimer) { clearTimeout(p.state.landTimer); p.state.landTimer = 0; }
+      if (p.state.sparkleTimer) { clearTimeout(p.state.sparkleTimer); p.state.sparkleTimer = 0; }
+      if (p.state.nameTimer) { clearTimeout(p.state.nameTimer); p.state.nameTimer = 0; }
+      if (p.state.dropTimer) { clearTimeout(p.state.dropTimer); p.state.dropTimer = 0; }
+      if (petActiveDrag && petActiveDrag.p === p) petActiveDrag = null;
+      if (petDrop && petDrop.pet === p) petDropCleanup(false);
+      if (p.el.actor && p.el.actor.parentNode) p.el.actor.parentNode.removeChild(p.el.actor);
+    }
+
+    // ---------- 이름표 ----------
+    function petPeekName(p, ms) {
+      if (!p || !p.el.actor) return;
+      p.el.actor.classList.add("is-name-peek");
+      if (p.state.nameTimer) clearTimeout(p.state.nameTimer);
+      p.state.nameTimer = setTimeout(function () {
+        p.state.nameTimer = 0;
+        p.el.actor.classList.remove("is-name-peek");
+      }, ms || 1800);
     }
 
     // ---------- 말풍선 ----------
-    function petPositionBubble() {
-      const bubble = petDom.bubble;
+    function petPositionBubble(p) {
+      const bubble = p.el.bubble;
       if (!bubble || bubble.hidden) return;
-      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-      const ar = petDom.actor.getBoundingClientRect();
+      const vw = petVW();
+      const ar = p.el.actor.getBoundingClientRect();
       const bw = bubble.offsetWidth || 0;
       if (!ar.width || !bw) return;
       const petCX = ar.left + ar.width / 2;
@@ -14285,65 +14655,82 @@
       const tailX = Math.min(bw - 20, Math.max(20, petCX - leftVP));
       bubble.style.setProperty("--tail-x", tailX.toFixed(1) + "px");
     }
-    function petHideBubbleNow() {
-      if (!petDom.bubble) return;
-      if (petState.bubbleTimer) { clearTimeout(petState.bubbleTimer); petState.bubbleTimer = 0; }
-      if (petState.bubbleFadeTimer) { clearTimeout(petState.bubbleFadeTimer); petState.bubbleFadeTimer = 0; }
-      petDom.bubble.hidden = true;
-      petDom.bubble.classList.remove("is-show", "is-out");
-      petState.bubbleVisible = false;
+    function petHideBubbleNow(p) {
+      if (!p.el.bubble) return;
+      if (p.state.bubbleTimer) { clearTimeout(p.state.bubbleTimer); p.state.bubbleTimer = 0; }
+      if (p.state.bubbleFadeTimer) { clearTimeout(p.state.bubbleFadeTimer); p.state.bubbleFadeTimer = 0; }
+      p.el.bubble.hidden = true;
+      p.el.bubble.classList.remove("is-show", "is-out");
+      p.state.bubbleVisible = false;
+      p.el.actor.classList.remove("has-bubble");
     }
-    function petShowBubble(text, ms) {
-      if (!petDom.ready || !petDom.bubble) return;
-      const bubble = petDom.bubble;
-      if (petState.bubbleTimer) { clearTimeout(petState.bubbleTimer); petState.bubbleTimer = 0; }
-      if (petState.bubbleFadeTimer) { clearTimeout(petState.bubbleFadeTimer); petState.bubbleFadeTimer = 0; }
+    function petShowBubble(p, text, ms) {
+      if (!petReady || !p.el.bubble) return;
+      const bubble = p.el.bubble;
+      if (p.state.bubbleTimer) { clearTimeout(p.state.bubbleTimer); p.state.bubbleTimer = 0; }
+      if (p.state.bubbleFadeTimer) { clearTimeout(p.state.bubbleFadeTimer); p.state.bubbleFadeTimer = 0; }
       bubble.textContent = text;
       bubble.classList.remove("is-out", "is-show");
       bubble.hidden = false;
-      petState.bubbleVisible = true;
-      petPositionBubble();
+      p.state.bubbleVisible = true;
+      p.el.actor.classList.add("has-bubble");
+      petPositionBubble(p);
       void bubble.offsetWidth;
       bubble.classList.add("is-show");
       const ttl = ms || 2600;
-      petState.bubbleTimer = setTimeout(function () {
-        petState.bubbleTimer = 0;
+      p.state.bubbleTimer = setTimeout(function () {
+        p.state.bubbleTimer = 0;
         bubble.classList.add("is-out");
-        petState.bubbleFadeTimer = setTimeout(function () {
-          petState.bubbleFadeTimer = 0;
+        p.state.bubbleFadeTimer = setTimeout(function () {
+          p.state.bubbleFadeTimer = 0;
           bubble.hidden = true;
           bubble.classList.remove("is-show", "is-out");
-          petState.bubbleVisible = false;
-          if (petCanWander()) petScheduleNext(1100 + Math.random() * 1400);
+          p.state.bubbleVisible = false;
+          p.el.actor.classList.remove("has-bubble");
+          if (petCanWander(p)) petScheduleNext(p, 1100 + Math.random() * 1400);
         }, 200);
       }, ttl);
     }
+    function petAnyBubbleVisible() {
+      for (let i = 0; i < petPets.length; i++) if (petPets[i].state.bubbleVisible) return true;
+      return false;
+    }
 
     // ---------- 이펙트 ----------
-    function petClearFx() {
-      if (petState.fxTimer) { clearTimeout(petState.fxTimer); petState.fxTimer = 0; }
-      if (petDom.fx) petDom.fx.innerHTML = "";
+    function petClearFx(p) {
+      if (p.state.fxTimer) { clearTimeout(p.state.fxTimer); p.state.fxTimer = 0; }
+      if (p.el.fx) p.el.fx.innerHTML = "";
     }
-    function petClearFxLater(ms) {
-      if (petState.fxTimer) clearTimeout(petState.fxTimer);
-      petState.fxTimer = setTimeout(function () {
-        petState.fxTimer = 0;
-        if (petDom.fx) petDom.fx.innerHTML = "";
+    function petClearFxLater(p, ms) {
+      if (p.state.fxTimer) clearTimeout(p.state.fxTimer);
+      p.state.fxTimer = setTimeout(function () {
+        p.state.fxTimer = 0;
+        if (p.el.fx) p.el.fx.innerHTML = "";
       }, ms);
     }
-    function petSparkleNow() {
-      if (!petDom.fx || petPrefersReducedMotion() || petState.dizzy) return;
+    function petSparkleNow(p) {
+      if (!p.el.fx || petPrefersReducedMotion() || p.state.dizzy) return;
       const isNote = Math.random() < 0.45;
       const el = document.createElement("span");
       if (isNote) { el.className = "pet-note"; el.textContent = "♪"; }
       else { el.className = "sprite sp-ui sp-ui-star pet-sparkle"; }
       el.style.left = (14 + Math.random() * 44).toFixed(0) + "px";
       el.style.top = (2 + Math.random() * 10).toFixed(0) + "px";
-      petDom.fx.appendChild(el);
+      p.el.fx.appendChild(el);
       setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1800);
     }
-    function petStarPop() {
-      if (!petDom.fx || petPrefersReducedMotion()) return;
+    function petNoteNow(p) {
+      if (!p.el.fx || petPrefersReducedMotion()) return;
+      const el = document.createElement("span");
+      el.className = "pet-note";
+      el.textContent = Math.random() < 0.5 ? "♪" : "♫";
+      el.style.left = (20 + Math.random() * 32).toFixed(0) + "px";
+      el.style.top = "2px";
+      p.el.fx.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1800);
+    }
+    function petStarPop(p) {
+      if (!p.el.fx || petPrefersReducedMotion()) return;
       for (let i = 0; i < 5; i++) {
         const s = document.createElement("span");
         s.className = "sprite sp-ui sp-ui-star pet-star-pop";
@@ -14353,347 +14740,788 @@
         s.style.setProperty("--dy", (Math.sin(ang) * dist - 6).toFixed(0) + "px");
         s.style.setProperty("--d", (Math.random() * 0.08).toFixed(2) + "s");
         s.style.setProperty("--r", Math.round((Math.random() * 2 - 1) * 150) + "deg");
-        petDom.fx.appendChild(s);
+        p.el.fx.appendChild(s);
       }
-      petClearFxLater(900);
+      petClearFxLater(p, 900);
     }
-    function petLandBounce() {
-      if (!petDom.ready || petPrefersReducedMotion()) return;
-      petDom.dock.classList.remove("is-landing");
-      void petDom.body.offsetWidth;
-      petDom.dock.classList.add("is-landing");
-      if (petState.landTimer) clearTimeout(petState.landTimer);
-      petState.landTimer = setTimeout(function () {
-        petState.landTimer = 0;
-        petDom.dock.classList.remove("is-landing");
+    function petWindRing(p) {
+      if (!p.el.fx || petPrefersReducedMotion()) return;
+      const r = document.createElement("span");
+      r.className = "pet-wind-ring";
+      p.el.fx.appendChild(r);
+      setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 540);
+    }
+    function petPopHeart(p, delay) {
+      if (!p.el.fx || petPrefersReducedMotion()) return;
+      const h = document.createElement("span");
+      h.className = "pet-heart";
+      const isSpark = Math.random() < 0.32;
+      h.textContent = isSpark ? "✦" : "♥";
+      if (isSpark) h.classList.add("is-spark");
+      h.style.setProperty("--d", (delay || 0).toFixed(2) + "s");
+      h.style.setProperty("--r", Math.round((Math.random() * 2 - 1) * 18) + "deg");
+      p.el.fx.appendChild(h);
+      setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 1300 + (delay || 0) * 1000);
+    }
+    function petLandBounce(p) {
+      if (!petReady || petPrefersReducedMotion()) return;
+      p.el.actor.classList.remove("is-landing");
+      void p.el.body.offsetWidth;
+      p.el.actor.classList.add("is-landing");
+      if (p.state.landTimer) clearTimeout(p.state.landTimer);
+      p.state.landTimer = setTimeout(function () {
+        p.state.landTimer = 0;
+        p.el.actor.classList.remove("is-landing");
       }, 360);
     }
 
     // ---------- 콕! (찌부 + 충격선 + 랜덤 멘트) ----------
-    function petDoPoke() {
-      if (!petDom.ready || petState.dragging) return;
-      petCancelMotion();
-      petState.pokingUntil = Date.now() + 3300;
-      petSetTilt(0);
-      petDom.dock.classList.remove("is-poked");
-      void petDom.body.offsetWidth;
-      petDom.dock.classList.add("is-poked");
-      if (petState.pokeTimer) clearTimeout(petState.pokeTimer);
-      petState.pokeTimer = setTimeout(function () {
-        petState.pokeTimer = 0;
-        petDom.dock.classList.remove("is-poked");
+    function petDoPoke(p) {
+      if (!p || p.state.dragging || p.state.dropping || p.state.pendingDrop) return;
+      petCancelMotion(p);
+      p.state.pokingUntil = Date.now() + 3300;
+      petSetTilt(p, 0);
+      p.el.actor.classList.remove("is-poked");
+      void p.el.body.offsetWidth;
+      p.el.actor.classList.add("is-poked");
+      if (p.state.pokeTimer) clearTimeout(p.state.pokeTimer);
+      p.state.pokeTimer = setTimeout(function () {
+        p.state.pokeTimer = 0;
+        p.el.actor.classList.remove("is-poked");
       }, 500);
-      const line = PET_LINES[Math.floor(Math.random() * PET_LINES.length)];
-      petShowBubble(line, 2600);
-      petClearFx();
+      const line = PET_POKE_LINES[Math.floor(Math.random() * PET_POKE_LINES.length)];
+      petShowBubble(p, line, 2600);
+      petPeekName(p, 2200);
+      petClearFx(p);
       if (!petPrefersReducedMotion()) {
         for (let i = 0; i < 12; i++) {
           const ray = document.createElement("span");
           ray.className = "pet-ray";
           ray.style.setProperty("--a", ((i / 12) * 360 + (Math.random() * 16 - 8)).toFixed(1) + "deg");
           ray.style.setProperty("--d", (Math.random() * 0.04).toFixed(2) + "s");
-          petDom.fx.appendChild(ray);
+          p.el.fx.appendChild(ray);
         }
         const kok = document.createElement("div");
         kok.innerHTML = '<svg class="pet-kok" viewBox="0 0 74 74" width="58" height="58" aria-hidden="true"><polygon points="37,3 43.2,15.9 55.4,8.4 53.6,22.6 67.9,22.9 58.8,33.9 70.7,41.8 57,46.1 62.7,59.3 48.9,55.5 46.6,69.6 37,59 27.4,69.6 25.1,55.5 11.3,59.3 17,46.1 3.3,41.8 15.2,33.9 6.1,22.9 20.4,22.6 18.6,8.4 30.8,15.9" fill="#ff5a4d" stroke="#121626" stroke-width="3.2" stroke-linejoin="round"/><text x="37" y="44.5" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="21" font-weight="400" fill="#fff8e6" stroke="#121626" stroke-width="4" paint-order="stroke" stroke-linejoin="round">콕!</text></svg>';
-        if (kok.firstChild) petDom.fx.appendChild(kok.firstChild);
-        petClearFxLater(760);
+        if (kok.firstChild) p.el.fx.appendChild(kok.firstChild);
+        petClearFxLater(p, 760);
       }
-      petScheduleNext(3400 + Math.random() * 900);
+      petScheduleNext(p, 3400 + Math.random() * 900);
     }
 
     // ---------- 흔들기 멀미 ----------
-    function petTriggerDizzy() {
-      if (!petDom.ready || petState.dizzy) return;
-      petState.dizzy = true;
-      petDom.dock.classList.add("is-dizzy");
-      petDom.body.style.transform = "";
-      petShowBubble(PET_DIZZY_LINE, 2400);
+    function petTriggerDizzy(p) {
+      if (!petReady || p.state.dizzy) return;
+      p.state.dizzy = true;
+      p.el.actor.classList.add("is-dizzy");
+      p.el.body.style.transform = "";
+      petShowBubble(p, PET_DIZZY_LINE, 2400);
       if (!petPrefersReducedMotion()) {
-        petClearFx();
+        petClearFx(p);
         const d = document.createElement("div");
         d.className = "pet-dizzy";
         d.innerHTML = '<span class="pd-star pd-s1" aria-hidden="true">✦</span><span class="pd-star pd-s2" aria-hidden="true">✦</span><span class="pd-star pd-s3" aria-hidden="true">✦</span><span class="pd-tear pd-t1"></span><span class="pd-tear pd-t2"></span>';
-        petDom.fx.appendChild(d);
+        p.el.fx.appendChild(d);
       }
     }
-    function petStopDizzy() {
-      if (!petState.dizzy) return;
-      petState.dizzy = false;
-      if (petDom.dock) petDom.dock.classList.remove("is-dizzy");
-      if (petDom.fx) {
-        const ds = petDom.fx.querySelectorAll(".pet-dizzy");
+    function petStopDizzy(p) {
+      if (!p.state.dizzy) return;
+      p.state.dizzy = false;
+      if (p.el.actor) p.el.actor.classList.remove("is-dizzy");
+      if (p.el.fx) {
+        const ds = p.el.fx.querySelectorAll(".pet-dizzy");
         for (let i = 0; i < ds.length; i++) if (ds[i].parentNode) ds[i].parentNode.removeChild(ds[i]);
       }
     }
 
     // ---------- 자율 행동 스케줄러 ----------
-    function petCanWander() {
-      if (!petDom.ready) return false;
-      if (!petIsEnabled()) return false;
-      if (petState.suppressed) return false;
-      if (petState.dragging || petState.dizzy || petState.walking) return false;
-      if (petState.hover || petState.focus) return false;
-      if (Date.now() < petState.pokingUntil) return false;
-      if (petState.bubbleVisible) return false;
+    function petCanWander(p) {
+      if (!petReady || !petIsEnabled() || petSuppressed) return false;
+      if (p.state.dragging || p.state.dizzy || p.state.walking || p.state.dropping || p.state.pendingDrop) return false;
+      if (p.state.hover || p.state.focus) return false;
+      if (Date.now() < p.state.pokingUntil) return false;
+      if (p.state.bubbleVisible) return false;
       if (document.hidden) return false;
       if (petPrefersReducedMotion()) return false;
       return true;
     }
-    function petCancelMotion() {
-      if (petState.patrolTimer) { clearTimeout(petState.patrolTimer); petState.patrolTimer = 0; }
-      if (petState.actionTimer) { clearTimeout(petState.actionTimer); petState.actionTimer = 0; }
-      if (petState.patrolRaf) { cancelAnimationFrame(petState.patrolRaf); petState.patrolRaf = 0; }
-      const wasWalking = petState.walking;
-      petState.walking = false;
-      if (petDom.dock) petDom.dock.classList.remove("is-walking", "is-napping", "is-peeking");
-      if (petDom.fx) {
-        const z = petDom.fx.querySelectorAll(".pet-zzz");
+    function petCancelMotion(p) {
+      if (p.state.patrolTimer) { clearTimeout(p.state.patrolTimer); p.state.patrolTimer = 0; }
+      if (p.state.actionTimer) { clearTimeout(p.state.actionTimer); p.state.actionTimer = 0; }
+      if (p.state.patrolRaf) { cancelAnimationFrame(p.state.patrolRaf); p.state.patrolRaf = 0; }
+      p.state.walkToken = (p.state.walkToken || 0) + 1;
+      const wasWalking = p.state.walking;
+      p.state.walking = false;
+      p.state.greeting = false;
+      p.state.lounging = false;
+      p.el.actor.classList.remove("is-walking", "is-napping", "is-peeking", "is-lounging", "is-dancing");
+      if (p.el.fx) {
+        const z = p.el.fx.querySelectorAll(".pet-zzz");
         for (let i = 0; i < z.length; i++) if (z[i].parentNode) z[i].parentNode.removeChild(z[i]);
       }
-      if (petDom.body) petDom.body.style.transform = "";
-      if (wasWalking) {
-        const g = petZones();
-        const z = petZoneFor(g, petState.posX, petState.posY);
-        petState.posX = Math.round(petClamp(Math.round(petState.visualX), z.minX, z.maxX));
-        petState.posY = g.wide ? Math.round(petClamp(Math.round(petState.visualY), z.minY, z.maxY)) : 0;
+      if (p.el.body && !p.el.actor.classList.contains("is-dizzy") && !p.el.actor.classList.contains("is-poked") && !p.el.actor.classList.contains("is-napping")) {
+        p.el.body.style.transform = "";
       }
-      petApplyActor(petState.posX, petState.posY);
+      if (p.state.dropping || p.state.pendingDrop) return;
+      if (wasWalking) {
+        const g = petBuildPlatforms();
+        const pf = g.map[p.platform] || g.map.floor;
+        const b = petPlatBounds(pf, g);
+        p.state.posX = Math.round(petClamp(Math.round(p.state.visualX), b.minX, b.maxX));
+        if (pf.kind === "card") {
+          p.state.posY = 0;
+          const cg = petCardGeom(pf, g);
+          petApplyActor(p, p.state.posX, cg ? cg.y : p.state.visualY);
+          return;
+        }
+        p.state.posY = Math.round(petClamp(Math.round(p.state.visualY), b.minY, b.maxY));
+      }
+      const g2 = petBuildPlatforms();
+      petApplyActor(p, p.state.posX, petLiveY(p, g2));
     }
-    function petScheduleNext(delay) {
-      if (petState.patrolTimer) { clearTimeout(petState.patrolTimer); petState.patrolTimer = 0; }
-      if (!petDom.ready) return;
-      if (!petIsEnabled() || petState.suppressed || petState.dragging || petState.hover || petState.focus || document.hidden || petPrefersReducedMotion()) return;
+    function petScheduleNext(p, delay) {
+      if (p.state.patrolTimer) { clearTimeout(p.state.patrolTimer); p.state.patrolTimer = 0; }
+      if (!petReady) return;
+      if (!petIsEnabled() || petSuppressed || p.state.dragging || p.state.hover || p.state.focus || p.state.dropping || p.state.pendingDrop || document.hidden || petPrefersReducedMotion()) return;
       const wait = Math.max(400, delay == null ? (2400 + Math.random() * 2600) : delay);
-      petState.patrolTimer = setTimeout(function () {
-        petState.patrolTimer = 0;
-        petRunAction();
+      p.state.patrolTimer = setTimeout(function () {
+        p.state.patrolTimer = 0;
+        petRunAction(p);
       }, wait);
     }
-    function petRunAction() {
-      if (!petCanWander()) {
-        if (petState.bubbleVisible || Date.now() < petState.pokingUntil) petScheduleNext(700);
-        return;
-      }
-      const g = petZones();
-      const zone = petZoneFor(g, petState.posX, petState.posY);
-      const cx = Math.round(petClamp(Math.round(petState.posX), zone.minX, zone.maxX));
-      const cy = Math.round(petClamp(Math.round(petState.posY), zone.minY, zone.maxY));
-      if (cx !== petState.posX || cy !== petState.posY) {
-        petState.posX = cx;
-        petState.posY = cy;
-        petApplyActor(cx, cy);
-      }
-      const r = Math.random();
-      let action;
-      if (g.wide) {
-        if (r < 0.25) action = "walk";
-        else if (r < 0.51) action = "roam";
-        else if (r < 0.65) action = "jump";
-        else if (r < 0.78) action = "peek";
-        else if (r < 0.9) action = "nap";
-        else action = "rest";
-      } else {
-        if (r < 0.42) action = "walk";
-        else if (r < 0.57) action = "jump";
-        else if (r < 0.72) action = "peek";
-        else if (r < 0.87) action = "nap";
-        else action = "rest";
-      }
-      if (action === "walk") petStartWalk(zone);
-      else if (action === "roam") petStartRoam(zone);
-      else if (action === "jump") petStartJump();
-      else if (action === "peek") petStartPeek();
-      else if (action === "nap") petStartNap();
-      else {
-        petSparkleNow();
-        petScheduleNext(1900 + Math.random() * 1600);
+
+    function petDetectGreeting() {
+      if (!petReady || !petIsEnabled() || petSuppressed || petPrefersReducedMotion() || document.hidden) return;
+      if (petPets.length < 2 || petAnyModalOpen() || petActiveDrag || petDrop) return;
+      const now = Date.now();
+      for (let i = 0; i < petPets.length; i++) {
+        const a = petPets[i];
+        if (!petGreetable(a, now)) continue;
+        for (let j = i + 1; j < petPets.length; j++) {
+          const b = petPets[j];
+          if (!petGreetable(b, now)) continue;
+          if (a.platform !== b.platform) continue;
+          if (Math.abs(a.state.posX - b.state.posX) > 65) continue;
+          if (Math.abs(a.state.visualY - b.state.visualY) > 10) continue;
+          petGreetPair(a, b, now);
+          return;
+        }
       }
     }
-    function petPickWalkTarget(zone, curX) {
-      const span = zone.maxX - zone.minX;
+    function petGreetable(p, now) {
+      if (p.state.greeting || p.state.dragging || p.state.dizzy || p.state.dropping || p.state.pendingDrop || p.state.lounging) return false;
+      if (p.state.bubbleVisible || p.state.hover || p.state.focus) return false;
+      if (p.el.actor.classList.contains("is-napping") || p.el.actor.classList.contains("is-peeking")) return false;
+      if (now < p.state.greetCooldownUntil) return false;
+      if (now < p.state.pokingUntil) return false;
+      return true;
+    }
+    function petGreetPair(a, b, now) {
+      petCancelMotion(a);
+      petCancelMotion(b);
+      a.state.greeting = true;
+      b.state.greeting = true;
+      a.state.greetCooldownUntil = now + 12000;
+      b.state.greetCooldownUntil = now + 12000;
+      petSetFacing(a, b.state.posX >= a.state.posX ? 1 : -1);
+      petSetFacing(b, a.state.posX >= b.state.posX ? 1 : -1);
+      petGreetHop(a);
+      petGreetHop(b);
+      petPopHeart(a, 0);
+      petPopHeart(b, 0.14);
+      petScheduleNext(a, 2600 + Math.random() * 900);
+      petScheduleNext(b, 2700 + Math.random() * 900);
+    }
+    function petGreetHop(p) {
+      const token = ++p.state.walkToken;
+      const g = petBuildPlatforms();
+      const pf = g.map[p.platform] || g.map.floor;
+      const b = petPlatBounds(pf, g);
+      const x = p.state.posX;
+      let y0 = pf.kind === "card" ? b.y : p.state.posY;
+      const startT = petNowMs();
+      const dur = 460;
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking");
+      petSetTilt(p, 0);
+      function frame() {
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
+        const hop = Math.sin(pr * Math.PI) * 11;
+        petApplyActor(p, x, y0 - hop);
+        petSetTilt(p, Math.sin(pr * Math.PI) * 5 * p.state.facing);
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.state.greeting = false;
+        p.el.actor.classList.remove("is-walking");
+        petSetTilt(p, 0);
+        petApplyActor(p, x, y0);
+        petLandBounce(p);
+      }
+      p.state.patrolRaf = requestAnimationFrame(frame);
+    }
+
+    function petRunAction(p) {
+      if (!petCanWander(p)) {
+        if (p.state.bubbleVisible || Date.now() < p.state.pokingUntil) petScheduleNext(p, 700);
+        return;
+      }
+      const g = petBuildPlatforms();
+      let pf = g.map[p.platform];
+      if (!pf) { petRelocateToHome(p, g, true); return; }
+      let b = petPlatBounds(pf, g);
+      if (pf.kind === "card" && !b.visible) { petRelocateToHome(p, g, true); return; }
+      p.state.posX = Math.round(petClamp(Math.round(p.state.posX), b.minX, b.maxX));
+      if (pf.kind !== "card") p.state.posY = Math.round(petClamp(Math.round(p.state.posY), b.minY, b.maxY));
+      petApplyActor(p, p.state.posX, pf.kind === "card" ? b.y : p.state.posY);
+
+      // 1) 다른 발판으로 홉! (사이드 여백 · 카드 발판 · hunt↔calendar 브리지)
+      const move = petDecidePlatformMove(p, pf, b, g);
+      if (move) { petHopToPlatform(p, move.pf, move.tx, g); return; }
+
+      // 2) 같은 발판 위에서 놀기
+      const r2 = Math.random();
+      let action;
+      if (pf.kind === "card") {
+        if (r2 < 0.34) action = "roam";
+        else if (r2 < 0.50) action = "walk";
+        else if (r2 < 0.60) action = "jump";
+        else if (r2 < 0.68) action = "doublejump";
+        else if (r2 < 0.76) action = "dance";
+        else if (r2 < 0.83) action = "peek";
+        else if (r2 < 0.90) action = "nap";
+        else if (r2 < 0.95) action = "lounge";
+        else action = "rest";
+      } else if (g.wide) {
+        if (r2 < 0.20) action = "walk";
+        else if (r2 < 0.40) action = "roam";
+        else if (r2 < 0.51) action = "jump";
+        else if (r2 < 0.60) action = "doublejump";
+        else if (r2 < 0.68) action = "dance";
+        else if (r2 < 0.76) action = "peek";
+        else if (r2 < 0.84) action = "nap";
+        else if (r2 < 0.90) action = "lounge";
+        else action = "rest";
+      } else {
+        if (r2 < 0.36) action = "walk";
+        else if (r2 < 0.48) action = "jump";
+        else if (r2 < 0.57) action = "doublejump";
+        else if (r2 < 0.65) action = "dance";
+        else if (r2 < 0.75) action = "peek";
+        else if (r2 < 0.85) action = "nap";
+        else if (r2 < 0.91) action = "lounge";
+        else action = "rest";
+      }
+      if (action === "walk") petStartWalk(p, pf, b);
+      else if (action === "roam") petStartRoam(p, pf, b);
+      else if (action === "jump") petStartJump(p, pf, b);
+      else if (action === "doublejump") petStartDoubleJump(p, pf, b);
+      else if (action === "dance") petStartDance(p, pf, b);
+      else if (action === "peek") petStartPeek(p, pf, b);
+      else if (action === "nap") petStartNap(p, pf, b);
+      else if (action === "lounge") petStartLounge(p, pf, b);
+      else {
+        petSparkleNow(p);
+        petScheduleNext(p, 1900 + Math.random() * 1600);
+      }
+    }
+
+    // 어떤 발판으로 건너갈지 (안 가면 null)
+    function petDecidePlatformMove(p, curPf, b, g) {
+      if (petPrefersReducedMotion()) return null;
+      const cards = petVisibleCardIds(g);
+      const cands = [];
+      function add(id, w) {
+        if (!id || id === curPf.id || w <= 0 || !g.map[id]) return;
+        for (let i = 0; i < cands.length; i++) if (cands[i].id === id) { cands[i].w = Math.max(cands[i].w, w); return; }
+        cands.push({ id: id, w: w });
+      }
+      if (g.wide) {
+        // 한 줄 브리지: 왼쪽 여백 ↔ huntCard ↔ calendarCard ↔ 오른쪽 여백
+        const rowChain = [];
+        if (g.map.left) rowChain.push("left");
+        if (cards.indexOf("card:huntCard") >= 0) rowChain.push("card:huntCard");
+        if (cards.indexOf("card:calendarCard") >= 0) rowChain.push("card:calendarCard");
+        if (g.map.right) rowChain.push("right");
+        const idx = rowChain.indexOf(curPf.id);
+        if (idx >= 0) {
+          if (idx > 0) add(rowChain[idx - 1], 5);
+          if (idx < rowChain.length - 1) add(rowChain[idx + 1], 5);
+          for (let i = 0; i < cards.length; i++) if (rowChain.indexOf(cards[i]) < 0) add(cards[i], 2.1);
+        } else if (curPf.kind === "card") {
+          // 전체 폭 카드(charCard·bossCard·dropCard): 좌우 끝이 양옆 여백과 이어진다
+          if (g.map.left) add("left", 4);
+          if (g.map.right) add("right", 4);
+          for (let i = 0; i < cards.length; i++) add(cards[i], 1.8);
+        } else {
+          if (g.map.left) add("left", 2);
+          if (g.map.right) add("right", 2);
+          for (let i = 0; i < cards.length; i++) add(cards[i], 4);
+        }
+        // 반대편 사이드로 바로 건너는 건 다리 카드가 없을 때만
+        if (curPf.id === "left" || curPf.id === "right") {
+          const other = curPf.id === "left" ? "right" : "left";
+          if (g.map[other]) add(other, rowChain.length <= 2 ? 1.2 : 0.25);
+        }
+      } else {
+        // 좁은 화면: 바닥 ↔ 카드 윗테두리
+        if (curPf.kind === "floor") {
+          for (let i = 0; i < cards.length; i++) add(cards[i], 4);
+        } else {
+          add("floor", 3.2);
+          for (let i = 0; i < cards.length; i++) add(cards[i], 1.4);
+        }
+      }
+      if (!cands.length) return null;
+      const moveChance = g.wide ? 0.5 : (curPf.kind === "floor" ? 0.4 : 0.48);
+      if (Math.random() > moveChance) return null;
+      let total = 0;
+      for (let i = 0; i < cands.length; i++) total += cands[i].w;
+      let r = Math.random() * total;
+      let chosen = cands[0];
+      for (let i = 0; i < cands.length; i++) { r -= cands[i].w; if (r <= 0) { chosen = cands[i]; break; } }
+      const tgtPf = g.map[chosen.id];
+      const tgtB = petPlatBounds(tgtPf, g);
+      if (tgtPf.kind === "card" && (!tgtB.visible || tgtB.maxX < tgtB.minX)) return null;
+      const tx = petPickHopX(p, curPf, b, tgtPf, tgtB);
+      return { pf: tgtPf, tx: tx };
+    }
+    function petPickHopX(p, curPf, curB, tgtPf, tgtB) {
+      const span = Math.max(1, tgtB.maxX - tgtB.minX);
+      const rnd = Math.random();
+      if (tgtPf.kind !== "card") {
+        return Math.round(petClamp(p.state.posX + (rnd - 0.5) * 20, tgtB.minX, tgtB.maxX));
+      }
+      if (curPf.id === "left" || (curPf.kind === "card" && curB.maxX <= tgtB.minX + 8)) {
+        // 왼쪽 → 오른쪽: 타깃 왼쪽 끝 부근으로 통통 건너뛰기 (브리지!)
+        return Math.round(tgtB.minX + span * (0.04 + rnd * 0.24));
+      }
+      if (curPf.id === "right" || (curPf.kind === "card" && curB.minX >= tgtB.maxX - 8)) {
+        return Math.round(tgtB.minX + span * (0.72 + rnd * 0.24));
+      }
+      return Math.round(petClamp(p.state.posX + (rnd - 0.5) * 90, tgtB.minX, tgtB.maxX));
+    }
+    function petHopToPlatform(p, targetPf, tx, g) {
+      const curPf = g.map[p.platform] || g.map.floor;
+      const curB = petPlatBounds(curPf, g);
+      const tgtB = petPlatBounds(targetPf, g);
+      const x0 = p.state.posX;
+      const y0 = curPf.kind === "card" ? curB.y : p.state.posY;
+      tx = Math.round(petClamp(tx, tgtB.minX, tgtB.maxX));
+      let ty;
+      if (targetPf.kind === "card") ty = tgtB.y;
+      else if (targetPf.kind === "floor") ty = 0;
+      else ty = Math.round(petClamp(y0 + (Math.random() * 24 - 12), tgtB.minY, tgtB.maxY));
+      const dx = tx - x0;
+      const dist = Math.sqrt(dx * dx + Math.pow(ty - y0, 2));
+      const bridgeHop = targetPf.kind === "card" && curPf.kind === "card" && Math.abs(ty - y0) < 26 && Math.abs(dx) < 280;
+      const dur = bridgeHop ? Math.max(440, Math.min(700, 360 + Math.abs(dx) * 1.35))
+                            : Math.min(1500, Math.max(620, 420 + dist * 0.9));
+      const hops = bridgeHop ? 1 : Math.max(1, Math.min(3, Math.round(dist / 140)));
+      const hopH = bridgeHop ? 22 : (dist > 320 ? 34 : 18 + Math.min(12, dist * 0.03));
+      if (Math.abs(dx) > 4) petSetFacing(p, dx >= 0 ? 1 : -1);
+      petCancelMotion(p);
+      petTravel(p, {
+        tx: tx, ty: ty, targetPlatformId: targetPf.id,
+        dur: dur, hops: hops, hopH: hopH,
+        tiltAmp: 8, tiltDir: dx >= 0 ? 1 : -1
+      });
+    }
+    function petRelocateToHome(p, g, instant) {
+      const homeId = petHomePlatformId(p, g);
+      const home = g.map[homeId] || g.map.floor;
+      const hb = petPlatBounds(home, g);
+      const tgtX = Math.round(petClamp(p.state.posX, hb.minX, hb.maxX));
+      const tgtY = home.kind === "card" ? hb.y : (home.kind === "floor" ? 0 : Math.round(petClamp(p.state.posY, hb.minY, hb.maxY)));
+      petCancelMotion(p);
+      petStopDizzy(p);
+      p.platform = home.id;
+      p.state.posX = tgtX;
+      p.state.posY = home.kind === "card" ? 0 : tgtY;
+      petApplyActor(p, tgtX, tgtY);
+      if (instant !== false) petLandBounce(p);
+      petScheduleNext(p, 1400 + Math.random() * 1600);
+    }
+
+    function petPickWalkTarget(b, curX) {
+      const span = b.maxX - b.minX;
       if (span < 16) return null;
       let target;
       if (Math.random() < 0.25) {
-        target = zone.minX + Math.random() * span;
+        target = b.minX + Math.random() * span;
       } else {
         const dist = Math.min(span, 42 + Math.random() * 130);
         const dir = Math.random() < 0.5 ? -1 : 1;
         target = curX + dir * dist;
-        if (target < zone.minX) target = Math.min(zone.maxX, zone.minX + dist * (0.45 + Math.random() * 0.55));
-        if (target > zone.maxX) target = Math.max(zone.minX, zone.maxX - dist * (0.45 + Math.random() * 0.55));
+        if (target < b.minX) target = Math.min(b.maxX, b.minX + dist * (0.45 + Math.random() * 0.55));
+        if (target > b.maxX) target = Math.max(b.minX, b.maxX - dist * (0.45 + Math.random() * 0.55));
       }
-      target = Math.round(petClamp(target, zone.minX, zone.maxX));
+      target = Math.round(petClamp(target, b.minX, b.maxX));
       if (Math.abs(target - curX) < 16) {
-        const mid = (zone.minX + zone.maxX) / 2;
-        target = Math.round(petClamp(curX + (curX <= mid ? 1 : -1) * Math.min(72, span), zone.minX, zone.maxX));
+        const mid = (b.minX + b.maxX) / 2;
+        target = Math.round(petClamp(curX + (curX <= mid ? 1 : -1) * Math.min(72, span), b.minX, b.maxX));
       }
       if (Math.abs(target - curX) < 10) return null;
       return target;
     }
-    function petStartWalk(zone) {
-      const tx = petPickWalkTarget(zone, petState.posX);
+    function petStartWalk(p, pf, b) {
+      const tx = petPickWalkTarget(b, p.state.posX);
       if (tx == null) {
-        petSparkleNow();
-        petScheduleNext(1900 + Math.random() * 1400);
+        petSparkleNow(p);
+        petScheduleNext(p, 1900 + Math.random() * 1400);
         return;
       }
-      const dx = tx - petState.posX;
-      petSetFacing(dx >= 0 ? 1 : -1);
+      const dx = tx - p.state.posX;
+      petSetFacing(p, dx >= 0 ? 1 : -1);
       const dist = Math.abs(dx);
       const hops = Math.max(1, Math.min(6, Math.round(dist / 42)));
       const dur = Math.min(2300, Math.max(900, dist * 6.4 + 600));
       const hopH = Math.min(19, 9 + dist * 0.04) + Math.random() * 2.5;
-      petTravel(tx, petState.posY, { dur: dur, hops: hops, hopH: hopH, tiltAmp: 8, tiltDir: dx >= 0 ? 1 : -1 });
+      petTravel(p, {
+        tx: tx, ty: b.y, targetPlatformId: pf.kind === "card" ? pf.id : null,
+        dur: dur, hops: hops, hopH: hopH, tiltAmp: 8, tiltDir: dx >= 0 ? 1 : -1
+      });
     }
-    function petStartRoam(zone) {
-      const spanX = zone.maxX - zone.minX;
-      const spanY = zone.maxY - zone.minY;
-      if (spanX < 16 && spanY < 60) { petStartWalk(zone); return; }
-      let tx = Math.round(zone.minX + Math.random() * spanX);
-      let ty;
-      if (petState.posY > -6) {
-        ty = Math.round(Math.max(zone.minY, -Math.max(48, Math.abs(zone.minY) * (0.32 + Math.random() * 0.68))));
-        if (ty > -24) ty = Math.round(Math.max(zone.minY, -40 - Math.random() * 80));
-      } else if (Math.random() < 0.28) {
-        ty = 0;
-      } else {
-        ty = Math.round(zone.minY + Math.random() * spanY);
-      }
-      tx = Math.round(petClamp(tx, zone.minX, zone.maxX));
-      ty = Math.round(petClamp(ty, zone.minY, zone.maxY));
-      const dx = tx - petState.posX;
-      const dy = ty - petState.posY;
-      if (Math.sqrt(dx * dx + dy * dy) < 24) {
-        petSparkleNow();
-        petScheduleNext(1800 + Math.random() * 1200);
+    function petStartRoam(p, pf, b) {
+      if (pf.kind === "card") {
+        const spanX = b.maxX - b.minX;
+        if (spanX < 16) { petSparkleNow(p); petScheduleNext(p, 1800 + Math.random() * 1200); return; }
+        let tx = Math.round(b.minX + Math.random() * spanX);
+        if (Math.abs(tx - p.state.posX) < 30) {
+          tx = Math.round(petClamp(p.state.posX + (tx <= p.state.posX ? -1 : 1) * spanX * 0.5, b.minX, b.maxX));
+        }
+        const dx = tx - p.state.posX;
+        petSetFacing(p, dx >= 0 ? 1 : -1);
+        const dist = Math.abs(dx);
+        const hops = Math.max(2, Math.min(5, Math.round(dist / 60) + 1));
+        const dur = Math.min(2700, Math.max(1100, dist * 6.2 + 700));
+        petTravel(p, {
+          tx: tx, ty: b.y, targetPlatformId: pf.id,
+          dur: dur, hops: hops, hopH: 12 + Math.random() * 7, tiltAmp: 9, tiltDir: dx >= 0 ? 1 : -1
+        });
         return;
       }
-      if (Math.abs(dx) > 8) petSetFacing(dx > 0 ? 1 : -1);
+      const spanX = b.maxX - b.minX;
+      const spanY = b.maxY - b.minY;
+      if (spanX < 16 && spanY < 60) { petStartWalk(p, pf, b); return; }
+      let tx = Math.round(b.minX + Math.random() * spanX);
+      let ty;
+      if (p.state.posY > b.maxY - 6) {
+        ty = Math.round(Math.max(b.minY, b.maxY - Math.max(48, Math.abs(spanY) * (0.32 + Math.random() * 0.68))));
+        if (ty > b.maxY - 24) ty = Math.round(Math.max(b.minY, b.maxY - 40 - Math.random() * 80));
+      } else if (Math.random() < 0.28) {
+        ty = b.maxY;
+      } else {
+        ty = Math.round(b.minY + Math.random() * spanY);
+      }
+      tx = Math.round(petClamp(tx, b.minX, b.maxX));
+      ty = Math.round(petClamp(ty, b.minY, b.maxY));
+      const dx = tx - p.state.posX;
+      const dy = ty - p.state.posY;
+      if (Math.sqrt(dx * dx + dy * dy) < 24) {
+        petSparkleNow(p);
+        petScheduleNext(p, 1800 + Math.random() * 1200);
+        return;
+      }
+      if (Math.abs(dx) > 8) petSetFacing(p, dx > 0 ? 1 : -1);
       const dist = Math.sqrt(dx * dx + dy * dy);
       const hops = Math.max(2, Math.min(5, Math.round(dist / 70) + 1));
       const dur = Math.min(2700, Math.max(1150, dist * 6.4 + 720));
       const hopH = 13 + Math.random() * 8;
-      petTravel(tx, ty, { dur: dur, hops: hops, hopH: hopH, tiltAmp: 9, tiltDir: dx >= 0 ? 1 : -1 });
+      petTravel(p, {
+        tx: tx, ty: ty, targetPlatformId: null,
+        dur: dur, hops: hops, hopH: hopH, tiltAmp: 9, tiltDir: dx >= 0 ? 1 : -1
+      });
     }
-    function petTravel(tx, ty, opts) {
-      const o = opts || {};
-      const x0 = petState.posX, y0 = petState.posY;
+    function petTravel(p, o) {
+      const token = ++p.state.walkToken;
+      const x0 = p.state.posX;
+      const g0 = petBuildPlatforms();
+      const curPf = g0.map[p.platform];
+      const y0 = (curPf && curPf.kind === "card") ? petPlatBounds(curPf, g0).y : p.state.posY;
+      const tx = o.tx;
+      const tyFixed = o.ty;
+      const targetPlatId = o.targetPlatformId || null;
+      const targetPf = targetPlatId ? g0.map[targetPlatId] : null;
+      const targetCard = !!(targetPf && targetPf.kind === "card");
       const dur = Math.max(300, o.dur || 1000);
       const hops = Math.max(1, o.hops || 1);
       const hopH = o.hopH == null ? 12 : o.hopH;
       const tiltAmp = o.tiltAmp == null ? 8 : o.tiltAmp;
       const tiltDir = o.tiltDir || 1;
       const startT = petNowMs();
-      petState.walking = true;
-      petDom.dock.classList.add("is-walking");
-      petDom.actor.style.transition = "none";
-      petSetTilt(0);
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking");
+      p.el.actor.style.transition = "none";
+      petSetTilt(p, 0);
       function frame() {
-        if (!petState.walking) return;
+        if (!p.state.walking || p.state.walkToken !== token) return;
         const now = petNowMs();
-        const p = Math.min(1, (now - startT) / dur);
-        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const pr = Math.min(1, (now - startT) / dur);
+        const e = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
+        let ty = tyFixed;
+        if (targetCard) {
+          const cg = petCardGeom(targetPf, g0);
+          if (cg) ty = cg.y;
+        }
         const x = x0 + (tx - x0) * e;
         const yBase = y0 + (ty - y0) * e;
         const phase = e * hops * Math.PI;
         const hop = Math.abs(Math.sin(phase)) * hopH;
         const tilt = tiltAmp * Math.sin(phase) * Math.cos(phase) * tiltDir;
-        petApplyActor(x, yBase - hop);
-        petSetTilt(tilt);
-        if (p < 1) {
-          petState.patrolRaf = requestAnimationFrame(frame);
+        petApplyActor(p, x, yBase - hop);
+        petSetTilt(p, tilt);
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.actor.classList.remove("is-walking");
+        petSetTilt(p, 0);
+        if (targetPf) p.platform = targetPf.id;
+        p.state.posX = Math.round(tx);
+        let finalY = ty;
+        if (targetPf) {
+          const gNow = petBuildPlatforms();
+          const pfNow = gNow.map[targetPf.id] || targetPf;
+          const b2 = petPlatBounds(pfNow, gNow);
+          if (pfNow.kind === "card") {
+            p.state.posY = 0;
+            if (!b2.visible) { petApplyActor(p, p.state.posX, b2.y); petRelocateToHome(p, gNow, true); return; }
+            p.state.posX = Math.round(petClamp(p.state.posX, b2.minX, b2.maxX));
+            finalY = b2.y;
+          } else {
+            finalY = Math.round(petClamp(ty, b2.minY, b2.maxY));
+            p.state.posY = finalY;
+          }
         } else {
-          petState.patrolRaf = 0;
-          petState.walking = false;
-          petState.posX = tx;
-          petState.posY = ty;
-          petApplyActor(tx, ty);
-          petSetTilt(0);
-          petDom.dock.classList.remove("is-walking");
-          petLandBounce();
-          petScheduleNext(2300 + Math.random() * 2600);
+          p.state.posY = ty;
         }
+        petApplyActor(p, p.state.posX, finalY);
+        petLandBounce(p);
+        petScheduleNext(p, 2300 + Math.random() * 2600);
       }
-      petState.patrolRaf = requestAnimationFrame(frame);
+      p.state.patrolRaf = requestAnimationFrame(frame);
     }
-    function petStartJump() {
-      const x = petState.posX, y = petState.posY;
+    function petStartJump(p, pf, b) {
+      const token = ++p.state.walkToken;
+      const x = p.state.posX;
+      let y0 = pf.kind === "card" ? b.y : p.state.posY;
       const jumpH = 30 + Math.random() * 14;
       const dur = 680 + Math.random() * 110;
       const spinDir = Math.random() < 0.5 ? -1 : 1;
       const startT = petNowMs();
       let popped = false;
-      petState.walking = true;
-      petDom.dock.classList.add("is-walking");
-      petSetTilt(0);
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking");
+      petSetTilt(p, 0);
       function frame() {
-        if (!petState.walking) return;
-        const now = petNowMs();
-        const p = Math.min(1, (now - startT) / dur);
-        const arc = Math.sin(p * Math.PI);
-        petApplyActor(x, y - arc * jumpH);
-        petDom.body.style.transform = "rotate(" + (spinDir * 360 * p * p).toFixed(1) + "deg)";
-        if (!popped && p >= 0.42) { popped = true; petStarPop(); }
-        if (p < 1) {
-          petState.patrolRaf = requestAnimationFrame(frame);
-        } else {
-          petState.patrolRaf = 0;
-          petState.walking = false;
-          petDom.body.style.transform = "";
-          petApplyActor(x, y);
-          petDom.dock.classList.remove("is-walking");
-          petLandBounce();
-          petScheduleNext(2300 + Math.random() * 2200);
-        }
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        const arc = Math.sin(pr * Math.PI);
+        petApplyActor(p, x, y0 - arc * jumpH);
+        p.el.body.style.transform = "rotate(" + (spinDir * 360 * pr * pr).toFixed(1) + "deg)";
+        if (!popped && pr >= 0.42) { popped = true; petStarPop(p); }
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.body.style.transform = "";
+        petApplyActor(p, x, y0);
+        p.el.actor.classList.remove("is-walking");
+        petLandBounce(p);
+        petScheduleNext(p, 2300 + Math.random() * 2200);
       }
-      petState.patrolRaf = requestAnimationFrame(frame);
+      p.state.patrolRaf = requestAnimationFrame(frame);
     }
-    function petStartPeek() {
-      const g = petZones();
-      const cxAbs = g.dockLeft + petState.posX + g.petW / 2;
-      petSetFacing(cxAbs <= g.vw / 2 ? 1 : -1);
-      petDom.dock.classList.remove("is-peeking");
-      void petDom.body.offsetWidth;
-      petDom.dock.classList.add("is-peeking");
-      if (petState.actionTimer) clearTimeout(petState.actionTimer);
-      petState.actionTimer = setTimeout(function () {
-        petState.actionTimer = 0;
-        petDom.dock.classList.remove("is-peeking");
-        petScheduleNext(2050 + Math.random() * 1800);
+    // 2단 점프: 톡 튀고 → 공중에서 한 번 더 톡! + 바람 고리
+    function petStartDoubleJump(p, pf, b) {
+      const token = ++p.state.walkToken;
+      const x = p.state.posX;
+      let y0 = pf.kind === "card" ? b.y : p.state.posY;
+      const dur = 1040;
+      const startT = petNowMs();
+      let boomed = false;
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking");
+      petSetTilt(p, 0);
+      function frame() {
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        let lift, tilt = 0;
+        if (pr < 0.42) {
+          const q = pr / 0.42;
+          lift = Math.sin(q * Math.PI * 0.5) * 20;
+        } else if (pr < 0.5) {
+          const q = (pr - 0.42) / 0.08;
+          lift = 20 - q * 6;
+        } else {
+          const q = (pr - 0.5) / 0.5;
+          lift = 14 * (1 - q) + Math.sin(q * Math.PI) * 26;
+          tilt = Math.sin(q * Math.PI * 2) * 7;
+        }
+        if (!boomed && pr >= 0.5) { boomed = true; petWindRing(p); petStarPop(p); }
+        petApplyActor(p, x, y0 - lift);
+        petSetTilt(p, tilt);
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.actor.classList.remove("is-walking");
+        petSetTilt(p, 0);
+        petApplyActor(p, x, y0);
+        petLandBounce(p);
+        petScheduleNext(p, 2200 + Math.random() * 2200);
+      }
+      p.state.patrolRaf = requestAnimationFrame(frame);
+    }
+    // 제자리 톡톡 댄스: 좌우로 통통통통 + ♪
+    function petStartDance(p, pf, b) {
+      const token = ++p.state.walkToken;
+      const x = p.state.posX;
+      let y0 = pf.kind === "card" ? b.y : p.state.posY;
+      const dur = 1500;
+      const startT = petNowMs();
+      let noted = false;
+      p.state.walking = true;
+      p.el.actor.classList.add("is-walking", "is-dancing");
+      petSetTilt(p, 0);
+      function frame() {
+        if (!p.state.walking || p.state.walkToken !== token) return;
+        if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
+        const pr = Math.min(1, (petNowMs() - startT) / dur);
+        const beat = pr * Math.PI * 4;
+        const hop = Math.abs(Math.sin(beat)) * 7;
+        const wig = Math.sin(beat) * 6;
+        petApplyActor(p, x + wig, y0 - hop);
+        petSetTilt(p, Math.sin(beat) * 8);
+        petSetFacing(p, (Math.floor(pr * 4) % 2 === 0) ? 1 : -1);
+        if (!noted && pr >= 0.22) { noted = true; petNoteNow(p); }
+        if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
+        p.state.patrolRaf = 0;
+        p.state.walking = false;
+        p.el.actor.classList.remove("is-walking", "is-dancing");
+        petSetTilt(p, 0);
+        petApplyActor(p, x, y0);
+        petSetFacing(p, 1);
+        petLandBounce(p);
+        petScheduleNext(p, 2200 + Math.random() * 2200);
+      }
+      p.state.patrolRaf = requestAnimationFrame(frame);
+    }
+    // 엎드려 쉬기: scaleY(0.76)로 쭉 눌러 앉아 2~3초 쉬다 톡 올라온다
+    function petStartLounge(p) {
+      p.state.lounging = true;
+      p.el.actor.classList.add("is-lounging");
+      const dur = 2100 + Math.random() * 800;
+      if (p.state.actionTimer) clearTimeout(p.state.actionTimer);
+      p.state.actionTimer = setTimeout(function () {
+        p.state.actionTimer = 0;
+        p.state.lounging = false;
+        p.el.actor.classList.remove("is-lounging");
+        p.el.body.style.transform = "";
+        petLandBounce(p);
+        petScheduleNext(p, 1900 + Math.random() * 1700);
+      }, dur);
+    }
+    function petStartPeek(p, pf, b) {
+      const vw = petVW(), dockLeft = petDockLeft(), petW = petSize();
+      const cxAbs = dockLeft + p.state.posX + petW / 2;
+      petSetFacing(p, cxAbs <= vw / 2 ? 1 : -1);
+      p.el.actor.classList.remove("is-peeking");
+      void p.el.body.offsetWidth;
+      p.el.actor.classList.add("is-peeking");
+      if (p.state.actionTimer) clearTimeout(p.state.actionTimer);
+      p.state.actionTimer = setTimeout(function () {
+        p.state.actionTimer = 0;
+        p.el.actor.classList.remove("is-peeking");
+        petScheduleNext(p, 2050 + Math.random() * 1800);
       }, 1760);
     }
-    function petStartNap() {
+    function petStartNap(p, pf, b) {
       const dur = 3200 + Math.random() * 700;
-      petDom.dock.classList.add("is-napping");
+      p.el.actor.classList.add("is-napping");
       if (!petPrefersReducedMotion()) {
-        petClearFx();
+        petClearFx(p);
         const zzz = document.createElement("div");
         zzz.className = "pet-zzz";
         zzz.innerHTML = '<span class="z1">z</span><span class="z2">Z</span><span class="z3">Z</span>';
-        petDom.fx.appendChild(zzz);
+        p.el.fx.appendChild(zzz);
       }
-      if (petState.actionTimer) clearTimeout(petState.actionTimer);
-      petState.actionTimer = setTimeout(function () {
-        petState.actionTimer = 0;
-        petDom.dock.classList.remove("is-napping");
-        const z = petDom.fx.querySelectorAll(".pet-zzz");
+      if (p.state.actionTimer) clearTimeout(p.state.actionTimer);
+      p.state.actionTimer = setTimeout(function () {
+        p.state.actionTimer = 0;
+        p.el.actor.classList.remove("is-napping");
+        const z = p.el.fx.querySelectorAll(".pet-zzz");
         for (let i = 0; i < z.length; i++) if (z[i].parentNode) z[i].parentNode.removeChild(z[i]);
-        petLandBounce();
-        petScheduleNext(1900 + Math.random() * 1800);
+        petLandBounce(p);
+        petScheduleNext(p, 1900 + Math.random() * 1800);
       }, dur);
     }
-    function petScheduleSparkle() {
-      if (petState.sparkleTimer) clearTimeout(petState.sparkleTimer);
-      petState.sparkleTimer = 0;
-      if (!petDom.ready || petPrefersReducedMotion()) return;
-      petState.sparkleTimer = setTimeout(function () {
-        petState.sparkleTimer = 0;
-        if (petIsEnabled() && !petState.suppressed && !petState.dragging && !petState.dizzy && !petState.hover && !document.hidden && !petState.bubbleVisible && !petState.walking) {
-          petSparkleNow();
+    function petScheduleSparkle(p, firstDelay) {
+      if (p.state.sparkleTimer) clearTimeout(p.state.sparkleTimer);
+      p.state.sparkleTimer = 0;
+      if (!petReady || !petIsEnabled() || petPrefersReducedMotion()) return;
+      p.state.sparkleTimer = setTimeout(function () {
+        p.state.sparkleTimer = 0;
+        if (petIsEnabled() && !petSuppressed && !p.state.dragging && !p.state.dizzy && !p.state.hover && !document.hidden && !p.state.bubbleVisible && !p.state.walking && !p.state.dropping && !p.state.pendingDrop) {
+          petSparkleNow(p);
         }
-        petScheduleSparkle();
-      }, 4300 + Math.random() * 3600);
+        petScheduleSparkle(p);
+      }, firstDelay != null ? firstDelay : (4600 + Math.random() * 4600));
+    }
+
+    // ---------- 10~18초마다 한 마리만 자율 말풍선 (화면에 말풍선은 한 번에 1개만) ----------
+    function petCanAutoBubble() {
+      if (!petReady || !petIsEnabled() || petSuppressed) return false;
+      if (petPrefersReducedMotion() || document.hidden) return false;
+      if (petAnyModalOpen() || petActiveDrag || petDrop) return false;
+      if (petAnyBubbleVisible()) return false;
+      for (let i = 0; i < petPets.length; i++) if (petPets[i].state.pendingDrop) return false;
+      return true;
+    }
+    function petNextAutoLine() {
+      if (PET_AUTO_LINES.length <= 1) return PET_AUTO_LINES[0];
+      let idx = Math.floor(Math.random() * PET_AUTO_LINES.length);
+      if (idx === petLastAutoLineIdx) idx = (idx + 1 + Math.floor(Math.random() * (PET_AUTO_LINES.length - 1))) % PET_AUTO_LINES.length;
+      petLastAutoLineIdx = idx;
+      return PET_AUTO_LINES[idx];
+    }
+    function petAutoBubbleTick() {
+      if (!petCanAutoBubble()) return;
+      const cands = [];
+      for (let i = 0; i < petPets.length; i++) {
+        const p = petPets[i];
+        if (p.state.dragging || p.state.dizzy || p.state.dropping || p.state.pendingDrop || p.state.greeting || p.state.lounging) continue;
+        if (p.state.hover || p.state.focus) continue;
+        if (Date.now() < p.state.pokingUntil) continue;
+        cands.push(p);
+      }
+      if (!cands.length) return;
+      // 말없이 쉬는(걷지 않는) 펫을 살짝 우선
+      const idle = cands.filter(function (p) { return !p.state.walking; });
+      const pool = idle.length ? idle : cands;
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      petShowBubble(p, petNextAutoLine(), 2800 + Math.random() * 400);
+      petPeekName(p, 2200);
+    }
+    function petScheduleAutoBubble() {
+      if (petAutoTimer) { clearTimeout(petAutoTimer); petAutoTimer = 0; }
+      if (!petReady) return;
+      petAutoTimer = setTimeout(function () {
+        petAutoTimer = 0;
+        petAutoBubbleTick();
+        petScheduleAutoBubble();
+      }, 10000 + Math.random() * 8000); // 10~18초
+    }
+    function petScheduleGreetTick() {
+      if (petGreetTimer) { clearTimeout(petGreetTimer); petGreetTimer = 0; }
+      if (!petReady) return;
+      petGreetTimer = setTimeout(function () {
+        petGreetTimer = 0;
+        petDetectGreeting();
+        petScheduleGreetTick();
+      }, 650);
     }
 
     // ---------- ON/OFF · 모달 자동 숨김 ----------
@@ -14709,18 +15537,25 @@
       return false;
     }
     function syncCornerPetSuppression() {
-      if (!petDom.ready) return;
+      if (!petReady) return;
       const supp = petAnyModalOpen();
-      const was = petState.suppressed;
-      petState.suppressed = supp;
-      petDom.dock.classList.toggle("is-suppressed", supp);
+      const was = petSuppressed;
+      petSuppressed = supp;
+      petDockEl.classList.toggle("is-suppressed", supp);
       if (supp) {
-        if (petState.dragging) petFinishPointer(null, true);
-        petCancelMotion();
-        petStopDizzy();
+        if (petActiveDrag) petFinishPointer(null, true);
+        petCloseCtxMenu();
+        petDropCleanup(true);
+        for (let i = 0; i < petPets.length; i++) {
+          petCancelMotion(petPets[i]);
+          petStopDizzy(petPets[i]);
+          petHideBubbleNow(petPets[i]);
+        }
       } else if (was) {
-        petScheduleNext(1600 + Math.random() * 1200);
-        petScheduleSparkle();
+        for (let i = 0; i < petPets.length; i++) {
+          petScheduleNext(petPets[i], 1400 + Math.random() * 1400 + i * 220);
+          petScheduleSparkle(petPets[i], 2600 + Math.random() * 2600);
+        }
       }
     }
     function initCornerPetModalWatch() {
@@ -14732,129 +15567,552 @@
     }
     function applyCornerPetEnabledUI() {
       const on = petIsEnabled();
-      if (!petDom.ready) return;
-      petDom.dock.classList.toggle("is-off", !on);
-      if (petDom.toggle) {
-        petDom.toggle.classList.toggle("is-on", on);
-        petDom.toggle.setAttribute("aria-checked", on ? "true" : "false");
-        petDom.toggle.setAttribute("aria-label", on ? "쪼꼬미 펫 끄기" : "쪼꼬미 펫 다시 부르기");
+      if (!petReady) return;
+      petDockEl.classList.toggle("is-off", !on);
+      if (petToggleEl) {
+        petToggleEl.classList.toggle("is-on", on);
+        petToggleEl.setAttribute("aria-checked", on ? "true" : "false");
+        petToggleEl.setAttribute("aria-label", on ? "쪼꼬미 펫 끄기" : "쪼꼬미 펫 다시 부르기");
       }
-      if (petDom.note) petDom.note.textContent = on ? PET_ON_NOTE : PET_OFF_NOTE;
+      if (petNoteEl) petNoteEl.textContent = on ? PET_ON_NOTE : PET_OFF_NOTE;
       if (!on) {
-        petCancelMotion();
-        petHideBubbleNow();
-        petClearFx();
-        petStopDizzy();
+        petCloseCtxMenu();
+        petDropCleanup(true);
+        for (let i = 0; i < petPets.length; i++) {
+          const p = petPets[i];
+          petCancelMotion(p);
+          petHideBubbleNow(p);
+          petClearFx(p);
+          petStopDizzy(p);
+        }
       }
       syncCornerPetSuppression();
     }
     function setCornerPetEnabled(on) {
       try { localStorage.setItem(PET_ENABLED_KEY, on ? "1" : "0"); } catch (_) {}
       applyCornerPetEnabledUI();
-      if (on && petDom.ready) {
-        petState.posX = 0;
-        petState.posY = 0;
-        petSetFacing(1);
-        petSetTilt(0);
-        petDom.actor.style.transition = "none";
-        petApplyActor(0, 0);
-        petState.pokingUntil = Date.now() + 2800;
-        petShowBubble(PET_HELLO_LINE, 2400);
-        petScheduleNext(3200 + Math.random() * 800);
-        petScheduleSparkle();
-        if (typeof showToast === "function") showToast("쪼꼬미 펫이 다시 나타났어요! 콕 찔러 보세요!", 2200);
+      if (on && petReady) {
+        const g = petBuildPlatforms();
+        for (let i = 0; i < petPets.length; i++) {
+          const p = petPets[i];
+          petPlaceAtInitialSlot(p, g, i, petPets.length);
+          petSetFacing(p, 1);
+          petSetTilt(p, 0);
+          p.state.greetCooldownUntil = Date.now() + 2500;
+          petScheduleNext(p, 2200 + Math.random() * 1200 + i * 260);
+          petScheduleSparkle(p, 3200 + Math.random() * 2600);
+        }
+        if (petPets.length) {
+          petPets[0].state.pokingUntil = Date.now() + 2800;
+          petShowBubble(petPets[0], PET_HELLO_LINE, 2400);
+        }
+        if (typeof showToast === "function") showToast("쪼꼬미 펫 떼거지가 다시 나타났어요! 콕 찔러 보세요!", 2200);
       }
+      if (on) petScheduleAutoBubble();
     }
 
-    // ---------- 대표 캐릭터 동기화 (renderChars() 에서 호출) ----------
-    let petLastCharSig = null;
-    function updateCornerPet() {
-      if (!petDom.ready) return;
-      const ch = (typeof getMainChar === "function") ? getMainChar() : null;
-      const src = (ch && ch.image && typeof charImgSrc === "function") ? charImgSrc(ch.image) : "";
-      const sig = (ch ? ch.id : "none") + "|" + (ch ? (ch.name || "") : "") + "|" + src;
-      if (sig === petLastCharSig) return;
-      petLastCharSig = sig;
-      const slimeLabel = "쪼꼬미 슬라임 펫 — 캐릭터를 불러오면 대표 캐릭터가 펫으로 나와요! 콕! 눌러 보세요";
-      const slimeTitle = "쪼꼬미 슬라임 펫 · 콕! 끌어서 흔들어도 돼요";
-      const imgLabel = ch ? ("대표 캐릭터 " + ch.name + " 쪼꼬미 펫 — 콕! 누르거나 끌어서 흔들어 보세요") : slimeLabel;
-      const imgTitle = ch ? (ch.name + " 쪼꼬미 펫 · 콕! 끌어서 흔들어도 돼요") : slimeTitle;
-      petDom.btn.setAttribute("aria-label", src ? imgLabel : slimeLabel);
-      petDom.btn.title = src ? imgTitle : slimeTitle;
-      if (src && petDom.img) {
-        petDom.img.onload = function () {
-          petDom.img.hidden = false;
-          if (petDom.slime) petDom.slime.hidden = true;
-          petDom.crop.classList.remove("no-img");
-          petDom.btn.setAttribute("aria-label", imgLabel);
-          petDom.btn.title = imgTitle;
-        };
-        petDom.img.onerror = function () {
-          petDom.img.hidden = true;
-          if (petDom.slime) petDom.slime.hidden = false;
-          petDom.crop.classList.add("no-img");
-          petDom.btn.setAttribute("aria-label", slimeLabel);
-          petDom.btn.title = slimeTitle;
-        };
-        petDom.img.hidden = false;
-        if (petDom.slime) petDom.slime.hidden = true;
-        petDom.crop.classList.remove("no-img");
-        petDom.img.setAttribute("data-src", src);
-        petDom.img.src = src;
-      } else if (petDom.img) {
-        petDom.img.onload = null;
-        petDom.img.onerror = null;
-        petDom.img.removeAttribute("data-src");
-        petDom.img.removeAttribute("src");
-        petDom.img.hidden = true;
-        if (petDom.slime) petDom.slime.hidden = false;
-        petDom.crop.classList.add("no-img");
+    // ---------- 캐릭터 목록 → 펫 동기화 (renderChars() 에서 호출) ----------
+    function petPickChars() {
+      let chars = [];
+      try { chars = (typeof loadChars === "function") ? loadChars() : []; } catch (_) { chars = []; }
+      if (!chars.length) return [{ id: "slime", name: "슬라임", src: "", isMain: false }];
+      const mainId = (typeof getMainCharId === "function") ? getMainCharId() : (chars[0] && chars[0].id);
+      const out = [];
+      let main = null;
+      for (let i = 0; i < chars.length; i++) if (chars[i].id === mainId) { main = chars[i]; break; }
+      if (main) out.push(main);
+      for (let i = 0; i < chars.length && out.length < PET_MAX; i++) {
+        if (chars[i].id === mainId) continue;
+        out.push(chars[i]);
       }
+      // 방금 새로 불러온 캐릭터가 6마리 밖으로 밀렸다면 마지막 자리를 양보해 새 친구가 포탈에서 떨어질 수 있게 한다
+      if ((petPendingDropId || petDropArm) && out.length >= PET_MAX) {
+        let newCh = null;
+        if (petPendingDropId) {
+          for (let i = 0; i < chars.length; i++) if (chars[i].id === petPendingDropId) { newCh = chars[i]; break; }
+        } else {
+          newCh = chars[chars.length - 1]; // 방금 추가된 캐릭터는 배열 끝에 있다
+        }
+        let has = false;
+        if (newCh) for (let i = 0; i < out.length; i++) if (out[i].id === newCh.id) { has = true; break; }
+        if (newCh && !has) out[PET_MAX - 1] = newCh;
+      }
+      return out.map(function (ch) {
+        let src = "";
+        if (ch && ch.image && typeof charImgSrc === "function") { try { src = charImgSrc(ch.image) || ""; } catch (_) { src = ""; } }
+        return { id: ch.id, name: String(ch.name || "?"), src: src, isMain: !!(ch && ch.id === mainId) };
+      });
+    }
+    function petArmDrop() {
+      petDropArm = true;
+    }
+    function updateCornerPet() {
+      if (!petReady) return;
+      const list = petPickChars();
+      let sig = "";
+      for (let i = 0; i < list.length; i++) sig += list[i].id + "|" + list[i].name + "|" + list[i].src + "|" + (list[i].isMain ? 1 : 0) + ";";
+      if (sig === petLastSig) return;
+      petLastSig = sig;
+      const g = petBuildPlatforms();
+      const arm = petDropArm;
+      petDropArm = false;
+      const oldById = {};
+      for (let i = 0; i < petPets.length; i++) oldById[petPets[i].id] = petPets[i];
+      const next = [];
+      let armedId = null;
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        let p = oldById[item.id];
+        if (p) {
+          delete oldById[item.id];
+          petUpdateModel(p, item, i);
+        } else {
+          p = petCreateModel(item, i);
+          p.state.greetCooldownUntil = Date.now() + 3500; // 새로 뜬 펫은 잠깐 인사 쿨다운(너무 이른 인사 방지)
+          if (arm && item.id !== "slime" && petIsEnabled() && !petPrefersReducedMotion() && !petAnyModalOpen()) {
+            // 새 친구는 잠시 숨겨 두었다가 사이드 허공 포탈에서 통통 떨어뜨린다
+            p.state.pendingDrop = true;
+            p.el.actor.classList.add("is-pending-drop");
+            petPlaceAtInitialSlot(p, g, i, list.length, true);
+            petPendingDropId = item.id;
+            armedId = item.id;
+            (function (pp, delay) {
+              setTimeout(function () {
+                if (pp.state.pendingDrop && petPendingDropId === pp.id) {
+                  petPendingDropId = null;
+                  petFinishPendingDrop(pp);
+                }
+              }, delay);
+            })(p, 1600);
+          } else {
+            petPlaceAtInitialSlot(p, g, i, list.length);
+          }
+        }
+        next.push(p);
+      }
+      for (const k in oldById) {
+        if (Object.prototype.hasOwnProperty.call(oldById, k)) petDestroyModel(oldById[k]);
+      }
+      petPets = next;
+      if (!armedId && petPendingDropId && !petDrop) petPendingDropId = null;
+      for (let i = 0; i < petPets.length; i++) {
+        petScheduleNext(petPets[i], 1000 + Math.random() * 1800 + i * 240);
+        petScheduleSparkle(petPets[i], 3600 + Math.random() * 3600 + i * 300);
+      }
+    }
+    function petFinishPendingDrop(p) {
+      if (!p) return;
+      p.state.pendingDrop = false;
+      p.el.actor.classList.remove("is-pending-drop");
+      const g = petBuildPlatforms();
+      const pf = g.map[p.platform] || g.map.floor;
+      const b = petPlatBounds(pf, g);
+      p.state.posX = Math.round(petClamp(p.state.posX, b.minX, b.maxX));
+      const y = pf.kind === "card" ? b.y : p.state.posY;
+      petApplyActor(p, p.state.posX, y);
+      petScheduleNext(p, 1400 + Math.random() * 1400);
     }
 
     // ---------- 드래그 · 흔들기 ----------
-    let petDrag = null;
+    function petDropTarget(p, x, y, g) {
+      let best = null;
+      for (let i = 0; i < g.order.length; i++) {
+        const id = g.order[i];
+        if (id.indexOf("card:") !== 0) continue;
+        const pf = g.map[id];
+        const cg = petCardGeom(pf, g);
+        if (!cg || !cg.visible) continue;
+        const d = Math.abs(y - cg.y);
+        if (d <= 140 && (!best || d < best.d)) {
+          best = { d: d, platform: id, x: Math.round(petClamp(x, cg.minX, cg.maxX)), y: cg.y, card: true };
+        }
+      }
+      if (g.wide && (g.map.left || g.map.right)) {
+        const zones = [g.map.left, g.map.right].filter(Boolean);
+        for (let i = 0; i < zones.length; i++) {
+          const z = zones[i];
+          const b = petPlatBounds(z, g);
+          const outX = x < b.minX ? b.minX - x : (x > b.maxX ? x - b.maxX : 0);
+          const outY = y < b.minY ? b.minY - y : (y > b.maxY ? y - b.maxY : 0);
+          const d = outX + outY * 0.4;
+          if (!best || d < best.d - 25) {
+            best = { d: d, platform: z.id, x: Math.round(petClamp(x, b.minX, b.maxX)), y: Math.round(petClamp(y, b.minY, b.maxY)), card: false };
+          }
+        }
+      } else {
+        const b = petPlatBounds(g.map.floor, g);
+        const outX = x < b.minX ? b.minX - x : (x > b.maxX ? x - b.maxX : 0);
+        const d = Math.abs(y) + outX;
+        if (!best || d < best.d - 20) {
+          best = { d: d, platform: "floor", x: Math.round(petClamp(x, b.minX, b.maxX)), y: 0, card: false };
+        }
+      }
+      if (!best) best = { d: 0, platform: g.map.floor ? "floor" : "floor", x: Math.round(petClamp(x, 0, g.map.floor ? g.map.floor.maxX : 0)), y: 0, card: false };
+      return best;
+    }
     function petFinishPointer(e, cancelled) {
-      if (!petDrag) return;
-      if (e && e.pointerId !== undefined && e.pointerId !== petDrag.id) return;
-      const d = petDrag;
-      petDrag = null;
-      try { petDom.btn.releasePointerCapture(d.id); } catch (_) {}
+      const d = petActiveDrag;
+      if (!d) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== d.id) return;
+      const p = d.p;
+      petActiveDrag = null;
+      try { p.el.btn.releasePointerCapture(d.id); } catch (_) {}
       if (!d.moved) {
-        if (!cancelled) petDoPoke();
+        if (!cancelled) petDoPoke(p);
         return;
       }
-      const g = petZones();
-      petState.dragging = false;
-      petDom.dock.classList.remove("is-dragging");
-      petStopDizzy();
-      petSetTilt(0);
-      const dropTarget = petDropTarget(petState.visualX, g);
-      const targetX = dropTarget.x;
-      const targetY = dropTarget.y;
-      petState.posX = targetX;
-      petState.posY = targetY;
+      const g = petBuildPlatforms();
+      p.state.dragging = false;
+      p.el.actor.classList.remove("is-dragging");
+      petStopDizzy(p);
+      petSetTilt(p, 0);
+      const target = petDropTarget(p, p.state.visualX, p.state.visualY, g);
+      const targetX = target.x, targetY = target.y;
       if (petPrefersReducedMotion()) {
-        petDom.actor.style.transition = "none";
-        petApplyActor(targetX, targetY);
-        petState.pokingUntil = Date.now() + 1800;
-        petScheduleNext(3000 + Math.random() * 1200);
+        p.platform = target.platform;
+        p.state.posX = targetX;
+        p.state.posY = target.card ? 0 : targetY;
+        p.el.actor.style.transition = "none";
+        petApplyActor(p, targetX, targetY);
+        p.state.pokingUntil = Date.now() + 1800;
+        petScheduleNext(p, 3000 + Math.random() * 1200);
         return;
       }
-      petDom.actor.style.transition = "transform 0.42s cubic-bezier(0.28, 1.22, 0.46, 1)";
-      petApplyActor(targetX, targetY);
-      if (petState.dropTimer) clearTimeout(petState.dropTimer);
-      petState.dropTimer = setTimeout(function () {
-        petState.dropTimer = 0;
-        petDom.actor.style.transition = "";
-        petApplyActor(targetX, targetY);
-        petLandBounce();
-        petState.pokingUntil = Date.now() + 1500;
-        petScheduleNext(2800 + Math.random() * 1300);
+      p.el.actor.style.transition = "transform 0.42s cubic-bezier(0.28, 1.22, 0.46, 1)";
+      petApplyActor(p, targetX, targetY);
+      if (p.state.dropTimer) clearTimeout(p.state.dropTimer);
+      p.state.dropTimer = setTimeout(function () {
+        p.state.dropTimer = 0;
+        p.platform = target.platform;
+        p.state.posX = targetX;
+        p.el.actor.style.transition = "";
+        const g2 = petBuildPlatforms();
+        const pf2 = g2.map[target.platform] || g2.map.floor;
+        let fy = targetY;
+        if (pf2.kind === "card") {
+          const cg = petCardGeom(pf2, g2);
+          fy = cg ? cg.y : targetY;
+          p.state.posY = 0;
+        } else {
+          p.state.posY = targetY;
+        }
+        petApplyActor(p, targetX, fy);
+        petLandBounce(p);
+        p.state.pokingUntil = Date.now() + 1500;
+        petScheduleNext(p, 2800 + Math.random() * 1300);
       }, 430);
     }
 
-    // ---------- 🌌 새 캐릭터 파란 포탈 (1회성, 끝나면 DOM 흔적 0) ----------
+    function petBindPetEvents(p) {
+      const btn = p.el.btn;
+      btn.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (petActiveDrag || p.state.pendingDrop || p.state.dropping) return;
+        petCloseCtxMenu();
+        petCancelMotion(p);
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        petActiveDrag = {
+          p: p, id: e.pointerId,
+          startX: e.clientX, startY: e.clientY,
+          baseX: p.state.posX, baseY: p.state.visualY,
+          moved: false,
+          prevX: e.clientX, lastX: e.clientX, lastT: petNowMs(),
+          vx: 0, lastSign: 0, revAt: 0, revCount: 0
+        };
+        try { e.preventDefault(); } catch (_) {}
+      });
+      btn.addEventListener("pointermove", function (e) {
+        const d = petActiveDrag;
+        if (!d || d.p !== p || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.startX;
+        const dy = e.clientY - d.startY;
+        if (!d.moved) {
+          if (Math.sqrt(dx * dx + dy * dy) < 6) return;
+          d.moved = true;
+          p.state.dragging = true;
+          p.el.actor.classList.add("is-dragging");
+          p.el.actor.style.transition = "none";
+          petHideBubbleNow(p);
+          petStopDizzy(p);
+          petClearFx(p);
+        }
+        const g = petBuildPlatforms();
+        const petH = p.el.actor.offsetHeight || g.petW;
+        const minX = 4 - g.dockLeft;
+        const maxX = g.vw - g.petW - 4 - g.dockLeft;
+        const minY = -(g.vh - petH - 8);
+        const nx = petClamp(d.baseX + dx, minX, maxX);
+        const ny = petClamp(d.baseY + dy, minY, 0);
+        petApplyActor(p, nx, ny);
+        const now = petNowMs();
+        const dt = Math.max(8, now - d.lastT);
+        const vxNow = (e.clientX - d.lastX) / dt;
+        d.vx = d.vx * 0.55 + vxNow * 0.45;
+        d.lastX = e.clientX;
+        d.lastT = now;
+        if (!p.state.dizzy) petSetTilt(p, petClamp(d.vx * 70, -18, 18));
+        const step = e.clientX - d.prevX;
+        d.prevX = e.clientX;
+        if (Math.abs(step) >= 4) {
+          const sign = step > 0 ? 1 : -1;
+          if (d.lastSign && sign !== d.lastSign) {
+            if (now - d.revAt < 300) d.revCount += 1;
+            else d.revCount = 1;
+            d.revAt = now;
+            if (d.revCount >= 2 && !p.state.dizzy) petTriggerDizzy(p);
+          }
+          d.lastSign = sign;
+        } else if (d.revAt && now - d.revAt > 450) {
+          d.revCount = 0;
+        }
+        if (p.state.bubbleVisible) petPositionBubble(p);
+      });
+      btn.addEventListener("pointerup", function (e) { petFinishPointer(e, false); });
+      btn.addEventListener("pointercancel", function (e) { petFinishPointer(e, true); });
+      btn.addEventListener("lostpointercapture", function (e) {
+        if (petActiveDrag && petActiveDrag.p === p && petActiveDrag.id === e.pointerId) petFinishPointer(e, true);
+      });
+      btn.addEventListener("click", function (e) {
+        if (e.detail === 0) petDoPoke(p);
+      });
+      btn.addEventListener("pointerenter", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        p.state.hover = true;
+        p.el.actor.classList.add("is-hover");
+        petCancelMotion(p);
+      });
+      btn.addEventListener("pointerleave", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        p.state.hover = false;
+        p.el.actor.classList.remove("is-hover");
+        if (!p.state.dragging) petScheduleNext(p, 1800 + Math.random() * 1000);
+      });
+      btn.addEventListener("focus", function () {
+        p.state.focus = true;
+        p.el.actor.classList.add("is-focus");
+        petCancelMotion(p);
+      });
+      btn.addEventListener("blur", function () {
+        p.state.focus = false;
+        p.el.actor.classList.remove("is-focus");
+        if (!p.state.dragging) petScheduleNext(p, 1900 + Math.random() * 900);
+      });
+      // 우클릭: 브라우저 메뉴 대신 펫 전용 미니 메뉴(숨기기)
+      btn.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (p.state.dragging || p.state.dropping || p.state.pendingDrop) return;
+        petOpenCtxMenu(p, e.clientX, e.clientY);
+      });
+    }
+
+    // ---------- 🖱️ 펫 우클릭 미니 메뉴 ----------
+    function petOpenCtxMenu(p, x, y) {
+      if (!petCtxEl) return;
+      petCtxFor = p;
+      petCtxEl.hidden = false;
+      const mw = petCtxEl.offsetWidth || 150;
+      const mh = petCtxEl.offsetHeight || 44;
+      const vw = petVW(), vh = petVH();
+      const left = Math.round(petClamp(x, 8, Math.max(8, vw - mw - 8)));
+      const top = Math.round(petClamp(y, 8, Math.max(8, vh - mh - 8)));
+      petCtxEl.style.left = left + "px";
+      petCtxEl.style.top = top + "px";
+    }
+    function petCloseCtxMenu() {
+      petCtxFor = null;
+      if (petCtxEl) petCtxEl.hidden = true;
+    }
+
+    // ---------- 🌌 새 캐릭터 사이드 허공 파란 포탈 드랍 (끝나면 DOM 흔적 0) ----------
+    function petPortalBuild(x, y) {
+      const layer = document.createElement("div");
+      layer.className = "pet-portal-layer is-opening";
+      layer.setAttribute("aria-hidden", "true");
+      layer.style.left = Math.round(x) + "px";
+      layer.style.top = Math.round(y) + "px";
+      const colors = ["#bfe7ff", "#8fd0ff", "#ffe08a", "#ffffff", "#ffd166", "#7fc4ff"];
+      let sparks = "";
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+        const rad = 42 + Math.random() * 22;
+        sparks += '<span class="cp-spark" style="--dx:' + Math.round(Math.cos(ang) * rad) + 'px;--dy:' + Math.round(Math.sin(ang) * rad * 1.1) + 'px;--s:' + (7 + Math.round(Math.random() * 6)) + 'px;--d:' + (Math.random() * 0.12).toFixed(2) + 's;--r:' + Math.round((Math.random() * 2 - 1) * 150) + 'deg;--c:' + colors[i % colors.length] + '"></span>';
+      }
+      layer.innerHTML = '<span class="pp-glow"></span><span class="pp-vortex"></span><span class="pp-oval"></span><span class="pp-oval-rim"></span>' + sparks;
+      document.body.appendChild(layer);
+      return layer;
+    }
+    function petDropCleanup(settle) {
+      if (!petDrop) return;
+      const d = petDrop;
+      petDrop = null;
+      for (let i = 0; i < d.timers.length; i++) clearTimeout(d.timers[i]);
+      if (d.raf) cancelAnimationFrame(d.raf);
+      if (d.layer && d.layer.parentNode) d.layer.parentNode.removeChild(d.layer);
+      const p = d.pet;
+      if (p) {
+        p.state.dropping = false;
+        p.state.walkToken = (p.state.walkToken || 0) + 1;
+        p.el.actor.classList.remove("is-dropping", "is-emerging", "is-pending-drop");
+        p.el.actor.style.opacity = "";
+        if (settle) {
+          const g = petBuildPlatforms();
+          const pf = g.map[p.platform] || g.map.floor;
+          const b = petPlatBounds(pf, g);
+          p.state.posX = Math.round(petClamp(d.landX != null ? d.landX : p.state.posX, b.minX, b.maxX));
+          if (pf.kind === "card") {
+            const cg = petCardGeom(pf, g);
+            p.state.posY = 0;
+            petApplyActor(p, p.state.posX, cg ? cg.y : 0);
+          } else {
+            p.state.posY = pf.kind === "floor" ? 0 : Math.round(petClamp(d.landY != null ? d.landY : p.state.posY, b.minY, b.maxY));
+            petApplyActor(p, p.state.posX, p.state.posY);
+          }
+          petSetTilt(p, 0);
+          petScheduleNext(p, 1600 + Math.random() * 1400);
+        }
+      }
+    }
+    function petPortalStartFall(d, p, startX, startY, pf, landX, landY) {
+      const G = 2800;
+      let x = startX, y = startY, vy = 20, bounces = 0;
+      const t0 = petNowMs();
+      const tgtIsCard = pf.kind === "card";
+      d.lastT = t0;
+      function frame() {
+        if (petDrop !== d) return;
+        const now = petNowMs();
+        const dt = Math.min(0.034, Math.max(0.001, (now - (d.lastT || now)) / 1000));
+        d.lastT = now;
+        const t = (now - t0) / 1000;
+        const g = petBuildPlatforms();
+        const pfNow = g.map[pf.id] || pf;
+        const bNow = petPlatBounds(pfNow, g);
+        const tgtY = tgtIsCard ? bNow.y : landY;
+        const p0 = Math.min(1, t / 0.62);
+        const ex = 1 - Math.pow(1 - p0, 3);
+        x = startX + (landX - startX) * ex + Math.sin(t * 15) * 5 * (1 - ex);
+        vy += G * dt;
+        y += vy * dt;
+        if (y >= tgtY) {
+          y = tgtY;
+          if (bounces < 2 && Math.abs(vy) > 380) {
+            bounces++;
+            vy = -vy * 0.34;
+            petApplyActor(p, x, y);
+            petLandBounce(p);
+            petStarPop(p);
+            petWindRing(p);
+            d.raf = requestAnimationFrame(frame);
+            return;
+          }
+          // 착지 완료! 포탈 정리 후 펫 상태 마무리
+          petApplyActor(p, x, y);
+          petDropCleanup(false);
+          const g2 = petBuildPlatforms();
+          const pf2 = g2.map[p.platform] || g2.map.floor;
+          const b2 = petPlatBounds(pf2, g2);
+          p.state.posX = Math.round(petClamp(landX, b2.minX, b2.maxX));
+          if (pf2.kind === "card") {
+            if (!b2.visible) { petRelocateToHome(p, g2, true); return; }
+            p.state.posY = 0;
+            petApplyActor(p, p.state.posX, b2.y);
+          } else {
+            p.state.posY = Math.round(tgtY);
+            petApplyActor(p, p.state.posX, p.state.posY);
+          }
+          petSetTilt(p, 0);
+          petWindRing(p);
+          petLandBounce(p);
+          petPeekName(p, 2200);
+          petShowBubble(p, PET_WELCOME_LINE, 2200);
+          petScheduleNext(p, 2100 + Math.random() * 1400);
+          return;
+        }
+        petApplyActor(p, x, y);
+        petSetTilt(p, Math.sin(t * 13) * 9 * Math.max(0.25, 1 - p0));
+        d.raf = requestAnimationFrame(frame);
+      }
+      d.raf = requestAnimationFrame(frame);
+    }
+    function petPortalDropSpawn(char) {
+      const id = char && char.id ? char.id : (typeof char === "string" ? char : "");
+      let p = null;
+      for (let i = 0; i < petPets.length; i++) if (petPets[i].id === id) { p = petPets[i]; break; }
+      if (!p) { petPendingDropId = null; return; }
+      if (petDrop) petDropCleanup(true);
+      const canDrop = petReady && petIsEnabled() && !petPrefersReducedMotion() && !petAnyModalOpen() && !petSuppressed;
+      if (!canDrop) { petPendingDropId = null; petFinishPendingDrop(p); return; }
+      const g = petBuildPlatforms();
+      const pf = g.map[p.platform] || g.map.floor;
+      const b = petPlatBounds(pf, g);
+      const landX = Math.round(petClamp(p.state.posX, b.minX, b.maxX));
+      let landY;
+      if (pf.kind === "card") landY = b.y;
+      else if (pf.kind === "floor") landY = 0;
+      else landY = Math.round(petClamp(p.state.posY, b.minY, b.maxY));
+      const vw = g.vw, vh = g.vh;
+      let px, py;
+      const petCenterX = g.dockLeft + landX + g.petW / 2;
+      if (g.wide) {
+        const onRight = petCenterX > vw / 2;
+        const zone = onRight ? g.map.right : g.map.left;
+        px = zone ? (g.dockLeft + (zone.minX + zone.maxX) / 2 + g.petW / 2) : petCenterX;
+        py = vh * (0.34 + Math.random() * 0.12); // 위에서 34~46% 허공
+      } else {
+        px = petCenterX + (Math.random() < 0.5 ? -24 : 18);
+        py = vh * (0.30 + Math.random() * 0.10);
+      }
+      px = Math.round(petClamp(px, 56, vw - 56));
+      const tb = petToolbarBottom();
+      py = Math.round(petClamp(py, tb + 74, Math.max(tb + 80, vh - Math.max(170, g.petW + 110))));
+
+      petCancelMotion(p);
+      petStopDizzy(p);
+      petHideBubbleNow(p);
+      petClearFx(p);
+      p.state.dropping = true;
+      p.state.pendingDrop = false;
+      p.state.posX = landX;
+      p.state.posY = pf.kind === "card" ? 0 : landY;
+      p.state.pokingUntil = Date.now() + 4200;
+      p.el.actor.classList.remove("is-pending-drop", "is-walking", "is-napping", "is-peeking", "is-lounging", "is-dancing", "is-poked");
+      p.el.actor.classList.add("is-dropping");
+      p.el.actor.style.transition = "none";
+      p.el.actor.style.opacity = "0";
+      const startX = px - g.dockLeft - g.petW / 2;
+      const startY = py - vh + g.petW / 2;
+      petApplyActor(p, startX, startY);
+      petSetFacing(p, 1);
+      petSetTilt(p, 0);
+
+      const layer = petPortalBuild(px, py);
+      const d = { layer: layer, pet: p, timers: [], raf: 0, landX: landX, landY: landY, lastT: 0 };
+      petDrop = d;
+      petPendingDropId = null;
+
+      d.timers.push(setTimeout(function () {
+        if (petDrop !== d) return;
+        p.el.actor.style.opacity = "";
+        p.el.actor.classList.add("is-emerging");
+        d.timers.push(setTimeout(function () {
+          if (petDrop !== d) return;
+          p.el.actor.classList.remove("is-emerging");
+        }, 360));
+        d.timers.push(setTimeout(function () {
+          if (petDrop !== d) return;
+          layer.classList.remove("is-opening");
+          layer.classList.add("is-closing");
+        }, 420));
+        petPortalStartFall(d, p, startX, startY, pf, landX, landY);
+      }, 380));
+      // 안전장치: 어떤 이유로든 진행이 멈춰도 포탈 DOM이 남지 않게
+      d.timers.push(setTimeout(function () {
+        if (petDrop === d) petDropCleanup(true);
+      }, 3200));
+    }
+
+    // ---------- 🌌 새 캐릭터 파란 포탈 (카드 하이라이트, 1회성, 끝나면 DOM 흔적 0) ----------
     let charPortalLayer = null;
     let charPortalTimer = 0;
     let charPortalCard = null;
@@ -14903,151 +16161,104 @@
       charPortalTimer = setTimeout(function () { cleanupCharPortal(); }, 1180);
     }
 
+    // ---------- 스크롤 · 리사이즈 ----------
+    function petOnScrollFrame() {
+      petScrollRaf = 0;
+      if (!petReady || petDrop) return;
+      const g = petBuildPlatforms();
+      for (let i = 0; i < petPets.length; i++) {
+        const p = petPets[i];
+        if (p.state.dragging || p.state.dropping || p.state.pendingDrop) continue;
+        if (!p.platform || p.platform.indexOf("card:") !== 0) continue;
+        const pf = g.map[p.platform];
+        const cg = pf ? petCardGeom(pf, g) : null;
+        if (!cg || !cg.visible || cg.maxX < cg.minX) {
+          petRelocateToHome(p, g, true);
+        } else if (!p.state.walking) {
+          p.state.posX = Math.round(petClamp(p.state.posX, cg.minX, cg.maxX));
+          petApplyActor(p, p.state.posX, cg.y);
+          if (p.state.bubbleVisible) petPositionBubble(p);
+        }
+      }
+    }
+    function petOnResize() {
+      if (!petReady) return;
+      if (petDrop) petDropCleanup(true);
+      if (petActiveDrag) petFinishPointer(null, true);
+      const g = petBuildPlatforms();
+      for (let i = 0; i < petPets.length; i++) {
+        const p = petPets[i];
+        if (p.state.dragging || p.state.dropping || p.state.pendingDrop) continue;
+        if (p.state.walking) petCancelMotion(p);
+        let pf = g.map[p.platform];
+        if (!pf) {
+          petCancelMotion(p);
+          petRelocateToHome(p, g, true);
+          continue;
+        }
+        const b = petPlatBounds(pf, g);
+        if (pf.kind === "card" && !b.visible) { petRelocateToHome(p, g, true); continue; }
+        p.state.posX = Math.round(petClamp(p.state.posX, b.minX, b.maxX));
+        if (pf.kind !== "card") p.state.posY = Math.round(petClamp(p.state.posY, b.minY, b.maxY));
+        p.el.actor.style.transition = "";
+        petApplyActor(p, p.state.posX, pf.kind === "card" ? b.y : p.state.posY);
+        if (p.state.bubbleVisible) petPositionBubble(p);
+      }
+    }
+
     // ---------- 초기화 ----------
     (function initCornerPet() {
       const dock = document.getElementById("cornerPetDock");
       if (!dock) return;
-      petDom.dock = dock;
-      petDom.actor = document.getElementById("cornerPetActor");
-      petDom.btn = document.getElementById("cornerPetBtn");
-      petDom.body = document.getElementById("cornerPetBody");
-      petDom.flip = document.getElementById("cornerPetFlip");
-      petDom.crop = document.getElementById("cornerPetCrop");
-      petDom.img = document.getElementById("cornerPetImg");
-      petDom.slime = document.getElementById("cornerPetSlime");
-      petDom.fx = document.getElementById("cornerPetFx");
-      petDom.bubble = document.getElementById("cornerPetBubble");
-      petDom.hideBtn = document.getElementById("cornerPetHideBtn");
-      petDom.toggle = document.getElementById("cornerPetToggle");
-      petDom.note = document.getElementById("cornerPetNote");
-      if (!petDom.actor || !petDom.btn || !petDom.body || !petDom.flip || !petDom.crop || !petDom.fx || !petDom.bubble) return;
-      petDom.ready = true;
-      petApplyActor(petState.posX, petState.posY);
-      petSetFacing(1);
+      petDockEl = dock;
+      petToggleEl = document.getElementById("cornerPetToggle");
+      petNoteEl = document.getElementById("cornerPetNote");
+      petCtxEl = document.getElementById("petCtxMenu");
+      petCtxHideEl = document.getElementById("petCtxHide");
+      petReady = true;
       applyCornerPetEnabledUI();
       initCornerPetModalWatch();
       updateCornerPet();
+      petScheduleAutoBubble();
+      petScheduleGreetTick();
 
-      if (petDom.toggle) petDom.toggle.addEventListener("click", function () {
+      if (petToggleEl) petToggleEl.addEventListener("click", function () {
         setCornerPetEnabled(!petIsEnabled());
       });
-      if (petDom.hideBtn) petDom.hideBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        if (!petIsEnabled()) return;
-        setCornerPetEnabled(false);
-        if (typeof showToast === "function") showToast("쪼꼬미 펫이 살금살금 숨었어요! 내 캐릭터 카드에서 다시 켤 수 있어요.", 2600);
+      if (petCtxHideEl) petCtxHideEl.addEventListener("click", function () {
+        petCloseCtxMenu();
+        if (petIsEnabled()) {
+          setCornerPetEnabled(false);
+          if (typeof showToast === "function") showToast("쪼꼬미 펫이 살금살금 숨었어요! 내 캐릭터 카드의 펫 알약으로 다시 켤 수 있어요.", 2800);
+        }
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (!petCtxEl || petCtxEl.hidden) return;
+        if (e.target === petCtxEl || (petCtxEl.contains && petCtxEl.contains(e.target))) return;
+        petCloseCtxMenu();
+      }, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && petCtxEl && !petCtxEl.hidden) petCloseCtxMenu();
       });
       window.addEventListener("storage", function (e) {
         if (e && e.key === PET_ENABLED_KEY) applyCornerPetEnabledUI();
       });
-
-      petDom.btn.addEventListener("pointerdown", function (e) {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (petState.dragging) return;
-        petCancelMotion();
-        try { petDom.btn.setPointerCapture(e.pointerId); } catch (_) {}
-        petDrag = {
-          id: e.pointerId,
-          startX: e.clientX, startY: e.clientY,
-          baseX: petState.posX, baseY: petState.posY,
-          moved: false,
-          prevX: e.clientX, lastX: e.clientX, lastT: petNowMs(),
-          vx: 0, lastSign: 0, revAt: 0, revCount: 0
-        };
-        try { e.preventDefault(); } catch (_) {}
-      });
-      petDom.btn.addEventListener("pointermove", function (e) {
-        if (!petDrag || e.pointerId !== petDrag.id) return;
-        const dx = e.clientX - petDrag.startX;
-        const dy = e.clientY - petDrag.startY;
-        if (!petDrag.moved) {
-          if (Math.sqrt(dx * dx + dy * dy) < 6) return;
-          petDrag.moved = true;
-          petState.dragging = true;
-          petDom.dock.classList.add("is-dragging");
-          petDom.actor.style.transition = "none";
-          petHideBubbleNow();
-          petStopDizzy();
-          petClearFx();
-        }
-        const g = petZones();
-        const petH = petDom.actor.offsetHeight || g.petW;
-        const minX = 4 - g.dockLeft;
-        const maxX = g.vw - g.petW - 4 - g.dockLeft;
-        const minY = -(g.vh - petH - 8);
-        const nx = petClamp(petDrag.baseX + dx, minX, maxX);
-        const ny = petClamp(petDrag.baseY + dy, minY, 0);
-        petApplyActor(nx, ny);
-        const now = petNowMs();
-        const dt = Math.max(8, now - petDrag.lastT);
-        const vxNow = (e.clientX - petDrag.lastX) / dt;
-        petDrag.vx = petDrag.vx * 0.55 + vxNow * 0.45;
-        petDrag.lastX = e.clientX;
-        petDrag.lastT = now;
-        if (!petState.dizzy) petSetTilt(petClamp(petDrag.vx * 70, -18, 18));
-        const step = e.clientX - petDrag.prevX;
-        petDrag.prevX = e.clientX;
-        if (Math.abs(step) >= 4) {
-          const sign = step > 0 ? 1 : -1;
-          if (petDrag.lastSign && sign !== petDrag.lastSign) {
-            if (now - petDrag.revAt < 300) petDrag.revCount += 1;
-            else petDrag.revCount = 1;
-            petDrag.revAt = now;
-            if (petDrag.revCount >= 2 && !petState.dizzy) petTriggerDizzy();
-          }
-          petDrag.lastSign = sign;
-        } else if (petDrag.revAt && now - petDrag.revAt > 450) {
-          petDrag.revCount = 0;
-        }
-        if (petState.bubbleVisible) petPositionBubble();
-      });
-      petDom.btn.addEventListener("pointerup", function (e) { petFinishPointer(e, false); });
-      petDom.btn.addEventListener("pointercancel", function (e) { petFinishPointer(e, true); });
-      petDom.btn.addEventListener("lostpointercapture", function (e) {
-        if (petDrag && petDrag.id === e.pointerId) petFinishPointer(e, true);
-      });
-      petDom.btn.addEventListener("click", function (e) {
-        if (e.detail === 0) petDoPoke();
-      });
-      petDom.btn.addEventListener("pointerenter", function (e) {
-        if (e.pointerType && e.pointerType !== "mouse") return;
-        petState.hover = true;
-        petCancelMotion();
-      });
-      petDom.btn.addEventListener("pointerleave", function (e) {
-        if (e.pointerType && e.pointerType !== "mouse") return;
-        petState.hover = false;
-        if (!petState.dragging) petScheduleNext(1800 + Math.random() * 1000);
-      });
-      petDom.btn.addEventListener("focus", function () {
-        petState.focus = true;
-        petCancelMotion();
-      });
-      petDom.btn.addEventListener("blur", function () {
-        petState.focus = false;
-        if (!petState.dragging) petScheduleNext(1900 + Math.random() * 900);
-      });
+      window.addEventListener("scroll", function () {
+        if (petScrollRaf) return;
+        petScrollRaf = requestAnimationFrame(petOnScrollFrame);
+      }, { passive: true });
       window.addEventListener("resize", function () {
-        if (!petDom.ready || petState.dragging) return;
-        if (petState.walking) petCancelMotion();
-        const g = petZones();
-        const z = petZoneFor(g, petState.posX, petState.posY);
-        petState.posX = Math.round(petClamp(petState.posX, z.minX, z.maxX));
-        petState.posY = g.wide ? Math.round(petClamp(petState.posY, z.minY, z.maxY)) : 0;
-        petDom.actor.style.transition = "";
-        petApplyActor(petState.posX, petState.posY);
-        if (petState.bubbleVisible) petPositionBubble();
+        petCloseCtxMenu();
+        petOnResize();
       });
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) {
-          petCancelMotion();
-        } else if (petIsEnabled() && !petState.suppressed) {
-          petScheduleNext(1600 + Math.random() * 1200);
+          petCloseCtxMenu();
+          for (let i = 0; i < petPets.length; i++) petCancelMotion(petPets[i]);
+        } else if (petIsEnabled() && !petSuppressed) {
+          for (let i = 0; i < petPets.length; i++) petScheduleNext(petPets[i], 1600 + Math.random() * 1200);
         }
       });
-
-      petScheduleNext(1500 + Math.random() * 1500);
-      petScheduleSparkle();
     })();
 
     // ===== Weekly Boss Crystal Checklist (one collapsible bar per character) =====
