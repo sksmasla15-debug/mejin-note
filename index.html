@@ -2162,6 +2162,81 @@
       .fm-modal, .fm-card, .fm-glow, .fm-leaf, .fm-erda { animation: none; }
     }
 
+    /* ===== 🎯 사냥 점프 한 화면 맞춤 — 데스크톱에서 #huntCard 안쪽 세로 여유를 조금씩만 덜어
+       상단 '사냥'을 누르면 카드 머리부터 조각 저금통(#fragBankBar)까지 한 화면에 들어오게 한다 ===== */
+    @media (min-width: 720px) {
+      #huntCard { padding-top: 15px; padding-bottom: 13px; }
+      #huntCard > .card-head { margin-bottom: 10px; }
+      #huntCard .hunt-zone { margin-bottom: 9px; }
+      #huntCard .hunt-zone-label,
+      #huntCard .hunt-zone-label-row { margin-bottom: 6px; }
+      #huntCard .region-select-wrap { margin-bottom: 8px; }
+      #huntCard .region-select-btn { min-height: 44px; }
+      #huntCard #mobCalcCard .sub-toggle { padding: 9px 12px 9px 14px; }
+      #huntCard .quick-record-grid .full-meso-btn,
+      #huntCard .quick-record-grid .quick-repeat-btn { min-height: 52px; padding: 7px 10px; }
+      #huntCard .hunt-zone-divider { margin: 9px 0; }
+      #huntCard .field { margin-bottom: 10px; }
+      #huntCard .field .field-head-row { margin-bottom: 6px; }
+      #huntCard .hunt-time-head { margin-bottom: 5px; }
+      #huntCard .hunt-time-step,
+      #huntCard .hunt-time-display { min-height: 44px; }
+      #huntCard .hunt-time-caption { margin-top: 5px; }
+      #huntCard .preview-bar { padding: 7px 12px; margin-bottom: 8px; }
+      #huntCard .hunt-save-meta { margin-bottom: 6px; }
+      #huntCard .frag-bank-bar { margin-top: 8px; }
+      /* 오른쪽 캘린더도 같은 결로 조금 조여 두 카드 높이 균형 + 한 화면 유지 */
+      #calendarCard { padding-top: 15px; padding-bottom: 13px; }
+      #calendarCard > .card-head { margin-bottom: 10px; }
+      #calendarCard .cal-nav { margin-bottom: 6px; }
+      #calendarCard .cal-season-row { margin: -2px 0 6px; }
+      #calendarCard .cal-goal { padding: 8px 10px; margin-bottom: 8px; }
+      #calendarCard .cal-goal-head { margin-bottom: 5px; }
+      #calendarCard .cal-goal-meta { margin-top: 5px; }
+      #calendarCard .cal-goal-chips { margin-top: 6px; }
+      #calendarCard .cal-goal-chip { padding: 4px 7px; }
+      #calendarCard .cal-grid { margin-bottom: 8px; gap: 3px; }
+    }
+    /* 짧은 데스크톱 창(≈1280×800)에서는 한 번 더 살짝 조여 저금통까지 한 화면에 */
+    @media (min-width: 720px) and (max-height: 850px) {
+      #huntCard { padding: 12px 16px 10px; }
+      #huntCard > .card-head { margin-bottom: 6px; }
+      #huntCard .hunt-zone { margin-bottom: 6px; }
+      #huntCard .hunt-zone-label,
+      #huntCard .hunt-zone-label-row { margin-bottom: 4px; }
+      #huntCard .region-select-wrap { margin-bottom: 6px; }
+      #huntCard .region-select-btn { min-height: 40px; }
+      #huntCard #mobCalcCard .sub-toggle { padding: 7px 12px 7px 14px; }
+      #huntCard .quick-record-grid .full-meso-btn,
+      #huntCard .quick-record-grid .quick-repeat-btn { min-height: 46px; padding: 6px 10px; }
+      #huntCard .hunt-zone-divider { margin: 5px 0; }
+      #huntCard .field { margin-bottom: 6px; }
+      #huntCard .field .field-head-row { margin-bottom: 4px; }
+      #huntCard .base-meso-pill { padding-top: 2px; padding-bottom: 2px; }
+      #huntCard .hunt-time-head { margin-bottom: 3px; }
+      #huntCard .hunt-time-step,
+      #huntCard .hunt-time-display { min-height: 40px; }
+      #huntCard .hunt-time-caption { margin-top: 3px; line-height: 1.32; }
+      #huntCard .preview-bar { padding: 5px 12px; margin-bottom: 6px; }
+      #huntCard .hunt-save-meta { margin-top: -6px; margin-bottom: 4px; }
+      #huntCard #saveBtn { padding-top: 8px; padding-bottom: 8px; }
+      #huntCard .frag-bank-bar { margin-top: 6px; }
+      /* 짧은 창에서는 캘린더도 한 뼘 더 조여 두 카드 끝을 맞춘다 */
+      #calendarCard { padding: 11px 16px 9px; }
+      #calendarCard > .card-head { margin-bottom: 6px; }
+      #calendarCard .cal-nav { margin-bottom: 3px; min-height: 34px; }
+      #calendarCard .cal-season-row { margin: -2px 0 3px; }
+      #calendarCard .cal-goal { padding: 5px 10px; margin-bottom: 5px; }
+      #calendarCard .cal-goal-head { margin-bottom: 3px; }
+      #calendarCard .cal-goal-meta { margin-top: 3px; }
+      #calendarCard .cal-goal-chips { margin-top: 4px; gap: 4px; }
+      #calendarCard .cal-goal-chip { padding: 2px 7px; }
+      #calendarCard .cal-grid { margin-bottom: 4px; gap: 2px; }
+      #calendarCard .cal-dow { padding: 2px 0; }
+      #calendarCard .cal-cell { padding-top: 2px; padding-bottom: 1px; }
+      #calendarCard .list.cal-day-list { max-height: 90px; }
+    }
+
     /* ===== 🪙 조각 저금통 바 (#fragBankBar) — #huntCard 맨 아래 보석 스트립 ===== */
     .frag-bank-bar {
       position: relative;
@@ -13812,7 +13887,8 @@
         if (toolbar) toolbar.classList.toggle("stuck", estDest > 60);
         const targetDocTop = window.scrollY + target.getBoundingClientRect().top;
         const toolbarH = toolbar ? toolbar.getBoundingClientRect().height : 0;
-        const dest = Math.max(0, Math.round(targetDocTop - (8 + toolbarH + 12)));
+        // 접힌 툴바 바로 아래 6px만 남기고 착지 — 카드 머리는 툴바에 가리지 않고, 아래로는 한 화면에 더 많이 보이게
+        const dest = Math.max(0, Math.round(targetDocTop - (8 + toolbarH + 6)));
         if (reduceMotion) window.scrollTo(0, dest);
         else {
           try { window.scrollTo({ top: dest, behavior: "smooth" }); }
