@@ -7690,18 +7690,6 @@
       overflow: hidden;
       border-radius: 10px;
       transform-origin: 50% 100%;
-      animation: petIdleBob 2.9s ease-in-out infinite;
-    }
-    .corner-pet-actor.is-dragging .corner-pet-crop,
-    .corner-pet-actor.is-walking .corner-pet-crop,
-    .corner-pet-actor.is-dizzy .corner-pet-crop,
-    .corner-pet-actor.is-poked .corner-pet-crop,
-    .corner-pet-actor.is-landing .corner-pet-crop,
-    .corner-pet-actor.is-lounging .corner-pet-crop,
-    .corner-pet-actor.is-dropping .corner-pet-crop { animation: none; }
-    @keyframes petIdleBob {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-2.5px) scaleY(1.015); }
     }
     .corner-pet-img {
       position: absolute;
@@ -7875,11 +7863,6 @@
     }
     /* 🌤️ 하늘 낙하 오프닝 · 🧗 줄타기 등반 · 🐛 좁은 틈 납작 기어가기 · 🪂 높은 곳 점프 낙하 · 🪦 철푸덕 착지 */
     .corner-pet-actor.is-sky-wait { visibility: hidden; }
-    .corner-pet-actor.is-sky-drop .corner-pet-crop,
-    .corner-pet-actor.is-climbing .corner-pet-crop,
-    .corner-pet-actor.is-crawling .corner-pet-crop,
-    .corner-pet-actor.is-jumping-down .corner-pet-crop,
-    .corner-pet-actor.is-splat .corner-pet-crop { animation: none; }
     .corner-pet-actor.is-sky-drop .corner-pet-shadow { opacity: 0.25; }
     .corner-pet-actor.is-climbing .corner-pet-shadow { opacity: 0.22; }
     .corner-pet-actor.is-crawling .corner-pet-shadow { opacity: 0.34; }
@@ -15918,7 +15901,7 @@
       const x = p.state.posX;
       let y0 = pf.kind === "card" ? b.y : p.state.posY;
       const startT = petNowMs();
-      const dur = 460;
+      const dur = 720;
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
       p.state.motion = "greet";
@@ -15927,9 +15910,9 @@
         if (!p.state.walking || p.state.walkToken !== token) return;
         const pr = Math.min(1, (petNowMs() - startT) / dur);
         if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
-        const hop = Math.sin(pr * Math.PI) * 11;
-        petApplyActor(p, x, y0 - hop);
-        petSetTilt(p, Math.sin(pr * Math.PI) * 5 * p.state.facing);
+        // 통통 점프·기울기 없이 제자리에서 공식 E17(love) 표정 + 하트만
+        petApplyActor(p, x, y0);
+        petSetTilt(p, 0);
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
@@ -15938,7 +15921,6 @@
         p.el.actor.classList.remove("is-walking");
         petSetTilt(p, 0);
         petApplyActor(p, x, y0);
-        petLandBounce(p);
       }
       p.state.patrolRaf = requestAnimationFrame(frame);
     }
@@ -16177,13 +16159,10 @@
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
         const pr = Math.min(1, (petNowMs() - startT) / dur);
-        const e = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
-        const yCur = fromY + (toY - fromY) * e;
-        const phase = pr * (dur / 1000) * Math.PI * 2 * 1.25;
-        const bob = Math.abs(Math.sin(phase)) * 2.4;
-        const tilt = Math.sin(phase) * 5;
-        petApplyActor(p, rope.ropeX, yCur - bob);
-        petSetTilt(p, tilt);
+        const yCur = fromY + (toY - fromY) * pr;
+        // 🧗 순정 rope 2프레임(A09.0↔A09.1)만으로 줄을 차분하게 오르내린다 (dx = 0, rotate = 0, 상하 흔들림 없음)
+        petApplyActor(p, rope.ropeX, yCur);
+        petSetTilt(p, 0);
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
@@ -16249,7 +16228,7 @@
         const dur = Math.min(1500, Math.max(380, dist * 6.2 + 280));
         petTravel(p, {
           tx: landTx, ty: ty, targetPlatformId: targetPf.id,
-          dur: dur, steps: steps, gait: "waddle", stepBob: 1.7, tiltAmp: 3.2,
+          dur: dur, gait: "glide",
           onDone: finish
         });
       };
@@ -16264,7 +16243,7 @@
         petTravel(p, {
           tx: rope.ropeX, ty: y0,
           targetPlatformId: null,
-          dur: dur, steps: steps, gait: "waddle", stepBob: 1.6, tiltAmp: 3.2,
+          dur: dur, gait: "glide",
           onDone: startClimb
         });
       } else {
@@ -16378,12 +16357,12 @@
       const dx = tx - p.state.posX;
       petSetFacing(p, dx >= 0 ? 1 : -1);
       const dist = Math.abs(dx);
-      // 바닥 위를 조용히 뒤뚱뒤뚱 — 1~2px 발걸음 톡톡 + 좌우 ±3° 와들와들 (콩콩 호핑 X)
-      const steps = Math.max(2, Math.min(10, Math.round(dist / 28)));
+      // 순정 walk1 4프레임(A02.0~3) 발걸음 그대로 — 상하 통통거림·좌우 와들거림 없이 평평하게 미끄러지듯 걷기
+      const tyNow = pf.kind === "card" ? b.y : (pf.kind === "floor" ? 0 : Math.round(petClamp(p.state.posY, b.minY, b.maxY)));
       const dur = Math.min(2400, Math.max(900, dist * 6.6 + 640));
       petTravel(p, {
-        tx: tx, ty: b.y, targetPlatformId: pf.kind === "card" ? pf.id : null,
-        dur: dur, steps: steps, gait: "waddle", stepBob: 1.6, tiltAmp: 3.2
+        tx: tx, ty: tyNow, targetPlatformId: pf.kind === "card" ? pf.id : null,
+        dur: dur, gait: "glide"
       });
     }
     function petStartRoam(p, pf, b) {
@@ -16397,43 +16376,32 @@
         const dx = tx - p.state.posX;
         petSetFacing(p, dx >= 0 ? 1 : -1);
         const dist = Math.abs(dx);
-        const steps = Math.max(3, Math.min(11, Math.round(dist / 30) + 1));
         const dur = Math.min(2700, Math.max(1100, dist * 6.2 + 700));
         petTravel(p, {
           tx: tx, ty: b.y, targetPlatformId: pf.id,
-          dur: dur, steps: steps, gait: "waddle", stepBob: 1.8, tiltAmp: 3.2
+          dur: dur, gait: "glide"
         });
         return;
       }
       const spanX = b.maxX - b.minX;
-      const spanY = b.maxY - b.minY;
-      if (spanX < 16 && spanY < 60) { petStartWalk(p, pf, b); return; }
+      if (spanX < 16) { petStartWalk(p, pf, b); return; }
+      const ty = Math.round(petClamp(Math.round(p.state.posY), b.minY, b.maxY));
       let tx = Math.round(b.minX + Math.random() * spanX);
-      let ty;
-      if (p.state.posY > b.maxY - 6) {
-        ty = Math.round(Math.max(b.minY, b.maxY - Math.max(48, Math.abs(spanY) * (0.32 + Math.random() * 0.68))));
-        if (ty > b.maxY - 24) ty = Math.round(Math.max(b.minY, b.maxY - 40 - Math.random() * 80));
-      } else if (Math.random() < 0.28) {
-        ty = b.maxY;
-      } else {
-        ty = Math.round(b.minY + Math.random() * spanY);
+      if (Math.abs(tx - p.state.posX) < 24) {
+        tx = Math.round(petClamp(p.state.posX + (tx <= p.state.posX ? -1 : 1) * Math.max(32, spanX * 0.5), b.minX, b.maxX));
       }
-      tx = Math.round(petClamp(tx, b.minX, b.maxX));
-      ty = Math.round(petClamp(ty, b.minY, b.maxY));
       const dx = tx - p.state.posX;
-      const dy = ty - p.state.posY;
-      if (Math.sqrt(dx * dx + dy * dy) < 24) {
+      if (Math.abs(dx) < 12) {
         petSparkleNow(p);
         petScheduleNext(p, 1800 + Math.random() * 1200);
         return;
       }
-      if (Math.abs(dx) > 8) petSetFacing(p, dx > 0 ? 1 : -1);
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const steps = Math.max(3, Math.min(11, Math.round(dist / 30) + 1));
-      const dur = Math.min(2700, Math.max(1150, dist * 6.4 + 720));
+      petSetFacing(p, dx > 0 ? 1 : -1);
+      const dist = Math.abs(dx);
+      const dur = Math.min(2700, Math.max(1050, dist * 6.2 + 660));
       petTravel(p, {
         tx: tx, ty: ty, targetPlatformId: null,
-        dur: dur, steps: steps, gait: "waddle", stepBob: 1.8, tiltAmp: 3.2
+        dur: dur, gait: "glide"
       });
     }
     function petTravel(p, o) {
@@ -16447,12 +16415,10 @@
       const targetPlatId = o.targetPlatformId || null;
       const targetPf = targetPlatId ? g0.map[targetPlatId] : null;
       const targetCard = !!(targetPf && targetPf.kind === "card");
-      const gait = (o.gait === "waddle" || o.gait === "crawl") ? o.gait : "hop";
+      const gait = (o.gait === "glide" || o.gait === "crawl") ? o.gait : "hop";
       const dur = Math.max(300, o.dur || 1000);
       const hops = Math.max(1, o.hops || 1);
-      const steps = Math.max(1, o.steps != null ? o.steps : hops);
       const hopH = o.hopH == null ? 12 : o.hopH;
-      const stepBob = o.stepBob == null ? 1.6 : o.stepBob;
       const tiltAmp = o.tiltAmp == null ? 8 : o.tiltAmp;
       const tiltDir = o.tiltDir || 1;
       const startT = petNowMs();
@@ -16466,7 +16432,7 @@
         if (!p.state.walking || p.state.walkToken !== token) return;
         const now = petNowMs();
         const pr = Math.min(1, (now - startT) / dur);
-        const e = pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2;
+        const e = (gait === "hop") ? (pr < 0.5 ? 2 * pr * pr : 1 - Math.pow(-2 * pr + 2, 2) / 2) : pr;
         let ty = tyFixed;
         if (targetCard) {
           const cg = petCardGeom(targetPf, g0);
@@ -16474,21 +16440,13 @@
         }
         const x = x0 + (tx - x0) * e;
         const yBase = y0 + (ty - y0) * e;
-        if (gait === "waddle") {
-          // 🚶 바닥 산책: 1~2px 발걸음 톡톡 + 좌우 ±3° 와들와들
-          const phase = e * steps * Math.PI;
-          const hop = Math.abs(Math.sin(phase)) * stepBob;
-          const tilt = Math.sin(phase) * tiltAmp;
-          petApplyActor(p, x, yBase - hop);
-          petSetTilt(p, tilt);
+        if (gait === "glide") {
+          // 🚶 순정 walk1 4프레임 — 통통 점프·와들 기울기 없이 평평한 수평 활공 (dy = 0, rotate = 0)
+          petApplyActor(p, x, ty);
         } else if (gait === "crawl") {
-          // 🐛 좁은 틈 납작 기어가기: scaleY(0.55) scaleX(1.22) 인치웜 스트레치-스쿼시
-          const phase = e * steps * Math.PI * 2;
-          const wave = Math.sin(phase);
-          const sy = 0.55 + 0.07 * wave;
-          const sx = 1.22 - 0.09 * wave;
-          p.el.body.style.transform = "scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
-          petApplyActor(p, x, yBase - 0.5);
+          // 🐛 순정 prone(A04.0) — 인치웜 스쿼시·스트레치 없이 납작하게 수평 기어가기
+          p.el.body.style.transform = "";
+          petApplyActor(p, x, ty);
         } else {
           const phase = e * hops * Math.PI;
           const hop = Math.abs(Math.sin(phase)) * hopH;
@@ -16523,8 +16481,7 @@
         }
         petApplyActor(p, p.state.posX, finalY);
         if (typeof o.onDone === "function") { o.onDone(); return; }
-        if (gait === "crawl") petLandBounce(p);
-        else if (gait !== "waddle") petLandBounce(p);
+        if (gait === "hop") petLandBounce(p);
         petScheduleNext(p, 2300 + Math.random() * 2600);
       }
       p.state.patrolRaf = requestAnimationFrame(frame);
@@ -16605,7 +16562,7 @@
       }
       p.state.patrolRaf = requestAnimationFrame(frame);
     }
-    // 제자리 톡톡 댄스: 좌우로 통통통통 + ♪
+    // 제자리 신난 댄스: 통통 점프·좌우 흔들기 없이 공식 E02(smile) 표정 프레임 + ♪만
     function petStartDance(p, pf, b) {
       const token = ++p.state.walkToken;
       const x = p.state.posX;
@@ -16621,12 +16578,8 @@
         if (!p.state.walking || p.state.walkToken !== token) return;
         if (pf.kind === "card") y0 = petCardLiveY(pf, y0);
         const pr = Math.min(1, (petNowMs() - startT) / dur);
-        const beat = pr * Math.PI * 4;
-        const hop = Math.abs(Math.sin(beat)) * 7;
-        const wig = Math.sin(beat) * 6;
-        petApplyActor(p, x + wig, y0 - hop);
-        petSetTilt(p, Math.sin(beat) * 8);
-        petSetFacing(p, (Math.floor(pr * 4) % 2 === 0) ? 1 : -1);
+        petApplyActor(p, x, y0);
+        petSetTilt(p, 0);
         if (!noted && pr >= 0.22) { noted = true; petNoteNow(p); }
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
@@ -16635,8 +16588,6 @@
         p.el.actor.classList.remove("is-walking", "is-dancing");
         petSetTilt(p, 0);
         petApplyActor(p, x, y0);
-        petSetFacing(p, 1);
-        petLandBounce(p);
         petScheduleNext(p, 2200 + Math.random() * 2200);
       }
       p.state.patrolRaf = requestAnimationFrame(frame);
