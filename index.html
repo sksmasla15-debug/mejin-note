@@ -4760,12 +4760,15 @@
       font-weight: 600;
       line-height: 1.5;
     }
-    .footer-credit {
+    .site-footer {
+      grid-column: 1 / -1;
       text-align: center;
-      font-size: 11px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--muted);
-      opacity: 0.9;
-      padding: 2px 0 4px;
+      opacity: 0.85;
+      letter-spacing: -0.05px;
+      padding: 4px 0 2px;
       line-height: 1.5;
     }
 
@@ -4863,7 +4866,7 @@
     .drop-add-sub {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 8px;
       margin-top: 4px;
     }
@@ -5518,6 +5521,10 @@
       margin: 0;
       accent-color: var(--gold);
       flex: 0 0 auto;
+    }
+    /* 적립 버튼 바로 위: 기록 날짜 약(사냥 탭 .hunt-save-meta 와 같은 모양) */
+    .drop-save-meta {
+      margin: 0 2px 0;
     }
     .drop-accrue-btn {
       width: 100%;
@@ -7614,7 +7621,7 @@
         </div>
         <p class="dhb-sub">용사님, 드랍 아이템 팔아서 파티원끼리 야무지게 나눠 먹는 순서야!</p>
         <ol class="dhb-steps">
-          <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)·직접 추가로 넣기</span></li>
+          <li class="dhb-step"><span class="dhb-num">1</span><span><b>캐릭·고정팟 고르기</b> · 위 <span class="dhb-key">1번(내 캐릭) 전환</span> 드롭다운으로 캐릭을 바꾸면 그 캐릭의 파티·미정산만 보여요. <span class="dhb-key">고정팟 프리셋</span> 칩으로 파티별로 나눠 관리하고, 다른 파티원은 닉네임 조회(API)로 넣기</span></li>
           <li class="dhb-step"><span class="dhb-num">2</span><span><b>드랍템 &amp; 금액</b> · 탭에서 템 고르고(직접 입력 가능) 경매장 실판매가(억/만) + 수수료(일반 5% / MVP 3%) 선택</span></li>
           <li class="dhb-step"><span class="dhb-num">3</span><span><b>분배 적립</b> · 참여한 파티원만 체크해서 <span class="dhb-key">분배 장부에 적립</span> → 1인당 금액이 각 파티원 미정산에 누적 (<span class="dhb-key">내 몫 캘린더에 자동 기록</span> 체크 시 <span class="dhb-key">내 캐릭 몫</span>이 <span class="dhb-key">'닉네임 물욕'</span>으로 달력에 반영)</span></li>
           <li class="dhb-step"><span class="dhb-num">4</span><span><b>정산 &amp; 복사</b> · 아래 <span class="dhb-key">💰 파티별 미정산 현황</span>에서 파티별 총액을 한눈에 보고, 멤버별 <span class="dhb-key">정산 완료</span>·파티 <span class="dhb-key">📋 복사</span>·<span class="dhb-key">전체 정산</span>까지 한 번에! (실수하면 내역에서 <span class="dhb-key">↩ 되돌리기</span>)</span></li>
@@ -7624,7 +7631,7 @@
       <!-- Party members -->
       <div class="drop-section">
         <div class="drop-sec-head">
-          <span class="drop-sec-title">👥 파티원</span>
+          <span class="drop-sec-title"><span class="hz-bar" aria-hidden="true"></span>파티원</span>
           <span class="drop-hint">닉네임으로 캐릭터 자동 조회</span>
         </div>
         <div class="drop-add-row">
@@ -7632,7 +7639,6 @@
           <button type="button" id="partyAddBtn" class="drop-add-btn">파티원 추가</button>
         </div>
         <div class="drop-add-sub">
-          <button type="button" id="partyManualAddBtn" class="drop-link-btn">＋ API 없이 직접 추가</button>
           <span class="drop-hint">여러 명이면 차례로 추가!</span>
         </div>
         <div id="partyCharSelectRow" class="drop-char-select-row">
@@ -7666,7 +7672,7 @@
       <!-- Drop item -->
       <div class="drop-section">
         <div class="drop-sec-head">
-          <span class="drop-sec-title">🎁 드랍 아이템</span>
+          <span class="drop-sec-title"><span class="hz-bar" aria-hidden="true"></span>드랍 아이템</span>
           <span class="drop-hint">칩을 누르면 바로 선택!</span>
         </div>
         <div class="drop-tabs" id="dropTabs" role="tablist" aria-label="드랍 아이템 분류">
@@ -7688,7 +7694,7 @@
       <!-- Price & split -->
       <div class="drop-section">
         <div class="drop-sec-head">
-          <span class="drop-sec-title">💰 판매가 &amp; 분배</span>
+          <span class="drop-sec-title"><span class="hz-bar" aria-hidden="true"></span>판매가 &amp; 분배</span>
           <span class="drop-hint">수수료 자동 계산</span>
         </div>
         <div class="drop-price-grid">
@@ -7728,6 +7734,13 @@
           <input type="checkbox" id="dropCalCheck" checked />
           <span>내 몫 캘린더에 자동 기록 <span class="drop-hint">(내 캐릭 몫을 '닉네임 물욕'으로 기록 · 칭호 제외)</span></span>
         </label>
+        <div class="hunt-save-meta drop-save-meta">
+          <span class="hunt-save-date-wrap">
+            <button type="button" id="dropRecordDatePill" class="hunt-record-date" title="눌러서 기록할 날짜를 바꿔요"></button>
+            <button type="button" id="dropDateResetBtn" class="hunt-date-reset" hidden title="오늘 날짜로 되돌리기">오늘</button>
+          </span>
+          <input type="date" id="inDropDate" class="hunt-date-input" aria-label="드랍 분배 기록 날짜 선택" tabindex="-1" />
+        </div>
         <button type="button" id="dropAccrueBtn" class="drop-accrue-btn">
           <span aria-hidden="true">💎</span><span>분배 장부에 적립</span>
         </button>
@@ -7760,7 +7773,7 @@
       <pre id="unsettledCopyPreview" class="drop-copy-preview" aria-live="polite"></pre>
     </div>
 
-    <div class="footer-credit span-2">Data based on NEXON Open API · 보스 결정석 시세 2026-12-17 기준</div>
+    <footer class="site-footer">Data based on NEXON Open API · 비영리 팬 제작</footer>
 
   </div>
 
@@ -13759,6 +13772,7 @@
       renderDropParty();
       renderDropLogs();
       updateDropCalc();
+      if (typeof updateDropRecordDatePill === "function") updateDropRecordDatePill();
     }
     window.syncSave = syncSave;
     window.applyState = applyState;
@@ -14313,16 +14327,16 @@
         let data = null;
         try { data = await res.json(); } catch (_) {}
         if (!res.ok || !data) {
-          showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. 아래 <b>API 없이 직접 추가</b>를 누르면 닉네임만으로도 추가돼요!", "warn");
+          showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. 잠시 후 다시 시도해 주세요!", "warn");
           return;
         }
         if (data.ok === false) {
           if (data.error === "NEXON_API_KEY_NOT_SET") {
-            showDropMsg("partyAddMsg", "🔑 아직 넥슨 오픈API 키가 없어 자동 조회가 꺼져 있어요.<br>아래 <b>API 없이 직접 추가</b>를 누르면 닉네임만으로 저장할 수 있어요!", "info");
+            showDropMsg("partyAddMsg", "🔑 아직 넥슨 오픈API 키가 설정되지 않아 자동 조회가 꺼져 있어요. 잠시 후 다시 시도해 주세요!", "info");
           } else if (data.error === "CHARACTER_NOT_FOUND") {
-            showDropMsg("partyAddMsg", `🔍 <b>${escapeHtml(name)}</b> 캐릭터를 찾을 수 없어요. 닉네임을 확인하거나 <b>직접 추가</b>해 주세요!`, "warn");
+            showDropMsg("partyAddMsg", `🔍 <b>${escapeHtml(name)}</b> 캐릭터를 찾을 수 없어요. 닉네임을 다시 확인해 주세요!`, "warn");
           } else {
-            showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. <b>API 없이 직접 추가</b>로도 넣을 수 있어요!", "warn");
+            showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회에 실패했어요. 잠시 후 다시 시도해 주세요!", "warn");
           }
           return;
         }
@@ -14343,7 +14357,7 @@
         input.value = "";
         showDropMsg("partyAddMsg", `✅ <b>${escapeHtml(cname)}</b> 파티원 추가 완료!`, "ok");
       } catch (_) {
-        showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회 중 네트워크 오류가 났어요. <b>API 없이 직접 추가</b>로도 넣을 수 있어요!", "warn");
+        showDropMsg("partyAddMsg", "⚠️ 캐릭터 조회 중 네트워크 오류가 났어요. 잠시 후 다시 시도해 주세요!", "warn");
       } finally {
         btn.disabled = false;
         btn.textContent = oldText;
@@ -14445,6 +14459,68 @@
       showToast(`✅ ${party.name} 전체 정산 완료! ${cnt}명 · ${fmtMeso(total)}`);
     }
 
+    // 🗓️ 드랍 분배 기록 날짜 — 기본은 오늘(todayStr). 적립 버튼 위 날짜 약을 눌러 바꾸면 그 날짜로 캘린더·내역에 기록된다.
+    let selectedDropDate = "";   // "" = 오늘 (자정이 지나도 자동으로 새 오늘)
+    function getSelectedDropDate() {
+      const today = todayStr();
+      const v = selectedDropDate;
+      return (v && isDateStr(v) && v <= today) ? v : today;
+    }
+    function setDropRecordDate(dateStr) {
+      const today = todayStr();
+      let v = String(dateStr == null ? "" : dateStr).trim();
+      let clamped = false;
+      if (v && (!isDateStr(v) || v > today)) { v = today; clamped = true; }
+      selectedDropDate = (v && v !== today) ? v : "";
+      updateDropRecordDatePill();
+      if (clamped) showToast("📅 오늘 이후 날짜는 기록할 수 없어요! 오늘로 맞췄어요.");
+      return selectedDropDate;
+    }
+    function openDropDatePicker() {
+      const inp = document.getElementById("inDropDate");
+      if (!inp) return;
+      inp.value = getSelectedDropDate();
+      inp.max = todayStr();
+      try {
+        if (typeof inp.showPicker === "function") { inp.showPicker(); return; }
+      } catch (_) {}
+      try { inp.focus({ preventScroll: true }); } catch (_) {}
+      try { inp.click(); } catch (_) {}
+    }
+    // 🗓️ 적립 버튼 바로 위 기록 날짜 약 — 눌러서 다른 날짜(과거)를 고르면 그 날짜로 기록된다. 기본은 오늘.
+    //    자정~새벽 5시 전(00:00~04:59 KST)에는 오늘 날짜를 한 번 더 보게 금빛으로 강조한다.
+    function updateDropRecordDatePill() {
+      const el = document.getElementById("dropRecordDatePill");
+      if (!el) return;
+      const today = todayStr();
+      const d = getSelectedDropDate();
+      const isCustom = d !== today;
+      const mdWd = fmtDateMdWd(d);
+      if (mdWd === d) return;
+      const parenAt = mdWd.indexOf("(");
+      const mmdd = mdWd.slice(0, parenAt);
+      const wdPart = mdWd.slice(parenAt); // (일)
+      const wd = wdPart.replace(/[()]/g, "");
+      const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
+      const isMidnight = !isCustom && kstHour >= 0 && kstHour < 5;
+      const html = `${mmdd}<span class="hrd-wd">${wdPart}</span> 기록`;
+      if (el.innerHTML !== html) el.innerHTML = html;
+      el.classList.toggle("is-midnight", isMidnight);
+      el.classList.toggle("is-custom", isCustom);
+      el.title = isCustom
+        ? `지금 적립하면 ${mdWd} 날짜로 기록돼요 · 눌러서 날짜 변경`
+        : (isMidnight
+          ? `자정 지남! 지금 적립하면 오늘(${mmdd}) 날짜로 기록돼요 · 눌러서 날짜 변경`
+          : "지금 적립하면 이 날짜로 기록돼요 · 눌러서 날짜 변경");
+      el.setAttribute("aria-label", isCustom
+        ? `${d} ${wd}요일로 기록하기 · 눌러서 날짜 바꾸기`
+        : `${d} ${wd}요일 기록일 · 눌러서 날짜 바꾸기`);
+      const resetBtn = document.getElementById("dropDateResetBtn");
+      if (resetBtn) resetBtn.hidden = !isCustom;
+      const inp = document.getElementById("inDropDate");
+      if (inp) inp.max = today;
+    }
+
     function accrueDropSplit() {
       if (isDropEasterSelected()) {
         updateDropEasterLock(true);
@@ -14454,6 +14530,8 @@
       const party = getActiveDropParty();
       const partyId = party.id;
       const partyName = party.name;
+      const splitDate = getSelectedDropDate();
+      const isPastSplitDate = splitDate !== todayStr();
       const priceMan = getDropPriceMan();
       const eokEl = document.getElementById("dropPriceEok");
       if (priceMan <= 0) {
@@ -14497,7 +14575,7 @@
       let entryId = null;
       if (wantCal) {
         entryId = "e" + now.toString(36) + Math.random().toString(36).slice(2, 5);
-        const entryDate = (selectedDate && selectedDate <= todayStr()) ? selectedDate : todayStr();
+        const entryDate = splitDate;
         const entry = {
           id: entryId,
           type: "drop",
@@ -14534,6 +14612,7 @@
         perPerson,
         members: participants.map(m => ({ id: m.id, name: m.name, amount: perPerson })),
         entryId,
+        date: splitDate,
         calendarShare: wantCal ? calShare : 0,
         calendarName: calName,
         createdAt: now
@@ -14548,12 +14627,18 @@
       renderDropParty();
       renderDropLogs();
       updateDropCalc();
+      // 과거 날짜로 적립했으면 기록 날짜를 오늘로 자동 복귀 (다음 분배가 실수로 그 날에 쌓이는 걸 방지)
+      if (isPastSplitDate) setDropRecordDate("");
       if (entryId) {
         viewMode = "cal";
         calFilter = null;
         render();
       }
-      showToast(`💎 분배 완료! 1인당 ${fmtMeso(perPerson)} 적립!`);
+      if (isPastSplitDate) {
+        showToast(`💎 ${fmtDateMdWd(splitDate)} 드랍 분배 적립 완료! 1인당 ${fmtMeso(perPerson)} · 기록 날짜는 오늘로 돌아왔어요`, 2800);
+      } else {
+        showToast(`💎 분배 완료! 1인당 ${fmtMeso(perPerson)} 적립!`);
+      }
       const btn = document.getElementById("dropAccrueBtn");
       if (typeof spawnMesoShower === "function") spawnMesoShower("boss", btn);
       // 🎉 1인당 100억 돌파 잭팟 이스터에그!
@@ -14687,10 +14772,11 @@
         }
         const cnt = Array.isArray(log.members) ? log.members.length : 0;
         const feePct = Math.round((Number(log.fee) || 0) * 100);
+        const splitDateTxt = log.date ? fmtDateMdWd(log.date) : fmtWhen(log.createdAt);
         return `<div class="drop-log-row">
           <div class="drop-log-main">
             <div class="drop-log-title">💎 ${escapeHtml(log.item || "보스 드랍")} · 1인당 ${fmtMeso(Number(log.perPerson) || 0)}</div>
-            <div class="drop-log-sub">${cnt}명 분배${log.partyName ? ` · ${escapeHtml(log.partyName)}` : ""} · 실수령 ${fmtMeso(Number(log.receivedMan) || 0)} (${feePct}%)${log.entryId ? " · 캘린더 기록" : ""} · ${fmtWhen(log.createdAt)}</div>
+            <div class="drop-log-sub">${cnt}명 분배${log.partyName ? ` · ${escapeHtml(log.partyName)}` : ""} · 실수령 ${fmtMeso(Number(log.receivedMan) || 0)} (${feePct}%)${log.entryId ? " · 캘린더 기록" : ""} · ${escapeHtml(splitDateTxt)}</div>
           </div>
           <button type="button" class="drop-log-undo" data-dropundo="${escapeHtml(log.id)}">↩ 되돌리기</button>
         </div>`;
@@ -14956,7 +15042,6 @@
     });
 
     document.getElementById("partyAddBtn").addEventListener("click", () => addDropPartyMember(false));
-    document.getElementById("partyManualAddBtn").addEventListener("click", () => addDropPartyMember(true));
     document.getElementById("partyCharSelect").addEventListener("change", e => {
       const id = e.target.value;
       if (!id) return;
@@ -15020,6 +15105,27 @@
     });
 
     document.getElementById("dropAccrueBtn").addEventListener("click", accrueDropSplit);
+
+    (function initDropDatePicker() {
+      const pill = document.getElementById("dropRecordDatePill");
+      const inp = document.getElementById("inDropDate");
+      const resetBtn = document.getElementById("dropDateResetBtn");
+      if (pill) pill.addEventListener("click", openDropDatePicker);
+      if (resetBtn) resetBtn.addEventListener("click", () => {
+        setDropRecordDate("");
+        showToast("📅 기록 날짜를 오늘로 되돌렸어요!", 1600);
+      });
+      if (inp) {
+        inp.max = todayStr();
+        inp.addEventListener("change", () => {
+          const v = String(inp.value || "").trim();
+          if (!v) { setDropRecordDate(""); return; }
+          if (!isDateStr(v)) return;
+          setDropRecordDate(v);
+        });
+      }
+      updateDropRecordDatePill();
+    })();
 
     document.getElementById("dropLogList").addEventListener("click", e => {
       const btn = e.target.closest("[data-dropundo]");
