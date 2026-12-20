@@ -2162,6 +2162,137 @@
       .fm-modal, .fm-card, .fm-glow, .fm-leaf, .fm-erda { animation: none; }
     }
 
+    /* ===== 🪙 조각 저금통 바 (#fragBankBar) — #huntCard 맨 아래 초소형 스트립 ===== */
+    .frag-bank-bar {
+      margin-top: 10px;
+      padding: 7px 10px;
+      border: 1px dashed rgba(246, 200, 102, 0.42);
+      border-radius: 13px;
+      background: linear-gradient(180deg, rgba(38, 48, 92, 0.55), rgba(16, 22, 46, 0.55));
+      display: flex;
+      align-items: center;
+      gap: 6px 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    :root[data-theme="light"] .frag-bank-bar {
+      background: linear-gradient(180deg, #fffaf0, #fff3dc);
+      border-color: rgba(217, 130, 24, 0.42);
+    }
+    .fb-main { display: flex; align-items: center; gap: 8px; flex: 1 1 230px; min-width: 0; }
+    .fb-ico { --w: 22px; --h: 24px; flex: none; filter: drop-shadow(0 0 5px rgba(150, 120, 255, 0.5)); }
+    .fb-text { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+    .fb-line1 { display: flex; align-items: center; gap: 3px 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.3; }
+    .fb-summary { white-space: nowrap; }
+    .fb-summary strong { color: var(--gold); font-family: "JetBrains Mono", Pretendard, monospace; font-size: 12.5px; font-weight: 900; }
+    :root[data-theme="light"] .fb-summary strong { color: var(--gold-ink); }
+    .fb-delta { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 900; line-height: 1.5; white-space: nowrap; letter-spacing: -0.1px; }
+    .fb-delta[hidden] { display: none; }
+    .fb-delta.is-up { color: #8fe8a8; background: rgba(46, 160, 96, 0.18); border: 1px solid rgba(110, 230, 150, 0.4); }
+    .fb-delta.is-down { color: #ff9a8c; background: rgba(190, 70, 60, 0.18); border: 1px solid rgba(255, 140, 120, 0.36); }
+    :root[data-theme="light"] .fb-delta.is-up { color: #146c3a; background: #e7f6ed; border-color: rgba(30, 135, 75, 0.4); }
+    :root[data-theme="light"] .fb-delta.is-down { color: #b3341f; background: #fdece9; border-color: rgba(201, 59, 43, 0.35); }
+    .fb-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); opacity: 0.82; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fb-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }
+    .fb-btn { height: 28px; min-width: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; touch-action: manipulation; transition: border-color 0.12s ease, transform 0.1s ease, filter 0.12s ease; }
+    .fb-btn:hover { border-color: var(--gold); }
+    .fb-btn:active { transform: scale(0.95); }
+    .fb-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .fb-btn:disabled { opacity: 0.42; cursor: default; }
+    .fb-step { padding: 0; font-size: 15px; font-weight: 900; color: var(--gold); }
+    :root[data-theme="light"] .fb-step { color: var(--gold-ink); }
+    .fb-sell { padding: 0 11px; border-color: rgba(246, 200, 102, 0.72); background: linear-gradient(135deg, #ffe89c 0%, #f6c866 46%, #e09a2b 100%); color: #2a1a00; box-shadow: 0 2px 0 #9d5c08; }
+    .fb-sell:hover { filter: brightness(1.05); }
+    .frag-bank-bar.is-editing .fb-main, .frag-bank-bar.is-editing .fb-actions { display: none; }
+    .fb-edit { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; flex-wrap: wrap; }
+    .fb-edit[hidden] { display: none; }
+    .fb-edit-label { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+    .fb-edit-input-wrap { position: relative; display: inline-flex; align-items: center; }
+    .fb-edit-input-wrap input { width: 86px; height: 30px; padding: 0 22px 0 8px; border: 1.5px solid rgba(246, 200, 102, 0.72); border-radius: 9px; background: rgba(8, 12, 28, 0.72); color: #ffe9a8; font-family: "JetBrains Mono", Pretendard, monospace; font-size: 14px; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; }
+    .fb-edit-input-wrap input::-webkit-outer-spin-button, .fb-edit-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .fb-edit-input-wrap input:focus { border-color: #ffe08a; box-shadow: 0 0 0 3px rgba(255, 206, 92, 0.24); }
+    :root[data-theme="light"] .fb-edit-input-wrap input { background: #fff; color: #8a4c00; }
+    .fb-edit-unit { position: absolute; right: 7px; font-size: 11px; font-weight: 800; color: var(--muted); pointer-events: none; }
+    .fb-edit-check { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .fb-edit-check[hidden] { display: none; }
+    .fb-edit-check input { width: 13px; height: 13px; margin: 0; accent-color: #f6c866; }
+    .fb-edit-ok { border-color: rgba(246, 200, 102, 0.72); background: linear-gradient(135deg, #ffe89c 0%, #f6c866 46%, #e09a2b 100%); color: #2a1a00; padding: 0 11px; }
+    @media (max-width: 430px) {
+      .frag-bank-bar { padding: 6px 8px; gap: 5px 6px; }
+      .fb-main { flex-basis: 100%; gap: 6px; }
+      .fb-line1 { font-size: 11.5px; gap: 2px 4px; }
+      .fb-summary strong { font-size: 12px; }
+      .fb-delta { font-size: 9.5px; padding: 0 6px; }
+      .fb-sub { font-size: 10px; }
+      .fb-actions { flex: 1 1 100%; justify-content: flex-end; }
+      .fb-btn { height: 27px; }
+    }
+
+    /* ===== 🪙 조각 판매·강화 사용 정산 팝업 (#fragSellModal) ===== */
+    #fragSellModal .fm-input { width: 100%; min-height: 52px; padding: 8px 30px 8px 12px; border: 1.5px solid rgba(246, 200, 102, 0.72); border-radius: 13px; background: rgba(8, 12, 28, 0.72); color: #ffe9a8; font-family: "JetBrains Mono", Pretendard, monospace; font-size: 19px; font-weight: 800; text-align: right; outline: none; -moz-appearance: textfield; appearance: textfield; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+    #fragSellModal .fm-input::-webkit-outer-spin-button, #fragSellModal .fm-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    #fragSellModal .fm-input::placeholder { color: rgba(201, 212, 245, 0.45); font-weight: 700; }
+    #fragSellModal .fm-input:focus { border-color: #ffe08a; background: rgba(12, 18, 40, 0.92); box-shadow: 0 0 0 3px rgba(255, 206, 92, 0.24), inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+    #fragSellModal .fm-input.fsm-memo-input { min-height: 44px; padding: 8px 12px; text-align: left; font-family: Pretendard, "Malgun Gothic", sans-serif; font-size: 13.5px; font-weight: 700; color: #f6f2e4; }
+    .fsm-card { width: min(430px, 100%); padding: 18px 18px 13px; text-align: left; }
+    .fsm-title { margin-bottom: 8px; text-align: center; }
+    .fsm-pill { display: block; width: fit-content; margin: 0 auto 10px; }
+    .fsm-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin: 0 0 9px; border: 1px solid rgba(143, 163, 224, 0.32); border-radius: 14px; background: rgba(8, 12, 28, 0.55); }
+    .fsm-tab { min-height: 38px; border: none; border-radius: 10px; background: transparent; color: #9fadd8; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; touch-action: manipulation; transition: background 0.12s ease, color 0.12s ease; }
+    .fsm-tab.active { background: linear-gradient(135deg, #ffe89c 0%, #f6c866 46%, #e09a2b 100%); color: #2a1a00; box-shadow: 0 2px 0 #9d5c08; }
+    .fsm-tab:focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; }
+    .fsm-avg { margin: 0 0 10px; padding: 7px 10px; border: 1px solid rgba(143, 163, 224, 0.34); border-radius: 11px; background: rgba(255, 255, 255, 0.05); color: #c9d4f5; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; word-break: keep-all; }
+    .fsm-avg[hidden] { display: none; }
+    .fsm-avg strong { color: #ffe08a; font-family: "JetBrains Mono", Pretendard, monospace; }
+    .fsm-avg .is-up { color: #8fe8a8; font-weight: 900; }
+    .fsm-avg .is-down { color: #ff9a8c; font-weight: 900; }
+    .fsm-unit-hint { min-height: 15px; margin: 4px 2px 0; font-size: 11px; font-weight: 800; color: #8fe8a8; text-align: right; }
+    .fsm-unit-hint.is-hint { color: #9aa8d4; }
+    .fsm-fee-label { margin: 2px 2px 5px; font-size: 12px; font-weight: 800; color: #c9d4f5; }
+    .fsm-fees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .fsm-fee-chip { min-height: 38px; padding: 4px 3px; border: 1.5px solid rgba(143, 163, 224, 0.42); border-radius: 11px; background: rgba(30, 42, 82, 0.72); color: #c9d4f5; font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.2; cursor: pointer; touch-action: manipulation; word-break: keep-all; transition: border-color 0.12s ease, filter 0.12s ease; }
+    .fsm-fee-chip.active { border-color: #f6c866; background: linear-gradient(180deg, rgba(96, 72, 26, 0.95), rgba(60, 42, 12, 0.95)); color: #ffe9a8; box-shadow: 0 0 0 2px rgba(246, 200, 102, 0.18); }
+    .fsm-fee-chip:focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; }
+    .fsm-summary { display: flex; flex-direction: column; gap: 4px; padding: 9px 11px; margin-bottom: 8px; border: 1px solid rgba(143, 163, 224, 0.3); border-radius: 12px; background: rgba(8, 12, 28, 0.55); }
+    .fsm-sum-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #aebbe2; }
+    .fsm-sum-row strong { font-family: "JetBrains Mono", Pretendard, monospace; font-weight: 800; font-size: 12.5px; color: #dbe4ff; }
+    .fsm-sum-row.is-main { margin-top: 2px; padding-top: 6px; border-top: 1px dashed rgba(246, 200, 102, 0.3); color: #ffe9a8; font-weight: 900; }
+    .fsm-sum-row.is-main strong { color: #ffdf8a; font-size: 17px; }
+    .fsm-note-field { margin-bottom: 8px; }
+    .fsm-opt { color: #8f9cc8; font-weight: 700; font-size: 11px; }
+    .fsm-use-inputs { grid-template-columns: 1fr; }
+    .fsm-use-summary { margin: 4px 0 10px; font-size: 12.5px; font-weight: 800; color: #8fe8a8; text-align: center; }
+    .fsm-use-summary.is-over { color: #ffb27a; }
+    .fsm-warn { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: #ffb27a; line-height: 1.4; text-align: center; word-break: keep-all; }
+    .fsm-warn[hidden] { display: none; }
+    .fsm-history { margin-top: 9px; border: 1px solid rgba(143, 163, 224, 0.3); border-radius: 12px; background: rgba(8, 12, 28, 0.42); overflow: hidden; }
+    .fsm-history summary { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; font-size: 12px; font-weight: 800; color: #c9d4f5; cursor: pointer; list-style: none; user-select: none; }
+    .fsm-history summary::-webkit-details-marker { display: none; }
+    .fsm-history summary::after { content: "▾"; color: #8f9cc8; font-size: 11px; }
+    .fsm-history[open] summary::after { content: "▴"; }
+    .fsm-history-list { display: flex; flex-direction: column; gap: 5px; max-height: 168px; overflow-y: auto; padding: 2px 8px 8px; }
+    .fsm-hist-empty { padding: 8px 4px; font-size: 11.5px; font-weight: 700; color: #8f9cc8; text-align: center; line-height: 1.4; word-break: keep-all; }
+    .fsm-hist-item { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid rgba(143, 163, 224, 0.2); border-radius: 9px; background: rgba(255, 255, 255, 0.05); }
+    .fsm-hist-tag { flex: none; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 900; line-height: 1.5; }
+    .fsm-hist-tag.is-sale { color: #2a1a00; background: linear-gradient(135deg, #ffe89c, #f6c866); }
+    .fsm-hist-tag.is-use { color: #e6dcff; background: rgba(124, 92, 232, 0.55); border: 1px solid rgba(196, 169, 255, 0.45); }
+    .fsm-hist-body { flex: 1; min-width: 0; font-size: 11px; font-weight: 700; color: #c9d4f5; line-height: 1.4; }
+    .fsm-hist-main { color: #f6f2e4; font-weight: 800; }
+    .fsm-hist-sub { color: #9aa8d4; font-weight: 700; }
+    .fsm-hist-note { color: #9aa8d4; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fsm-hist-del { flex: none; height: 24px; padding: 0 7px; border: 1px solid rgba(255, 140, 120, 0.45); border-radius: 8px; background: rgba(190, 70, 60, 0.22); color: #ffb3a6; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    .fsm-hist-del:hover { filter: brightness(1.15); }
+    .fsm-hist-del:focus-visible { outline: 2px solid #ffb3a6; outline-offset: 2px; }
+    .fsm-note { margin: 9px 0 0; font-size: 11px; font-weight: 700; color: #8f9cc8; line-height: 1.45; text-align: center; word-break: keep-all; }
+    @media (max-width: 400px) {
+      .fsm-card { padding: 16px 12px 11px; }
+      .fsm-title { font-size: 19px; }
+      #fragSellModal .fm-input { font-size: 18px; min-height: 50px; padding-left: 10px; padding-right: 27px; }
+      #fragSellModal .fm-input.fsm-memo-input { padding: 8px 10px; }
+      .fsm-tab { min-height: 36px; font-size: 12.5px; }
+      .fsm-fee-chip { min-height: 36px; font-size: 10.5px; }
+    }
+
     /* ===== 🖼️ 이달의 결산표 PNG 미리보기 (#summaryModal) ===== */
     .sum-modal {
       position: fixed;
@@ -3975,6 +4106,9 @@
     .cal-line.month .v { color: var(--cal-month); }
     .cal-line.drop .k { color: var(--cal-drop); }
     .cal-line.drop .v { color: var(--cal-drop); }
+    /* 🪙 조각 판매(현금 기준 실현): 에르다 퍼플 + 인라인 조각 도트 */
+    .cal-line.fragsale .k, .cal-line.fragsale .v { color: var(--violet); }
+    .cal-line .sp-erda.cal-line-ico { --w: 1.05em; --h: 1.15em; flex: none; vertical-align: -0.16em; margin-right: 1px; }
 
     /* 📅 날짜 칸 미니 도트 스탬프 (기록 있는 날 = 메이플 도장판)
        칸 폭(container query)에 비례해 커지고 넓은 데스크톱에서는 20~21px까지 또렷하게,
@@ -4004,6 +4138,7 @@
     .cal-stamps .sp-potion { --w: var(--st-h); }
     .cal-stamps .sp-crystal, .cal-stamps .sp-mcrystal { --w: calc(var(--st-h) * 0.82); }
     .cal-stamps .sp-title-treasure { --w: var(--st-h); --h: calc(var(--st-h) * 0.9); }
+    .cal-stamps .sp-erda { --w: calc(var(--st-h) * 0.9); --h: var(--st-h); }
     .cal-cell.has-data .cal-stamps { filter: drop-shadow(0 1px 1px rgba(120, 80, 0, 0.18)); }
 
     /* 좁은 폰 화면: 주보(닉네임) 라벨까지 칸 안에 들어오도록 여백과 글자를 조금 조인다 */
@@ -6066,6 +6201,9 @@
     }
     .drop-log-undo:hover { border-color: var(--gold); color: var(--gold-ink); }
     .entry-kind.drop { background: var(--green-bg); color: var(--green); }
+    .entry-kind.frag { background: rgba(124, 92, 232, 0.22); color: var(--violet); }
+    .fsm-target { margin: 0 0 8px; padding: 6px 10px; border: 1px dashed rgba(246, 200, 102, 0.36); border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: #c9d4f5; font-size: 11.5px; font-weight: 700; line-height: 1.45; text-align: center; word-break: keep-all; }
+    .fsm-target strong { color: #ffdf8a; font-family: "JetBrains Mono", Pretendard, monospace; }
     @media (max-width: 430px) {
       #dropCard { padding: 14px 13px; }
       .drop-hint { font-size: 10px; }
@@ -8730,6 +8868,36 @@
           <span>이노센트!</span>
         </button>
       </div>
+
+      <!-- ④ 🪙 조각 저금통 — 안 판 조각 따로 세기 · 판매/강화 사용 정산 · 존버 손익 -->
+      <div class="frag-bank-bar" id="fragBankBar" role="group" aria-label="솔 에르다 조각 저금통">
+        <div class="fb-main">
+          <span class="sprite sp-erda fb-ico" aria-hidden="true"></span>
+          <div class="fb-text">
+            <div class="fb-line1">
+              <span class="fb-summary" id="fragBankSummary">보유 조각 <strong>0개</strong> · 약 <strong>0만</strong></span>
+              <span class="fb-delta" id="fragBankDelta" hidden></span>
+            </div>
+            <div class="fb-sub" id="fragBankSub">사냥 기록의 조각은 여기 쌓여요 · 판매하면 그날 캘린더에 콕!</div>
+          </div>
+        </div>
+        <div class="fb-actions" id="fragBankActions">
+          <button type="button" class="fb-btn fb-step" id="fragBankMinusBtn" aria-label="조각 1개 빼기" title="1개 빼기">−</button>
+          <button type="button" class="fb-btn fb-step" id="fragBankPlusBtn" aria-label="조각 1개 더하기" title="1개 더하기">+</button>
+          <button type="button" class="fb-btn" id="fragBankEditBtn" aria-label="보유 조각 수정">수정</button>
+          <button type="button" class="fb-btn fb-sell" id="fragBankSellBtn" aria-label="조각 판매·강화 사용 정산 열기">판매</button>
+        </div>
+        <div class="fb-edit" id="fragBankEdit" hidden>
+          <label class="fb-edit-label" for="fragBankEditInput">보유 조각</label>
+          <div class="fb-edit-input-wrap">
+            <span class="fb-edit-unit" aria-hidden="true">개</span>
+            <input type="number" id="fragBankEditInput" inputmode="numeric" min="0" step="1" placeholder="0" autocomplete="off" aria-label="보유 조각 개수 직접 입력" />
+          </div>
+          <label class="fb-edit-check" id="fragBankAvgCheckWrap"><input type="checkbox" id="fragBankAvgResetChk" /> <span id="fragBankAvgResetTxt">평단을 현재 시세로 설정</span></label>
+          <button type="button" class="fb-btn fb-edit-ok" id="fragBankEditOk">적용</button>
+          <button type="button" class="fb-btn" id="fragBankEditCancel">취소</button>
+        </div>
+      </div>
       </div>
     </div>
 
@@ -9162,6 +9330,91 @@
     </div>
   </div>
 
+  <!-- 🪙 조각 저금통 판매·강화 사용 정산 팝업 -->
+  <div id="fragSellModal" class="fm-modal" role="dialog" aria-modal="true" aria-labelledby="fsmTitle" aria-describedby="fsmHint" hidden>
+    <div class="fm-card fsm-card">
+      <button type="button" class="fm-close" id="fsmCloseBtn" aria-label="닫기">✕</button>
+      <div class="fm-stage" aria-hidden="true">
+        <span class="fm-glow"></span>
+        <span class="sprite sp-erda fm-sprite fm-erda"></span>
+      </div>
+      <h2 class="fm-title fsm-title" id="fsmTitle">조각 저금통 정산</h2>
+      <div class="fm-pill fsm-pill" id="fsmHolding">보유 조각 0개 · 약 0만</div>
+      <div class="fsm-tabs" role="tablist" aria-label="정산 종류">
+        <button type="button" class="fsm-tab active" id="fsmTabSale" role="tab" aria-selected="true" aria-controls="fsmSalePanel">판매</button>
+        <button type="button" class="fsm-tab" id="fsmTabUse" role="tab" aria-selected="false" aria-controls="fsmUsePanel">강화 사용</button>
+      </div>
+      <p class="fsm-avg" id="fsmAvgLine" hidden></p>
+
+      <div id="fsmSalePanel" role="tabpanel" aria-labelledby="fsmTabSale">
+        <div class="fm-inputs">
+          <div class="fm-field">
+            <label class="fm-label" for="fsmQty">판매 개수</label>
+            <div class="fm-input-wrap">
+              <input type="number" class="fm-input" id="fsmQty" inputmode="numeric" min="1" step="1" placeholder="0" autocomplete="off" />
+              <span class="fm-unit" aria-hidden="true">개</span>
+            </div>
+          </div>
+          <div class="fm-field">
+            <label class="fm-label" for="fsmPrice">개당 판매가</label>
+            <div class="fm-input-wrap">
+              <input type="number" class="fm-input" id="fsmPrice" inputmode="numeric" min="0" placeholder="470" autocomplete="off" />
+              <span class="fm-unit" aria-hidden="true">만</span>
+            </div>
+            <div class="fsm-unit-hint is-hint" id="fsmPriceHint" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="fsm-fee-label">경매장 수수료</div>
+        <div class="fsm-fees" id="fsmFeeChips" role="group" aria-label="경매장 수수료 선택">
+          <button type="button" class="fsm-fee-chip active" data-fee="5" aria-pressed="true">5% 일반</button>
+          <button type="button" class="fsm-fee-chip" data-fee="3" aria-pressed="false">3% MVP·PC방</button>
+          <button type="button" class="fsm-fee-chip" data-fee="0" aria-pressed="false">0% 직접거래</button>
+        </div>
+        <div class="fsm-summary" id="fsmSummary" aria-live="polite">
+          <div class="fsm-sum-row"><span>판매 총액</span><strong id="fsmGross">0만</strong></div>
+          <div class="fsm-sum-row"><span id="fsmFeeLabel">수수료 5%</span><strong id="fsmFee">0만</strong></div>
+          <div class="fsm-sum-row is-main"><span>실수령액</span><strong id="fsmNet">0만</strong></div>
+        </div>
+        <p class="fsm-target" id="fsmTargetLine">판매를 확정하면 그날 캘린더·이번 달 목표에 실수령액이 더해져요!</p>
+        <div class="fm-field fsm-note-field">
+          <label class="fm-label" for="fsmSaleMemo">메모 <span class="fsm-opt">(선택)</span></label>
+          <input type="text" class="fm-input fsm-memo-input" id="fsmSaleMemo" maxlength="40" placeholder="예: 6차 스킬 자금" autocomplete="off" />
+        </div>
+      </div>
+
+      <div id="fsmUsePanel" role="tabpanel" aria-labelledby="fsmTabUse" hidden>
+        <div class="fm-inputs fsm-use-inputs">
+          <div class="fm-field">
+            <label class="fm-label" for="fsmUseQty">사용할 개수</label>
+            <div class="fm-input-wrap">
+              <input type="number" class="fm-input" id="fsmUseQty" inputmode="numeric" min="1" step="1" placeholder="1" autocomplete="off" />
+              <span class="fm-unit" aria-hidden="true">개</span>
+            </div>
+          </div>
+        </div>
+        <div class="fm-field fsm-note-field">
+          <label class="fm-label" for="fsmUseMemo">어디에 썼나요? <span class="fsm-opt">(선택)</span></label>
+          <input type="text" class="fm-input fsm-memo-input" id="fsmUseMemo" maxlength="40" placeholder="예: 솔 야누스 20→21" autocomplete="off" />
+        </div>
+        <p class="fsm-use-summary" id="fsmUseSummary">사용할 개수를 적으면 남는 조각을 계산해 드려요!</p>
+      </div>
+
+      <p class="fsm-warn" id="fsmWarn" hidden></p>
+
+      <div class="fm-actions">
+        <button type="button" class="fm-btn fm-btn-ghost" id="fsmCancelBtn">닫기</button>
+        <button type="button" class="fm-btn fm-btn-gold" id="fsmConfirmBtn">판매 확정</button>
+      </div>
+
+      <details class="fsm-history" id="fsmHistory">
+        <summary id="fsmHistorySummary">최근 판매·사용 내역 (0건)</summary>
+        <div class="fsm-history-list" id="fsmHistoryList"></div>
+      </details>
+
+      <p class="fsm-note" id="fsmHint">사냥한 날은 메소와 조각 개수만 기록되고, 여기서 판매를 확정하면 그날 캘린더·이번 달 목표에 실수령액이 한 번에 더해져요! (강화 사용은 캘린더 수입 없이 저금통에서만 차감!)</p>
+    </div>
+  </div>
+
   <!-- 🧮 기본 메소 역산 미니 팝업 -->
   <div id="baseMesoCalcModal" class="bmc-modal" role="dialog" aria-modal="true" aria-labelledby="bmcTitle" aria-describedby="bmcSub" hidden>
     <div class="bmc-card" role="document">
@@ -9235,6 +9488,8 @@
     const PREFIX = "ml_entry_";
     const LAST_HUNT_KEY = "ml_last_hunt_v1";
     const CFG_FRAG = "ml_cfg_frag";
+    const FRAG_BANK_KEY = "ml_frag_bank_v1";
+    const FRAG_BANK_MAX_HISTORY = 30;
     const CFG_MANUAL = "ml_cfg_manual";
     const CFG_MESO_RATE = "ml_cfg_meso_rate";
     const CFG_KILLS = "ml_cfg_kills";
@@ -9289,6 +9544,7 @@
       const el = document.getElementById("inFragPrice");
       if (el && el.value === "") el.value = p;
       if (typeof updateUnitHints === "function") updateUnitHints();
+      if (typeof updateFragBankBar === "function") updateFragBankBar();
     }
 
     // Format "만 메소" into readable 억 / 만
@@ -9378,9 +9634,14 @@
       return (meso || 0) + (frag || 0) * fp + (extra || 0);
     }
 
-    // Boss crystal / boss drop entries carry their income in mesoMan; hunting entries use meso + frag * fragPrice
+    // 💰 현금 기준 정산: 보스 결정석·물욕은 mesoMan, 조각 판매(frag_sale)는 실수령 netMan.
+    //    새 사냥 기록(fragMode:"bank")은 순메소만 수익으로 잡고 조각은 저금통에 적립 → 판매 확정한 날 실현.
+    //    예전 기록(fragMode 없음)은 저장 당시처럼 조각 가치를 함께 세어 과거 누적이 갑자기 줄지 않게 호환 유지.
     function entryNet(e) {
-      if (e && (e.type === "boss" || e.type === "drop")) return Number(e.mesoMan) || 0;
+      if (!e) return 0;
+      if (e.type === "boss" || e.type === "drop") return Number(e.mesoMan) || 0;
+      if (e.type === "frag_sale") return Number(e.netMan) || Number(e.mesoMan) || 0;
+      if (e.fragMode === "bank") return (Number(e.meso) || 0) + (Number(e.extra) || 0);
       return calcNet(e.meso, e.frag, e.extra, e.fragPrice);
     }
 
@@ -9393,8 +9654,10 @@
     function updatePreview() {
       const meso = Number(document.getElementById("inMeso").value) || 0;
       const frag = Number(document.getElementById("inFrag").value) || 0;
-      const net = calcNet(meso, frag, 0);
-      document.getElementById("previewNet").textContent = `${fmtMeso(net)} 메소`;
+      // 💰 현금 기준: 사냥 기록의 수익은 순메소만! 조각은 저금통에 쌓였다가 판매 확정한 날 캘린더에 실현된다
+      document.getElementById("previewNet").textContent = frag > 0
+        ? `${fmtMeso(meso)} 메소 + 조각 ${frag.toLocaleString()}개 적립`
+        : `${fmtMeso(meso)} 메소`;
       if (typeof updateUnitHints === "function") updateUnitHints();
       if (typeof updateHuntSaveBtnLabel === "function") updateHuntSaveBtnLabel();
     }
@@ -9571,6 +9834,7 @@
       try { localStorage.setItem(CFG_FRAG, String(price)); } catch (_) {}
       if (typeof updatePreview === "function") updatePreview();
       if (typeof updateUnitHints === "function") updateUnitHints();
+      if (typeof updateFragBankBar === "function") updateFragBankBar();
       const pill = sharedFragPillEl();
       if (pill) {
         pill.classList.remove("is-flash");
@@ -9716,7 +9980,7 @@
       const huntDays = new Set();
       (entries || []).forEach(e => {
         if (!e || !e.date) return;
-        if (e.type === "boss" || e.type === "drop") return;
+        if (e.type === "boss" || e.type === "drop" || e.type === "frag_sale") return;
         huntDays.add(String(e.date));
       });
       if (!huntDays.size) return 0;
@@ -9815,6 +10079,37 @@
             </div>
           `;
         }
+        if (e.type === "frag_sale") {
+          const net = entryNet(e);
+          const qty = Number(e.qty) || 0;
+          const price = Number(e.priceMan) || 0;
+          const feePct = Number(e.feePct) || 0;
+          const isConfirmSale = pendingDeleteId === e.id;
+          const saleMemo = e.memo || e.note || "";
+          return `
+            <div class="entry">
+              <div class="entry-top">
+                <div>
+                  <div class="entry-place" style="display:flex; align-items:center; gap:6px;">
+                    <span class="sprite sp-erda" style="--w:20px; --h:22px;" aria-hidden="true"></span>
+                    <span class="entry-kind frag">조각 판매</span>
+                    <span>${qty.toLocaleString()}개 × ${fmtFragAvg(price)}</span>
+                  </div>
+                  <div class="entry-date">${escapeHtml(fmtDateMdWd(e.date))} · 수수료 ${feePct}%${feePct > 0 ? " 떼고" : ""}</div>
+                </div>
+                <div class="entry-net">
+                  <div class="entry-meso">${fmtMeso(net)}</div>
+                  <div class="entry-hourly">조각 판매 실수령</div>
+                </div>
+              </div>
+              ${saleMemo ? `<div class="entry-tags"><span class="tag">${escapeHtml(saleMemo)}</span></div>` : ""}
+              <div class="entry-foot">
+                <div class="entry-memo"></div>
+                ${delActionsHtml(e.id, isConfirmSale)}
+              </div>
+            </div>
+          `;
+        }
         const net = entryNet(e);
         const mins = entryMins(e);
         const h = mins > 0 ? mins / 60 : 1;
@@ -9871,6 +10166,8 @@
       const dayHunt = {};      // 재획(사냥) 순수익
       const dayDrop = {};      // 날짜별 물욕(보스 드랍 분배) 수익: Map<닉네임, 금액(만)>
       const dayDropCount = {}; // 날짜별 물욕 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
+      const dayFragSale = {};  // 날짜별 조각 판매 실현액(만) — 현금 기준 정산
+      const dayFragSaleQty = {}; // 날짜별 조각 판매 개수(칸 표시용)
       const dayBoss = {};      // 날짜별 주보·월보 결정석을 (종류, 캐릭터)로 묶어서 저장
       const dayBossCount = {}; // 날짜별 주보·월보 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
       const dailyHours = {};
@@ -9909,6 +10206,9 @@
           const dropNm = e.dropMemberName ? String(e.dropMemberName) : "";
           dayDrop[e.date].set(dropNm, (dayDrop[e.date].get(dropNm) || 0) + net);
           dayDropCount[e.date] = (dayDropCount[e.date] || 0) + 1;
+        } else if (e.type === "frag_sale") {
+          dayFragSale[e.date] = (dayFragSale[e.date] || 0) + net;
+          dayFragSaleQty[e.date] = (dayFragSaleQty[e.date] || 0) + (Number(e.qty) || 0);
         } else {
           dayHunt[e.date] = (dayHunt[e.date] || 0) + net;
         }
@@ -9920,13 +10220,15 @@
             else monthWeekMan += net;
           } else if (e.type === "drop") {
             monthDropMan += net;
+          } else if (e.type === "frag_sale") {
+            monthFragMan += net; // 판매 확정한 날 실수령액이 조각 수익으로 실현
           } else {
             const m = Number(e.meso) || 0;
             const f = Number(e.frag) || 0;
             const fp = (e.fragPrice !== undefined && e.fragPrice !== null) ? Number(e.fragPrice) : getFragPrice();
             monthMesoMan += m;
             monthFragCount += f;
-            monthFragMan += f * fp;
+            if (e.fragMode !== "bank") monthFragMan += f * fp;
           }
         }
       }
@@ -10019,7 +10321,7 @@
       if (goalMetaEl) goalMetaEl.hidden = !(ddayShown || weekShown);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        // 4칸 미니 칩: 사냥(조각 포함) · 주보 · 월보 · 분배금 — 합치면 월 합계와 같다
+        // 4칸 미니 칩: 사냥(순메소 + 판매 실현) · 주보 · 월보 · 분배금 — 합치면 월 합계와 같다
         const huntMonthMan = monthMesoMan + monthFragMan;
         const chip = (cls, label, amt, sub) => {
           const txt = fmtMeso(amt);
@@ -10046,11 +10348,13 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const ds = `${ym}-${String(day).padStart(2, "0")}`;
         const hunt = dayHunt[ds];
+        const fragSale = dayFragSale[ds];
+        const fragSaleQty = dayFragSaleQty[ds] || 0;
         const dropMap = dayDrop[ds];
         const dropCount = dayDropCount[ds] || 0;
         const bossBucket = dayBoss[ds];
         const bossCount = dayBossCount[ds] || { weekly: 0, monthly: 0 };
-        const hasData = hunt !== undefined || !!dropMap || !!bossBucket;
+        const hasData = hunt !== undefined || fragSale !== undefined || !!dropMap || !!bossBucket;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
         const dow = new Date(calYear, calMonth, day).getDay();
@@ -10062,6 +10366,7 @@
         const fCls = (kind) => (calFilter === kind ? " is-fmatch" : "");
         const lines = [];
         if (hunt !== undefined) lines.push(`<span class="cal-line hunt${fCls("hunt")}"><b class="k">재획</b><i class="v">${fmtCalMeso(hunt)}</i></span>`);
+        if (fragSale !== undefined) lines.push(`<span class="cal-line fragsale${fCls("hunt")}"><b class="k"><span class="sprite sp-erda cal-line-ico" aria-hidden="true"></span>조각${fragSaleQty ? ` ${fragSaleQty}개` : " 판매"}</b><i class="v">+${fmtCalMeso(fragSale)}</i></span>`);
         if (dropMap) {
           if (dropCount >= 2) {
             lines.push(`<span class="cal-line drop${fCls("drop")}"><b class="k">물욕 ${dropCount}건</b><i class="v">${fmtCalMeso(sumMap(dropMap))}</i></span>`);
@@ -10092,7 +10397,7 @@
         }
         // 🎯 4칸 칩 필터: 이 날에 고른 종류의 기록(재획·물욕·주보·월보)이 있는지
         const dayHas = {
-          hunt: hunt !== undefined,
+          hunt: hunt !== undefined || fragSale !== undefined,
           drop: !!(dropMap && dropMap.size),
           week: !!(bossBucket && bossBucket.weekly.size),
           month: !!(bossBucket && bossBucket.monthly.size)
@@ -10103,6 +10408,7 @@
         // 📅 기록 종류별 미니 도트 스탬프: 재획=물약 · 주보=주간 결정 · 월보=월간 결정 · 물욕=보물상자
         const stamps = [];
         if (hunt !== undefined) stamps.push(`<span class="sprite sp-potion cal-stamp" aria-hidden="true"></span>`);
+        if (fragSale !== undefined) stamps.push(`<span class="sprite sp-erda cal-stamp" aria-hidden="true"></span>`);
         if (dropMap && dropMap.size) stamps.push(`<span class="sprite sp-title-treasure cal-stamp" aria-hidden="true"></span>`);
         if (bossBucket && bossBucket.weekly.size) stamps.push(`<span class="sprite sp-crystal cal-stamp" aria-hidden="true"></span>`);
         if (bossBucket && bossBucket.monthly.size) stamps.push(`<span class="sprite sp-mcrystal cal-stamp" aria-hidden="true"></span>`);
@@ -10171,7 +10477,8 @@
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selMins = selEntries.reduce((acc, e) => acc + entryMins(e), 0);
       const selJae = Number((selMins / 120).toFixed(1));
-      const selHunt = selEntries.filter(e => e.type !== "boss" && e.type !== "drop").reduce((acc, e) => acc + entryNet(e), 0);
+      const selHunt = selEntries.filter(e => e.type !== "boss" && e.type !== "drop" && e.type !== "frag_sale").reduce((acc, e) => acc + entryNet(e), 0);
+      const selFragSale = selEntries.filter(e => e.type === "frag_sale").reduce((acc, e) => acc + entryNet(e), 0);
       const selDropGroups = new Map();
       selEntries.forEach(e => {
         if (e.type !== "drop") return;
@@ -10188,6 +10495,7 @@
       });
       const selParts = [];
       if (selHunt) selParts.push(`재획 ${fmtMeso(selHunt)}`);
+      if (selFragSale) selParts.push(`조각 판매 ${fmtMeso(selFragSale)}`);
       selDropGroups.forEach((amt, name) => {
         if (amt) selParts.push(`${name ? `${escapeHtml(name)} 물욕` : "물욕"} ${fmtMeso(amt)}`);
       });
@@ -10945,6 +11253,7 @@
       localStorage.setItem(CFG_FRAG, String(val));
       updatePreview();
       updateUnitHints();
+      updateFragBankBar();
     });
 
     const REGION_MOBS = {
@@ -11747,7 +12056,7 @@
       if (!el) return;
       const d = getSelectedHuntDate();
       const isToday = d === todayStr();
-      const todays = loadEntries().filter(e => e && e.date === d && e.type !== "boss" && e.type !== "drop");
+      const todays = loadEntries().filter(e => e && e.date === d && e.type !== "boss" && e.type !== "drop" && e.type !== "frag_sale");
       if (!todays.length) {
         if (el.innerHTML) el.innerHTML = "";
         el.style.display = "none";
@@ -12122,7 +12431,7 @@
     function getDayMesoSavedMan(dateStr) {
       // Boss crystal sales and boss drop shares do NOT count toward the daily hunting meso cap
       return loadEntries()
-        .filter(e => e.date === dateStr && e.type !== "boss" && e.type !== "drop")
+        .filter(e => e.date === dateStr && e.type !== "boss" && e.type !== "drop" && e.type !== "frag_sale")
         .reduce((sum, e) => sum + (Number(e.meso) || 0), 0);
     }
 
@@ -12414,11 +12723,14 @@
       hideMesoLimitBlockWarn({ clear: true });
 
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const entry = { id, date, hours, mins, place, meso, frag, fragPrice, extra: 0, memo: "", createdAt: Date.now() };
+      const entry = { id, type: "hunt", fragMode: "bank", date, hours, mins, place, meso, mesoMan: meso, frag, frags: frag, fragPrice, fragPriceMan: fragPrice, extra: 0, memo: "", createdAt: Date.now() };
       localStorage.setItem(PREFIX + id, JSON.stringify(entry));
 
+      // 🪙 조각 저금통 자동 적립 — 사냥 기록에 조각을 적으면 보유 조각이 차곡차곡 쌓이고 평단도 함께 갱신된다
+      if (frag > 0) fragBankDeposit(frag, fragPrice);
+
       // ⚡ 직전 사냥 그대로 1클릭 기록용 프리셋
-      const netMan = Math.round(meso + frag * fragPrice);
+      const netMan = Math.round(meso); // 💰 현금 기준: 캘린더 수익은 순메소만 (조각은 판매 확정한 날 실현)
       const rate = Number(document.getElementById("inMesoRate").value) || 0;
       const preset = {
         region: place,
@@ -12476,7 +12788,7 @@
           meso,
           solErda: frag,
           solPrice: safePrice,
-          netMan: Number.isFinite(Number(raw.netMan)) ? Math.round(Number(raw.netMan)) : Math.round(meso + frag * safePrice),
+          netMan: Number.isFinite(Number(raw.netMan)) ? Math.round(Number(raw.netMan)) : Math.round(meso),
           mesoPct: raw.mesoPct,
           savedAt: Number(raw.savedAt) || 0
         };
@@ -12572,12 +12884,13 @@
       resetHuntTimeAuto();
       updateMobCalcUI({ skipLimit: true });
       updatePreview();
+      const fragBankNote = frag > 0 ? ` 조각 ${frag.toLocaleString()}개는 저금통에 차곡!` : "";
       if (isPastDate) {
-        showToast(`✦ ${fmtHuntDateLabel(date)} 기록 저장 완료! 기록 날짜는 오늘로 슥 돌아왔어요`, 2800);
+        showToast(`✦ ${fmtHuntDateLabel(date)} 기록 저장 완료! 기록 날짜는 오늘로 슥 돌아왔어요` + fragBankNote, 2800);
       } else {
-        showToast(mins > 0
+        showToast((mins > 0
           ? `✦ ${fmtDuration(0, mins)} 사냥 완료! 창고에 야무지게 저장됐어요!`
-          : "창고에 야무지게 저장됐어요!");
+          : "창고에 야무지게 저장됐어요!") + fragBankNote);
       }
       spawnMesoShower("hunt", document.getElementById("saveBtn"));
     });
@@ -12617,17 +12930,17 @@
       const fragValue = Math.round(count * price);
       if (count > 0 && price > 0) {
         sub.textContent = isRepeat
-          ? `메소 ${fmtMeso(baseMeso)} + 조각 ${fmtMeso(fragValue)}`
-          : `조각 가치: +${fmtMeso(fragValue)}`;
+          ? `메소 ${fmtMeso(baseMeso)} 기록 + 조각 ${count}개는 저금통으로! (약 ${fmtMeso(fragValue)})`
+          : `조각 ${count}개는 저금통으로! (약 ${fmtMeso(fragValue)})`;
         sub.classList.remove("is-hint");
       } else if (count > 0) {
-        sub.textContent = "조각 시세를 적으면 가치를 바로 얹어 드려요!";
+        sub.textContent = `조각 ${count}개는 저금통으로! 시세를 적으면 가치도 보여 드려요!`;
         sub.classList.add("is-hint");
       } else if (isRepeat && baseMeso > 0) {
-        sub.textContent = `메소 ${fmtMeso(baseMeso)} 저장돼요 · 조각 개수를 적으면 가치를 얹어 드려요!`;
+        sub.textContent = `메소 ${fmtMeso(baseMeso)} 저장돼요 · 조각 개수를 적으면 저금통에 차곡!`;
         sub.classList.add("is-hint");
       } else {
-        sub.textContent = "조각 개수를 적으면 가치를 바로 계산해 드려요!";
+        sub.textContent = "조각 개수를 적으면 저금통에 차곡차곡 쌓아 드려요!";
         sub.classList.add("is-hint");
       }
       if (egg) {
@@ -12637,8 +12950,7 @@
         if (showEgg) egg.textContent = `조각 1개에 ${fmtMeso(n)}?! 6차 포기 선언… ㅋ`;
         egg.hidden = !showEgg;
       }
-      const total = baseMeso + (count > 0 ? fragValue : 0);
-      const label = `저장! (총 ${fmtMeso(total)})`;
+      const label = baseMeso > 0 ? `저장! (총 ${fmtMeso(baseMeso)})` : (count > 0 ? `조각 ${count}개 저금통에 저장!` : "저장!");
       if (saveBtn.textContent !== label) saveBtn.textContent = label;
     }
 
@@ -12741,11 +13053,8 @@
       updateMobCalcUI({ skipLimit: true });
       updatePreview();
       closeFullMesoFragPopup();
-      const fragValue = Math.round(fragCount * fragPrice);
-      const fragTxt = fragCount > 0
-        ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`)
-        : "";
-      showToast(`풀메제 완료! ${fmtMeso(remainMan)} · ${fmtFullMesoHours(hours)}${fragTxt} 자동 기록, 캘린더에 콕!`, 3200);
+      const fragTxt = fragCount > 0 ? ` · 조각 ${fragCount}개는 저금통으로!` : "";
+      showToast(`풀메제 완료! ${fmtMeso(remainMan)} · ${fmtFullMesoHours(hours)} 자동 기록, 캘린더에 콕!${fragTxt}`, 3200);
       const btn = document.getElementById("fullMesoBtn");
       if (btn) spawnMesoShower("hunt", btn);
     }
@@ -12797,11 +13106,10 @@
         try { localStorage.setItem(CFG_FRAG, String(fragPrice)); } catch (e) {}
       }
       closeFullMesoFragPopup();
-      const fragValue = Math.round(fragCount * fragPrice);
-      // 순메소 없이 조각만 저장한 경우엔 같은 금액이 두 번 찍히지 않게 조각 문구 하나로만 알린다
+      // 💰 현금 기준: 캘린더엔 순메소만, 조각은 저금통 적립으로 알린다
       const toastBody = saveMeso > 0
-        ? `✦ ${fmtMeso(res.netMan)}${fragCount > 0 ? (fragValue > 0 ? ` + 조각 ${fragCount}개 (+${fmtMeso(fragValue)})` : ` + 조각 ${fragCount}개`) : ""}`
-        : `✦ 조각 ${fragCount}개${fragValue > 0 ? ` (+${fmtMeso(fragValue)})` : ""}`;
+        ? `✦ ${fmtMeso(saveMeso)}${fragCount > 0 ? ` · 조각 ${fragCount}개는 저금통으로!` : ""}`
+        : `✦ 조각 ${fragCount}개를 저금통에 차곡!`;
       showToast(`직전 사냥 그대로 찍어 뒀어요! ${preset.region} ${fmtPresetDuration(preset)} · ${toastBody}`, 2800);
       const btn = document.getElementById("quickRepeatBtn");
       if (btn) spawnMesoShower("hunt", btn);
@@ -12834,6 +13142,564 @@
     })();
 
     document.getElementById("quickRepeatBtn").addEventListener("click", showRepeatFragPopup);
+
+    // ===== 🪙 조각 저금통 — 안 판 조각 자동 적립 · 판매/강화 사용 정산 · 존버 손익 =====
+    // 저장: localStorage ml_frag_bank_v1 (ml_ 접두사라 /api/sync 클라우드 동기화에도 자동 포함)
+    // { count, avgPriceMan, costCount, sales:[{ id, kind, date, qty, priceMan, feePct, netMan, note }] } — 최근 30건 유지
+    let fragSellMode = "sale";       // "sale" | "use"
+    let fragSellFeePct = 5;
+    let fragSellLastFocus = null;
+
+    function fragBankDefault() {
+      return { count: 0, avgPriceMan: 0, costCount: 0, sales: [] };
+    }
+
+    function loadFragBank() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(FRAG_BANK_KEY) || "null");
+        if (!raw || typeof raw !== "object") return fragBankDefault();
+        const count = Math.max(0, Math.floor(Number(raw.count) || 0));
+        const avgRaw = Number(raw.avgPriceMan);
+        const costCount = Math.max(0, Math.floor(Number(raw.costCount) || 0));
+        const sales = Array.isArray(raw.sales)
+          ? raw.sales.filter(s => s && typeof s === "object" && Number(s.qty) > 0).slice(0, FRAG_BANK_MAX_HISTORY)
+          : [];
+        return {
+          count,
+          avgPriceMan: (Number.isFinite(avgRaw) && avgRaw > 0) ? avgRaw : 0,
+          costCount,
+          sales
+        };
+      } catch (_) {
+        return fragBankDefault();
+      }
+    }
+
+    function saveFragBank(bank) {
+      try { localStorage.setItem(FRAG_BANK_KEY, JSON.stringify(bank)); } catch (_) {}
+      updateFragBankBar();
+    }
+
+    // 조각 시세 기준값: 지금 #inFragPrice 입력값 → 저장된 조각 가격(ml_cfg_frag, 공유 시세 포함) → 공유 시세 → 470
+    function fragBankRefPrice() {
+      const p = Number(getFragPrice());
+      if (Number.isFinite(p) && p > 0) return p;
+      try {
+        if (typeof sharedFragState === "object" && sharedFragState && Number(sharedFragState.price) > 0) {
+          return Number(sharedFragState.price);
+        }
+      } catch (_) {}
+      return Number.isFinite(p) && p >= 0 ? p : 0;
+    }
+
+    // 사냥 기록 저장 시 자동 적립: 보유 조각 + 가중 평균 평단(추가로 모은 조각만 반영, 판매·사용해도 평단은 그대로)
+    function fragBankDeposit(qty, priceMan) {
+      const q = Math.floor(Number(qty) || 0);
+      if (!(q > 0)) return;
+      const bank = loadFragBank();
+      bank.count += q;
+      const p = Number(priceMan);
+      if (Number.isFinite(p) && p > 0) {
+        const prevTotal = bank.avgPriceMan * bank.costCount;
+        bank.costCount += q;
+        bank.avgPriceMan = Number(((prevTotal + q * p) / bank.costCount).toFixed(3));
+      }
+      saveFragBank(bank);
+    }
+
+    function fragBankDelta(bank, refPrice) {
+      if (!bank) return null;
+      const avg = Number(bank.avgPriceMan) || 0;
+      const ref = Number(refPrice) || 0;
+      if (!(avg > 0) || !(ref > 0)) return null;
+      const diff = ref - avg;
+      if (Math.abs(diff) < 0.5) return null;
+      const pct = (diff / avg) * 100;
+      if (Math.abs(pct) < 0.05) return null;
+      return { diff, pct, avg, ref };
+    }
+
+    function fmtFragAvg(v) {
+      const n = Number(v) || 0;
+      if (Math.abs(n - Math.round(n)) < 0.05) return fmtMeso(Math.round(n));
+      return `${(Math.round(n * 10) / 10).toLocaleString()}만`;
+    }
+
+    function fmtFragDelta(d) {
+      const up = d.diff > 0;
+      const absDiff = Math.abs(d.diff);
+      const diffTxt = absDiff >= 10 ? Math.round(absDiff).toLocaleString() : (Math.round(absDiff * 10) / 10).toLocaleString();
+      const pctTxt = Math.abs(d.pct).toFixed(1);
+      return `존버 ${up ? "+" : "-"}${diffTxt}만 (${up ? "+" : "-"}${pctTxt}%)`;
+    }
+
+    function fragBankHistoryKind(rec) {
+      return rec && rec.kind === "use" ? "use" : "sale";
+    }
+
+    function fragBankHoldingText(bank, ref) {
+      return `보유 조각 ${bank.count.toLocaleString()}개 · 약 ${fmtMeso(bank.count * ref)}`;
+    }
+
+    // 판매 실현 날짜: 캘린더에서 고른 날짜(미래·잘못된 값이면 오늘)
+    function fragSaleDate() {
+      const today = todayStr();
+      return (typeof selectedDate === "string" && isDateStr(selectedDate) && selectedDate <= today) ? selectedDate : today;
+    }
+
+    function updateFragBankBar() {
+      const bar = document.getElementById("fragBankBar");
+      if (!bar) return;
+      const bank = loadFragBank();
+      const ref = fragBankRefPrice();
+      const summary = document.getElementById("fragBankSummary");
+      if (summary) {
+        summary.innerHTML = `보유 조각 <strong>${bank.count.toLocaleString()}개</strong> · 약 <strong>${fmtMeso(bank.count * ref)}</strong>`;
+      }
+      const deltaEl = document.getElementById("fragBankDelta");
+      const d = fragBankDelta(bank, ref);
+      if (deltaEl) {
+        if (d) {
+          deltaEl.textContent = fmtFragDelta(d);
+          deltaEl.hidden = false;
+          deltaEl.classList.toggle("is-up", d.diff > 0);
+          deltaEl.classList.toggle("is-down", d.diff < 0);
+          deltaEl.title = `내 평단 ${fmtFragAvg(d.avg)} → 현재 시세 ${fmtFragAvg(d.ref)}`;
+        } else {
+          deltaEl.hidden = true;
+          deltaEl.textContent = "";
+          deltaEl.removeAttribute("title");
+          deltaEl.classList.remove("is-up", "is-down");
+        }
+      }
+      const sub = document.getElementById("fragBankSub");
+      if (sub) {
+        if (bank.avgPriceMan > 0 && bank.count > 0) {
+          const totalTxt = d ? ` · 총 평가차익 ${d.diff > 0 ? "+" : "-"}${fmtMeso(Math.abs(d.diff) * bank.count)}` : "";
+          sub.textContent = `내 평단 ${fmtFragAvg(bank.avgPriceMan)} · 현재 시세 ${fmtFragAvg(ref)}${totalTxt}`;
+        } else if (bank.avgPriceMan > 0) {
+          sub.textContent = `내 평단 ${fmtFragAvg(bank.avgPriceMan)} · 조각을 모으면 존버 손익을 바로 보여 드려요!`;
+        } else if (bank.count > 0) {
+          sub.textContent = "평단 미기록 · '수정'에서 현재 시세로 평단을 잡을 수 있어요!";
+        } else {
+          sub.textContent = "사냥 기록의 조각은 여기 쌓여요 · 판매하면 그날 캘린더에 콕!";
+        }
+      }
+      const minusBtn = document.getElementById("fragBankMinusBtn");
+      if (minusBtn) minusBtn.disabled = bank.count <= 0;
+      const sellBtn = document.getElementById("fragBankSellBtn");
+      if (sellBtn) sellBtn.setAttribute("aria-label", `조각 판매·강화 사용 정산 열기 (보유 ${bank.count}개)`);
+      const modal = document.getElementById("fragSellModal");
+      if (modal && !modal.hidden) renderFragSellModal();
+    }
+
+    function enterFragBankEdit() {
+      const bar = document.getElementById("fragBankBar");
+      const edit = document.getElementById("fragBankEdit");
+      const inp = document.getElementById("fragBankEditInput");
+      const chk = document.getElementById("fragBankAvgResetChk");
+      const txt = document.getElementById("fragBankAvgResetTxt");
+      const bank = loadFragBank();
+      if (!bar || !edit || !inp) return;
+      inp.value = String(bank.count);
+      const ref = fragBankRefPrice();
+      // 평단이 아직 없으면 현재 시세로 기본 체크, 이미 있으면 사용자가 체크할 때만 새로 잡는다
+      if (chk) chk.checked = !(bank.avgPriceMan > 0);
+      if (txt) txt.textContent = ref > 0 ? `평단을 현재 시세(${fmtMeso(ref)})로 설정` : "평단을 현재 시세로 설정";
+      bar.classList.add("is-editing");
+      edit.hidden = false;
+      requestAnimationFrame(() => {
+        try { inp.focus({ preventScroll: true }); inp.select(); } catch (_) {}
+      });
+    }
+
+    function exitFragBankEdit() {
+      const bar = document.getElementById("fragBankBar");
+      const edit = document.getElementById("fragBankEdit");
+      if (bar) bar.classList.remove("is-editing");
+      if (edit) edit.hidden = true;
+    }
+
+    function applyFragBankEdit() {
+      const inp = document.getElementById("fragBankEditInput");
+      const chk = document.getElementById("fragBankAvgResetChk");
+      const raw = inp ? inp.value : "";
+      const n = Number(raw);
+      const count = (raw !== "" && Number.isFinite(n) && n > 0) ? Math.min(999999, Math.floor(n)) : 0;
+      const bank = loadFragBank();
+      bank.count = count;
+      if (chk && chk.checked) {
+        const ref = fragBankRefPrice();
+        bank.avgPriceMan = (count > 0 && ref > 0) ? ref : 0;
+        bank.costCount = (count > 0 && ref > 0) ? count : 0;
+      }
+      saveFragBank(bank);
+      exitFragBankEdit();
+      showToast(`보유 조각을 ${count.toLocaleString()}개로 맞췄어요!`, 2000);
+    }
+
+    function setFragSellMode(mode) {
+      fragSellMode = mode === "use" ? "use" : "sale";
+      const saleTab = document.getElementById("fsmTabSale");
+      const useTab = document.getElementById("fsmTabUse");
+      const salePanel = document.getElementById("fsmSalePanel");
+      const usePanel = document.getElementById("fsmUsePanel");
+      if (saleTab) { saleTab.classList.toggle("active", fragSellMode === "sale"); saleTab.setAttribute("aria-selected", String(fragSellMode === "sale")); }
+      if (useTab) { useTab.classList.toggle("active", fragSellMode === "use"); useTab.setAttribute("aria-selected", String(fragSellMode === "use")); }
+      if (salePanel) salePanel.hidden = fragSellMode !== "sale";
+      if (usePanel) usePanel.hidden = fragSellMode !== "use";
+      const warn = document.getElementById("fsmWarn");
+      if (warn) { warn.hidden = true; warn.textContent = ""; }
+      updateFragSellSummary();
+    }
+
+    function renderFragSellHistory(bank) {
+      const sum = document.getElementById("fsmHistorySummary");
+      const list = document.getElementById("fsmHistoryList");
+      if (!list) return;
+      const items = Array.isArray(bank.sales) ? bank.sales : [];
+      if (sum) sum.textContent = `최근 판매·사용 내역 (${items.length}건)`;
+      if (!items.length) {
+        list.innerHTML = `<div class="fsm-hist-empty">아직 판매·사용 기록이 없어요. 조각을 팔거나 강화에 쓰면 여기에 남아요!</div>`;
+        return;
+      }
+      list.innerHTML = items.map(rec => {
+        const kind = fragBankHistoryKind(rec);
+        const id = escapeHtml(String(rec.id || ""));
+        const qty = Number(rec.qty) || 0;
+        const note = rec.note ? `<div class="fsm-hist-note">${escapeHtml(rec.note)}</div>` : "";
+        const dateTxt = fmtDateMdWd(rec.date || "");
+        if (kind === "use") {
+          return `<div class="fsm-hist-item">` +
+            `<span class="fsm-hist-tag is-use">강화</span>` +
+            `<div class="fsm-hist-body"><div class="fsm-hist-main">${qty.toLocaleString()}개 사용 · ${dateTxt}</div>${note}</div>` +
+            `<button type="button" class="fsm-hist-del" data-frag-hist-del="${id}" aria-label="이 강화 사용 기록 지우고 조각 되돌리기">삭제</button>` +
+            `</div>`;
+        }
+        const price = Number(rec.priceMan) || 0;
+        const feePct = Number(rec.feePct) || 0;
+        const net = Number(rec.netMan) || 0;
+        return `<div class="fsm-hist-item">` +
+          `<span class="fsm-hist-tag is-sale">판매</span>` +
+          `<div class="fsm-hist-body"><div class="fsm-hist-main">${qty.toLocaleString()}개 × ${fmtFragAvg(price)} → 실수령 ${fmtMeso(net)} · ${dateTxt}</div><div class="fsm-hist-sub">수수료 ${feePct}%</div>${note}</div>` +
+          `<button type="button" class="fsm-hist-del" data-frag-hist-del="${id}" aria-label="이 판매 기록 지우고 조각 되돌리기">삭제</button>` +
+          `</div>`;
+      }).join("");
+    }
+
+    function updateFragSellSummary() {
+      const bank = loadFragBank();
+      if (fragSellMode === "use") {
+        const qEl = document.getElementById("fsmUseQty");
+        const raw = qEl ? qEl.value : "";
+        const n = Number(raw);
+        const qty = (raw !== "" && Number.isFinite(n) && n > 0) ? Math.floor(n) : 0;
+        const useSum = document.getElementById("fsmUseSummary");
+        if (useSum) {
+          useSum.textContent = qty > 0
+            ? (qty > bank.count ? `보유 조각은 ${bank.count}개뿐이에요!` : `사용 후 남는 조각: ${(bank.count - qty).toLocaleString()}개`)
+            : "사용할 개수를 적으면 남는 조각을 계산해 드려요!";
+          useSum.classList.toggle("is-over", qty > bank.count);
+        }
+        const confirmBtn = document.getElementById("fsmConfirmBtn");
+        if (confirmBtn) {
+          const label = (qty > 0 && qty <= bank.count) ? `사용 확정 (${qty}개)` : "사용 확정";
+          if (confirmBtn.textContent !== label) confirmBtn.textContent = label;
+        }
+        return;
+      }
+      const qEl = document.getElementById("fsmQty");
+      const pEl = document.getElementById("fsmPrice");
+      const qRaw = qEl ? qEl.value : "";
+      const qNum = Number(qRaw);
+      const qty = (qRaw !== "" && Number.isFinite(qNum) && qNum > 0) ? Math.floor(qNum) : 0;
+      const pRaw = pEl ? pEl.value : "";
+      const pNum = Number(pRaw);
+      const price = (pRaw !== "" && Number.isFinite(pNum) && pNum >= 0) ? pNum : 0;
+      const gross = qty * price;
+      const fee = gross * fragSellFeePct / 100;
+      const netMan = Math.round(gross - fee);
+      const grossEl = document.getElementById("fsmGross");
+      const feeEl = document.getElementById("fsmFee");
+      const feeLabel = document.getElementById("fsmFeeLabel");
+      const netEl = document.getElementById("fsmNet");
+      if (grossEl) grossEl.textContent = fmtMeso(gross);
+      if (feeLabel) feeLabel.textContent = `수수료 ${fragSellFeePct}%`;
+      if (feeEl) feeEl.textContent = fee > 0 ? `-${fmtMeso(fee)}` : "0만";
+      if (netEl) netEl.textContent = fmtMeso(netMan);
+      const hint = document.getElementById("fsmPriceHint");
+      if (hint) {
+        if (price > 0) { hint.textContent = `= ${fmtMeso(price)} 메소`; hint.classList.remove("is-hint"); }
+        else { hint.textContent = "개당 가격을 적어 주세요"; hint.classList.add("is-hint"); }
+      }
+      const confirmBtn = document.getElementById("fsmConfirmBtn");
+      if (confirmBtn) {
+        const label = (qty > 0 && qty <= bank.count && price > 0) ? `판매 확정 (실수령 ${fmtMeso(netMan)})` : "판매 확정";
+        if (confirmBtn.textContent !== label) confirmBtn.textContent = label;
+      }
+      const targetLine = document.getElementById("fsmTargetLine");
+      if (targetLine) {
+        if (qty > 0 && qty <= bank.count && price > 0) {
+          targetLine.innerHTML = `${escapeHtml(fmtDateMdWd(fragSaleDate()))} 캘린더·이번 달 목표에 <strong>실수령 ${fmtMeso(netMan)}</strong>이 콕 찍혀요!`;
+        } else {
+          targetLine.textContent = "판매를 확정하면 그날 캘린더·이번 달 목표에 실수령액이 더해져요!";
+        }
+      }
+    }
+
+    function renderFragSellModal() {
+      const modal = document.getElementById("fragSellModal");
+      if (!modal || modal.hidden) return;
+      const bank = loadFragBank();
+      const ref = fragBankRefPrice();
+      const holding = document.getElementById("fsmHolding");
+      if (holding) holding.textContent = fragBankHoldingText(bank, ref);
+      const avgLine = document.getElementById("fsmAvgLine");
+      const d = fragBankDelta(bank, ref);
+      if (avgLine) {
+        if (bank.avgPriceMan > 0) {
+          const dTxt = d
+            ? ` · <span class="${d.diff > 0 ? "is-up" : "is-down"}">${fmtFragDelta(d)}</span>`
+            : " · 지금 시세와 평단이 같아요";
+          avgLine.innerHTML = `내 평단 <strong>${fmtFragAvg(bank.avgPriceMan)}</strong> · 현재 시세 <strong>${fmtFragAvg(ref)}</strong>${dTxt}`;
+          avgLine.hidden = false;
+        } else {
+          avgLine.textContent = "평단 기록 없음 · 사냥 기록으로 조각을 모으면 내 평단이 자동으로 잡혀요!";
+          avgLine.hidden = false;
+        }
+      }
+      renderFragSellHistory(bank);
+      updateFragSellSummary();
+    }
+
+    function openFragSellModal(mode) {
+      const modal = document.getElementById("fragSellModal");
+      if (!modal) return;
+      const bank = loadFragBank();
+      const ref = fragBankRefPrice();
+      fragSellLastFocus = document.activeElement && typeof document.activeElement.focus === "function" ? document.activeElement : null;
+      fragSellFeePct = 5;
+      const qtyEl = document.getElementById("fsmQty");
+      const priceEl = document.getElementById("fsmPrice");
+      const useQtyEl = document.getElementById("fsmUseQty");
+      const saleMemoEl = document.getElementById("fsmSaleMemo");
+      const useMemoEl = document.getElementById("fsmUseMemo");
+      if (qtyEl) qtyEl.value = bank.count > 0 ? String(bank.count) : "";
+      if (priceEl) priceEl.value = ref > 0 ? String(ref) : "";
+      if (useQtyEl) useQtyEl.value = bank.count > 0 ? "1" : "";
+      if (saleMemoEl) saleMemoEl.value = "";
+      if (useMemoEl) useMemoEl.value = "";
+      document.querySelectorAll("#fsmFeeChips .fsm-fee-chip").forEach(ch => {
+        const active = Number(ch.dataset.fee) === 5;
+        ch.classList.toggle("active", active);
+        ch.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      const hist = document.getElementById("fsmHistory");
+      if (hist) hist.open = false;
+      const warn = document.getElementById("fsmWarn");
+      if (warn) { warn.hidden = true; warn.textContent = ""; }
+      modal.hidden = false;
+      setFragSellMode(mode === "use" ? "use" : "sale");
+      renderFragSellModal();
+      requestAnimationFrame(() => {
+        const target = fragSellMode === "use" ? useQtyEl : qtyEl;
+        if (!target) return;
+        try { target.focus({ preventScroll: true }); } catch (_) { try { target.focus(); } catch (_) {} }
+        try { target.select(); } catch (_) {}
+      });
+    }
+
+    function closeFragSellModal() {
+      const modal = document.getElementById("fragSellModal");
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      if (fragSellLastFocus && document.contains(fragSellLastFocus)) {
+        try { fragSellLastFocus.focus({ preventScroll: true }); } catch (_) {}
+      }
+      fragSellLastFocus = null;
+    }
+
+    function confirmFragSell() {
+      const bank = loadFragBank();
+      const qEl = document.getElementById("fsmQty");
+      const pEl = document.getElementById("fsmPrice");
+      const warn = document.getElementById("fsmWarn");
+      const setWarn = (msg) => { if (warn) { warn.textContent = msg; warn.hidden = !msg; } };
+      const qRaw = qEl ? qEl.value : "";
+      const qNum = Number(qRaw);
+      if (qRaw === "" || !Number.isFinite(qNum) || qNum < 1) { setWarn("판매할 조각 개수를 1개 이상 적어 주세요!"); if (qEl) qEl.focus(); return; }
+      const qty = Math.floor(qNum);
+      if (qty > bank.count) { setWarn(`보유 조각은 ${bank.count}개뿐이에요! ${bank.count}개까지만 판매할 수 있어요.`); if (qEl) qEl.focus(); return; }
+      const pRaw = pEl ? pEl.value : "";
+      const price = Number(pRaw);
+      if (pRaw === "" || !Number.isFinite(price) || price <= 0) { setWarn("개당 판매가를 1만 이상 적어 주세요!"); if (pEl) pEl.focus(); return; }
+      const feePct = fragSellFeePct;
+      const gross = qty * price;
+      const fee = gross * feePct / 100;
+      const netMan = Math.round(gross - fee);
+      const noteEl = document.getElementById("fsmSaleMemo");
+      const note = noteEl ? String(noteEl.value || "").trim().slice(0, 40) : "";
+      const saleDate = fragSaleDate();
+      const rec = {
+        id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        kind: "sale",
+        date: saleDate,
+        qty, priceMan: price, feePct, netMan, note
+      };
+      bank.count = Math.max(0, bank.count - qty);
+      bank.sales.unshift(rec);
+      bank.sales = bank.sales.slice(0, FRAG_BANK_MAX_HISTORY);
+      saveFragBank(bank);
+      // 🧾 판매 확정 = 현금 기준 실현: 그날 캘린더·이번 달 목표에 실수령액을 한 번에 찍는다
+      const calEntry = {
+        id: rec.id,
+        type: "frag_sale",
+        date: saleDate,
+        qty, priceMan: price, feePct, netMan, note,
+        meso: 0, mesoMan: netMan, frag: 0, fragPrice: 0, extra: 0, hours: 0, mins: 0,
+        memo: note,
+        createdAt: Date.now()
+      };
+      try { localStorage.setItem(PREFIX + rec.id, JSON.stringify(calEntry)); } catch (_) {}
+      // 판매한 날이 바로 보이도록 캘린더를 그 날짜로 맞춘다
+      selectedDate = saleDate;
+      const parts = saleDate.split("-");
+      if (parts.length === 3) { calYear = Number(parts[0]); calMonth = Number(parts[1]) - 1; }
+      viewMode = "cal";
+      calFilter = null;
+      pendingDeleteId = null;
+      closeFragSellModal();
+      if (typeof render === "function") render();
+      showToast(`🪙 조각 ${qty}개 판매 완료! 실수령 ${fmtMeso(netMan)}${feePct > 0 ? ` (수수료 ${feePct}% 떼고)` : " (수수료 0%)"} · ${fmtDateMdWd(saleDate)} 캘린더에 콕!`, 3400);
+      spawnMesoShower("hunt", document.getElementById("fragBankSellBtn"));
+    }
+
+    function confirmFragUse() {
+      const bank = loadFragBank();
+      const qEl = document.getElementById("fsmUseQty");
+      const warn = document.getElementById("fsmWarn");
+      const setWarn = (msg) => { if (warn) { warn.textContent = msg; warn.hidden = !msg; } };
+      const qRaw = qEl ? qEl.value : "";
+      const qNum = Number(qRaw);
+      if (qRaw === "" || !Number.isFinite(qNum) || qNum < 1) { setWarn("사용할 조각 개수를 1개 이상 적어 주세요!"); if (qEl) qEl.focus(); return; }
+      const qty = Math.floor(qNum);
+      if (qty > bank.count) { setWarn(`보유 조각은 ${bank.count}개뿐이에요! ${bank.count}개까지만 사용할 수 있어요.`); if (qEl) qEl.focus(); return; }
+      const memoEl = document.getElementById("fsmUseMemo");
+      const note = memoEl ? String(memoEl.value || "").trim().slice(0, 40) : "";
+      const rec = {
+        id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        kind: "use",
+        date: todayStr(),
+        qty, priceMan: 0, feePct: 0, netMan: 0, note
+      };
+      bank.count = Math.max(0, bank.count - qty);
+      bank.sales.unshift(rec);
+      bank.sales = bank.sales.slice(0, FRAG_BANK_MAX_HISTORY);
+      saveFragBank(bank);
+      closeFragSellModal();
+      showToast(`🔨 조각 ${qty}개 강화 사용 완료!${note ? ` · ${note}` : ""} 남은 조각 ${bank.count}개`, 3000);
+    }
+
+    function deleteFragHistory(id) {
+      const bank = loadFragBank();
+      const idx = bank.sales.findIndex(s => String(s.id) === String(id));
+      if (idx < 0) return;
+      const rec = bank.sales[idx];
+      const kind = fragBankHistoryKind(rec);
+      const qty = Math.max(0, Math.floor(Number(rec.qty) || 0));
+      bank.sales.splice(idx, 1);
+      bank.count += qty;
+      saveFragBank(bank);
+      // 🧾 판매 기록을 지우면 그날 캘린더·이번 달 목표에 찍혔던 실수령액도 함께 지운다
+      let removedCal = false;
+      if (kind === "sale") {
+        try {
+          if (localStorage.getItem(PREFIX + id) !== null) { localStorage.removeItem(PREFIX + id); removedCal = true; }
+        } catch (_) {}
+      }
+      renderFragSellModal();
+      if (kind === "sale" && typeof render === "function") render();
+      showToast(kind === "use"
+        ? `강화 사용 기록을 지우고 조각 ${qty}개를 저금통에 돌려 놓았어요!`
+        : `판매 기록을 지우고 조각 ${qty}개를 저금통에 돌려 놓았어요!${removedCal ? " 캘린더 수입도 함께 지웠어요!" : ""}`, 2800);
+    }
+
+    (function initFragBank() {
+      const bar = document.getElementById("fragBankBar");
+      const modal = document.getElementById("fragSellModal");
+      if (!bar || !modal) return;
+      document.getElementById("fragBankPlusBtn").addEventListener("click", () => {
+        const bank = loadFragBank();
+        bank.count += 1;
+        saveFragBank(bank);
+      });
+      document.getElementById("fragBankMinusBtn").addEventListener("click", () => {
+        const bank = loadFragBank();
+        if (bank.count <= 0) { showToast("저금통이 이미 비었어요!", 1600); return; }
+        bank.count -= 1;
+        saveFragBank(bank);
+      });
+      document.getElementById("fragBankEditBtn").addEventListener("click", enterFragBankEdit);
+      document.getElementById("fragBankEditCancel").addEventListener("click", exitFragBankEdit);
+      document.getElementById("fragBankEditOk").addEventListener("click", applyFragBankEdit);
+      const editInp = document.getElementById("fragBankEditInput");
+      if (editInp) editInp.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); applyFragBankEdit(); }
+        else if (e.key === "Escape") { e.preventDefault(); exitFragBankEdit(); }
+      });
+      document.getElementById("fragBankSellBtn").addEventListener("click", () => {
+        // 보유 조각이 0개여도 최근 판매·사용 내역을 보거나 지울 수 있게 모달은 항상 열어 준다
+        openFragSellModal("sale");
+      });
+      modal.addEventListener("click", e => { if (e.target === modal) closeFragSellModal(); });
+      document.getElementById("fsmCloseBtn").addEventListener("click", closeFragSellModal);
+      document.getElementById("fsmCancelBtn").addEventListener("click", closeFragSellModal);
+      document.getElementById("fsmTabSale").addEventListener("click", () => setFragSellMode("sale"));
+      document.getElementById("fsmTabUse").addEventListener("click", () => setFragSellMode("use"));
+      const feeWrap = document.getElementById("fsmFeeChips");
+      if (feeWrap) feeWrap.addEventListener("click", e => {
+        const chip = e.target.closest(".fsm-fee-chip");
+        if (!chip) return;
+        fragSellFeePct = Number(chip.dataset.fee) || 0;
+        feeWrap.querySelectorAll(".fsm-fee-chip").forEach(ch => {
+          const active = ch === chip;
+          ch.classList.toggle("active", active);
+          ch.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        updateFragSellSummary();
+      });
+      ["fsmQty", "fsmPrice"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("input", () => {
+          const v = inp.value;
+          if (v !== "" && Number(v) < 0) inp.value = "";
+          updateFragSellSummary();
+        });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); confirmFragSell(); } });
+      });
+      ["fsmUseQty", "fsmUseMemo"].forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener("input", () => {
+          if (inp.type === "number" && inp.value !== "" && Number(inp.value) < 0) inp.value = "";
+          updateFragSellSummary();
+        });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); confirmFragUse(); } });
+      });
+      document.getElementById("fsmConfirmBtn").addEventListener("click", () => {
+        if (fragSellMode === "use") confirmFragUse(); else confirmFragSell();
+      });
+      document.getElementById("fsmHistoryList").addEventListener("click", e => {
+        const del = e.target.closest("[data-frag-hist-del]");
+        if (!del) return;
+        deleteFragHistory(del.dataset.fragHistDel);
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !modal.hidden) { e.preventDefault(); closeFragSellModal(); }
+      });
+      updateFragBankBar();
+    })();
 
     document.getElementById("tabCal").addEventListener("click", () => {
       viewMode = "cal";
@@ -13117,6 +13983,18 @@
       if (!btn) return;
       const id = btn.dataset.del;
       if (pendingDeleteId === id) {
+        // 🪙 조각 판매 기록을 캘린더에서 지우면 연결된 저금통 판매 내역도 지우고 조각을 되돌린다
+        let linked = null;
+        try { linked = JSON.parse(localStorage.getItem(PREFIX + id) || "null"); } catch (_) {}
+        if (linked && linked.type === "frag_sale") {
+          const bank = loadFragBank();
+          const idx = bank.sales.findIndex(s => String(s.id) === String(id));
+          const qty = idx >= 0 ? Math.max(0, Math.floor(Number(bank.sales[idx].qty) || 0)) : Math.max(0, Math.floor(Number(linked.qty) || 0));
+          if (idx >= 0) bank.sales.splice(idx, 1);
+          bank.count += qty;
+          saveFragBank(bank);
+          showToast(`조각 판매 기록을 지우고 조각 ${qty}개를 저금통에 돌려 놓았어요!`, 2400);
+        }
         localStorage.removeItem(PREFIX + id);
         pendingDeleteId = null;
       } else {
