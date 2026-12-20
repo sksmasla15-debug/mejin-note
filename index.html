@@ -46,6 +46,11 @@
       --cal-month: #e8ccff;
       --cal-drop: #8ff5c2;
       --cal-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      /* 주말 요일 포인트: 일 = 소프트 코랄 레드, 토 = 소프트 스카이 블루 */
+      --cal-sun: #ff8585;
+      --cal-sat: #7db8ff;
+      --cal-sun-txt: #ff8f8f;
+      --cal-sat-txt: #85bcff;
       --shadow: 0 10px 28px rgba(4, 7, 20, 0.55);
     }
 
@@ -73,6 +78,10 @@
       --cal-month: #4f2bb0;
       --cal-drop: #146c3a;
       --cal-shadow: none;
+      --cal-sun: #c93b3b;
+      --cal-sat: #2563c9;
+      --cal-sun-txt: #b83232;
+      --cal-sat-txt: #2563c9;
       --shadow: 0 8px 24px rgba(10, 14, 34, 0.28);
     }
 
@@ -2867,21 +2876,71 @@
     }
     .cal-nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
+    .cal-nav-arrow { padding: 6px 9px; line-height: 1.1; }
+    .cal-title-btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      text-align: center;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 8px;
+    }
+    .cal-title-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
     .cal-month-title {
       font-weight: 700;
       font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .cal-month-sum {
       font-family: "JetBrains Mono", Pretendard, monospace;
       font-size: 12px;
       color: var(--gold-ink);
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+    /* 🕒 오늘 복귀: 월 제목 옆의 작은 알약 버튼 — 지금 보는 달이 이번 달이고 오늘이 선택돼 있으면 살짝 은은하게 */
+    .cal-today-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 200, 102, 0.42);
+      background: rgba(246, 200, 102, 0.10);
+      color: var(--gold-ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: opacity 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    :root[data-theme="light"] .cal-today-btn {
+      border-color: rgba(217, 130, 24, 0.36);
+      background: rgba(255, 236, 200, 0.62);
+      color: #8a4c00;
+    }
+    .cal-today-btn:hover { border-color: rgba(246, 200, 102, 0.72); background: rgba(246, 200, 102, 0.18); }
+    :root[data-theme="light"] .cal-today-btn:hover { border-color: rgba(217, 130, 24, 0.62); background: rgba(255, 228, 178, 0.9); }
+    .cal-today-btn:active { transform: scale(0.95); }
+    .cal-today-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .cal-today-btn.is-current { opacity: 0.52; }
+    .cal-today-btn.is-current:hover { opacity: 0.82; }
 
     /* 🎯 캘린더 상단 슬림 월간 목표(금빛 게이지 + 4칸 요약 칩) — 이번 달 목표 카드와 캘린더 통합 (A안) */
     .cal-goal {
@@ -3095,6 +3154,70 @@
       color: var(--muted);
       padding: 4px 0;
     }
+    .cal-dow.dow-sun { color: var(--cal-sun); }
+    .cal-dow.dow-sat { color: var(--cal-sat); }
+
+    /* 🪙 수익별 은은한 금빛 히트맵(잔디 심기 감성): 날짜 칸 총수익을 이번 달 최대치(최소 3억 기준)에 비례해 4단계 금빛으로 */
+    .cal-cell[data-heat="1"] {
+      --heat-bg: linear-gradient(155deg, rgba(70, 52, 28, 0.95), rgba(52, 40, 26, 0.96));
+      --heat-bd: rgba(196, 152, 86, 0.30);
+      --heat-sh: none;
+    }
+    .cal-cell[data-heat="2"] {
+      --heat-bg: linear-gradient(155deg, rgba(92, 64, 24, 0.96), rgba(64, 46, 20, 0.96));
+      --heat-bd: rgba(232, 178, 86, 0.42);
+      --heat-sh: none;
+    }
+    .cal-cell[data-heat="3"] {
+      --heat-bg: linear-gradient(155deg, rgba(120, 80, 16, 0.97), rgba(80, 54, 16, 0.97));
+      --heat-bd: rgba(255, 200, 98, 0.56);
+      --heat-sh: inset 0 1px 0 rgba(255, 226, 150, 0.10);
+    }
+    .cal-cell[data-heat="4"] {
+      --heat-bg: linear-gradient(155deg, rgba(126, 80, 14, 0.98), rgba(78, 48, 10, 0.98));
+      --heat-bd: rgba(255, 216, 120, 0.80);
+      --heat-sh: inset 0 1px 0 rgba(255, 232, 166, 0.20), 0 0 10px rgba(255, 190, 77, 0.20);
+    }
+    :root[data-theme="light"] .cal-cell[data-heat="1"] {
+      --heat-bg: linear-gradient(155deg, #fff8ea, #fdf0d6);
+      --heat-bd: rgba(217, 150, 60, 0.30);
+      --heat-sh: none;
+    }
+    :root[data-theme="light"] .cal-cell[data-heat="2"] {
+      --heat-bg: linear-gradient(155deg, #ffedc6, #fce1a6);
+      --heat-bd: rgba(214, 140, 36, 0.42);
+      --heat-sh: none;
+    }
+    :root[data-theme="light"] .cal-cell[data-heat="3"] {
+      --heat-bg: linear-gradient(155deg, #ffe49f, #fbd475);
+      --heat-bd: rgba(204, 124, 16, 0.56);
+      --heat-sh: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    :root[data-theme="light"] .cal-cell[data-heat="4"] {
+      --heat-bg: linear-gradient(155deg, #ffdd88, #f9c95a);
+      --heat-bd: rgba(190, 110, 6, 0.74);
+      --heat-sh: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 10px rgba(255, 190, 77, 0.30);
+    }
+    /* 진한 금빛 칸에서도 요약 글씨가 또렷하게 보이도록 글씨 색을 한 단계 더 짙게 */
+    :root[data-theme="light"] .cal-cell[data-heat="3"],
+    :root[data-theme="light"] .cal-cell[data-heat="4"] {
+      --cal-hunt-k: #2f3c64;
+      --cal-week: #693700;
+      --cal-month: #43219c;
+      --cal-drop: #0d5a30;
+      --cal-ink: #0b1226;
+      --cal-sun-txt: #8f2020;
+      --cal-sat-txt: #143f8c;
+    }
+    :root[data-theme="light"] .cal-cell[data-heat="2"] {
+      --cal-sat-txt: #1d52ad;
+    }
+    /* 어두운 테마의 진한 금빛(3·4단계) 위에서도 주말 요일 색 대비 유지 */
+    .cal-cell[data-heat="3"],
+    .cal-cell[data-heat="4"] {
+      --cal-sun-txt: #ffc9c9;
+      --cal-sat-txt: #b8dbff;
+    }
     .cal-cell {
       border: 1px solid transparent;
       background: var(--surface-2);
@@ -3123,6 +3246,12 @@
       background: var(--gold-bg);
       border-color: rgba(217, 130, 24, 0.35);
     }
+    /* 히트맵 배경·테두리 적용 (has-data 다음, selected·today·필터 링보다 앞에 둬서 상태 표시가 덮어쓸 수 있게) */
+    .cal-cell[data-heat] {
+      background: var(--heat-bg);
+      border-color: var(--heat-bd);
+      box-shadow: var(--heat-sh);
+    }
     .cal-cell.selected {
       border-color: var(--gold);
       box-shadow: 0 0 0 1.5px var(--gold);
@@ -3139,6 +3268,8 @@
       margin: 0;
       padding: 0;
     }
+    .cal-cell.sun .cal-day { color: var(--cal-sun-txt); }
+    .cal-cell.sat .cal-day { color: var(--cal-sat-txt); }
     .cal-cell.today {
       border-color: rgba(246, 200, 102, 0.55);
       box-shadow: 0 0 12px rgba(246, 200, 102, 0.2);
@@ -3146,6 +3277,10 @@
     .cal-cell.today .cal-day {
       color: var(--gold);
     }
+    /* 금빛 칸 위에서도 오늘 날짜 숫자가 또렷하게 (라이트·진한 히트맵 대비 보정) */
+    :root[data-theme="light"] .cal-cell.today .cal-day { color: #7a4200; }
+    :root[data-theme="dark"] .cal-cell.today[data-heat="3"] .cal-day,
+    :root[data-theme="dark"] .cal-cell.today[data-heat="4"] .cal-day { color: #ffe6a6; }
     /* 🎯 4칸 미니 칩 필터: 고른 종류의 기록이 있는 날만 또렷하게 남기고 나머지 날은 가볍게 흐리게 */
     .cal-grid.has-cal-filter .cal-cell:not(.is-filter-match) { opacity: 0.28; }
     .cal-grid.has-cal-filter .cal-cell.is-filter-match {
@@ -7059,19 +7194,20 @@
 
       <div id="calSection">
         <div class="cal-nav">
-          <button type="button" class="cfg-btn" id="calPrevBtn">◀</button>
-          <button type="button" id="calPickerToggle" style="border:none; background:transparent; color:var(--ink); text-align:center; cursor:pointer; padding:2px 8px; border-radius:8px;">
+          <button type="button" class="cfg-btn cal-nav-arrow" id="calPrevBtn" aria-label="이전 달">◀</button>
+          <button type="button" class="cal-title-btn" id="calPickerToggle">
             <div class="cal-month-title" id="calMonthTitle">2026년 12월 ▾</div>
             <div class="cal-month-sum" id="calMonthSum">이번 달 0만</div>
           </button>
-          <button type="button" class="cfg-btn" id="calNextBtn">▶</button>
+          <button type="button" class="cal-today-btn" id="calTodayBtn" title="이번 달·오늘로 돌아가기 (필터 해제)" aria-label="오늘로 돌아가기">오늘</button>
+          <button type="button" class="cfg-btn cal-nav-arrow" id="calNextBtn" aria-label="다음 달">▶</button>
         </div>
         <div id="calMonthPicker" style="display:none; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <button type="button" class="cfg-btn" id="calYearPrev">◀</button>
             <strong id="calPickerYear" style="font-size:14px;">2026년</strong>
             <div style="display:flex; gap:4px;">
-              <button type="button" class="cfg-btn" id="calTodayBtn">오늘</button>
+              <button type="button" class="cfg-btn" id="calPickerTodayBtn">오늘</button>
               <button type="button" class="cfg-btn" id="calYearNext">▶</button>
             </div>
           </div>
@@ -8045,6 +8181,7 @@
       const dayBoss = {};      // 날짜별 주보·월보 결정석을 (종류, 캐릭터)로 묶어서 저장
       const dayBossCount = {}; // 날짜별 주보·월보 기록 건수 (2건 이상이면 한 줄로 합쳐 표시)
       const dailyHours = {};
+      const dayTotal = {};     // 날짜별 총수익(만) — 금빛 히트맵 단계 계산용
       const addBossGroup = (date, kind, charName, amt) => {
         if (!dayBoss[date]) dayBoss[date] = { weekly: new Map(), monthly: new Map() };
         const bucket = kind === "monthly" ? dayBoss[date].monthly : dayBoss[date].weekly;
@@ -8064,6 +8201,7 @@
         const net = entryNet(e);
         const h = entryHours(e);
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
+        dayTotal[e.date] = (dayTotal[e.date] || 0) + net;
         if (e.type === "boss") {
           const bk = entryBossKind(e);
           addBossGroup(e.date, bk, e.charName, net);
@@ -8097,6 +8235,21 @@
       }
       const monthJae = Number((monthHours / 2).toFixed(1));
       document.getElementById("calMonthSum").textContent = `월 합계 ${fmtMeso(monthSum)} · ${monthJae}재획`;
+
+      // 🪙 금빛 히트맵 기준: 이번 달 하루 최고 수익(단, 최소 3억을 바닥으로 둬서 1억짜리 하루가 꽉 찬 금빛이 되지 않게)
+      let monthDayMax = 0;
+      Object.keys(dayTotal).forEach(ds => {
+        if (ds.startsWith(ym) && dayTotal[ds] > monthDayMax) monthDayMax = dayTotal[ds];
+      });
+      const heatBase = Math.max(monthDayMax, 30000);
+      const heatLevelOf = (total) => {
+        if (!(total > 0)) return 0;
+        const r = total / heatBase;
+        if (r <= 0.35) return 1;
+        if (r <= 0.60) return 2;
+        if (r <= 0.82) return 3;
+        return 4;
+      };
 
       const goalEok = Math.max(1, Number(localStorage.getItem("ml_cfg_month_goal")) || 50);
       const goalMan = goalEok * 10000;
@@ -8136,7 +8289,7 @@
       const today = todayStr();
       const dows = ["일", "월", "화", "수", "목", "금", "토"];
 
-      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      let html = dows.map((d, i) => `<div class="cal-dow${i === 0 ? " dow-sun" : i === 6 ? " dow-sat" : ""}">${d}</div>`).join("");
       for (let i = 0; i < firstDow; i++) {
         html += `<div class="cal-cell empty-cell"></div>`;
       }
@@ -8150,6 +8303,8 @@
         const hasData = hunt !== undefined || !!dropMap || !!bossBucket;
         const isSel = ds === selectedDate;
         const isToday = ds === today;
+        const dow = new Date(calYear, calMonth, day).getDay();
+        const heat = heatLevelOf(dayTotal[ds] || 0);
         const sumMap = (m) => { let s = 0; m.forEach(v => { s += v; }); return s; };
         // 줄 순서는 언제나 재획 → 물욕 → 주보 → 월보.
         // 같은 종류가 1건이면 닉네임 라벨(주보(광뿌)), 2건 이상이면 "주보 2건 64.6억"처럼 한 줄로 합친다.
@@ -8201,7 +8356,7 @@
         if (bossBucket && bossBucket.weekly.size) stamps.push(`<span class="sprite sp-crystal cal-stamp" aria-hidden="true"></span>`);
         if (bossBucket && bossBucket.monthly.size) stamps.push(`<span class="sprite sp-mcrystal cal-stamp" aria-hidden="true"></span>`);
         html += `
-          <button type="button" class="cal-cell ${hasData ? "has-data" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}${filterMatch ? " is-filter-match" : ""}${filterDim ? " is-filter-dim" : ""}${isDense ? " dense" : ""}" data-calday="${ds}" aria-label="${ds}${hasData ? " 기록" : ""}">
+          <button type="button" class="cal-cell ${hasData ? "has-data" : ""}${dow === 0 ? " sun" : dow === 6 ? " sat" : ""} ${isSel ? "selected" : ""} ${isToday ? "today" : ""}${filterMatch ? " is-filter-match" : ""}${filterDim ? " is-filter-dim" : ""}${isDense ? " dense" : ""}" data-calday="${ds}"${heat ? ` data-heat="${heat}"` : ""} aria-label="${ds}${hasData ? " 기록" : ""}">
             <span class="cal-day">${day}</span>
             ${stamps.length ? `<span class="cal-stamps${stamps.length >= 4 ? " many" : ""}">${stamps.join("")}</span>` : ""}
             <span class="cal-lines">${lines.join("")}</span>
@@ -8213,6 +8368,13 @@
       gridEl.classList.toggle("has-cal-filter", !!calFilter);
       if (calFilter) gridEl.setAttribute("data-cal-filter", calFilter);
       else gridEl.removeAttribute("data-cal-filter");
+      // 오늘이 이미 보고 있는 달의 선택된 날이면 오늘 버튼을 살짝 은은하게(dim) 표시
+      const todayBtnEl = document.getElementById("calTodayBtn");
+      if (todayBtnEl) {
+        const nowT = new Date();
+        const onTodayNow = calYear === nowT.getFullYear() && calMonth === nowT.getMonth() && selectedDate === today && !calFilter;
+        todayBtnEl.classList.toggle("is-current", onTodayNow);
+      }
       const selEntries = entries.filter(e => e.date === selectedDate && matchesCalFilter(e, calFilter));
       const selNet = selEntries.reduce((acc, e) => acc + entryNet(e), 0);
       const selMins = selEntries.reduce((acc, e) => acc + entryMins(e), 0);
@@ -10317,16 +10479,19 @@
       renderMonthPicker();
       render();
     });
-    document.getElementById("calTodayBtn").addEventListener("click", () => {
+    function jumpToToday() {
       const t = new Date();
       calYear = t.getFullYear();
       calMonth = t.getMonth();
       selectedDate = todayStr();
+      calFilter = null; // 오늘로 돌아오면 칩 필터도 함께 해제
       clampMesoToRemaining(true);
       pickerOpen = false;
       renderMonthPicker();
       render();
-    });
+    }
+    document.getElementById("calTodayBtn").addEventListener("click", jumpToToday);
+    document.getElementById("calPickerTodayBtn").addEventListener("click", jumpToToday);
     document.getElementById("calMonthBtns").addEventListener("click", e => {
       const btn = e.target.closest("[data-pm]");
       if (!btn) return;
