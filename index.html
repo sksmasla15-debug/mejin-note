@@ -223,6 +223,8 @@
         align-items: start;
       }
       .span-2 { grid-column: 1 / -1; }
+      /* 2단(Tier 2): 사냥 입력 폼과 사냥 기록 캘린더의 아래 끝을 나란히 맞춘다 */
+      #huntCard, #calendarCard { align-self: stretch; }
     }
 
     @media (min-width: 1140px) {
@@ -3827,22 +3829,55 @@
       min-width: 0;
       order: -1; /* 모바일: 헤더 바로 아래 2칸 요약 스트립 (예전 상단 누적 카드 자리) */
     }
+    /* 슬림 요약 바: 윗줄 [아이콘+라벨 ······ 기록수], 아랫줄 [큼직한 값] — 빈 세로 공간 없이 촘촘하게 */
     .char-stat-strip .stat {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: linear-gradient(160deg, rgba(255, 190, 77, 0.08), rgba(255, 190, 77, 0) 58%), var(--surface-2);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "label sub" "val val";
+      column-gap: 6px;
+      row-gap: 1px;
+      align-items: center;
+      align-content: center;
+      background: linear-gradient(160deg, rgba(255, 190, 77, 0.10), rgba(255, 190, 77, 0) 58%), var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 13px;
+      padding: 9px 11px 10px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       min-width: 0;
       overflow: hidden;
     }
     .char-stat-strip .stat::before { content: none; }
-    .char-stat-strip .stat-label { margin-bottom: 4px; }
-    .char-stat-strip .stat-val { font-size: 20px; }
+    .char-stat-strip .stat-label {
+      grid-area: label;
+      margin-bottom: 0;
+      gap: 4px;
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .char-stat-strip .stat-label .sp-meso,
+    .char-stat-strip .stat-label .sp-leaf { --w: 15px; --h: 16px; }
+    .char-stat-strip .stat-val {
+      grid-area: val;
+      font-size: 23px;
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .char-stat-strip .stat-sub {
+      grid-area: sub;
+      margin-top: 0;
+      align-self: center;
+      justify-self: end;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
     @media (min-width: 860px) {
       .char-layout {
         grid-template-columns: minmax(0, 1fr) 320px;
@@ -3852,13 +3887,21 @@
       .char-stat-strip {
         order: 0;
         grid-template-columns: minmax(0, 1fr);
-        grid-auto-rows: 1fr;
+        grid-auto-rows: auto;
+        align-content: center; /* 슬림한 두 바를 캐릭터 영역 세로 가운데에 나란히 */
         gap: 10px;
       }
-      .char-stat-strip .stat { padding: 14px 18px; }
-      .char-stat-strip .stat-label { font-size: 12px; margin-bottom: 5px; }
-      .char-stat-strip .stat-val { font-size: 22px; }
-      .char-stat-strip .stat-sub { font-size: 11.5px; margin-top: 4px; }
+      .char-stat-strip .stat { padding: 12px 16px 13px; border-radius: 14px; }
+      .char-stat-strip .stat-label { font-size: 12px; gap: 5px; }
+      .char-stat-strip .stat-label .sp-meso,
+      .char-stat-strip .stat-label .sp-leaf { --w: 17px; --h: 18px; }
+      .char-stat-strip .stat-val { font-size: 27px; margin-top: 2px; }
+      .char-stat-strip .stat-sub {
+        font-size: 10.5px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: rgba(148, 174, 255, 0.14);
+      }
     }
     #charCard .card-head.char-head {
       justify-content: flex-start;
@@ -4451,6 +4494,25 @@
     .boss-kind-block:not(.monthly) > .boss-list.boss-only-list {
       max-height: none;
       overflow: visible;
+    }
+    /* 데스크톱(>=960px): 보스 결정석이 .wrap 전체 폭을 쓰므로 공식 일러스트를 2열 그리드로 펼친다.
+       스크롤 박스 제한을 풀어 주보 18종 + 월보 1종, 19종 일러스트가 한눈에 들어오게 한다 */
+    @media (min-width: 960px) {
+      .boss-acc-inner { padding: 14px 16px 16px; }
+      .boss-kind-block > .boss-list,
+      .boss-kind-block:not(.monthly) > .boss-list,
+      .boss-kind-block:not(.monthly) > .boss-list.boss-only-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        max-height: none;
+        overflow: visible;
+      }
+      /* 월보(검은 마법사) 한 종은 주보 카드와 같은 절반 폭을 가운데 정렬해 대칭으로 */
+      .boss-kind-block.monthly > .boss-list > .boss-row {
+        grid-column: 1 / -1;
+        width: calc(50% - 5px);
+        justify-self: center;
+      }
     }
     .boss-row {
       position: relative;
@@ -7208,9 +7270,7 @@
       </div>
     </div>
 
-    <!-- Left Column: Hunting Form + Boss Crystals -->
-    <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
-    <!-- Add Entry Form -->
+    <!-- Tier 2 · 왼쪽: 오늘의 사냥 입력 폼 -->
     <div class="card maple-accent" id="huntCard">
       <div class="card-head">
         <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
@@ -7533,29 +7593,7 @@
       </div>
     </div>
 
-    <!-- Boss Crystal Card -->
-    <div class="card maple-accent" id="bossCard">
-      <div class="card-head">
-        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
-          <span style="display:inline-flex; align-items:center; gap:1px;">
-            <span class="sprite sp-crystal-w" style="--w:20px; --h:24px;" aria-hidden="true"></span>
-            <span class="sprite sp-crystal-m" style="--w:20px; --h:24px;" aria-hidden="true"></span>
-          </span>
-          <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보·월보 환전!</span></span>
-        </h2>
-        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
-      </div>
-
-      <div id="bossNoCharWarn" class="boss-nochar">
-        어라, 용사님 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 캐릭터를 불러오면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
-      </div>
-
-      <div id="bossCharList" class="boss-acc-list"></div>
-    </div>
-    </div>
-
-    <!-- Right Column: History + Monthly Goal -->
-    <div style="display:flex; flex-direction:column; gap:18px; min-width:0;">
+    <!-- Tier 2 · 오른쪽: 사냥 기록 캘린더 -->
     <div class="card cal-card has-pet maple-accent" id="calendarCard">
       <span class="sprite sp-slime card-pet" aria-hidden="true"></span>
       <div class="card-head cal-card-head">
@@ -7635,9 +7673,28 @@
 
       <div class="list" id="entryList"></div>
     </div>
+
+    <!-- Tier 3: 보스 결정석 — 전체 폭, 펼치면 공식 일러스트 2열 그리드 -->
+    <div class="card span-2 maple-accent" id="bossCard">
+      <div class="card-head">
+        <h2 class="card-title" style="display:flex; align-items:center; gap:7px;">
+          <span style="display:inline-flex; align-items:center; gap:1px;">
+            <span class="sprite sp-crystal-w" style="--w:20px; --h:24px;" aria-hidden="true"></span>
+            <span class="sprite sp-crystal-m" style="--w:20px; --h:24px;" aria-hidden="true"></span>
+          </span>
+          <span>보스 결정석 <span style="font-size:12.5px; color:var(--muted); font-weight:700;">주보·월보 환전!</span></span>
+        </h2>
+        <span id="bossCharLabel" style="font-size:12px; color:var(--muted); font-weight:700;">캐릭터 없음</span>
+      </div>
+
+      <div id="bossNoCharWarn" class="boss-nochar">
+        어라, 용사님 아직 캐릭터가 없네! 위 <b>내 캐릭터</b>에서 닉네임으로 캐릭터를 불러오면, 보스 결정석 체크리스트를 바로 야무지게 쓸 수 있어!
+      </div>
+
+      <div id="bossCharList" class="boss-acc-list"></div>
     </div>
 
-    <!-- 💎 Boss Drop Distribution Ledger — 2열 아래 .wrap 전체 폭 -->
+    <!-- Tier 4: 💎 Boss Drop Distribution Ledger — 전체 폭 2열 -->
     <div class="card span-2 has-pet maple-accent" id="dropCard">
       <span class="sprite sp-pinkbean card-pet" aria-hidden="true"></span>
       <div class="card-head">
@@ -13148,10 +13205,12 @@
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // 보스 카드까지 내려가면 툴바가 컴팩트(stuck)로 접히며 내용이 위로 당겨지므로,
       // 접힌 상태를 먼저 맞춘 뒤 그 높이만큼 여유를 두고 목표 위치를 잡아요.
-      const estDest = window.scrollY + item.getBoundingClientRect().top - 120;
+      // 보스 카드가 전체 폭 3단으로 내려온 뒤로는 카드 제목까지 보이도록 카드 맨 위에 맞춘다.
+      const anchorEl = item.closest("#bossCard") || item;
+      const estDest = window.scrollY + anchorEl.getBoundingClientRect().top - 120;
       if (toolbar) toolbar.classList.toggle("stuck", estDest > 60);
       const toolbarH = toolbar ? toolbar.getBoundingClientRect().height : 0;
-      const dest = Math.max(0, Math.round(window.scrollY + item.getBoundingClientRect().top - (8 + toolbarH + 12)));
+      const dest = Math.max(0, Math.round(window.scrollY + anchorEl.getBoundingClientRect().top - (8 + toolbarH + 12)));
       if (reduceMotion) window.scrollTo(0, dest);
       else {
         try { window.scrollTo({ top: dest, behavior: "smooth" }); }
@@ -13161,6 +13220,11 @@
       void item.offsetWidth;
       item.classList.add("flash");
       setTimeout(() => item.classList.remove("flash"), 1400);
+      anchorEl.classList.remove("jump-flash");
+      void anchorEl.offsetWidth;
+      anchorEl.classList.add("jump-flash");
+      clearTimeout(anchorEl._jumpTimer);
+      anchorEl._jumpTimer = setTimeout(() => anchorEl.classList.remove("jump-flash"), 1150);
     }
 
     document.getElementById("bossCharList").addEventListener("click", e => {
