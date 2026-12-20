@@ -3284,6 +3284,47 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: width 0.3s ease;
     }
+    /* 🔥 목표 달성 D-Day + 🍁 이번 주(목~수) 누적 한 줄 */
+    .cal-goal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+      margin-top: 7px;
+      min-width: 0;
+    }
+    .cal-goal-meta[hidden] { display: none; }
+    .cal-goal-dday,
+    .cal-goal-week {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--cal-sub);
+      letter-spacing: -0.1px;
+      min-width: 0;
+    }
+    .cal-goal-dday[hidden],
+    .cal-goal-week[hidden] { display: none; }
+    .cal-goal-dday.is-done {
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid rgba(78, 224, 138, 0.34);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 800;
+    }
+    :root[data-theme="light"] .cal-goal-dday.is-done {
+      color: var(--cal-drop);
+      border-color: rgba(30, 135, 75, 0.32);
+    }
+    .cal-goal-week b {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-weight: 800;
+      color: var(--gold);
+      margin-left: 2px;
+    }
+    :root[data-theme="light"] .cal-goal-week b { color: var(--gold-ink); }
     .cal-goal-chips {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -5256,6 +5297,14 @@
       white-space: nowrap;
     }
     .dm-settle-btn:hover { border-color: var(--green); color: var(--green); }
+    .dm-settle-btn:disabled,
+    .dm-settle-btn[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .dm-settle-btn:disabled:hover,
+    .dm-settle-btn[disabled]:hover { border-color: var(--line); color: var(--ink); }
     .drop-tabs {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -5950,6 +5999,7 @@
       flex: none;
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--surface-2);
@@ -6711,6 +6761,14 @@
     }
     .unsettled-member .um-settle:hover { filter: brightness(1.04); }
     .unsettled-member .um-settle:active { transform: scale(0.97); }
+    .unsettled-member .um-settle:disabled,
+    .unsettled-member .um-settle[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .unsettled-member .um-settle:disabled:hover,
+    .unsettled-member .um-settle[disabled]:hover { filter: none; }
     .unsettled-party-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--line); }
     .unsettled-party-foot .up-copy {
       border: 1px solid var(--gold);
@@ -7584,6 +7642,10 @@
           </div>
           <div class="cal-goal-track" id="goalBarTrack" role="progressbar" aria-label="이번 달 목표 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div id="goalBarFill"></div>
+          </div>
+          <div class="cal-goal-meta" id="calGoalMeta" hidden>
+            <div id="goalDdayLine" class="cal-goal-dday" hidden></div>
+            <div id="calWeekSummaryLine" class="cal-goal-week" hidden></div>
           </div>
           <div id="monthSplitSummary" class="cal-goal-chips"></div>
           <div id="goalEditRow" class="cal-goal-editrow" style="display:none;">
@@ -8604,9 +8666,12 @@
       let monthDropMan = 0;
       let monthFragCount = 0;
       let monthFragMan = 0;
+      const weekRange = mapleWeekRange();
+      let weekSum = 0;
       for (const e of entries) {
         if (!e.date) continue;
         const net = entryNet(e);
+        if (e.date >= weekRange.start && e.date <= weekRange.end) weekSum += net;
         const h = entryHours(e);
         dailyHours[e.date] = (dailyHours[e.date] || 0) + h;
         dayTotal[e.date] = (dayTotal[e.date] || 0) + net;
@@ -8675,6 +8740,59 @@
       fillEl.classList.toggle("goal-complete", pct >= 100);
       const trackEl = document.getElementById("goalBarTrack");
       if (trackEl) trackEl.setAttribute("aria-valuenow", String(Math.round(fillPct)));
+      // 🔥 목표 달성 D-Day + 🍁 이번 주(목~수) 누적 한 줄 — 진짜 이번 달을 보고 있을 때만 보여 준다
+      const ddayEl = document.getElementById("goalDdayLine");
+      const weekLineEl = document.getElementById("calWeekSummaryLine");
+      const goalMetaEl = document.getElementById("calGoalMeta");
+      const todayNow = todayStr();
+      const isCurrentRealMonth = ym === todayNow.slice(0, 7);
+      let ddayShown = false;
+      let weekShown = false;
+      if (ddayEl) {
+        if (isCurrentRealMonth && monthSum > 0 && goalMan > 0) {
+          ddayShown = true;
+          ddayEl.hidden = false;
+          if (monthSum >= goalMan) {
+            ddayEl.className = "cal-goal-dday is-done";
+            ddayEl.textContent = "목표 달성 완료! 🎉";
+            ddayEl.title = `이번 달 목표 ${fmtMeso(goalMan)} 달성!`;
+          } else {
+            ddayEl.className = "cal-goal-dday";
+            const daysElapsed = Math.max(1, Number(todayNow.slice(8, 10)) || 1);
+            const dailyPace = monthSum / daysElapsed;
+            const remainMan = goalMan - monthSum;
+            const daysLeft = Math.ceil(remainMan / dailyPace);
+            if (daysLeft > 365) {
+              ddayEl.textContent = `일 평균 ${fmtShortMeso(dailyPace)} 페이스 · 꾸준히 달려봐요!`;
+              ddayEl.title = `이번 달 ${daysElapsed}일 동안 ${fmtMeso(monthSum)} 기록`;
+            } else {
+              const tp = todayNow.split("-").map(Number);
+              const targetDt = new Date(tp[0], tp[1] - 1, tp[2] + daysLeft);
+              const targetStr = `${targetDt.getFullYear()}-${String(targetDt.getMonth() + 1).padStart(2, "0")}-${String(targetDt.getDate()).padStart(2, "0")}`;
+              ddayEl.textContent = `지금 페이스면 약 ${daysLeft}일 남음 · ${fmtDateMdWd(targetStr)} 달성 예정`;
+              ddayEl.title = `이번 달 ${daysElapsed}일 동안 ${fmtMeso(monthSum)} · 하루 평균 ${fmtShortMeso(dailyPace)} 페이스`;
+            }
+          }
+        } else {
+          ddayEl.hidden = true;
+          ddayEl.textContent = "";
+          ddayEl.className = "cal-goal-dday";
+          ddayEl.removeAttribute("title");
+        }
+      }
+      if (weekLineEl) {
+        if (isCurrentRealMonth) {
+          weekShown = true;
+          weekLineEl.hidden = false;
+          weekLineEl.innerHTML = `이번 주(${weekRange.label}) 누적 <b>${fmtMeso(weekSum)}</b>`;
+          weekLineEl.title = `메이플 주간 리셋(목요일 00:00) 기준 · ${weekRange.start} ~ ${weekRange.end}`;
+        } else {
+          weekLineEl.hidden = true;
+          weekLineEl.textContent = "";
+          weekLineEl.removeAttribute("title");
+        }
+      }
+      if (goalMetaEl) goalMetaEl.hidden = !(ddayShown || weekShown);
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
         // 4칸 미니 칩: 사냥(조각 포함) · 주보 · 월보 · 분배금 — 합치면 월 합계와 같다
@@ -10352,7 +10470,7 @@
       const wd = wdPart.replace(/[()]/g, "");
       const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
       const isMidnight = !isCustom && kstHour >= 0 && kstHour < 5;
-      const html = `${mmdd}<span class="hrd-wd">${wdPart}</span> 기록`;
+      const html = `<span class="hrd-date">${mmdd}<span class="hrd-wd">${wdPart}</span></span><span class="hrd-rec">기록</span>`;
       if (el.innerHTML !== html) el.innerHTML = html;
       el.classList.toggle("is-midnight", isMidnight);
       el.classList.toggle("is-custom", isCustom);
@@ -12493,6 +12611,18 @@
       return th.toISOString().slice(0, 10);
     }
 
+    // 이번 메이플 주간(목 00:00 ~ 다음 주 수 23:59, KST)의 시작·종료 날짜와 라벨(12/17~23)
+    function mapleWeekRange() {
+      const start = mapleWeekKey(); // 목요일 YYYY-MM-DD
+      const p = start.split("-").map(Number);
+      const endDt = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 6));
+      const end = `${endDt.getUTCFullYear()}-${String(endDt.getUTCMonth() + 1).padStart(2, "0")}-${String(endDt.getUTCDate()).padStart(2, "0")}`;
+      const em = endDt.getUTCMonth() + 1;
+      const ed = endDt.getUTCDate();
+      const label = em === p[1] ? `${p[1]}/${p[2]}~${ed}` : `${p[1]}/${p[2]}~${em}/${ed}`;
+      return { start, end, label };
+    }
+
     // Monthly bosses (검은 마법사) reset on the 1st at 00:00 KST
     function mapleMonthKey() {
       const kst = new Date(Date.now() + 9 * 3600 * 1000);
@@ -13941,6 +14071,7 @@
         if (m.world) metaParts.push(m.world);
         const meta = metaParts.length ? metaParts.join(" · ") : "직접 추가";
         const isConfirm = pendingDropMemberDelId === m.id;
+        const settleLocked = !(Math.round(Number(m.balance) || 0) > 0);
         let meBtn = "";
         if (m.isMe) {
           meBtn = allowMeToggle
@@ -13962,7 +14093,7 @@
             </div>
             <div class="drop-member-bottom">
               <span class="dm-balance">현재 미정산 <b>${fmtMeso(m.balance)}</b></span>
-              <button type="button" class="dm-settle-btn" data-dropsettle="${escapeHtml(m.id)}">정산 완료</button>
+              <button type="button" class="dm-settle-btn" data-dropsettle="${escapeHtml(m.id)}"${settleLocked ? ` disabled aria-disabled="true" title="정산할 금액이 없어요"` : ""}>정산 완료</button>
             </div>
           </div>`;
       }).join("");
@@ -14503,7 +14634,7 @@
       const wd = wdPart.replace(/[()]/g, "");
       const kstHour = new Date(Date.now() + 9 * 60 * 60 * 1000).getUTCHours();
       const isMidnight = !isCustom && kstHour >= 0 && kstHour < 5;
-      const html = `${mmdd}<span class="hrd-wd">${wdPart}</span> 기록`;
+      const html = `<span class="hrd-date">${mmdd}<span class="hrd-wd">${wdPart}</span></span><span class="hrd-rec">기록</span>`;
       if (el.innerHTML !== html) el.innerHTML = html;
       el.classList.toggle("is-midnight", isMidnight);
       el.classList.toggle("is-custom", isCustom);
@@ -14732,13 +14863,17 @@
             <div class="unsettled-party-total">총 <b>${fmtMeso(total)}</b></div>
           </div>
           <div class="unsettled-members">
-            ${pending.map(m => `
+            ${pending.map(m => {
+              const balMan = Math.round(Number(m.balance) || 0);
+              const settleLocked = !(balMan > 0);
+              return `
               <div class="unsettled-member" data-umember="${escapeHtml(m.id)}">
                 ${dropAvatarHtml(m)}
                 <div class="dm-info"><div class="um-name">${escapeHtml(m.name)}${m.isMe ? ` <span class="drop-me-tag">내 캐릭</span>` : ""}</div></div>
-                <span class="um-amt">${fmtMeso(Math.round(Number(m.balance) || 0))}</span>
-                <button type="button" class="um-settle" data-usettle="${escapeHtml(m.id)}" data-uparty-id="${escapeHtml(party.id)}" aria-label="${escapeHtml(m.name)} 정산 완료">정산 완료</button>
-              </div>`).join("")}
+                <span class="um-amt">${fmtMeso(balMan)}</span>
+                <button type="button" class="um-settle" data-usettle="${escapeHtml(m.id)}" data-uparty-id="${escapeHtml(party.id)}" aria-label="${escapeHtml(m.name)} 정산 완료"${settleLocked ? ` disabled aria-disabled="true" title="정산할 금액이 없어요"` : ""}>정산 완료</button>
+              </div>`;
+            }).join("")}
           </div>
           <div class="unsettled-party-foot">
             <button type="button" class="up-copy" data-ucopy="${escapeHtml(party.id)}">📋 복사</button>
