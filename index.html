@@ -2882,6 +2882,178 @@
       color: var(--gold-ink);
       font-weight: 800;
     }
+
+    /* 🎯 캘린더 상단 슬림 월간 목표(금빛 게이지 + 4칸 요약 칩) — 이번 달 목표 카드와 캘린더 통합 (A안) */
+    .cal-goal {
+      container-type: inline-size;
+      margin: 0 0 12px;
+      padding: 10px 11px 11px;
+      border-radius: 14px;
+      background: rgba(246, 200, 102, 0.07);
+      border: 1px solid rgba(246, 200, 102, 0.24);
+    }
+    :root[data-theme="light"] .cal-goal {
+      background: rgba(255, 236, 200, 0.55);
+      border-color: rgba(217, 130, 24, 0.28);
+    }
+    .cal-goal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .cal-goal-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.1px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cal-goal-bag { --w: 19px; --h: 21px; flex: none; }
+    .cal-goal-bar {
+      display: inline-block;
+      flex: none;
+      width: 3px;
+      height: 14px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ffe9a8, #f5b942);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    :root[data-theme="light"] .cal-goal-bar {
+      background: linear-gradient(180deg, #edb044, #c97d10);
+      box-shadow: 0 1px 2px rgba(120, 70, 0, 0.25);
+    }
+    .cal-goal-sep { color: var(--muted); font-weight: 800; }
+    .cal-goal-pct {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .cal-goal-edit-ico { font-size: 11px; color: var(--muted); font-family: Pretendard, sans-serif; }
+    .cal-goal-amount {
+      margin-left: auto;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cal-goal-amount #goalCurrentText { color: var(--ink); }
+    .cal-goal-amount .slash { opacity: 0.55; padding: 0 1px; }
+    .cal-goal-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 174, 255, 0.16);
+      overflow: hidden;
+    }
+    :root[data-theme="light"] .cal-goal-track { background: rgba(120, 140, 210, 0.2); }
+    #goalBarFill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffcf6b 0%, #ffbe4d 45%, #f0951c 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: width 0.3s ease;
+    }
+    .cal-goal-chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    /* 좁은 화면(휴대폰·세로형 카드)에서는 선명한 2×2 그리드로 */
+    @container (max-width: 420px) {
+      .cal-goal-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    }
+    .cal-goal-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+      padding: 6px 7px 5px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .cal-goal-chip .k {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 100%;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--cal-sub);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .cal-goal-chip .k::before {
+      content: "";
+      flex: none;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .cal-goal-chip .k .sub {
+      margin-left: 2px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: -0.2px;
+    }
+    .cal-goal-chip .v {
+      max-width: 100%;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-goal-chip.hunt .k::before { background: var(--cal-ink); }
+    .cal-goal-chip.hunt .v { color: var(--cal-ink); }
+    .cal-goal-chip.week .k::before { background: var(--cal-week); }
+    .cal-goal-chip.week .v { color: var(--cal-week); }
+    .cal-goal-chip.month .k::before { background: var(--cal-month); }
+    .cal-goal-chip.month .v { color: var(--cal-month); }
+    .cal-goal-chip.drop .k::before { background: var(--cal-drop); }
+    .cal-goal-chip.drop .v { color: var(--cal-drop); }
+    .cal-goal-editrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .cal-goal-editrow input[type="number"] {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+    }
+    .cal-goal-editrow .unit { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .cal-goal-editrow .cfg-btn { padding: 7px 14px; font-size: 12.5px; }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -6322,7 +6494,6 @@
       filter: drop-shadow(0 3px 4px rgba(4, 7, 20, 0.38));
     }
     .card.has-pet > .card-head { padding-right: 46px; }
-    #monthGoalWrap.has-pet > div:first-child { padding-right: 46px; }
     /* 🍁 단풍잎 코너 장식 */
     .card.maple-accent::after {
       content: "";
@@ -6848,6 +7019,29 @@
           </div>
           <div id="calMonthBtns" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;"></div>
         </div>
+        <!-- 🎯 이번 달 목표 슬림 게이지 + 4칸 요약 칩 (A안: 캘린더와 한 카드로 통합) -->
+        <div class="cal-goal" id="calGoalBox">
+          <div class="cal-goal-head">
+            <button type="button" id="goalEditToggle" class="cal-goal-edit" title="이번 달 목표 바꾸기" aria-expanded="false" aria-controls="goalEditRow">
+              <span class="sprite sp-bag cal-goal-bag" aria-hidden="true"></span>
+              <span class="cal-goal-bar" aria-hidden="true"></span>
+              <span class="cal-goal-title"><span id="goalMonthLabel">12월</span> 목표</span>
+              <span class="cal-goal-sep" aria-hidden="true">·</span>
+              <span id="goalPctText" class="cal-goal-pct">0%</span>
+              <span class="cal-goal-edit-ico" aria-hidden="true">✎</span>
+            </button>
+            <span class="cal-goal-amount"><span id="goalCurrentText">0만</span> <span class="slash">/</span> <span id="goalTargetLabel">50억</span></span>
+          </div>
+          <div class="cal-goal-track" id="goalBarTrack" role="progressbar" aria-label="이번 달 목표 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="goalBarFill"></div>
+          </div>
+          <div id="monthSplitSummary" class="cal-goal-chips"></div>
+          <div id="goalEditRow" class="cal-goal-editrow" style="display:none;">
+            <input type="number" id="inGoalEok" min="1" step="1" placeholder="목표 (억)" aria-label="월간 목표 (억)">
+            <span class="unit">억</span>
+            <button type="button" id="goalSaveBtn" class="cfg-btn">적용</button>
+          </div>
+        </div>
         <div class="cal-grid" id="calGrid"></div>
         <div id="calFutureWarn" style="display:none; font-size:12px; font-weight:700; color:var(--red); background:rgba(217,45,32,0.08); border:1px solid rgba(217,45,32,0.25); border-radius:10px; padding:7px 10px; margin-bottom:8px;">오늘 날짜가 아닙니다! 미래 날짜는 선택할 수 없어 오늘로 돌아왔어요.</div>
         <div style="font-size:12.5px; font-weight:700; color:var(--cal-sub); margin-bottom:8px;" id="selectedDateLabel">선택한 날짜 기록</div>
@@ -6856,26 +7050,6 @@
       <div class="list" id="entryList"></div>
     </div>
 
-    <!-- Monthly Goal Card -->
-    <div class="card maple-accent" id="monthGoalWrap" style="padding:16px 18px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-        <button type="button" id="goalEditToggle" style="border:none; background:transparent; color:var(--ink); font-weight:700; font-family:'Jua', 'Pretendard', sans-serif; font-size:16px; cursor:pointer; padding:0; display:flex; align-items:center; gap:7px;">
-          <span class="sprite sp-bag" style="--w:22px; --h:24px;" aria-hidden="true"></span>
-          <span>이번 달 목표 <span id="goalTargetLabel" style="color:var(--gold);">50억</span></span>
-          <span style="font-size:12px; color:var(--muted); font-family:'Pretendard', sans-serif;">✎</span>
-        </button>
-        <span id="goalPctText" style="font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:700; color:var(--gold);">0%</span>
-      </div>
-      <div style="width:100%; height:9px; border-radius:999px; background:rgba(148,174,255,0.16); overflow:hidden;">
-        <div id="goalBarFill" style="height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, #ffbe4d, #4ee08a); transition:width 0.3s ease;"></div>
-      </div>
-      <div id="monthSplitSummary" style="margin-top:9px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;"></div>
-      <div id="goalEditRow" style="display:none; margin-top:10px; gap:8px; align-items:center;">
-        <input type="number" id="inGoalEok" min="1" step="1" placeholder="목표 (억)" style="flex:1; min-width:0; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:10px; padding:7px 10px; font-size:13px; font-family:'JetBrains Mono', monospace;">
-        <span style="font-size:12.5px; color:var(--muted); font-weight:700;">억</span>
-        <button type="button" id="goalSaveBtn" class="cfg-btn" style="padding:7px 14px; font-size:12.5px;">적용</button>
-      </div>
-    </div>
     <!-- 💎 Boss Drop Distribution Ledger -->
     <div class="card has-pet maple-accent" id="dropCard">
       <span class="sprite sp-pinkbean card-pet" aria-hidden="true"></span>
@@ -7845,17 +8019,31 @@
       const goalMan = goalEok * 10000;
       const pct = Math.round((monthSum / goalMan) * 1000) / 10;
       const fillPct = Math.min(100, Math.max(0, pct));
+      // 🎯 슬림 목표 게이지: "12월 목표 · 62%" + "124억 / 200억"
+      document.getElementById("goalMonthLabel").textContent = `${calMonth + 1}월`;
       document.getElementById("goalTargetLabel").textContent = `${goalEok.toLocaleString()}억`;
-      document.getElementById("goalPctText").textContent = pct >= 100
-        ? `🎉 ${pct}% (${fmtMeso(monthSum)})`
-        : `${pct}% (${fmtMeso(monthSum)} / ${goalEok}억)`;
-      document.getElementById("goalPctText").style.color = pct >= 100 ? "var(--green)" : "var(--gold)";
+      document.getElementById("goalCurrentText").textContent = fmtMeso(monthSum);
+      const pctEl = document.getElementById("goalPctText");
+      pctEl.textContent = pct >= 100 ? `🎉 ${pct}%` : `${pct}%`;
+      pctEl.style.color = pct >= 100 ? "var(--green)" : "var(--gold)";
       const fillEl = document.getElementById("goalBarFill");
       fillEl.style.width = `${fillPct}%`;
       fillEl.classList.toggle("goal-complete", pct >= 100);
+      const trackEl = document.getElementById("goalBarTrack");
+      if (trackEl) trackEl.setAttribute("aria-valuenow", String(Math.round(fillPct)));
       const splitEl = document.getElementById("monthSplitSummary");
       if (splitEl) {
-        splitEl.innerHTML = `<span>사냥 메소 <b style="color:var(--ink);">${fmtMeso(monthMesoMan)}</b></span><span>주보 <b style="color:var(--gold);">${fmtMeso(monthWeekMan)}</b></span><span>월보 <b style="color:var(--violet);">${fmtMeso(monthMonthMan)}</b></span><span>물욕 <b style="color:var(--green);">${fmtMeso(monthDropMan)}</b></span><span>조각 <b style="color:var(--gold);">${monthFragCount.toLocaleString()}개</b> (${fmtMeso(monthFragMan)})</span>`;
+        // 4칸 미니 칩: 사냥(조각 포함) · 주보 · 월보 · 분배금 — 합치면 월 합계와 같다
+        const huntMonthMan = monthMesoMan + monthFragMan;
+        const chip = (cls, label, amt, sub) => {
+          const txt = fmtMeso(amt);
+          return `<div class="cal-goal-chip ${cls}"><span class="k">${label}${sub ? `<span class="sub">${sub}</span>` : ""}</span><b class="v" title="${txt}">${txt}</b></div>`;
+        };
+        const fragSub = monthFragCount > 0 ? `조각 ${monthFragCount.toLocaleString()}개` : "";
+        splitEl.innerHTML = chip("hunt", "사냥", huntMonthMan, fragSub)
+          + chip("week", "주보", monthWeekMan)
+          + chip("month", "월보", monthMonthMan)
+          + chip("drop", "분배금", monthDropMan);
       }
 
       const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -9926,10 +10114,12 @@
       return y > t.getFullYear() || (y === t.getFullYear() && m > t.getMonth());
     }
 
-    document.getElementById("goalEditToggle").addEventListener("click", () => {
+    document.getElementById("goalEditToggle").addEventListener("click", (e) => {
       const row = document.getElementById("goalEditRow");
       const open = row.style.display === "none";
       row.style.display = open ? "flex" : "none";
+      const tg = e.currentTarget;
+      if (tg && tg.setAttribute) tg.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
         document.getElementById("inGoalEok").value = Math.max(1, Number(localStorage.getItem("ml_cfg_month_goal")) || 50);
         document.getElementById("inGoalEok").focus();
@@ -9940,6 +10130,8 @@
       const v = Math.max(1, Math.round(Number(document.getElementById("inGoalEok").value) || 50));
       localStorage.setItem("ml_cfg_month_goal", String(v));
       document.getElementById("goalEditRow").style.display = "none";
+      const tg = document.getElementById("goalEditToggle");
+      if (tg && tg.setAttribute) tg.setAttribute("aria-expanded", "false");
       render();
     }
     document.getElementById("goalSaveBtn").addEventListener("click", saveMonthGoal);
