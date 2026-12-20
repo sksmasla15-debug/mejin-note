@@ -15128,8 +15128,8 @@
         minX: Math.ceil(r.left + padLeft - dockLeft),
         maxX: Math.floor(r.right - padRight - petW - dockLeft),
         y: r.top - vh,
-        // 스티키 툴바에 가리지 않고(펫 몸 높이까지 여유) 화면 안에 있을 때만 발판으로 쓴다
-        visible: r.top >= tb + 12 && r.top <= vh - 10
+        // 🛡️ 스티키 툴바 뒤로 펫 머리·몸이 숨지 않도록, 카드 윗테두리가 툴바 아랫변보다 펫 키 + 6px 아래에 통째로 있을 때만 발판으로 쓴다
+        visible: r.top >= tb + petW + 6 && r.top <= vh - 10
       };
     }
     function petCardLiveY(pf, fallback) {
@@ -15140,6 +15140,9 @@
     }
     function petBuildPlatforms() {
       const vw = petVW(), vh = petVH(), dockLeft = petDockLeft(), petW = petSize();
+      const tb = petToolbarBottom();
+      // 🛡️ 펫 머리 윗변(뷰포트 y = vh - petW + y)이 스티키 툴바 아랫변(+6px 여유) 아래로만 머무는 최소 y
+      const topLimitY = Math.ceil(tb + 6 - vh + petW);
       let wrapLeft = 0, wrapRight = vw, padL = 0, padR = 0;
       const wrap = document.querySelector(".wrap");
       if (wrap && wrap.getBoundingClientRect) {
@@ -15161,18 +15164,22 @@
       const order = ["floor"];
       const sideMin = 96;
       const wide = vw >= 1320 && (leftMargin >= sideMin || rightMargin >= sideMin);
+      let sideTopY = 0;
       if (wide) {
-        const topY = -Math.max(160, Math.min(430, Math.round(vh * 0.55)));
+        // 🛡️ 사이드 여백을 오르내릴 때도 펫 머리 윗변이 스티키 툴바 뒤로 넘어가지 않게 위쪽 한계를 툴바 아래로 클램프
+        const topY = Math.min(0, Math.max(-Math.max(160, Math.min(430, Math.round(vh * 0.55))), topLimitY));
+        sideTopY = topY;
         const leftMaxX = Math.floor(contentLeft - petW - 8 - dockLeft);
-        if (leftMargin >= sideMin && leftMaxX >= 12) {
+        if (leftMargin >= sideMin && leftMaxX >= 12 && topY <= -24) {
           map.left = { id: "left", kind: "side", minX: 0, maxX: leftMaxX, minY: topY, maxY: 0 };
           order.push("left");
         }
         const rightMinX = Math.ceil(contentRight + 8 - dockLeft);
         const rightMaxX = Math.floor(vw - petW - 8 - dockLeft);
         // 오른쪽 여백은 아래쪽에 맨 위로 버튼이 있으므로 버튼 위 높이(-84px)까지만 내려온다
-        if (rightMargin >= sideMin && rightMaxX - rightMinX >= 12) {
-          map.right = { id: "right", kind: "side", minX: rightMinX, maxX: rightMaxX, minY: topY, maxY: Math.min(-84, Math.round(-vh * 0.08)) };
+        const rightMaxY = Math.min(-84, Math.round(-vh * 0.08));
+        if (rightMargin >= sideMin && rightMaxX - rightMinX >= 12 && topY <= rightMaxY - 24) {
+          map.right = { id: "right", kind: "side", minX: rightMinX, maxX: rightMaxX, minY: topY, maxY: rightMaxY };
           order.push("right");
         }
       }
@@ -15193,7 +15200,7 @@
       return {
         vw: vw, vh: vh, dockLeft: dockLeft, petW: petW, wide: wide,
         contentLeft: contentLeft, contentRight: contentRight,
-        topY: wide ? -Math.max(160, Math.min(430, Math.round(vh * 0.55))) : 0,
+        topY: sideTopY,
         map: map, order: order
       };
     }
@@ -16102,6 +16109,10 @@
       }
       return Math.round(petClamp(p.state.posX + (rnd - 0.5) * 90, tgtB.minX, tgtB.maxX));
     }
+    // 🚶 여유로운 산책 속도 — 대략 40~56px/s (거리가 멀수록 조금 더 빨라지지만 58px/s를 넘지 않는다)
+    function petStrollDur(dist) {
+      return Math.round(Math.max(760, Math.abs(dist) * 17.5 + 420));
+    }
     function petHopToPlatform(p, targetPf, tx, g) {
       const curPf = g.map[p.platform] || g.map.floor;
       const curB = petPlatBounds(curPf, g);
@@ -16133,8 +16144,9 @@
       // 3) 같은 높이의 이웃 발판(카드 윗테두리 ↔ 사이드 여백 · 같은 줄 카드끼리, 세로 차이 36px 미만)
       //    카드가 끼면 통통 홉 대신 순정 walk1 평평한 활공(glide)으로 차분하게 — 카드 윗테두리 높이를 벗어나지 않는다
       const dist = Math.sqrt(dx * dx + dy * dy);
+      // 🚶 카드가 끼는 같은 높이 활공(glide)은 여유로운 산책 속도로 — 긴 거리도 상한으로 억지로 빠르게 하지 않는다
       const dur = hasCard
-        ? Math.min(2600, Math.max(620, 520 + dist * 7.2))
+        ? petStrollDur(dist)
         : Math.min(1500, Math.max(620, 420 + dist * 0.9));
       const hops = Math.max(1, Math.min(3, Math.round(dist / 140)));
       const hopH = dist > 320 ? 34 : 18 + Math.min(12, dist * 0.03);
@@ -16155,7 +16167,8 @@
       if (Math.abs(dx) > 4) petSetFacing(p, dx >= 0 ? 1 : -1);
       const dist = Math.abs(dx);
       const cycles = Math.max(3, Math.min(7, Math.round(dist / 30)));
-      const dur = Math.round(petClamp(dist * 9.5 + 560, 1150, 1950));
+      // 🐛 납작 기어가기도 산책과 같은 여유 속도 (~45~54px/s)
+      const dur = Math.round(Math.max(1100, dist * 18.5 + 460));
       petCancelMotion(p);
       petTravel(p, {
         tx: tx, ty: ty, targetPlatformId: targetPf.id,
@@ -16196,7 +16209,8 @@
     }
     function petStartClimbStage(p, rope, fromY, toY, onDone) {
       const token = ++p.state.walkToken;
-      const dur = Math.round(petClamp(Math.abs(toY - fromY) * 2.9, 1200, 1600));
+      // 🧗 메이플 감성의 차분한 줄타기 — ~60px/s, 짧은 줄도 최소 2초는 천천히 오르내린다
+      const dur = Math.round(Math.max(2000, Math.abs(toY - fromY) * 16.5));
       const startT = petNowMs();
       p.state.walking = true;
       p.el.actor.classList.add("is-walking", "is-climbing", "is-climbing-" + rope.side);
@@ -16206,6 +16220,12 @@
       petSetTilt(p, 0);
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
+        // 🛡️ 줄타는 사이 스크롤로 카드가 툴바 뒤로 들어가면 등반을 멈추고 홈으로 (툴바 뒤 클리핑 방지)
+        const ropeCard = rope.cardEl;
+        if (ropeCard && ropeCard.getBoundingClientRect) {
+          const cr = ropeCard.getBoundingClientRect();
+          if (!cr.width || cr.top < petToolbarBottom() + petSize() + 6) { petRelocateToHome(p, petBuildPlatforms(), true); return; }
+        }
         const pr = Math.min(1, (petNowMs() - startT) / dur);
         const yCur = fromY + (toY - fromY) * pr;
         // 🧗 순정 rope 2프레임(A09.0↔A09.1)만으로 줄을 차분하게 오르내린다 (dx = 0, rotate = 0, 상하 흔들림 없음)
@@ -16235,6 +16255,12 @@
         const gNow = petBuildPlatforms();
         const pfNow = gNow.map[targetPf.id] || targetPf;
         const bNow = petPlatBounds(pfNow, gNow);
+        p.state.walking = false;
+        p.state.motion = "";
+        petSetTilt(p, 0);
+        p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling");
+        // 🛡️ 오르는 사이 스크롤로 카드가 툴바 뒤로 들어갔으면 그 위에 착지하지 않고 홈으로
+        if (pfNow.kind === "card" && !bNow.visible) { petRelocateToHome(p, gNow, true); return; }
         p.platform = pfNow.id;
         const fx = Math.round(petClamp(p.state.posX, bNow.minX, bNow.maxX));
         p.state.posX = fx;
@@ -16246,9 +16272,6 @@
           p.state.posY = fy;
           petApplyActor(p, fx, fy);
         }
-        p.state.walking = false;
-        petSetTilt(p, 0);
-        p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling");
         petLandBounce(p);
         petScheduleNext(p, 1900 + Math.random() * 2200);
       };
@@ -16275,7 +16298,7 @@
           return;
         }
         const steps = Math.max(2, Math.min(8, Math.round(dist / 26)));
-        const dur = Math.min(1500, Math.max(380, dist * 6.2 + 280));
+        const dur = petStrollDur(dist);
         petTravel(p, {
           tx: landTx, ty: ty, targetPlatformId: targetPf.id,
           dur: dur, gait: "glide",
@@ -16289,8 +16312,8 @@
       const approachDist = Math.abs(rope.ropeX - x0);
       if (approachDist > 6) {
         const steps = Math.max(2, Math.min(9, Math.round(approachDist / 26)));
-        // 먼 거리(바닥·여백을 가로지르는 접근)일수록 차분하게 — 최대 3.4초
-        const dur = Math.min(3400, Math.max(380, approachDist * 7.8 + 240));
+        // 먼 거리(바닥·여백을 가로지르는 접근)일수록 여유롭게 — 상한 없이 산책 속도 그대로
+        const dur = petStrollDur(approachDist);
         petTravel(p, {
           tx: rope.ropeX, ty: y0,
           targetPlatformId: null,
@@ -16358,7 +16381,7 @@
       const dist = Math.abs(dx);
       // 순정 walk1 4프레임(A02.0~3) 발걸음 그대로 — 상하 통통거림·좌우 와들거림 없이 평평하게 미끄러지듯 걷기
       const tyNow = pf.kind === "card" ? b.y : (pf.kind === "floor" ? 0 : Math.round(petClamp(p.state.posY, b.minY, b.maxY)));
-      const dur = Math.min(2400, Math.max(900, dist * 6.6 + 640));
+      const dur = petStrollDur(dist);
       petTravel(p, {
         tx: tx, ty: tyNow, targetPlatformId: pf.kind === "card" ? pf.id : null,
         dur: dur, gait: "glide"
@@ -16375,7 +16398,7 @@
         const dx = tx - p.state.posX;
         petSetFacing(p, dx >= 0 ? 1 : -1);
         const dist = Math.abs(dx);
-        const dur = Math.min(2700, Math.max(1100, dist * 6.2 + 700));
+        const dur = petStrollDur(dist);
         petTravel(p, {
           tx: tx, ty: b.y, targetPlatformId: pf.id,
           dur: dur, gait: "glide"
@@ -16397,7 +16420,7 @@
       }
       petSetFacing(p, dx > 0 ? 1 : -1);
       const dist = Math.abs(dx);
-      const dur = Math.min(2700, Math.max(1050, dist * 6.2 + 660));
+      const dur = petStrollDur(dist);
       petTravel(p, {
         tx: tx, ty: ty, targetPlatformId: null,
         dur: dur, gait: "glide"
@@ -16435,7 +16458,9 @@
         let ty = tyFixed;
         if (targetCard) {
           const cg = petCardGeom(targetPf, g0);
-          if (cg) ty = cg.y;
+          // 🛡️ 가는 사이 스크롤로 카드 윗테두리가 툴바 뒤로 들어가면 활공을 멈추고 홈으로
+          if (!cg || !cg.visible) { petRelocateToHome(p, petBuildPlatforms(), true); return; }
+          ty = cg.y;
         }
         const x = x0 + (tx - x0) * e;
         const yBase = y0 + (ty - y0) * e;
