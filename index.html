@@ -13,12 +13,29 @@
   </script>
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="shortcut icon" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#121626">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <title>메진남의 메소장부</title>
+  <meta name="description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="메진남의 메소장부">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://mejin-note.vercel.app/">
+  <meta property="og:title" content="메진남의 메소장부">
+  <meta property="og:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta property="og:image" content="https://mejin-note.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="메진남의 메소장부 — 사냥 · 보스 결정석 · 드랍 분배 · 월간 결산표">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="메진남의 메소장부">
+  <meta name="twitter:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta name="twitter:image" content="https://mejin-note.vercel.app/og-image.png">
   <style>
     /* 기본 테마 = 다크. html[data-theme="light"] 일 때만 라이트 변수로 바뀐다. */
     :root,
@@ -432,19 +449,21 @@
     .sp-ui-sun { background-image: var(--sp-ui-sun); }
     .sp-ui-medal { background-image: var(--sp-medal); }
     .char-jump-hint .sp-ui { --w: 16px; --h: 16px; margin-top: 1px; }
-    .hunt-time-caption .sp-ui { --w: 15px; --h: 15px; vertical-align: -2px; }
-    .sum-hint .sp-ui { --w: 15px; --h: 15px; vertical-align: -2px; }
-    .drop-log-title .sp-ui { --w: 15px; --h: 15px; vertical-align: -2px; }
-    .cal-streak-badge .sp-ui { --w: 15px; --h: 15px; vertical-align: -2px; }
+    .hunt-time-caption .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    .sum-hint .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    .drop-log-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    /* 작은 알약 배지(대표·내 캐릭·연속 재획)는 13px 도트로 통일 */
+    .cal-streak-badge .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; }
     .jackpot-headline .sp-ui { --w: 24px; --h: 24px; vertical-align: -3px; }
-    .thb-title .sp-ui { --w: 15px; --h: 15px; vertical-align: -2px; }
-    #dropCard .card-title .sp-ui { --w: 20px; --h: 20px; vertical-align: -2px; }
-    .drop-help-box .dhb-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -2px; }
-    .drop-accrue-btn .sp-ui { --w: 17px; --h: 17px; vertical-align: -2px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.55)); }
-    .char-main-btn .sp-ui { --w: 14px; --h: 14px; vertical-align: -2px; }
+    .thb-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    #dropCard .card-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    .drop-help-box .dhb-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
+    .drop-accrue-btn .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.55)); }
+    .char-main-btn .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; }
+    .dm-me-btn .sp-ui { --w: 13px; --h: 13px; vertical-align: -2px; margin-right: 2px; }
     .welcome-title .sp-ui { --w: 21px; --h: 21px; vertical-align: -3px; }
-    .welcome-cta .sp-ui { --w: 17px; --h: 17px; vertical-align: -2px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.45)); }
-    .sync-title .sp-ui { --w: 18px; --h: 18px; vertical-align: -2px; }
+    .welcome-cta .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; filter: drop-shadow(0 1px 1px rgba(42, 26, 0, 0.45)); }
+    .sync-title .sp-ui { --w: 16px; --h: 16px; vertical-align: -3px; }
     /* 📅 달력 도트 스탬프: 재획=물약 · 주보=주간 결정 · 월보=월간 결정 · 물욕=보물상자 */
     .sp-potion { background-image: var(--sp-potion); width: var(--w, 13px); height: var(--h, 13px); }
     .sp-crystal { background-image: var(--sp-crystal); width: var(--w, 11px); height: var(--h, 13px); }
@@ -529,7 +548,7 @@
     .maple-toolbar.stuck .mt-main-initial { font-size: 14px; }
     .maple-toolbar.stuck .mt-main-name { font-size: 11.5px; max-width: 110px; }
     .maple-toolbar.stuck .mt-main-meta { display: none; }
-    .maple-toolbar.stuck .mt-main-crown { --w: 14px; --h: 14px; }
+    .maple-toolbar.stuck .mt-main-crown { --w: 13px; --h: 13px; }
     .maple-toolbar.stuck .mt-nav { gap: 5px; }
     .maple-toolbar.stuck .mt-btn { min-height: 36px; padding: 6px 10px; font-size: 11.5px; gap: 4px; }
     @media (prefers-reduced-motion: reduce) {
@@ -1079,7 +1098,7 @@
       .mt-main-initial { font-size: 17px; }
       .mt-main-name { font-size: 12px; max-width: 96px; }
       .mt-main-meta { font-size: 10px; }
-      .mt-main-crown { --w: 15px; --h: 15px; }
+      .mt-main-crown { --w: 16px; --h: 16px; }
       .thb-range { font-size: 10px; }
       .thb-next-top { font-size: 10.5px; }
       .thb-remain { font-size: 12px; }
@@ -1151,7 +1170,7 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 110, 0), 0 0 10px rgba(255, 200, 90, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
       50% { box-shadow: 0 0 0 4px rgba(255, 214, 110, 0.18), 0 0 17px rgba(255, 200, 90, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
     }
-    .mt-sync-btn .sync-cloud { width: 15px; height: 15px; position: relative; z-index: 1; }
+    .mt-sync-btn .sync-cloud { width: 16px; height: 16px; position: relative; z-index: 1; }
     .mt-sync-btn .sync-pill-label {
       position: relative;
       z-index: 1;
@@ -1343,7 +1362,7 @@
       .mt-sync-btn { grid-column: 1 / -1; min-height: 38px; padding: 6px 10px; font-size: 13px; }
       .mt-sync-btn .sync-pill-label { max-width: 100%; }
       .maple-toolbar.stuck .mt-sync-btn { min-height: 30px; padding: 4px 8px; font-size: 11.5px; gap: 4px; }
-      .maple-toolbar.stuck .mt-btn .sync-cloud { width: 12px; height: 12px; }
+      .maple-toolbar.stuck .mt-btn .sync-cloud { width: 13px; height: 13px; }
       .sync-card { padding: 16px 14px 14px; }
       .sync-btn { font-size: 12px; padding: 9px 6px; }
     }
@@ -6118,7 +6137,7 @@
     .mt-main-avatar:not(.no-img) .mt-main-initial { display: none; }
     .mt-main-name { font-weight: 900; font-size: 13px; color: #ffe7a8; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
     .mt-main-meta { color: #d6dcff; font-weight: 700; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
-    .mt-main-crown { --w: 19px; --h: 19px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
+    .mt-main-crown { --w: 16px; --h: 16px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)); }
 
     /* 캐릭터 카드(세로형) 스타일은 위 Character Card 블록으로 옮겼어요 */
 
@@ -14158,8 +14177,8 @@
         let meBtn = "";
         if (m.isMe) {
           meBtn = allowMeToggle
-            ? `<button type="button" class="dm-me-btn active" data-dropme="${escapeHtml(m.id)}" aria-pressed="true" title="내 캐릭터로 표시">★ 내 캐릭</button>`
-            : `<span class="dm-me-btn active" aria-pressed="true" title="이 캐릭터의 1번(내 캐릭) 자리">★ 내 캐릭</span>`;
+            ? `<button type="button" class="dm-me-btn active" data-dropme="${escapeHtml(m.id)}" aria-pressed="true" title="내 캐릭터로 표시"><span class="sprite sp-ui sp-ui-star" aria-hidden="true"></span> 내 캐릭</button>`
+            : `<span class="dm-me-btn active" aria-pressed="true" title="이 캐릭터의 1번(내 캐릭) 자리"><span class="sprite sp-ui sp-ui-star" aria-hidden="true"></span> 내 캐릭</span>`;
         } else if (allowMeToggle) {
           meBtn = `<button type="button" class="dm-me-btn" data-dropme="${escapeHtml(m.id)}" aria-pressed="false" title="내 캐릭터로 표시">내 캐릭</button>`;
         }
