@@ -11,7 +11,31 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="shortcut icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#121626">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <title>메진남의 메소장부</title>
+  <meta name="description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="메진남의 메소장부">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://mejin-note.vercel.app/">
+  <meta property="og:title" content="메진남의 메소장부">
+  <meta property="og:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta property="og:image" content="https://mejin-note.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="메진남의 메소장부 — 사냥 · 보스 결정석 · 드랍 분배 · 월간 결산표">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="메진남의 메소장부">
+  <meta name="twitter:description" content="사냥 수익 · 메획 계산 · 주보·월보 결정석 · 보스 드랍 분배 장부 · 월간 결산표를 한곳에!">
+  <meta name="twitter:image" content="https://mejin-note.vercel.app/og-image.png">
   <style>
     /* 기본 테마 = 다크. html[data-theme="light"] 일 때만 라이트 변수로 바뀐다. */
     :root,
@@ -7690,14 +7714,18 @@
       image-rendering: -moz-crisp-edges;
       image-rendering: crisp-edges;
       image-rendering: pixelated;
-      /* 넥슨 300×300 원본에서 캐릭터가 박스 아래(bottom)에 딱 서도록 3배 도트 줌 */
-      transform: translate(2.5%, 7%) scale(3);
+      /* 넥슨 300×300 원본에서 캐릭터 머리끝~발끝이 상자 안에 딱 들어오도록 3배 도트 줌 (보이는 원본 창: 가로 97.5~197.5 · 세로 106~206) */
+      transform: translate(2.5%, -6%) scale(3);
       transform-origin: 50% 50%;
       filter: drop-shadow(0 2px 2px rgba(4, 7, 20, 0.55)) drop-shadow(0 0 7px rgba(130, 185, 255, 0.28));
       pointer-events: none;
       -webkit-user-drag: none;
     }
     :root[data-theme="light"] .corner-pet-img { filter: drop-shadow(0 2px 2px rgba(20, 28, 60, 0.42)) drop-shadow(0 0 6px rgba(90, 140, 255, 0.22)); }
+    /* 🎞️ 넥슨 공식 포즈별 크롭 창 — walk1은 꼬리·심장이 오른쪽으로 날아가고 prone은 왼쪽으로 누워서 창을 살짝 옮긴다 */
+    .corner-pet-actor[data-pet-pose="walk"] .corner-pet-img { transform: translate(calc(2.5% - 15px), -6%) scale(3); }
+    .corner-pet-actor[data-pet-pose="crawl"] .corner-pet-img,
+    .corner-pet-actor[data-pet-pose="splat"] .corner-pet-img { transform: translate(calc(2.5% + 9px), -6%) scale(3); }
     .corner-pet-slime {
       position: absolute;
       left: 50%;
@@ -7962,6 +7990,32 @@
       0% { opacity: 0; transform: translateX(0) scale(0.35); }
       22% { opacity: 0.95; }
       100% { opacity: 0; transform: translateX(var(--dx, -14px)) scale(1.6); }
+    }
+    /* 🪦 캐릭터 삭제: 비석이 떨어지는 동안 그 캐릭터 펫이 공식 dead(A33.0)+cry(E03) 포즈로 쓰러져 있다가 함께 사라진다 */
+    .char-tomb .pet-tomb-ghost {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 72px;
+      height: 72px;
+      transform: translateX(-50%);
+      overflow: hidden;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .char-tomb .pet-tomb-ghost img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+      transform: translate(2.5%, -6%) scale(3);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 2px 2px rgba(4, 7, 20, 0.55)) drop-shadow(0 0 7px rgba(130, 185, 255, 0.28));
     }
     .corner-pet-dock.is-tomb-shake { animation: petDockShake 0.36s ease both; }
     @keyframes petDockShake {
@@ -14750,6 +14804,276 @@
     const PET_SPLAT_LINES = ["철푸덕!", "아이고 엉덩이야!"];
     let petLastSplatBubbleAt = 0;
 
+    // ===== 🎞️ 넥슨 공식 인게임 프레임 포즈 (action=A00·A02·A04·A06·A07·A09·A33 / emotion=E02·E03·E06·E14·E17·E23) =====
+    // 넥슨 정적 CDN(open.api.nexon.com/static/maplestory/character/look/토큰)에 쿼리만 붙이면
+    // API 키·호출 한도 없이 진짜 인게임 프레임(stand1 3프레임 · walk1 4프레임 · rope 2프레임 · prone · sit · jump · dead + 표정)을 받는다.
+    // 미니앱·웹 모두 캐릭터 이미지는 api/maple?img=... 프록시 주소를 쓰므로 프록시 안의 look/토큰에 쿼리를 붙여 되돌려준다.
+    const NEXON_LOOK_MARKER = "/static/maplestory/character/look/";
+    const NEXON_LOOK_HOST = "open.api.nexon.com";
+    const NEXON_LOOK_PREFIX = "https://open.api.nexon.com/static/maplestory/character/look/";
+
+    function petDecodeQ(s) {
+      try { return decodeURIComponent(String(s == null ? "" : s)); } catch (_) { return null; }
+    }
+    // baseUrl: 넥슨 원본 URL · look/토큰 · 미니앱/웹 프록시(api/maple?img=...) 모두 지원.
+    // 기존 action/emotion만 떼어 내고 wmotion·width·height·x·y 등 나머지 쿼리는 그대로 보존한다. 넥슨 캐릭터가 아니면 null.
+    function buildNexonPoseUrl(baseUrl, action, emotion) {
+      if (!baseUrl || typeof baseUrl !== "string") return null;
+      var src = baseUrl.trim();
+      if (!src) return null;
+      var qi = src.indexOf("?");
+      var pathPart = qi >= 0 ? src.slice(0, qi) : src;
+      var queryPart = qi >= 0 ? src.slice(qi + 1) : "";
+      var isProxy = /(^|\/)api\/maple\/?$/.test(pathPart) && /(^|&)img=/.test(queryPart);
+      var look = src;
+      if (isProxy) {
+        var imgVal = null;
+        var parts = queryPart.split("&");
+        for (var i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          var eq = parts[i].indexOf("=");
+          var ok = eq >= 0 ? parts[i].slice(0, eq) : parts[i];
+          if (ok !== "img") continue;
+          imgVal = petDecodeQ(eq >= 0 ? parts[i].slice(eq + 1) : "");
+          break;
+        }
+        if (!imgVal) return null;
+        look = imgVal;
+      }
+      var lookQi = look.indexOf("?");
+      var lookPath = lookQi >= 0 ? look.slice(0, lookQi) : look;
+      var extraQuery = lookQi >= 0 ? look.slice(lookQi + 1) : "";
+      var token = "";
+      var isAbs = /^https?:\/\//i.test(lookPath);
+      if (isAbs) {
+        try {
+          var u = new URL(lookPath);
+          if (u.protocol !== "https:" || u.hostname !== NEXON_LOOK_HOST) return null;
+          var pi = u.pathname.indexOf(NEXON_LOOK_MARKER);
+          if (pi < 0) return null;
+          token = u.pathname.slice(pi + NEXON_LOOK_MARKER.length);
+        } catch (_) { return null; }
+      } else if (lookPath.indexOf(NEXON_LOOK_MARKER) === 0) {
+        token = lookPath.slice(NEXON_LOOK_MARKER.length);
+      } else if (lookPath.indexOf("look/") === 0) {
+        token = lookPath.slice(5);
+      } else {
+        return null;
+      }
+      if (!/^[A-Za-z0-9]+$/.test(token)) return null;
+      var kept = [];
+      if (extraQuery) {
+        var qparts = extraQuery.split("&");
+        for (var j = 0; j < qparts.length; j++) {
+          if (!qparts[j]) continue;
+          var e2 = qparts[j].indexOf("=");
+          var kk = e2 >= 0 ? qparts[j].slice(0, e2) : qparts[j];
+          if (kk === "action" || kk === "emotion") continue;
+          kept.push(qparts[j]);
+        }
+      }
+      if (action) kept.push("action=" + encodeURIComponent(action));
+      if (emotion) kept.push("emotion=" + encodeURIComponent(emotion));
+      var qs = kept.join("&");
+      if (isProxy) {
+        return pathPart + "?img=" + encodeURIComponent("look/" + token + (qs ? "?" + qs : ""));
+      }
+      if (isAbs) return "https://" + NEXON_LOOK_HOST + NEXON_LOOK_MARKER + token + (qs ? "?" + qs : "");
+      return NEXON_LOOK_PREFIX + token + (qs ? "?" + qs : "");
+    }
+
+    // 포즈별 프레임 정의 — frames: [[action, emotion], ...] · action null이면 이미 떠 있는 기본 stand1 URL 그대로
+    const PET_POSE_DEFS = {
+      idle:    { frames: [[null, null], ["A00.1", null], ["A00.2", null], ["A00.1", null]], frameMs: 450 },
+      blink:   { frames: [["A00.0", "E06.0"], ["A00.0", "E06.1"], ["A00.0", "E06.2"]], frameMs: 110 },
+      walk:    { frames: [["A02.0", null], ["A02.1", null], ["A02.2", null], ["A02.3", null]], frameMs: 160 },
+      crawl:   { frames: [["A04.0", null]], frameMs: 0 },
+      splat:   { frames: [["A04.0", "E03"]], frameMs: 0 },
+      jump:    { frames: [["A06.0", null]], frameMs: 0 },
+      lounge:  { frames: [["A07.0", null]], frameMs: 0 },
+      nap:     { frames: [["A07.0", "E06.2"]], frameMs: 0 },
+      rope:    { frames: [["A09.0", null], ["A09.1", null]], frameMs: 200 },
+      dead:    { frames: [["A33.0", "E03"]], frameMs: 0 },
+      dance:   { frames: [["A00.0", "E02"], ["A00.1", "E02"], ["A00.2", "E02"], ["A00.1", "E02"]], frameMs: 300 },
+      greet:   { frames: [["A00.0", "E17"], ["A00.1", "E17"]], frameMs: 360 },
+      poke:    { frames: [["A00.0", "E14"]], frameMs: 0 },
+      stunned: { frames: [["A00.0", "E23"]], frameMs: 0 }
+    };
+    const PET_POSE_WARM_ORDER = ["idle", "walk", "rope", "crawl", "splat", "jump", "lounge", "nap", "dance", "greet", "poke", "stunned", "dead", "blink"];
+
+    // 캐릭터(펫)마다 "프레임 URL → 미리 로드해 둔 <img> 노드"를 담아 두는 메모리 Map.
+    // 프레임 틱마다 새 요청·새 노드를 만들지 않고, 로드 완료된 노드를 화면의 <img> 자리와 그대로 바꿔 끼운다
+    // → 로드 전 프레임은 절대 보이지 않고 흰 깜빡임이 0.
+    let petPoseWarmQueue = [];
+    let petPoseWarmTimer = 0;
+    let petPoseTickTimer = 0;
+
+    function petPoseUrlOf(src, frame) {
+      if (!src) return null;
+      if (!frame || !frame[0]) return src;
+      return buildNexonPoseUrl(src, frame[0], frame[1] || null);
+    }
+    function petPoseMakeImg(url) {
+      const el = document.createElement("img");
+      el.className = "corner-pet-img";
+      el.alt = "";
+      el.draggable = false;
+      el.setAttribute("data-pose-url", url);
+      return el;
+    }
+    function petPoseEntry(p, url) {
+      if (!url || !p) return null;
+      let e = p.poseFrames.get(url);
+      if (e) return e;
+      e = { el: null, ready: false, ok: false };
+      p.poseFrames.set(url, e);
+      const el = petPoseMakeImg(url);
+      e.el = el;
+      el.onload = function () { e.ready = true; e.ok = !!(el.naturalWidth > 0); };
+      el.onerror = function () { e.ready = true; e.ok = false; };
+      el.src = url;
+      return e;
+    }
+    function petPoseEntryReady(e) {
+      return !!(e && e.ok && e.el && e.el.complete && e.el.naturalWidth > 0);
+    }
+    function petPoseWarmLater(p, url) {
+      if (!p || !url || p.poseFrames.has(url)) return;
+      petPoseWarmQueue.push({ p: p, url: url });
+      if (!petPoseWarmTimer) petPoseWarmTimer = setTimeout(petPoseWarmStep, 420);
+    }
+    function petPoseWarmStep() {
+      petPoseWarmTimer = 0;
+      while (petPoseWarmQueue.length) {
+        const item = petPoseWarmQueue.shift();
+        if (!item || !item.p || item.p.poseFrames.has(item.url)) continue;
+        petPoseEntry(item.p, item.url);
+        break;
+      }
+      if (petPoseWarmQueue.length) petPoseWarmTimer = setTimeout(petPoseWarmStep, 85);
+    }
+    // 캐릭터 한 명분 키 프레임을 백그라운드에서 한 장씩 미리 받아 둔다 (캐릭터·src당 1회)
+    function petPoseWarmSrc(p) {
+      if (!p || !p.src || p.poseWarmed) return;
+      if (!buildNexonPoseUrl(p.src, "A00.0", null)) return; // 넥슨 캐릭터가 아니면(슬라임 등) 건너뜀
+      p.poseWarmed = true;
+      for (let i = 0; i < PET_POSE_WARM_ORDER.length; i++) {
+        const def = PET_POSE_DEFS[PET_POSE_WARM_ORDER[i]];
+        if (!def) continue;
+        for (let j = 0; j < def.frames.length; j++) {
+          const fr = def.frames[j];
+          if (!fr[0]) continue;
+          petPoseWarmLater(p, buildNexonPoseUrl(p.src, fr[0], fr[1] || null));
+        }
+      }
+    }
+    function petPoseEnsureStand(p) {
+      const def = PET_POSE_DEFS.idle;
+      for (let i = 1; i < def.frames.length; i++) {
+        const u = petPoseUrlOf(p.src, def.frames[i]);
+        if (u) petPoseEntry(p, u);
+      }
+    }
+    // 지금 펫 상태(클래스·모션)에 맞는 공식 포즈 이름을 고른다
+    function petPoseResolve(p, now) {
+      const a = p.el.actor;
+      const cl = a.classList;
+      const motion = p.state.motion || "";
+      if (cl.contains("is-pending-drop") || cl.contains("is-sky-wait")) return null;
+      if (cl.contains("is-sky-drop")) return "jump";
+      if (cl.contains("is-dropping")) return "jump";
+      if (cl.contains("is-splat")) return "splat";
+      if (cl.contains("is-climbing")) return "rope";
+      if (cl.contains("is-crawling")) return "crawl";
+      if (cl.contains("is-jumping-down")) return "jump";
+      if (cl.contains("is-dizzy") || cl.contains("is-dragging")) return "stunned";
+      if (cl.contains("is-poked")) return "poke";
+      if (cl.contains("is-lounging")) return "lounge";
+      if (cl.contains("is-napping")) return "nap";
+      if (cl.contains("is-dancing")) return "dance";
+      if (cl.contains("is-walking")) {
+        if (motion === "jump") return "jump";
+        if (motion === "dance") return "dance";
+        if (motion === "rope") return "rope";
+        if (motion === "greet" || p.state.greeting) return "greet";
+        return "walk";
+      }
+      if (p.state.greeting) return "greet";
+      if (p.state.blinkAt && now >= p.state.blinkAt && now < p.state.blinkAt + 330) return "blink";
+      return "idle";
+    }
+    function petPoseApply(p, url, pose) {
+      if (!p.el.img || !url) return;
+      if (p.state.poseUrl === url && p.el.actor.dataset.petPose === pose) return;
+      let node = null;
+      if (url === p.src) {
+        node = p.baseImg || p.el.img;
+        if (!p.state.baseLoaded || !node || !node.complete || !node.naturalWidth) return;
+      } else {
+        const e = p.poseFrames.get(url);
+        if (!petPoseEntryReady(e)) return; // 로드 완료 전이면 지금 보이는 프레임을 그대로 유지
+        node = e.el;
+      }
+      if (!node) return;
+      p.state.poseUrl = url;
+      p.el.actor.dataset.petPose = pose;
+      if (node !== p.el.img) {
+        // 이미 로드·디코드된 <img> 노드를 제자리에서 교체 → src 재요청도, 빈 프레임도 없다
+        const crop = p.el.crop;
+        if (p.el.img && p.el.img.parentNode === crop) crop.replaceChild(node, p.el.img);
+        else crop.appendChild(node);
+        p.el.img = node;
+      }
+      node.hidden = false;
+      if (p.el.slime) p.el.slime.hidden = true;
+      p.el.crop.classList.remove("no-img");
+    }
+    function petPoseTick(p, now) {
+      if (!p || !p.el || !p.el.img || !p.poseReady) return;
+      const pose = petPoseResolve(p, now);
+      if (!pose) return;
+      const def = PET_POSE_DEFS[pose];
+      if (!def) return;
+      if (p.state.poseName !== pose) {
+        p.state.poseName = pose;
+        p.state.poseStart = now;
+        for (let i = 0; i < def.frames.length; i++) {
+          if (!def.frames[i][0]) continue; // 기본 stand1(0번 프레임)은 이미 화면에 떠 있는 base 이미지 그대로
+          const u = petPoseUrlOf(p.src, def.frames[i]);
+          if (u) petPoseEntry(p, u); // 새 포즈의 프레임 전체를 한 번에 예열(이미 캐시면 즉시 반환)
+        }
+      }
+      if (pose === "idle" && (!p.state.blinkAt || now > p.state.blinkAt + 600)) {
+        p.state.blinkAt = now + 3200 + Math.random() * 3800;
+      } else if (pose === "blink" && now >= p.state.blinkAt + 330) {
+        p.state.blinkAt = now + 3200 + Math.random() * 3800;
+      }
+      let idx = 0;
+      if (def.frames.length > 1 && def.frameMs > 0) {
+        idx = Math.floor((now - p.state.poseStart) / def.frameMs) % def.frames.length;
+      }
+      const fr = def.frames[idx];
+      const url = petPoseUrlOf(p.src, fr);
+      if (!url) return;
+      if (!fr[0]) {
+        if (p.state.baseLoaded) petPoseApply(p, url, pose);
+        return;
+      }
+      const e = petPoseEntry(p, url);
+      if (petPoseEntryReady(e)) petPoseApply(p, url, pose);
+    }
+    function petPoseTickAll() {
+      if (!petReady || document.hidden || petSuppressed) return;
+      if (petPrefersReducedMotion()) return;
+      if (petDockEl && petDockEl.classList.contains("is-off")) return;
+      const now = petNowMs();
+      for (let i = 0; i < petPets.length; i++) petPoseTick(petPets[i], now);
+    }
+    function petPoseStartTicker() {
+      if (petPoseTickTimer) return;
+      petPoseTickTimer = setInterval(petPoseTickAll, 70);
+    }
+
     function petDockLeft() {
       if (petDockEl) {
         const v = parseFloat(window.getComputedStyle(petDockEl).left);
@@ -14910,7 +15234,8 @@
     }
     function petSetFacing(p, dir) {
       p.state.facing = dir < 0 ? -1 : 1;
-      if (p.el.flip) p.el.flip.style.transform = p.state.facing < 0 ? "scaleX(-1)" : "scaleX(1)";
+      // 넥슨 공식 스프라이트는 기본이 왼쪽 보기! 오른쪽(facing=+1)으로 갈 때 좌우 반전한다
+      if (p.el.flip) p.el.flip.style.transform = p.state.facing > 0 ? "scaleX(-1)" : "scaleX(1)";
     }
 
     function petPlaceAtInitialSlot(p, g, idx, total, silent) {
@@ -14973,6 +15298,10 @@
         isMain: item.isMain,
         src: item.src,
         appliedSrc: null,
+        poseReady: false,
+        baseImg: actor.querySelector(".corner-pet-img"),
+        poseFrames: new Map(),
+        poseWarmed: false,
         homeSide: (idx % 2 === 0) ? "left" : "right",
         slotIndex: idx,
         platform: "floor",
@@ -14999,7 +15328,8 @@
           dropTimer: 0, landTimer: 0, sparkleTimer: 0, patrolTimer: 0, actionTimer: 0,
           patrolRaf: 0, walkToken: 0,
           posX: 0, posY: 0, visualX: 0, visualY: 0, facing: 1,
-          nameTimer: 0, greetCooldownUntil: 0
+          nameTimer: 0, greetCooldownUntil: 0,
+          motion: "", poseName: "", poseStart: 0, poseUrl: "", blinkAt: 0, baseLoaded: false
         },
         drag: null
       };
@@ -15029,11 +15359,27 @@
       p.el.btn.title = imgTitle;
       if (item.src !== p.appliedSrc) {
         p.appliedSrc = item.src;
+        p.state.motion = "";
+        p.state.poseName = "";
+        p.state.poseStart = 0;
+        p.state.poseUrl = "";
+        p.state.blinkAt = 0;
+        p.state.baseLoaded = false;
+        p.poseReady = !!buildNexonPoseUrl(item.src || "", "A00.0", null);
+        p.poseFrames = new Map();
+        p.poseWarmed = false;
+        if (p.baseImg && p.el.img !== p.baseImg) {
+          if (p.el.img && p.el.img.parentNode === p.el.crop) p.el.crop.replaceChild(p.baseImg, p.el.img);
+          else p.el.crop.appendChild(p.baseImg);
+          p.el.img = p.baseImg;
+        }
+        if (p.el.actor) p.el.actor.dataset.petPose = "stand";
         if (item.src && p.el.img) {
           p.el.img.onload = function () {
             p.el.img.hidden = false;
             if (p.el.slime) p.el.slime.hidden = true;
             p.el.crop.classList.remove("no-img");
+            if (p.el.img.getAttribute("src") === item.src) p.state.baseLoaded = true;
           };
           p.el.img.onerror = function () {
             p.el.img.hidden = true;
@@ -15045,6 +15391,10 @@
           p.el.crop.classList.remove("no-img");
           p.el.img.setAttribute("data-src", item.src);
           p.el.img.src = item.src;
+          if (!petPrefersReducedMotion()) {
+            petPoseEnsureStand(p);   // stand1 호흡 3프레임(A00.0~2)은 바로 예열
+            petPoseWarmSrc(p);       // 나머지 키 프레임은 뒤에서 한 장씩 조용히 예열
+          }
         } else if (p.el.img) {
           p.el.img.onload = null;
           p.el.img.onerror = null;
@@ -15481,6 +15831,7 @@
       p.state.walking = false;
       p.state.greeting = false;
       p.state.lounging = false;
+      p.state.motion = "";
       p.el.actor.classList.remove("is-walking", "is-napping", "is-peeking", "is-lounging", "is-dancing", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling", "is-jumping-down");
       if (p.el.fx) {
         const z = p.el.fx.querySelectorAll(".pet-zzz");
@@ -15570,6 +15921,7 @@
       const dur = 460;
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
+      p.state.motion = "greet";
       petSetTilt(p, 0);
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
@@ -15582,6 +15934,7 @@
         p.state.patrolRaf = 0;
         p.state.walking = false;
         p.state.greeting = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking");
         petSetTilt(p, 0);
         petApplyActor(p, x, y0);
@@ -15817,6 +16170,7 @@
       const startT = petNowMs();
       p.state.walking = true;
       p.el.actor.classList.add("is-walking", "is-climbing", "is-climbing-" + rope.side);
+      p.state.motion = "rope";
       p.el.actor.style.transition = "none";
       petSetFacing(p, rope.side === "left" ? 1 : -1);
       petSetTilt(p, 0);
@@ -15833,6 +16187,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right");
         petSetTilt(p, 0);
         petApplyActor(p, rope.ropeX, toY);
@@ -15938,6 +16293,7 @@
       const startT = petNowMs();
       p.state.walking = true;
       p.el.actor.classList.add("is-walking", "is-jumping-down");
+      p.state.motion = "jump";
       p.el.actor.style.transition = "none";
       petSetTilt(p, 0);
       petWindRing(p);
@@ -15953,6 +16309,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking", "is-jumping-down");
         petSetTilt(p, 0);
         const gNow = petBuildPlatforms();
@@ -16102,6 +16459,7 @@
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
       if (gait === "crawl") p.el.actor.classList.add("is-crawling");
+      p.state.motion = gait === "crawl" ? "crawl" : (gait === "hop" ? "jump" : "walk");
       p.el.actor.style.transition = "none";
       petSetTilt(p, 0);
       function frame() {
@@ -16141,6 +16499,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking", "is-climbing", "is-climbing-left", "is-climbing-right", "is-crawling", "is-jumping-down");
         petSetTilt(p, 0);
         if (targetPf) p.platform = targetPf.id;
@@ -16181,6 +16540,7 @@
       let popped = false;
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
+      p.state.motion = "jump";
       petSetTilt(p, 0);
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
@@ -16193,6 +16553,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.body.style.transform = "";
         petApplyActor(p, x, y0);
         p.el.actor.classList.remove("is-walking");
@@ -16211,6 +16572,7 @@
       let boomed = false;
       p.state.walking = true;
       p.el.actor.classList.add("is-walking");
+      p.state.motion = "jump";
       petSetTilt(p, 0);
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
@@ -16234,6 +16596,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking");
         petSetTilt(p, 0);
         petApplyActor(p, x, y0);
@@ -16252,6 +16615,7 @@
       let noted = false;
       p.state.walking = true;
       p.el.actor.classList.add("is-walking", "is-dancing");
+      p.state.motion = "dance";
       petSetTilt(p, 0);
       function frame() {
         if (!p.state.walking || p.state.walkToken !== token) return;
@@ -16267,6 +16631,7 @@
         if (pr < 1) { p.state.patrolRaf = requestAnimationFrame(frame); return; }
         p.state.patrolRaf = 0;
         p.state.walking = false;
+        p.state.motion = "";
         p.el.actor.classList.remove("is-walking", "is-dancing");
         petSetTilt(p, 0);
         petApplyActor(p, x, y0);
@@ -16996,6 +17361,12 @@
     }
     function petTombstoneAnchor(charId) {
       // 삭제될 캐릭터의 쪼꼬미 펫이 화면에 있으면 그 자리에서, 아니면 카드 중앙에서 비석이 떨어진다
+      let recSrc = "";
+      try {
+        const chars = (typeof loadChars === "function") ? loadChars() : [];
+        const rec = chars.find(function (c) { return c && c.id === charId; });
+        if (rec && rec.image && typeof charImgSrc === "function") recSrc = charImgSrc(rec.image) || "";
+      } catch (_) {}
       try {
         if (petIsEnabled() && petReady && !petSuppressed) {
           for (let i = 0; i < petPets.length; i++) {
@@ -17003,7 +17374,7 @@
             if (p.id === charId && !p.state.dropping && !p.state.pendingDrop) {
               const x = petDockLeft() + p.state.visualX + petSize() / 2;
               const feetY = petVH() + p.state.visualY;
-              return { x: Math.round(petClamp(x, 44, petVW() - 44)), y: Math.round(petClamp(feetY, 120, petVH() - 10)) };
+              return { x: Math.round(petClamp(x, 44, petVW() - 44)), y: Math.round(petClamp(feetY, 120, petVH() - 10)), src: p.src || recSrc, name: p.name || "" };
             }
           }
         }
@@ -17014,11 +17385,12 @@
         if (r.width && r.height) {
           return {
             x: Math.round(petClamp(r.left + r.width / 2, 44, petVW() - 44)),
-            y: Math.round(petClamp(r.top + r.height * 0.72, 100, petVH() - 10))
+            y: Math.round(petClamp(r.top + r.height * 0.72, 100, petVH() - 10)),
+            src: recSrc
           };
         }
       }
-      return { x: Math.round(petVW() / 2), y: Math.round(petVH() * 0.62) };
+      return { x: Math.round(petVW() / 2), y: Math.round(petVH() * 0.62), src: recSrc };
     }
     function petTombstoneSvg() {
       return '<svg class="pt-stone" viewBox="0 0 68 80" width="72" height="84" shape-rendering="crispEdges" aria-hidden="true">' +
@@ -17054,6 +17426,29 @@
         '<rect x="46" y="66" width="14" height="3" fill="#579a52"/>' +
       '</svg>';
     }
+    function petTombGhostHtml(anchor) {
+      const src = (anchor && anchor.src) || "";
+      if (!src) return "";
+      const deadUrl = buildNexonPoseUrl(src, "A33.0", "E03");
+      if (!deadUrl) return "";
+      const esc = function (v) { return String(v).replace(/"/g, "&quot;"); };
+      return '<span class="pet-tomb-ghost" aria-hidden="true"><img class="pet-tomb-ghost-img" alt="" draggable="false" src="' + esc(src) + '" data-dead-url="' + esc(deadUrl) + '"></span>';
+    }
+    function petTombGhostSwap(node) {
+      const img = node ? node.querySelector(".pet-tomb-ghost-img") : null;
+      if (!img) return;
+      const deadUrl = img.getAttribute("data-dead-url") || "";
+      if (!deadUrl) return;
+      const dead = document.createElement("img");
+      dead.className = "pet-tomb-ghost-img";
+      dead.alt = "";
+      dead.draggable = false;
+      dead.onload = function () {
+        if (petTombNode !== node || !img.parentNode) return;
+        if (dead.naturalWidth > 0) img.parentNode.replaceChild(dead, img);
+      };
+      dead.src = deadUrl;
+    }
     function spawnCharTombstone(anchor) {
       cleanupCharTombstone();
       if (!anchor || !document.body) return;
@@ -17064,11 +17459,12 @@
       node.style.left = anchor.x + "px";
       node.style.top = anchor.y + "px";
       const line = Math.random() < 0.5 ? "바이바이..." : "부활하러 갑니다...";
-      node.innerHTML = petTombstoneSvg() +
+      node.innerHTML = petTombGhostHtml(anchor) + petTombstoneSvg() +
         '<span class="pt-dust pt-dust-l"></span><span class="pt-dust pt-dust-r"></span>' +
         '<span class="pt-bubble">' + line + '</span>';
       document.body.appendChild(node);
       petTombNode = node;
+      petTombGhostSwap(node);
       if (reduce) {
         node.classList.add("is-still");
         petTombTimers.push(setTimeout(function () {
@@ -17212,6 +17608,7 @@
       petCtxEl = document.getElementById("petCtxMenu");
       petCtxHideEl = document.getElementById("petCtxHide");
       petReady = true;
+      petPoseStartTicker();
       applyCornerPetEnabledUI();
       initCornerPetModalWatch();
       updateCornerPet();
